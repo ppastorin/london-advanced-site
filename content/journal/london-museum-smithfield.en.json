@@ -1,11 +1,101 @@
 {
   "workflow_help": "Draft → Review → Approved → Published",
   "article_id": "london-museum-smithfield",
-  "editorial_status": "draft",
+  "editorial_status": "published",
   "approval": {
-    "status": "pending"
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-11-29T21:18:58Z"
   },
-  "images": [],
+  "images": [
+    {
+      "src": "/assets/journal/24 - London Museum/24 - main market hall.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "The restored Victorian market hall inside London Museum, with white iron roof trusses and seating below",
+      "caption": "The former General Market is not simply a container for the museum: its restored iron structure remains one of the main exhibits.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - smithfield exterior.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 2,
+      "alt": "The London Museum entrance and restored red-brick market buildings at Smithfield",
+      "caption": "The new entrance brings contemporary additions together with the surviving Smithfield market buildings.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - original ironwork.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 4,
+      "alt": "A white cast-iron spiral staircase set against the original brickwork inside London Museum",
+      "caption": "Original brickwork and cast iron survive alongside the new museum interventions.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - underground galleries.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 7,
+      "alt": "Visitors moving through the Past Time galleries in the lower level of London Museum",
+      "caption": "Past Time occupies the lower galleries, where the route through London’s history also becomes a physical descent.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - exhibits 1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 8,
+      "alt": "Charles Booth's colour-coded social map of London displayed in the museum",
+      "caption": "Charles Booth’s social map makes inequality visible street by street across late-Victorian London.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - thameslink train.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 11,
+      "alt": "Visitors waiting beside the window overlooking the working Thameslink railway beneath Smithfield",
+      "caption": "A window in the underground galleries looks directly onto the working Thameslink railway.",
+      "credit": "Paolo Pastorino",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - syd's coffee stall.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 13,
+      "alt": "Syd's Coffee Stall, a black wooden wheeled kiosk, displayed beneath the restored market roof",
+      "caption": "Syd’s Coffee Stall brings the working life of London into the same story as the city’s grand civic objects.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - exhibits 2.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 15,
+      "alt": "A museum wall assembled from illuminated signs belonging to London shops, clubs and businesses",
+      "caption": "Signs from shops, clubs and local businesses preserve another kind of London history: ordinary places remembered by the people who used them.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    }
+  ],
   "related_tools": [
     "smart-navigation",
     "london-by-mood",
@@ -32,7 +122,8 @@
     }
   ],
   "reading_minutes": 6,
-  "updated_at": "2026-11-29T14:13:00Z",
+  "published_at": "2026-11-29T21:18:58Z",
+  "updated_at": "2026-11-29T21:18:58Z",
   "title": "London Museum: when the building is part of the story",
   "slug": "london-museum-smithfield",
   "seo_title": "London Museum Smithfield: what to see and how to visit",
