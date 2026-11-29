@@ -1,0 +1,161 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "london-museum-smithfield",
+  "editorial_status": "published",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-11-29T21:18:58Z"
+  },
+  "images": [
+    {
+      "src": "/assets/journal/24 - London Museum/24 - main market hall.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "The restored Victorian market hall inside London Museum, with white iron roof trusses and seating below",
+      "caption": "The former General Market is not simply a container for the museum: its restored iron structure remains one of the main exhibits.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - smithfield exterior.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 2,
+      "alt": "The London Museum entrance and restored red-brick market buildings at Smithfield",
+      "caption": "The new entrance brings contemporary additions together with the surviving Smithfield market buildings.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - original ironwork.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 4,
+      "alt": "A white cast-iron spiral staircase set against the original brickwork inside London Museum",
+      "caption": "Original brickwork and cast iron survive alongside the new museum interventions.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - underground galleries.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 7,
+      "alt": "Visitors moving through the Past Time galleries in the lower level of London Museum",
+      "caption": "Past Time occupies the lower galleries, where the route through London’s history also becomes a physical descent.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - exhibits 1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 8,
+      "alt": "Charles Booth's colour-coded social map of London displayed in the museum",
+      "caption": "Charles Booth’s social map makes inequality visible street by street across late-Victorian London.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - thameslink train.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 11,
+      "alt": "Visitors waiting beside the window overlooking the working Thameslink railway beneath Smithfield",
+      "caption": "A window in the underground galleries looks directly onto the working Thameslink railway.",
+      "credit": "Paolo Pastorino",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - syd's coffee stall.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 13,
+      "alt": "Syd's Coffee Stall, a black wooden wheeled kiosk, displayed beneath the restored market roof",
+      "caption": "Syd’s Coffee Stall brings the working life of London into the same story as the city’s grand civic objects.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - exhibits 2.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 15,
+      "alt": "A museum wall assembled from illuminated signs belonging to London shops, clubs and businesses",
+      "caption": "Signs from shops, clubs and local businesses preserve another kind of London history: ordinary places remembered by the people who used them.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood",
+    "travel-fare-calculator"
+  ],
+  "related_articles": [
+    "va-east-storehouse"
+  ],
+  "sources": [
+    {
+      "label": "London Museum — Smithfield",
+      "url": "https://www.londonmuseum.org.uk/smithfield/about/",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "label": "London Museum — opening",
+      "url": "https://www.londonmuseum.org.uk/blog/smithfield-opening-2026/",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "label": "London Museum — opening press release",
+      "url": "https://www.londonmuseum.org.uk/about/press/press-releases/london-museum-unveils-new-home-smithfield/",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "reading_minutes": 6,
+  "published_at": "2026-11-29T21:18:58Z",
+  "updated_at": "2026-11-29T21:18:58Z",
+  "title": "London Museum: when the building is part of the story",
+  "slug": "london-museum-smithfield",
+  "seo_title": "London Museum Smithfield: what to see and how to visit",
+  "description": "Explore the new London Museum in Smithfield, from its restored Victorian market halls and underground galleries to everyday objects and a working railway.",
+  "eyebrow": "Smithfield · Museums and architecture",
+  "dek": "A former wholesale market, a railway beneath the galleries and objects from two thousand years of city life. At Smithfield, the museum’s surroundings are as revealing as its collection.",
+  "body": "London has no shortage of museums, but how many allow you to watch a real train pass while exploring their collections? On 28 November 2026, London Museum opened its new home in Smithfield, four years after closing its Barbican galleries. The move is interesting for reasons that go well beyond the exhibits. The building itself deserves a visit.\n\n## From market to museum\n\nApproach from Farringdon and take a moment to look at the outside before going in. The former General Market belongs to a part of London where the business of feeding a growing city shaped entire streets. Its Victorian ironwork, brick walls and generous roof spans were designed for trade rather than for visitors contemplating works of art.\n\nThe market buildings have been adapted rather than replaced. Inside, look up at the roof and then down towards the lower levels. The contrast between the restored structure and the new museum fittings makes it possible to read something of the original building even without a display label.\n\nSmithfield is particularly well suited to a museum of London. Here, medieval streets, institutions that have survived for centuries, wholesale commerce and railway infrastructure occupy remarkably little ground. The museum has moved into the very material it interprets.\n\n## Three ways of looking at London\n\nThe new museum is organised around three areas: Real Time, Our Time and Past Time. The names are worth understanding before you start, because they offer different ways of approaching the city rather than simply dividing its history into periods.\n\nReal Time introduces the London of today through information about the city as it changes. Our Time, around the central dome, provides a place to gather and consider the experiences of Londoners. Past Time takes visitors into the lower galleries, where the city's history extends back to Roman London.\n\nThe descent is especially appropriate. In central London, archaeology often means going below the level of the modern pavement. Here the physical movement through the building becomes part of the explanation. The city we walk through is built above earlier versions of itself.\n\nThere is no need to see everything on a first visit. Spend time in the galleries that interest you and leave the rest for another occasion. A free permanent collection makes that approach particularly sensible for anyone living in London.\n\n## A railway that never became an exhibit\n\nOne of the most unusual features is a window onto the working railway. Thameslink trains still pass beneath Smithfield, close to the museum's underground spaces. This is not a reconstructed railway scene or a film of a train: it is part of the transport network carrying people across London today.\n\nThe former market's relationship with the railway was practical. Moving goods into the centre of a rapidly expanding city required infrastructure on a scale that is easy to overlook from the pavement. The lower spaces of the market help explain that relationship.\n\nIt is worth waiting by the window for a train. In a museum devoted to a city that has never stopped rebuilding itself, the presence of a functioning piece of infrastructure is more revealing than another elaborate reconstruction.\n\n## The London of ordinary people\n\nThe collection contains some familiar landmarks of London history: the Cheapside Hoard, the Lord Mayor's Coach and material relating to the suffragettes. The Roman writing tablets offer a different kind of encounter with the past, preserving traces of people who lived and worked here long before the present streets existed.\n\nBut some of the most interesting objects are those that would not normally find their way into an art museum. Syd's Coffee Stall is a reminder of the small businesses that sustained London's working life. It belongs to the same history as the grand civic objects, although it tells it from the other side of the counter.\n\nThe Whitechapel fatberg makes a rather less elegant contribution. Its significance lies in what it reveals about the infrastructure beneath our feet and the consequences of everyday habits. Banksy's piranhas on a former police sentry box, meanwhile, belong to a much more recent chapter in the changing use and meaning of street furniture.\n\nThese objects are worth looking at together. A city is not adequately described by its finest buildings or its most celebrated inhabitants. The things people buy, discard, repair, protest with and use to earn a living can be just as informative.\n\n## Don't stop at the museum door\n\nAllow some time for Smithfield itself. St Bartholomew the Great, with its extraordinary surviving medieval interior, is a short walk away. The Charterhouse offers another perspective on the area's long institutional history, while St John's Gate in Clerkenwell and the Museum of the Order of St John take the story in a different direction.\n\nFor a quieter conclusion, walk towards Postman's Park and read the memorial tablets dedicated to people who died trying to save others. After a museum visit devoted to the lives of Londoners, they make a particularly fitting stop.\n\nChoose one or two of these places rather than attempting all of them. Check opening arrangements separately, particularly for historic interiors. The streets connecting them are part of the experience too.\n\n## Planning your visit\n\nThe museum is in Smithfield, near Farringdon station. Admission to the permanent galleries is free; check the official website for current opening hours, booking arrangements and any separately ticketed exhibitions. Allow two to three hours for a first visit, more if you intend to explore the surrounding streets.\n\nThe opening is also only the first stage of the wider project. The neighbouring Poultry Market is planned to follow in 2028, so there will be reasons to return as the museum develops.\n\nThe museum tells the story of London. The streets around it are an opportunity to continue reading it.",
+  "practical": [
+    {
+      "label": "Location",
+      "value": "Smithfield, London EC1A 9AG",
+      "url": "https://www.londonmuseum.org.uk/"
+    },
+    {
+      "label": "Nearest station",
+      "value": "Farringdon"
+    },
+    {
+      "label": "Admission",
+      "value": "Free permanent galleries; check booking and temporary exhibition arrangements",
+      "url": "https://www.londonmuseum.org.uk/"
+    },
+    {
+      "label": "Allow",
+      "value": "Two to three hours, plus time for Smithfield"
+    }
+  ],
+  "tags": [
+    "London Museum",
+    "Smithfield",
+    "London history",
+    "Museums",
+    "Industrial heritage"
+  ]
+}
