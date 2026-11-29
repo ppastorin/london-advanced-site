@@ -1,11 +1,101 @@
 {
   "workflow_help": "Draft → Review → Approved → Published",
   "article_id": "london-museum-smithfield",
-  "editorial_status": "draft",
+  "editorial_status": "published",
   "approval": {
-    "status": "pending"
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-11-29T21:18:58Z"
   },
-  "images": [],
+  "images": [
+    {
+      "src": "/assets/journal/24 - London Museum/24 - main market hall.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "La sala restaurata del mercato vittoriano dentro il London Museum, con capriate bianche in ferro e sedute",
+      "caption": "L’ex General Market non è soltanto il contenitore del museo: la struttura in ferro restaurata rimane uno dei suoi elementi principali.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - smithfield exterior.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 2,
+      "alt": "L’ingresso del London Museum e gli edifici restaurati in mattoni rossi del mercato di Smithfield",
+      "caption": "Il nuovo ingresso mette in dialogo gli interventi contemporanei con gli edifici storici del mercato di Smithfield.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - original ironwork.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 4,
+      "alt": "Una scala a chiocciola bianca in ghisa accanto ai muri originali in mattoni dentro il London Museum",
+      "caption": "Mattoni originali e ghisa sopravvivono accanto ai nuovi interventi museali.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - underground galleries.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 7,
+      "alt": "Visitatori nelle gallerie Past Time al livello inferiore del London Museum",
+      "caption": "Past Time occupa le gallerie inferiori, dove il percorso nella storia di Londra diventa anche una discesa fisica.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - exhibits 1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 8,
+      "alt": "La mappa sociale di Londra di Charles Booth, divisa per colori, esposta nel museo",
+      "caption": "La mappa sociale di Charles Booth rende visibili, strada per strada, le disuguaglianze della Londra tardo-vittoriana.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - thameslink train.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 11,
+      "alt": "Visitatori davanti alla finestra sulla ferrovia Thameslink ancora in funzione sotto Smithfield",
+      "caption": "Una finestra nelle gallerie sotterranee si affaccia direttamente sulla ferrovia Thameslink ancora in funzione.",
+      "credit": "Paolo Pastorino",
+      "width": 768,
+      "height": 1024
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - syd's coffee stall.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "after_paragraph": 13,
+      "alt": "Syd’s Coffee Stall, un chiosco nero su ruote, esposto sotto il tetto restaurato del mercato",
+      "caption": "Syd’s Coffee Stall inserisce la vita lavorativa di Londra nella stessa storia dei grandi oggetti civici della città.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/24 - London Museum/24 - exhibits 2.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 15,
+      "alt": "Una parete del museo composta da insegne luminose di negozi, locali e attività londinesi",
+      "caption": "Le insegne di negozi, locali e piccole attività conservano un’altra storia di Londra: quella dei luoghi quotidiani ricordati da chi li frequentava.",
+      "credit": "Paolo Pastorino",
+      "width": 1365,
+      "height": 2048
+    }
+  ],
   "related_tools": [
     "smart-navigation",
     "london-by-mood",
@@ -32,7 +122,8 @@
     }
   ],
   "reading_minutes": 6,
-  "updated_at": "2026-11-29T14:13:00Z",
+  "published_at": "2026-11-29T21:18:58Z",
+  "updated_at": "2026-11-29T21:18:58Z",
   "title": "London Museum: quando anche l’edificio racconta la città",
   "slug": "london-museum-smithfield",
   "seo_title": "London Museum: cosa vedere nel nuovo museo di Smithfield",
