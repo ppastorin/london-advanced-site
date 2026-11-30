@@ -512,6 +512,35 @@ for (const [label, file] of [
   }
 }
 
+for (const [english, italian] of [
+  ["/home/london-by-mood/", "/it/strumenti/londra-per-umore/"],
+  ["/home/london-dashboard/", "/it/strumenti/dashboard-londra/"],
+  ["/home/escape-the-crowds/", "/it/strumenti/evita-la-folla/"],
+  ["/home/travel-fare-calculator/", "/it/strumenti/calcolatore-tariffe-trasporti/"]
+]) {
+  for (const [locale, route, alternate] of [["en", english, italian], ["it", italian, english]]) {
+    const html = requireFile(`dist${route}index.html`);
+    const nav = html.match(/<header class="site-nav">[\s\S]*?<\/header>/)?.[0] ?? "";
+    for (const marker of [
+      'class="desktop-nav"',
+      'class="nav-dropdown mobile-menu"',
+      `class="language-switch" href="${alternate}"`,
+      `class="mobile-language-switch" href="${alternate}"`,
+      `href="${locale === "it" ? "/it/#contatti" : "/#contact"}"`,
+      `href="${locale === "it" ? "/it/strumenti/mercati/" : "/markets/"}"`,
+      'class="site-search-link"',
+      'class="mobile-search-link"',
+      'data-tool-about'
+    ]) {
+      if (!nav.includes(marker)) fail(`${route} navigation is missing ${marker}.`);
+    }
+    if (nav.split(`href="${route}" aria-current="page"`).length !== 3 ||
+        html.includes('id="tool-switcher"')) {
+      fail(`${route} must identify the current tool in both menus and omit the legacy switcher.`);
+    }
+  }
+}
+
 const looFinderHtml = requireFile("dist/loo/index.html");
 const italianLooFinderHtml = requireFile("dist/it/strumenti/trova-un-bagno/index.html");
 const looFinderScript = requireFile("dist/loo/loo.js");
