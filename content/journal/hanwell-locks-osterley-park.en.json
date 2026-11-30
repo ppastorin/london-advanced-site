@@ -1,0 +1,88 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "hanwell-locks-osterley-park",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Hanwell Locks to Osterley Park: six locks and three levels",
+  "slug": "hanwell-locks-osterley-park",
+  "seo_title": "Hanwell Locks, Three Bridges and Osterley Park walk",
+  "description": "Walk the Grand Union Canal from Hanwell Locks to Brunel’s Three Bridges, then continue through Norwood Green to Osterley Park and House.",
+  "eyebrow": "West London · Canal walk",
+  "dek": "Start with gates and towpaths, pause where a canal crosses a railway, then leave the water for a Georgian house and its park.",
+  "body": "At a Hanwell lock, look along the water before looking at the gate. What seems to be a level canal on a map is a flight of six steps. Going up on foot, the height changes in minutes. For a laden boat working its way through the locks, it was a much longer business.\n\n## From Green Lane up the flight\n\nJoin the Grand Union Canal at Green Lane near the Fox and follow the towpath uphill through the locks towards Three Bridges. The side ponds were built to conserve water. Look for the additional space beside the regular lock chambers, where the canal engineers could hold water for reuse. The long brick wall belongs to the former Hanwell asylum, now part of St Bernard’s Hospital. The wall, ponds and locks are protected together, which makes sense when you see how closely they sit along the path.\n\n## Three Bridges, two structures\n\nAt Windmill Bridge, look up from the towpath to the road first. Then work out where the railway sits. Brunel’s design carries Windmill Lane over the Grand Union Canal, while the canal runs in an iron trough above the railway cutting. Three routes, two bridges. Look for the iron trough and the brick retaining walls, which do most of the work of explaining an arrangement that seems improbable from road level. This is a natural turning point for a short walk back down the flight.\n\n## Take the longer way through Norwood Green\n\nFor Osterley, carry on along the towpath past Norwood Top Lock to Norwood Road, then follow the Ramblers’ route in reverse through Norwood Green, past St Mary’s and across the fields towards Osterley Park Farm. Follow the linked directions for the field paths and road crossings. On the full walk, allow for muddy ground after rain.\n\nFinish at Osterley House. Robert Adam remodelled the earlier house for the Child family. From outside, the approach across the park gives you time to see how the house sits in the landscape. If you want to go inside, plan the walk around the house’s hours. The park, garden and house have separate arrangements. Leave by the main drive towards Jersey Road and continue to Osterley Underground station.",
+  "images": [
+    {
+      "src": "/assets/journal/hanwell lock/hanwell lock - 8.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Water below a Hanwell lock, with a brick cottage on one bank",
+      "caption": "The Hanwell Flight gains height in stages. From below a gate it’s easy to see how much one lock does.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/hanwell lock/hanwell lock - 2.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Black and white balance beams across a lock chamber at Hanwell",
+      "caption": "Stop beside a gate and compare the water levels on either side.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    }
+  ],
+  "practical": [
+    {
+      "label": "Start",
+      "value": "Grand Union Canal at Green Lane, Hanwell"
+    },
+    {
+      "label": "Short walk",
+      "value": "Green Lane → Hanwell Lock Flight → Three Bridges → return by the towpath."
+    },
+    {
+      "label": "Osterley extension",
+      "value": "Three Bridges → Norwood Road → Norwood Green → Osterley Park and House. Use the Ramblers’ directions in reverse from the canal.",
+      "url": "https://m.innerlondonramblers.org.uk/ideasforwalks/self-guided-walks/13-osterleywalk.html"
+    },
+    {
+      "label": "House visit",
+      "value": "Check the National Trust opening calendar and admission.",
+      "url": "https://www.nationaltrust.org.uk/visit/london/osterley-park-and-house"
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "wandle-trail",
+    "parkland-walk"
+  ],
+  "sources": [
+    {
+      "label": "Canal & River Trust — Hanwell Lock Flight",
+      "url": "https://canalrivertrust.org.uk/news-and-views/media-centre/filming-and-photography/our-filming-and-photography-locations/hanwell-lock-flight-grand-union-canal",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Historic England — Windmill Bridge",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1002020",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Inner London Ramblers — Osterley circular walk",
+      "url": "https://m.innerlondonramblers.org.uk/ideasforwalks/self-guided-walks/13-osterleywalk.html",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "National Trust — Osterley Park and House",
+      "url": "https://www.nationaltrust.org.uk/visit/london/osterley-park-and-house",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 2
+}
