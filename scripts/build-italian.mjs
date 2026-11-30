@@ -7,7 +7,7 @@ const root = process.cwd();
 const dist = path.join(root, "dist");
 const origin = "https://www.londonadvanced.com";
 
-const routes = {
+export const routes = {
   "/": "/it/",
   "/about/": "/it/chi-sono/",
   "/methodology/": "/it/metodologia/",

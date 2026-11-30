@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { buildItalian } from "./build-italian.mjs";
+import { buildItalian, routes as italianRoutes } from "./build-italian.mjs";
 import { buildFareCalculator } from "./build-fare-calculator.mjs";
 import { buildJournal } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
@@ -76,9 +76,11 @@ function browserContext(site = null) {
   return context;
 }
 
-function siteNavigation(homepage, locale) {
+function siteNavigation(homepage, locale, {
+  alternateRoute = locale === "en" ? "/it/strumenti/trova-un-bagno/" : "/loo/"
+} = {}) {
   const header = homepage.match(/<header class="site-nav">[\s\S]*?<\/header>/)?.[0];
-  if (!header) throw new Error(`Could not extract the ${locale} site navigation for the Loo Finder.`);
+  if (!header) throw new Error(`Could not extract the ${locale} site navigation from the homepage.`);
 
   let nav = header;
   if (locale === "en") {
@@ -89,19 +91,79 @@ function siteNavigation(homepage, locale) {
       .replace('<button class="nav-section-button contact-nav" type="button" data-scroll-target="contact">Contact</button>', '<a class="contact-nav" href="/#contact">Contact</a>')
       .replace(/<button class="mobile-section-link" type="button" data-scroll-target="journal">([\s\S]*?)<\/button>/, '<a href="/journal/">$1</a>')
       .replace(/<button class="mobile-section-link" type="button" data-scroll-target="contact">([\s\S]*?)<\/button>/, '<a href="/#contact">$1</a>')
-      .replace('class="language-switch" href="/it/"', 'class="language-switch" href="/it/strumenti/trova-un-bagno/"')
-      .replace('class="mobile-language-switch" href="/it/"', 'class="mobile-language-switch" href="/it/strumenti/trova-un-bagno/"')
-      .replace('href="/loo/" data-track="app-menu:Loo Finder"', 'href="/loo/" aria-current="page" data-track="app-menu:Loo Finder"');
+      .replace('class="language-switch" href="/it/"', `class="language-switch" href="${alternateRoute}"`)
+      .replace('class="mobile-language-switch" href="/it/"', `class="mobile-language-switch" href="${alternateRoute}"`);
   } else {
     nav = nav
       .replace('class="wordmark" href="#top" aria-label="London Advanced home — back to top"', 'class="wordmark" href="/it/" aria-label="Homepage London Advanced"')
       .replace('<button class="nav-section-button" type="button" data-scroll-target="journal">Journal</button>', '<a href="/it/journal/">Journal</a>')
       .replace(/<button class="mobile-section-link" type="button" data-scroll-target="journal">([\s\S]*?)<\/button>/, '<a href="/it/journal/">$1</a>')
-      .replace('class="language-switch" href="/"', 'class="language-switch" href="/loo/"')
-      .replace('class="mobile-language-switch" href="/"', 'class="mobile-language-switch" href="/loo/"')
-      .replace('href="/it/strumenti/trova-un-bagno/"', 'href="/it/strumenti/trova-un-bagno/" aria-current="page"');
+      .replace('class="language-switch" href="/"', `class="language-switch" href="${alternateRoute}"`)
+      .replace('class="mobile-language-switch" href="/"', `class="mobile-language-switch" href="${alternateRoute}"`);
   }
   return nav;
+}
+
+function looSiteNavigation(homepage, locale) {
+  const nav = siteNavigation(homepage, locale);
+  return locale === "en"
+    ? nav.replace('href="/loo/" data-track="app-menu:Loo Finder"', 'href="/loo/" aria-current="page" data-track="app-menu:Loo Finder"')
+    : nav.replace('href="/it/strumenti/trova-un-bagno/"', 'href="/it/strumenti/trova-un-bagno/" aria-current="page"');
+}
+
+async function buildFullToolNavigation() {
+  const englishHomepage = await readFile(path.join(distRoot, "index.html"), "utf8");
+  const italianHomepage = await readFile(path.join(distRoot, "it/index.html"), "utf8");
+  const englishRoutes = [
+    "/home/london-by-mood/",
+    "/home/london-dashboard/",
+    "/home/escape-the-crowds/",
+    "/home/travel-fare-calculator/"
+  ];
+  for (const englishRoute of englishRoutes) {
+    const italianRoute = italianRoutes[englishRoute];
+    for (const [locale, homepage, route, alternateRoute, homeRoute] of [
+      ["en", englishHomepage, englishRoute, italianRoute, "/"],
+      ["it", italianHomepage, italianRoute, englishRoute, "/it/"]
+    ]) {
+      const file = path.join(distRoot, route, "index.html");
+      let html = await readFile(file, "utf8");
+      const header = /<header class="(?:tool-header|site-nav)">[\s\S]*?<\/header>/;
+      const dialogId = html.match(/<dialog class="about-panel" id="([^"]+)"/)?.[1];
+      const heading = html.match(/<h1(?: class="visually-hidden")?>([\s\S]*?)<\/h1>/)?.[1];
+      if (!header.test(html) || !dialogId || !heading) {
+        throw new Error(`Could not build the navigation for ${route}.`);
+      }
+
+      const it = locale === "it";
+      const about = `type="button" aria-haspopup="dialog" aria-controls="${dialogId}"`;
+      let nav = siteNavigation(homepage, locale, { alternateRoute })
+        .replaceAll('href="#', `href="${homeRoute}#`)
+        .replaceAll(`href="${route}"`, `href="${route}" aria-current="page"`)
+        .replace('</nav>', `<button class="about-trigger" ${about}>${it ? "Info" : "About"}</button></nav>`)
+        .replace('<div class="nav-menu-panel mobile-menu-panel">', `$&<button class="mobile-section-link" data-tool-about ${about}><strong>${it ? "Informazioni sullo strumento" : "About this tool"}</strong></button>`)
+        .replace(/[ \t]+$/gm, "");
+
+      if (it) {
+        nav = nav
+          .replace('href="/it/#contatti">Contact</a>', 'href="/it/#contatti">Contatti</a>')
+          .replaceAll('<strong>Highlights</strong>', '<strong>In evidenza</strong>');
+      }
+
+      html = html.replace(header, nav);
+      if (!html.includes('href="/styles.css"')) {
+        html = html.replace('<link rel="stylesheet" href="/tool-page.css">', '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/tool-page.css">');
+      }
+      if (!html.includes('<h1 class="visually-hidden">')) {
+        html = html.replace('<main class="tool-stage">', `$&<h1 class="visually-hidden">${heading}</h1>`);
+      }
+      html = html.replace('src="/it/tool-page.js"', 'src="/tool-page.js"');
+      if (!html.includes('src="/editorial.js"')) {
+        html = html.replace('<script src="/tool-page.js"></script>', '$&<script src="/editorial.js"></script>');
+      }
+      await writeFile(file, html, "utf8");
+    }
+  }
 }
 
 function looAboutPanel(locale) {
@@ -230,8 +292,8 @@ async function buildNativeLooPages() {
   const italianHomepage = await readFile(path.join(distRoot, "it/index.html"), "utf8");
   const englishTemplate = await readFile(path.join(distRoot, "loo/index.html"), "utf8");
   const italianTemplate = await readFile(path.join(distRoot, "it/loo/index.html"), "utf8");
-  const englishPage = nativeLooPage(englishTemplate, siteNavigation(englishHomepage, "en"), "en");
-  const italianPage = nativeLooPage(italianTemplate, siteNavigation(italianHomepage, "it"), "it");
+  const englishPage = nativeLooPage(englishTemplate, looSiteNavigation(englishHomepage, "en"), "en");
+  const italianPage = nativeLooPage(italianTemplate, looSiteNavigation(italianHomepage, "it"), "it");
 
   await Promise.all([
     writeFile(path.join(distRoot, "loo/index.html"), englishPage, "utf8"),
@@ -309,7 +371,7 @@ async function buildNativeCharityPages() {
 }
 
 function bookshopSiteNavigation(homepage, locale) {
-  let header = siteNavigation(homepage, locale);
+  let header = looSiteNavigation(homepage, locale);
   const aboutLabel = locale === "it" ? "Info" : "About";
   const aboutDesktop = `<button class="bookshop-nav-about" type="button" data-bookshop-about aria-haspopup="dialog" aria-controls="bookshop-about-panel">${aboutLabel}</button>`;
   const aboutMobile = `<button class="mobile-section-link bookshop-mobile-about" type="button" data-bookshop-about aria-haspopup="dialog" aria-controls="bookshop-about-panel"><span>London Advanced</span><strong>${locale === "it" ? "Informazioni sullo strumento" : "About this tool"}</strong></button>`;
@@ -891,6 +953,7 @@ export async function prerender() {
   await buildNativeLooPages();
   await buildNativeCharityPages();
   await buildNativeBookshopPages();
+  await buildFullToolNavigation();
   await buildGuidePages();
   await buildMarkets();
   await buildSearch();

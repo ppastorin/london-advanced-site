@@ -117,6 +117,33 @@ a { color: inherit; }
 .direct-link:focus-visible,
 .guide-strip:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
+.tool-shell > .site-nav .desktop-nav .nav-menu-panel {
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+}
+
+@media (901px <= width <= 1200px) {
+  .tool-shell > .site-nav {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+    column-gap: 8px;
+  }
+  .tool-shell > .site-nav .desktop-nav { display: none; }
+  .tool-shell > .site-nav .mobile-menu { display: block; }
+  .tool-shell > .site-nav .mobile-search-link { display: inline-grid; }
+  .tool-shell > .site-nav .mobile-language-switch {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font: 700 12px var(--sans);
+    white-space: nowrap;
+  }
+}
+
 .tool-stage {
   position: relative;
   min-height: 0;

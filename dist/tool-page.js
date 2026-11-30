@@ -4,7 +4,9 @@
   const tool = DATA?.apps?.find(item => item.id === toolId);
 
   if (!tool) {
-    document.querySelector(".frame-status").textContent = "This tool could not be configured.";
+    document.querySelector(".frame-status").textContent = document.documentElement.lang.startsWith("it")
+      ? "Impossibile configurare lo strumento."
+      : "This tool could not be configured.";
     return;
   }
 
@@ -12,7 +14,8 @@
   const stage = document.querySelector(".tool-stage");
   const directLink = document.querySelector("#direct-link");
   const switcher = document.querySelector("#tool-switcher");
-  const aboutTrigger = document.querySelector(".about-trigger");
+  const aboutTriggers = document.querySelectorAll(".about-trigger, [data-tool-about]");
+  const siteNav = document.querySelector(".site-nav");
   const aboutPanel = document.querySelector(".about-panel");
   const aboutClose = document.querySelector(".panel-close");
 
@@ -23,30 +26,53 @@
     directLink.setAttribute("aria-label", `Open ${tool.name} directly in a new tab`);
   }
 
-  DATA.apps.forEach(item => {
-    const option = document.createElement("option");
-    option.value = item.href;
-    option.textContent = item.name;
-    option.selected = item.id === toolId;
-    switcher.appendChild(option);
-  });
+  if (switcher) {
+    DATA.apps.forEach(item => {
+      const option = document.createElement("option");
+      option.value = item.href;
+      option.textContent = item.name;
+      option.selected = item.id === toolId;
+      switcher.appendChild(option);
+    });
 
-  switcher.addEventListener("change", event => {
-    window.location.assign(event.target.value);
-  });
+    switcher.addEventListener("change", event => window.location.assign(event.target.value));
+  }
 
   frame.addEventListener("load", () => {
     stage.classList.add("is-loaded");
   });
 
-  if (aboutTrigger && aboutPanel && aboutClose) {
-    aboutTrigger.addEventListener("click", () => aboutPanel.showModal());
+  if (aboutPanel && aboutClose) {
+    aboutTriggers.forEach(trigger => trigger.addEventListener("click", () => {
+      const mobileMenu = trigger.closest(".mobile-menu");
+      if (mobileMenu) {
+        mobileMenu.open = false;
+        mobileMenu.querySelector("summary").focus();
+      }
+      aboutPanel.showModal();
+    }));
     aboutClose.addEventListener("click", () => aboutPanel.close());
     aboutPanel.addEventListener("click", event => {
       const bounds = aboutPanel.getBoundingClientRect();
       const inside = event.clientX >= bounds.left && event.clientX <= bounds.right &&
         event.clientY >= bounds.top && event.clientY <= bounds.bottom;
       if (!inside) aboutPanel.close();
+    });
+  }
+
+  if (siteNav) {
+    siteNav.querySelectorAll("[data-track]").forEach(link => {
+      link.addEventListener("click", () => track(link.dataset.track));
+    });
+    siteNav.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        event.target.closest(".nav-dropdown[open]")?.querySelector("summary").focus();
+      }
+    });
+    window.addEventListener("blur", () => {
+      if (document.activeElement === frame) {
+        siteNav.querySelectorAll(".nav-dropdown[open]").forEach(menu => { menu.open = false; });
+      }
     });
   }
 
