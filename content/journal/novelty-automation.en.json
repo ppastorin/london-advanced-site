@@ -1,0 +1,94 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "novelty-automation",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Novelty Automation: the Holborn arcade where the machine tells the joke",
+  "slug": "novelty-automation-holborn",
+  "seo_title": "Novelty Automation: Holborn’s mechanical arcade",
+  "description": "Visit Tim Hunkin’s Novelty Automation in Holborn, where handmade arcade machines turn divorce, art criticism and the fate of a lamb into games.",
+  "eyebrow": "Holborn · Mechanical games",
+  "dek": "Two wooden figures hold a house with a crack down the middle. At Novelty Automation, that’s your invitation to play.",
+  "body": "The first thing to look at in Divorce is the house. Two wooden figures grip it from opposite sides. A crack runs through the roof and down towards the front door. There are instructions and a dial to tell you how the separation is going. If you go with somebody else, this is a good machine to start with.\n\n## How a mechanism delivers a joke\n\nNovelty Automation is a small arcade on Princeton Street in Holborn. Tim Hunkin, an engineer and cartoonist, makes many of the machines. Other makers contribute their own. Hunkin began building arcade machines for Cabaret Mechanical Theatre in Covent Garden and later opened a seaside arcade on Southwold Pier. The London room carries over the fairground habit of making one simple instruction sound irresistible.\n\nThe appeal is in the time between doing what a machine asks and finding out what it has in mind. In Divorce, the house and the faces of the two figures do most of the work before anyone touches a control. Stay to watch the next pair play and you’ll see how much of the comedy depends on their reaction.\n\n## Let the expert decide\n\nAt Is It Art?, you offer an object to a figure in a tie and wait for a verdict. Try an ordinary thing you have in your pocket. The cabinet already looks like a display case, which gives the object a little more dignity than it had a moment ago. The joke works because the machine takes its authority so seriously.\n\nPet or Meat sets out its choice on a wheel beneath a model lamb. You spin the arrow and find out what happens when it stops. The arrangement is familiar from fairgrounds. The uncomfortable bit is realising what the two labels ask you to think about. Three machines are enough for a first visit if you give yourself time to watch what they do.\n\n## Go in before buying a pile of tokens\n\nThe arcade is free to enter and the machines run on tokens. Look around, see what’s available and pick two or three to try. The room is small and the venue may ask visitors to wait outside when it’s busy. Check the official site for hours, current token prices and access information before you go.",
+  "images": [
+    {
+      "src": "/assets/journal/novelty/novelty automation - 1.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Two wooden figures hold a model house split by a jagged crack in the Divorce machine",
+      "caption": "In Divorce, the thing the two players have to divide is right in front of them.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/novelty/novelty automation - 4.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "A sculpted figure in a tie stands behind glass under an illuminated Is It Art? sign",
+      "caption": "Present an object and let the resident expert decide whether it belongs in a gallery.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/novelty/novelty automation - 3.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "A white model lamb above a wheel marked Pet and Meat",
+      "caption": "Pet or Meat puts a difficult question into the format of a fairground game.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    }
+  ],
+  "practical": [
+    {
+      "label": "Address",
+      "value": "1a Princeton Street, Holborn, WC1R 4AX."
+    },
+    {
+      "label": "Cost",
+      "value": "Free entry. Buy tokens to play.",
+      "url": "https://novelty-automation.com/07_map.htm"
+    },
+    {
+      "label": "Access",
+      "value": "The venue lists a narrow entrance. Check dimensions before travelling.",
+      "url": "https://novelty-automation.com/07_map.htm"
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "quentin-blake-centre",
+    "camden-passage"
+  ],
+  "sources": [
+    {
+      "label": "Novelty Automation — Opening hours",
+      "url": "https://www.novelty-automation.com/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Novelty Automation — Machines on display",
+      "url": "https://www.novelty-automation.com/10_current-machines.htm",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Novelty Automation — Tokens and access",
+      "url": "https://novelty-automation.com/07_map.htm",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Holborn Voice — Tim Hunkin introduces the arcade",
+      "url": "https://www.holbornvoice.org.uk/news/novelty-automation",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 3
+}

@@ -1,0 +1,94 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "novelty-automation",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Novelty Automation, la sala giochi di Holborn dove le battute sono meccaniche",
+  "slug": "novelty-automation-sala-giochi-holborn",
+  "seo_title": "Novelty Automation: la sala giochi meccanica di Holborn",
+  "description": "A Holborn, le macchine artigianali di Tim Hunkin trasformano un divorzio, un critico d’arte e il destino di un agnello in giochi a gettone.",
+  "eyebrow": "Holborn · Giochi meccanici",
+  "dek": "Due pupazzi di legno tengono una casetta spaccata in due. A Novelty Automation è un invito a giocare.",
+  "body": "In Divorce conviene guardare prima la casetta. Due pupazzi di legno la stringono da lati opposti e una crepa scende dal tetto verso la porta. Un quadrante indica come sta andando la separazione. Se sei in compagnia, è una buona macchina da cui cominciare.\n\n## La battuta arriva quando il meccanismo si muove\n\nNovelty Automation è una piccola sala giochi su Princeton Street, a Holborn. Molte macchine sono di Tim Hunkin, ingegnere e disegnatore, altre sono opera di autori ospiti. Hunkin iniziò a costruirle per il Cabaret Mechanical Theatre di Covent Garden e in seguito aprì una sala giochi sul molo di Southwold. A Londra ritrovi lo stesso gusto da luna park per le istruzioni semplici alle quali viene voglia di obbedire.\n\nIl bello è l’attesa fra il momento in cui fai quello che la macchina ti chiede e quello in cui capisci dove vuole andare a parare. In Divorce la casa e le espressioni dei due pupazzi fanno già buona parte del lavoro. Resta a guardare la coppia successiva: anche la sua reazione fa parte della scena.\n\n## Il parere dell’esperto\n\nIn Is It Art? presenti un oggetto a un signore in cravatta e aspetti il verdetto. Prova con qualcosa di banale che hai in tasca. Basta la vetrina per dare all’oggetto un’importanza che un attimo prima di certo non aveva. Il meccanismo funziona proprio perché l’esperto si prende così sul serio.\n\nIn Pet or Meat giri la freccia di una ruota sotto un agnello e aspetti di vedere dove si ferma. Il gioco ha la forma familiare di una ruota da luna park. Sono le due parole fra cui oscilla la freccia a rendere meno innocente il gesto. Tre macchine bastano per una prima visita, se ti fermi a guardare cosa succede.\n\n## Prima un giro, poi i gettoni\n\nL’ingresso è gratuito e si paga per giocare. Fai un giro, controlla quali macchine sono disponibili e scegline un paio prima di comprare i gettoni. La sala è piccola e nei momenti di punta può esserci da aspettare fuori. Sul sito trovi gli orari, i prezzi aggiornati dei gettoni e le informazioni sull’accesso.",
+  "images": [
+    {
+      "src": "/assets/journal/novelty/novelty automation - 1.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Due figure di legno reggono una casetta spaccata da una crepa nel gioco Divorce",
+      "caption": "In Divorce, ciò che i due giocatori devono dividersi è lì davanti a loro.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/novelty/novelty automation - 4.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "Un personaggio scolpito con cravatta dietro il vetro, sotto la scritta luminosa Is It Art?",
+      "caption": "Basta presentare un oggetto perché l’esperto di turno decida se merita un posto in galleria.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/novelty/novelty automation - 3.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Un agnello bianco sopra una ruota con le scritte Pet e Meat",
+      "caption": "Pet or Meat trasforma una domanda scomoda in un gioco da luna park.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    }
+  ],
+  "practical": [
+    {
+      "label": "Indirizzo",
+      "value": "1a Princeton Street, Holborn, WC1R 4AX."
+    },
+    {
+      "label": "Costo",
+      "value": "Ingresso gratuito. Le macchine funzionano a gettoni.",
+      "url": "https://novelty-automation.com/07_map.htm"
+    },
+    {
+      "label": "Accesso",
+      "value": "L’ingresso è stretto. Verifica le misure indicate dal gestore.",
+      "url": "https://novelty-automation.com/07_map.htm"
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "quentin-blake-centre",
+    "camden-passage"
+  ],
+  "sources": [
+    {
+      "label": "Novelty Automation — Opening hours",
+      "url": "https://www.novelty-automation.com/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Novelty Automation — Machines on display",
+      "url": "https://www.novelty-automation.com/10_current-machines.htm",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Novelty Automation — Tokens and access",
+      "url": "https://novelty-automation.com/07_map.htm",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Holborn Voice — Tim Hunkin introduces the arcade",
+      "url": "https://www.holbornvoice.org.uk/news/novelty-automation",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 2
+}
