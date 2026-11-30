@@ -1,0 +1,84 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "crossness-pumping-station",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Crossness, la stazione di pompaggio in ghisa dipinta",
+  "slug": "crossness-stazione-pompaggio",
+  "seo_title": "Crossness: la stazione di pompaggio vittoriana",
+  "description": "La ghisa dipinta dell’Ottagono incornicia le macchine a vapore della rete fognaria di Bazalgette. Cosa osservare e come organizzare una visita a Crossness.",
+  "eyebrow": "Abbey Wood · Londra industriale",
+  "dek": "Colonne rosse, foglie di ghisa e macchine a vapore. Per capire Crossness, conviene partire dagli archi e poi seguire il percorso delle acque di scarico.",
+  "body": "Sotto gli archi di Crossness lo sguardo si ferma prima sulle foglie di ghisa, poi sulle passerelle e sui meccanismi sospesi sopra la testa. Fanno tutti parte della stessa sala macchine. Il colore mette in risalto proprio gli elementi che reggono l’edificio e permettevano di lavorarci.\n\n## Dove finivano le acque di scarico\n\nCrossness entrò in funzione nel 1865, come parte della rete fognaria progettata da Joseph Bazalgette. Qui arrivavano le acque di scarico della zona a sud del Tamigi. Quattro macchine a vapore le sollevavano in un serbatoio da cui venivano scaricate nel fiume con la marea calante. Per la città era il tratto finale di un’opera immensa. Per chi lavorava a Crossness significava sollevare una massa d’acqua, ancora e ancora.\n\nFai qualche passo indietro per osservare un bilanciere e immaginare lo spazio che gli serve per muoversi. La macchina restaurata si chiama Prince Consort e viene messa in moto nelle giornate dedicate. Le altre raccontano ciò che accadde nel frattempo: la tecnologia originale fu aggiornata, poi arrivarono le pompe diesel e la sala rimase ferma, finché i volontari non cominciarono a recuperarla.\n\n## L’Ottagono, un arco alla volta\n\nFermati sul bordo dell’Ottagono e guarda attraverso gli archi. Da lì si coglie il ritmo delle colonne, delle foglie dipinte e delle ringhiere, interrotto dalle parti più massicce della struttura. Le decorazioni meritano tempo, ma anche la mostra sul Great Stink aiuta a mettere a fuoco il senso del luogo. Quel che succedeva qui dipendeva da quanto accadeva nelle strade e nelle case di tutta Londra.\n\n## Prima la data, poi il treno\n\nIl Crossness Engines Trust apre in date selezionate. Scegli uno Steaming Day se vuoi vedere il Prince Consort in movimento, oppure una visita guidata per dedicare più tempo alla storia e alla ghisa. Controlla la scheda della giornata: da Abbey Wood c’è un autobus d’epoca negli Steaming Days e in molti eventi speciali. Per una visita guidata ordinaria, in genere l’ultimo tratto va organizzato a parte.",
+  "images": [
+    {
+      "src": "/assets/journal/crossness pump station/crossness pump station - 2.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Archi dipinti dell’Ottagono inquadrati da un arco più scuro nella sala delle macchine",
+      "caption": "Accanto alle parti restaurate restano visibili superfici più scure, utili per leggere il lavoro di recupero.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/crossness pump station/crossness pump station - 1.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Colonne verdi e rosse, motivi vegetali color crema e ringhiere blu nell’Ottagono",
+      "caption": "I motivi decorativi proseguono dalle colonne fino alla galleria.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    }
+  ],
+  "practical": [
+    {
+      "label": "Ingresso",
+      "value": "Solo in date selezionate. Scegli una visita guidata o uno Steaming Day.",
+      "url": "https://crossness.org.uk/visit/"
+    },
+    {
+      "label": "Arrivo",
+      "value": "Abbey Wood. Verifica se per la tua visita è previsto il collegamento in autobus.",
+      "url": "https://crossness.org.uk/getting-here/"
+    },
+    {
+      "label": "Da osservare",
+      "value": "L’Ottagono e il bilanciere della macchina Prince Consort."
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "trinity-buoy-wharf",
+    "london-museum-smithfield"
+  ],
+  "sources": [
+    {
+      "label": "Crossness Engines Trust — History and restoration",
+      "url": "https://crossness.org.uk/aboutus-crossness-engine-trust/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Crossness Engines Trust — Beam engines and ironwork",
+      "url": "https://crossness.org.uk/beam-engines/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Crossness Engines Trust — Opening dates and tickets",
+      "url": "https://crossness.org.uk/visit/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Crossness Engines Trust — Getting here",
+      "url": "https://crossness.org.uk/getting-here/",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 2
+}
