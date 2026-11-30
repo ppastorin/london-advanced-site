@@ -1,0 +1,88 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "walthamstow-wood-street-village-neon",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "A piedi per Walthamstow, dal mercato di Wood Street ai neon di God’s Own Junkyard",
+  "slug": "walthamstow-wood-street-village-neon",
+  "seo_title": "Walthamstow a piedi: Wood Street, il Village e i neon",
+  "description": "Dal mercato di Wood Street ai neon di God’s Own Junkyard passando per l’Ancient House di Walthamstow Village. Tre tappe e i giorni migliori per la visita.",
+  "eyebrow": "Londra est · Passeggiate di quartiere",
+  "dek": "Il corridoio di un vecchio cinema, una casa del Quattrocento e un capannone pieno di insegne al neon. Tre soste per un pomeriggio a E17.",
+  "body": "A Wood Street Indoor Market guarda prima di tutto il passaggio d’ingresso. Era il corridoio che portava gli spettatori dalla strada alla sala. La sala del cinema è stata demolita nel 2019, mentre il passaggio è ancora lì e oggi conduce a botteghe di dischi, vestiti e oggetti che non avevi nessuna intenzione di comprare. È la prima di tre tappe in cui qualcosa di vecchio ha trovato un altro uso.\n\n## Il corridoio del mercato\n\nDalla stazione di Wood Street raggiungi il mercato coperto. Il cinema aprì nel 1912 come Wood Street Picture Palace e chiuse nel 1955 con il nome di Rio. Nello stesso anno arrivarono le botteghe. L’ingresso stretto e il corridoio a ferro di cavallo invitano a curiosare anche oltre i primi negozi. Su uno scaffale può capitare di trovare una custodia per dischi con l’indirizzo del negozio che la vendette a Leytonstone. Questi dettagli raccontano il quartiere quanto gli edifici.\n\n## La casa più antica sulla strada del Village\n\nProsegui verso Walthamstow Village e cerca l’Ancient House su Church Lane, di fronte a St Mary’s. Guarda da dove la struttura a graticcio lascia spazio al rivestimento in assi di legno. La casa, che risale al Quattrocento, è cambiata parecchio. È stata anche un negozio di biciclette e ora è suddivisa in abitazioni. La tappa è tutta dalla strada. Vale la pena girare l’angolo per vedere più di una facciata.\n\n## Insegne accese a Shernhall Street\n\nDa Church Lane continua verso il Ravenswood Industrial Estate e cerca God’s Own Junkyard. Chris Bracey costruiva e collezionava neon e recuperava insegne pubblicitarie e oggetti di scena destinati a sparire. Scegli un’insegna e prova a immaginarla al suo posto originario. Per strada doveva farsi leggere in pochi secondi. Qui puoi fermarti e vedere come era fatta.\n\n## Il mercato prima dei neon\n\nVenerdì e sabato sono i giorni in cui normalmente trovi aperte entrambe le tappe al coperto. Parti dal mercato, dove gli orari delle singole botteghe possono variare, e lascia il capannone per ultimo. Prima di partire verifica eventuali cambiamenti sui siti dei due gestori. La domenica puoi comunque passeggiare per il Village e arrivare ai neon, mentre il mercato è chiuso.",
+  "images": [
+    {
+      "src": "/assets/journal/wood street/wood street market - 1.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Bandiere colorate sopra le botteghe lungo il corridoio di Wood Street Indoor Market",
+      "caption": "Il vecchio passaggio del cinema conduce ancora dalla strada fin dentro il mercato.",
+      "credit": "Paolo Pastorino",
+      "width": 1094,
+      "height": 1367
+    },
+    {
+      "src": "/assets/journal/wood street/wood street market - 2.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Custodie di vecchi dischi e lampade esposte su un tavolino nel mercato",
+      "caption": "Anche la custodia di un disco può conservare l’indirizzo di un vecchio negozio dell’East London.",
+      "credit": "Paolo Pastorino",
+      "width": 1367,
+      "height": 1708
+    }
+  ],
+  "practical": [
+    {
+      "label": "Partenza",
+      "value": "Stazione Overground di Wood Street."
+    },
+    {
+      "label": "Percorso",
+      "value": "Wood Street Indoor Market → Ancient House su Church Lane → God’s Own Junkyard, Ravenswood Industrial Estate."
+    },
+    {
+      "label": "Mercato",
+      "value": "Di norma da martedì a sabato. Gli orari variano da bottega a bottega.",
+      "url": "https://woodstreetindoormarket.co.uk/visit.html"
+    },
+    {
+      "label": "Neon",
+      "value": "Di norma da venerdì a domenica. Controlla eventuali chiusure per eventi privati.",
+      "url": "https://www.godsownjunkyard.co.uk/"
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "camden-passage",
+    "london-neighbourhood-food-markets"
+  ],
+  "sources": [
+    {
+      "label": "Wood Street Indoor Market — The market’s history",
+      "url": "https://woodstreetindoormarket.co.uk/story.html",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Wood Street Indoor Market — Opening hours",
+      "url": "https://woodstreetindoormarket.co.uk/visit.html",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Historic England — The Ancient House",
+      "url": "https://historicengland.org.uk/education/schools-resources/educational-images/the-ancient-house-church-lane-walthamstow-greater-london-ioe01-11243-29",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "God’s Own Junkyard — Visitor information",
+      "url": "https://www.godsownjunkyard.co.uk/",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 2
+}
