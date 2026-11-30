@@ -1,0 +1,81 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "london-cabmens-shelters",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "I chioschi verdi dei tassisti londinesi",
+  "slug": "chioschi-verdi-tassisti-londra",
+  "seo_title": "I chioschi verdi dei tassisti di Londra",
+  "description": "Una passeggiata da South Kensington al Tamigi per scoprire tre dei piccoli rifugi che offrivano ai tassisti londinesi un pasto caldo fra una corsa e l’altra.",
+  "eyebrow": "Londra ovest · Storie di strada",
+  "dek": "Ci stavano una cucina e una decina di cocchieri. Tre di questi minuscoli ritrovi si possono ancora vedere in una sola passeggiata.",
+  "body": "Un taxi si ferma accanto a un chiosco verde. I taxi di oggi hanno ben poco in comune con le carrozze di fine Ottocento, eppure il chiosco è ancora lì, a portata di chi lavora sulla strada. Prima di cercare la targa, guarda quanto spazio occupa sul marciapiede.\n\n## Un pasto caldo accanto alla fila delle carrozze\n\nNella Londra vittoriana i cocchieri non potevano lasciare incustodita la carrozza al posteggio. Per ripararsi o mangiare qualcosa bisognava trovare un locale vicino e qualcuno che tenesse d’occhio il mezzo. Dal 1875 il Cabmen’s Shelter Fund cominciò a costruire piccoli rifugi accanto ai posteggi. Avevano una cucina e posto per una decina di persone. Erano vietati alcol, gioco d’azzardo e parolacce. Sul suolo pubblico il chiosco doveva occupare più o meno lo spazio di un cavallo con la sua carrozza.\n\nHistoric England ne censisce tredici, tutti tutelati. Il modello più riconoscibile si deve all’architetto Maximillian Clarke. Una volta imparato a distinguere il tetto e le pareti verdi, cerca anche le lettere CSF, le iniziali del fondo, intagliate nel legno di alcuni esemplari.\n\n## Da South Kensington al Tamigi\n\nEsci dalla stazione di South Kensington e cerca il primo riparo su Thurloe Place. Fai qualche passo indietro sul marciapiede per vederne il tetto e i fianchi. Prosegui verso Pont Street, a Knightsbridge, per il secondo. Accostarli aiuta a leggere le differenze: uno sportello, un’insegna o una finestra raccontano come ciascun chiosco è stato adattato nel tempo.\n\nDa Pont Street scendi attraverso Chelsea fino ad Albert Bridge. Poco lontano, sul lungofiume, trovi il chiosco noto come The Pier, che risale al 1912. La strada trafficata accanto al Tamigi è il posto giusto per concludere: anche senza una carrozza in attesa si capisce subito perché a un cocchiere servisse un riparo a due passi dal posteggio.\n\n## Se trovi lo sportello aperto\n\nI posti a sedere all’interno sono riservati ai tassisti abilitati. Molti chioschi servono anche il pubblico da uno sportello, con orari che dipendono dal singolo esercizio. La passeggiata funziona anche a chioschi chiusi. La mappa di Historic England permette di continuare un altro giorno fra Bloomsbury, Westminster e St John’s Wood.",
+  "images": [
+    {
+      "src": "/assets/journal/cabman shelters/cabman shelters - 2.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Un taxi accanto a un chiosco verde di legno sul bordo della strada",
+      "caption": "Un taxi di oggi accanto a un riparo progettato ai tempi delle carrozze.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    },
+    {
+      "src": "/assets/journal/cabman shelters/cabman shelters - 1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "Riparo verde con una torretta di ventilazione sul tetto e vasi sul marciapiede",
+      "caption": "La torretta di ventilazione e gli intagli sotto la gronda aiutano a riconoscere questi ripari.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    },
+    {
+      "src": "/assets/journal/cabman shelters/cabman shelters - 3.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Lo sportello aperto di un chiosco verde sotto una tenda a righe",
+      "caption": "In alcuni chioschi lo sportello serve anche chi passa a piedi.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    }
+  ],
+  "practical": [
+    {
+      "label": "Partenza",
+      "value": "Stazione di South Kensington, verso Thurloe Place"
+    },
+    {
+      "label": "Percorso",
+      "value": "Thurloe Place → Pont Street → Chelsea Embankment, presso Albert Bridge"
+    },
+    {
+      "label": "Accesso",
+      "value": "Esterni visibili dal marciapiede. Il servizio da asporto varia."
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "city-dragon-walk"
+  ],
+  "sources": [
+    {
+      "label": "Historic England — London’s thirteen cabmen’s shelters",
+      "url": "https://historicengland.org.uk/whats-new/news/13th-cabmens-shelter-in-london-listed/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Historic England — Pont Street and Chelsea Embankment",
+      "url": "https://historicengland.org.uk/whats-new/in-your-area/london/cabmens-shelters-listed/",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 2
+}

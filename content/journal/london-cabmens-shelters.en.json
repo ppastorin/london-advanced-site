@@ -1,0 +1,81 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "london-cabmens-shelters",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "London’s little green huts for cab drivers",
+  "slug": "london-cabmens-shelters",
+  "seo_title": "London’s cabmen’s shelters: a walk past the green huts",
+  "description": "Follow London’s surviving cabmen’s shelters from South Kensington to the Thames and see how the city made room for drivers to take a break.",
+  "eyebrow": "West London · Street history",
+  "dek": "A timber hut about the size of a horse and cart once gave cab drivers a hot meal between fares. Three survive close enough to see on one walk.",
+  "body": "A black cab pulls up beside a little green hut. The taxi has changed beyond recognition since these shelters appeared, but the hut still occupies the strip of pavement where a driver can stop without getting far from the road. Look up at the pitched roof, then down at how little space the building occupies. Its dimensions tell you something about the job it was built for.\n\n## A hot meal without leaving the rank\n\nIn Victorian London, drivers could not leave their cabs unattended at the rank. A break meant finding somebody to mind the cab or finding shelter nearby. In 1875 the Cabmen’s Shelter Fund began putting small dining rooms beside the ranks. Inside there was room for a kitchen and roughly ten drivers. Drinking, gambling and swearing were forbidden. The hut had to fit on the public highway, which kept it to roughly the footprint of a horse and cart.\n\nHistoric England records thirteen survivors, all Grade II listed. The familiar design owes much to architect Maximillian Clarke. Once you know the shape, look for a second clue: the letters CSF worked into the decorative timber on some shelters.\n\n## Three roofs from South Kensington to the river\n\nBegin at South Kensington station and find the shelter on Thurloe Place. Stand back on the pavement to take in the roof and side elevations. Then walk towards Pont Street in Knightsbridge. Seeing two in succession makes it easier to notice changes to windows, signs and serving hatches that can disappear when you are looking at just one hut.\n\nFrom Pont Street head south through Chelsea towards Albert Bridge. The shelter on Chelsea Embankment, known as The Pier, sits back from the river near the bridge. It dates to 1912. Finish on the embankment, where the road and the regular movement of traffic make more sense of the hut than a detached museum display could.\n\n## Look for a hatch\n\nMany shelters offer takeaway refreshments to the public. The seats inside are reserved for licensed drivers, and takeaway service varies by shelter. Treat this as a street walk and take an open hatch as a bonus. If you want to make a second outing of it, Historic England’s map puts the Bloomsbury, Westminster and St John’s Wood examples in reach.",
+  "images": [
+    {
+      "src": "/assets/journal/cabman shelters/cabman shelters - 2.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "A green timber cabmen’s shelter beside the road, with a taxi parked alongside",
+      "caption": "A modern taxi beside a shelter designed in the age of horse-drawn cabs.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    },
+    {
+      "src": "/assets/journal/cabman shelters/cabman shelters - 1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "Green wooden shelter with a louvred roof vent and plants along the side",
+      "caption": "Look for the little roof vent and the fretwork beneath the eaves.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    },
+    {
+      "src": "/assets/journal/cabman shelters/cabman shelters - 3.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "An open serving hatch below a striped awning on a green shelter",
+      "caption": "At some shelters the hatch serves people passing on foot.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    }
+  ],
+  "practical": [
+    {
+      "label": "Start",
+      "value": "South Kensington station, for Thurloe Place"
+    },
+    {
+      "label": "Route",
+      "value": "Thurloe Place → Pont Street → Chelsea Embankment near Albert Bridge"
+    },
+    {
+      "label": "Access",
+      "value": "Exteriors from the pavement. Takeaway service varies."
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "city-dragon-walk"
+  ],
+  "sources": [
+    {
+      "label": "Historic England — London’s thirteen cabmen’s shelters",
+      "url": "https://historicengland.org.uk/whats-new/news/13th-cabmens-shelter-in-london-listed/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "Historic England — Pont Street and Chelsea Embankment",
+      "url": "https://historicengland.org.uk/whats-new/in-your-area/london/cabmens-shelters-listed/",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 3
+}
