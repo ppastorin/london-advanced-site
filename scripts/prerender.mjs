@@ -116,6 +116,7 @@ async function buildFullToolNavigation() {
   const italianHomepage = await readFile(path.join(distRoot, "it/index.html"), "utf8");
   const englishRoutes = [
     "/home/london-by-mood/",
+    "/home/smart-navigation/",
     "/home/london-dashboard/",
     "/home/escape-the-crowds/",
     "/home/travel-fare-calculator/"

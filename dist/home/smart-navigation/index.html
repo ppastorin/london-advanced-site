@@ -62,14 +62,202 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Display&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/tool-page.css">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/tool-page.css">
 <link rel="stylesheet" href="/search.css"><link rel="stylesheet" href="/analytics.css"><link rel="stylesheet" href="/support-cta.css"></head>
 <body class="tool-shell enriched-tool-page" data-has-sitewide-support="true" data-tool-id="smart-navigation">
-  <header class="tool-header">
-    <a class="tool-brand" href="/" aria-label="London Advanced home"><svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><path class="brand-needle" d="m23.7 10.3-3.2 10.2-10.2 3.2 3.2-10.2 10.2-3.2Z"/><circle class="brand-centre" cx="18" cy="18" r="2.2"/></svg><span class="brand-name">London Advanced</span></a>
-    <div class="tool-title"><span>Make the journey part of the visit</span><h1>Smart Navigation</h1></div>
-    <div class="tool-actions"><a class="tool-search-link" href="/search/" aria-label="Search London Advanced"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="search-visually-hidden">Search</span></a><label class="visually-hidden" for="tool-switcher">Switch London Advanced tool</label><select class="tool-switcher" id="tool-switcher" aria-label="Switch London Advanced tool"></select><a class="language-switch tool-language-switch" href="/it/strumenti/navigazione-intelligente/" lang="it" hreflang="it-IT" aria-label="Switch to the Italian version"><span aria-hidden="true">🌐</span>Italiano</a><button class="about-trigger" type="button" aria-haspopup="dialog" aria-controls="navigation-about-panel">About</button></div>
-  </header><aside class="sitewide-support sitewide-support--tool-shell" data-sitewide-support="true" aria-label="Support London Advanced"><div class="sitewide-support__copy"><span>Support independent London exploration</span><strong>Found something useful?</strong><p>A flat white helps cover the research, data and maintenance that keep London Advanced free and up to date.</p></div><a class="sitewide-support__action" href="https://ko-fi.com/paolopastorino" target="_blank" rel="noopener noreferrer">Buy me a flat white</a></aside><main class="tool-stage"><div class="frame-status" role="status">Loading Smart Navigation…</div><iframe class="tool-frame" id="tool-frame" allow="geolocation; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
+  <header class="site-nav">
+      <a class="wordmark" href="/" aria-label="London Advanced homepage">
+        <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5"/>
+          <path class="brand-needle" d="m23.7 10.3-3.2 10.2-10.2 3.2 3.2-10.2 10.2-3.2Z"/>
+          <circle class="brand-centre" cx="18" cy="18" r="2.2"/>
+        </svg>
+        <span class="brand-name">London Advanced</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <details class="nav-dropdown tools-menu">
+          <summary>Tools</summary>
+          <div class="nav-menu-panel tools-menu-panel">
+    <a href="/home/london-dashboard/" data-track="app-menu:London Dashboard">
+      <span>Today at a glance</span>
+      <strong>London Dashboard</strong>
+    </a>
+    <a href="/home/escape-the-crowds/" data-track="app-menu:Escape the Crowds">
+      <span>See pressure before you go</span>
+      <strong>Escape the Crowds</strong>
+    </a>
+    <a href="/home/travel-fare-calculator/" data-track="app-menu:Travel Fare Calculator">
+      <span>Pay the right fare</span>
+      <strong>Travel Fare Calculator</strong>
+    </a>
+    <a href="/home/smart-navigation/" aria-current="page" data-track="app-menu:Smart Navigation">
+      <span>Make the journey part of the visit</span>
+      <strong>Smart Navigation</strong>
+    </a>
+    <a href="/home/london-by-mood/" data-track="app-menu:London by Mood">
+      <span>Start with how you feel</span>
+      <strong>London by Mood</strong>
+    </a>
+    <a href="/loo/" data-track="app-menu:Loo Finder">
+      <span>Find a toilet you can actually use</span>
+      <strong>Loo Finder</strong>
+    </a>
+    <a href="/charity-shops/" data-track="app-menu:Charity Shops">
+      <span>Find better second-hand stops</span>
+      <strong>Charity Shops</strong>
+    </a>
+    <a href="/bookshops/" data-track="app-menu:Bookshops">
+      <span>Find the right shelves</span>
+      <strong>Bookshops</strong>
+    </a>
+    <a href="/markets/" data-track="app-menu:Markets calendar">
+      <span>Plan your next market visit</span>
+      <strong>Markets calendar</strong>
+    </a></div>
+        </details>
+        <a href="/the-other-london/" data-track="guide:menu">Guide</a>
+        <details class="nav-dropdown week-menu" data-events-nav>
+          <summary>This week</summary>
+          <div class="nav-menu-panel week-menu-panel">
+            <a href="/#events" data-track="events:menu-highlights">
+              <span>Three featured selections</span>
+              <strong>Highlights</strong>
+            </a>
+            <a href="/events/" data-track="events:menu-all">
+              <span>The complete weekend edit</span>
+              <strong>All events</strong>
+            </a>
+          </div>
+        </details>
+        <a href="/journal/">Journal</a><a href="/itineraries/">Itineraries</a>
+        <a class="newsletter-nav" href="/newsletter/" data-track="newsletter:menu">Newsletter</a>
+        <a class="contact-nav" href="/#contact">Contact</a>
+        <details class="nav-dropdown project-menu">
+          <summary>Project</summary>
+          <div class="nav-menu-panel project-menu-panel"><a href="/about/" data-track="project:about">
+      <span>The person and purpose</span>
+      <strong>About</strong>
+    </a>
+    <a href="/methodology/" data-track="project:methodology">
+      <span>Sources, decisions and limits</span>
+      <strong>Methodology</strong>
+    </a>
+    <a href="/press/" data-track="project:press">
+      <span>Information, facts and media assets</span>
+      <strong>Press &amp; media</strong>
+    </a></div>
+        </details>
+        <details class="nav-dropdown community-menu">
+          <summary>Community</summary>
+          <div class="nav-menu-panel community-menu-panel">
+    <a href="https://www.facebook.com/groups/223988130303794/" target="_blank" rel="noopener" data-track="social:menu-facebook">
+      <span>Join the discussion</span>
+      <strong>Facebook group ↗</strong>
+    </a>
+    <a href="https://www.instagram.com/londonadvanced" target="_blank" rel="noopener" data-track="social:menu-instagram">
+      <span>Follow the photography</span>
+      <strong>Instagram ↗</strong>
+    </a></div>
+        </details>
+        <a class="language-switch" href="/it/strumenti/navigazione-intelligente/" lang="it" hreflang="it-IT" aria-label="Switch to the Italian version"><span aria-hidden="true">🌐</span>Italiano</a>
+      <button class="about-trigger" type="button" aria-haspopup="dialog" aria-controls="navigation-about-panel">About</button><a class="site-search-link" href="/search/" aria-label="Search London Advanced"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="search-visually-hidden">Search</span></a></nav>
+      <a class="mobile-search-link" href="/search/" aria-label="Search London Advanced"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><span class="search-visually-hidden">Search</span></a><a class="mobile-language-switch" href="/it/strumenti/navigazione-intelligente/" lang="it" hreflang="it-IT" aria-label="Switch to the Italian version"><span aria-hidden="true">🌐</span>Italiano</a>
+      <details class="nav-dropdown mobile-menu">
+        <summary aria-label="Open navigation menu"><span>Menu</span></summary>
+        <div class="nav-menu-panel mobile-menu-panel"><button class="mobile-section-link" data-tool-about type="button" aria-haspopup="dialog" aria-controls="navigation-about-panel"><strong>About this tool</strong></button>
+    <p class="mobile-menu-heading">Tools</p>
+
+    <a href="/home/london-dashboard/" data-track="app-menu:London Dashboard">
+      <span>Today at a glance</span>
+      <strong>London Dashboard</strong>
+    </a>
+    <a href="/home/escape-the-crowds/" data-track="app-menu:Escape the Crowds">
+      <span>See pressure before you go</span>
+      <strong>Escape the Crowds</strong>
+    </a>
+    <a href="/home/travel-fare-calculator/" data-track="app-menu:Travel Fare Calculator">
+      <span>Pay the right fare</span>
+      <strong>Travel Fare Calculator</strong>
+    </a>
+    <a href="/home/smart-navigation/" aria-current="page" data-track="app-menu:Smart Navigation">
+      <span>Make the journey part of the visit</span>
+      <strong>Smart Navigation</strong>
+    </a>
+    <a href="/home/london-by-mood/" data-track="app-menu:London by Mood">
+      <span>Start with how you feel</span>
+      <strong>London by Mood</strong>
+    </a>
+    <a href="/loo/" data-track="app-menu:Loo Finder">
+      <span>Find a toilet you can actually use</span>
+      <strong>Loo Finder</strong>
+    </a>
+    <a href="/charity-shops/" data-track="app-menu:Charity Shops">
+      <span>Find better second-hand stops</span>
+      <strong>Charity Shops</strong>
+    </a>
+    <a href="/bookshops/" data-track="app-menu:Bookshops">
+      <span>Find the right shelves</span>
+      <strong>Bookshops</strong>
+    </a>
+    <a href="/markets/" data-track="app-menu:Markets calendar">
+      <span>Plan your next market visit</span>
+      <strong>Markets calendar</strong>
+    </a>
+    <p class="mobile-menu-heading">Explore</p>
+    <a href="/the-other-london/" data-track="guide:mobile-menu">
+      <span>The Other London</span>
+        <strong>Guide</strong>
+    </a>
+    <details class="mobile-week-menu" data-events-nav>
+      <summary><span>Weekend selections</span><strong>This week</strong></summary>
+      <div>
+        <a href="/#events" data-track="events:mobile-highlights">
+          <span>Three featured selections</span>
+          <strong>Highlights</strong>
+        </a>
+        <a href="/events/" data-track="events:mobile-all">
+          <span>The complete weekend edit</span>
+          <strong>All events</strong>
+        </a>
+      </div>
+    </details>
+    <a href="/journal/">
+      <span>Places and ideas</span>
+      <strong>Journal</strong>
+    </a><a href="/itineraries/"><span>Curated one-day routes</span><strong>Itineraries</strong></a>
+    <a href="/newsletter/" data-track="newsletter:mobile-menu">
+      <span>Useful London, occasionally</span>
+      <strong>Newsletter</strong>
+    </a>
+    <a href="/#contact">
+      <span>Questions and suggestions</span>
+      <strong>Contact me</strong>
+    </a>
+    <p class="mobile-menu-heading">Project</p>
+    <a href="/about/" data-track="project:about">
+      <span>The person and purpose</span>
+      <strong>About</strong>
+    </a>
+    <a href="/methodology/" data-track="project:methodology">
+      <span>Sources, decisions and limits</span>
+      <strong>Methodology</strong>
+    </a>
+    <a href="/press/" data-track="project:press">
+      <span>Information, facts and media assets</span>
+      <strong>Press &amp; media</strong>
+    </a>
+    <p class="mobile-menu-heading">Community</p>
+
+    <a href="https://www.facebook.com/groups/223988130303794/" target="_blank" rel="noopener" data-track="social:menu-facebook">
+      <span>Join the discussion</span>
+      <strong>Facebook group ↗</strong>
+    </a>
+    <a href="https://www.instagram.com/londonadvanced" target="_blank" rel="noopener" data-track="social:menu-instagram">
+      <span>Follow the photography</span>
+      <strong>Instagram ↗</strong>
+    </a></div>
+      </details>
+    </header><aside class="sitewide-support sitewide-support--tool-shell" data-sitewide-support="true" aria-label="Support London Advanced"><div class="sitewide-support__copy"><span>Support independent London exploration</span><strong>Found something useful?</strong><p>A flat white helps cover the research, data and maintenance that keep London Advanced free and up to date.</p></div><a class="sitewide-support__action" href="https://ko-fi.com/paolopastorino" target="_blank" rel="noopener noreferrer">Buy me a flat white</a></aside><main class="tool-stage"><h1 class="visually-hidden">Smart Navigation</h1><div class="frame-status" role="status">Loading Smart Navigation…</div><iframe class="tool-frame" id="tool-frame" allow="geolocation; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
   <dialog class="about-panel" id="navigation-about-panel" aria-labelledby="navigation-about-title">
     <header class="panel-header"><div><span class="section-kicker">London Advanced</span><strong>About this tool</strong></div><button class="panel-close" type="button">Close <span aria-hidden="true">×</span></button></header>
     <div class="panel-scroll"><article class="tool-information">
@@ -83,6 +271,6 @@
   </dialog>
   <a class="guide-strip" href="https://payhip.com/b/DrBE5" target="_blank" rel="noopener"><span>The Other London</span><strong>Turn the route itself into part of your visit.</strong><span>Explore the guide →</span></a>
   <noscript>This page requires JavaScript. <a href="https://london-by-mood.ppastorin.workers.dev/smart-navigation/">Open Smart Navigation directly</a>.</noscript>
-  <script src="/content.js"></script><script src="/tool-page.js"></script>
+  <script src="/content.js"></script><script src="/tool-page.js"></script><script src="/editorial.js"></script>
 <script src="/analytics.js" defer></script></body>
 </html>

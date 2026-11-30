@@ -514,6 +514,7 @@ for (const [label, file] of [
 
 for (const [english, italian] of [
   ["/home/london-by-mood/", "/it/strumenti/londra-per-umore/"],
+  ["/home/smart-navigation/", "/it/strumenti/navigazione-intelligente/"],
   ["/home/london-dashboard/", "/it/strumenti/dashboard-londra/"],
   ["/home/escape-the-crowds/", "/it/strumenti/evita-la-folla/"],
   ["/home/travel-fare-calculator/", "/it/strumenti/calcolatore-tariffe-trasporti/"]
