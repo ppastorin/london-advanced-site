@@ -1,0 +1,96 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "eltham-palace",
+  "editorial_status": "review",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Eltham Palace, una casa anni Trenta accanto a una sala medievale",
+  "slug": "eltham-palace-art-deco-medioevo",
+  "seo_title": "Eltham Palace: interni Art Déco e una sala medievale",
+  "description": "Dall’atrio Art Déco al tetto della Great Hall e al fossato: come i Courtauld trasformarono ciò che restava di un palazzo reale in una casa moderna.",
+  "eyebrow": "Londra sud-est · Architettura",
+  "dek": "Un lucernario rotondo, una sala da pranzo con animali intarsiati e il soffitto di una sala reale. A Eltham si passa dall’uno all’altro in pochi passi.",
+  "body": "Dal giardino cerca il punto in cui il muro di pietra con le alte finestre gotiche incontra la casa in mattoni. Sembra un accostamento maturato nel corso di secoli. In realtà buona parte della residenza moderna fu costruita fra il 1933 e il 1936. Stephen e Virginia Courtauld incaricarono gli architetti Seely e Paget di progettare una casa che inglobasse la parte meglio conservata del palazzo reale.\n\n## Un atrio che insegna a guardare\n\nNell’atrio il lucernario tondo porta lo sguardo verso l’alto, mentre le pareti curve in legno lo fanno girare per tutta la stanza. Il progettista svedese Rolf Engströmer inserì negli intarsi figure e paesaggi. Cerca il vichingo e il soldato romano. La stanza ha forme moderne, ma il passato compare qui, prima ancora di arrivare alla sala medievale.\n\nNella sala da pranzo vale la pena guardare le porte da vicino. Gli animali e gli uccelli furono disegnati dal vivo allo zoo di Londra. Sono questi particolari a rendere interessante il passaggio da una stanza all’altra, anche perché i Courtauld mescolavano gusti diversi e l’etichetta Art Déco ne descrive soltanto una parte.\n\n## La seconda vita della Great Hall\n\nLa Great Hall fu costruita per Edoardo IV negli anni Settanta del Quattrocento. Fermati sotto il tetto e segui con gli occhi il succedersi delle campate in legno. Dopo le stanze domestiche, la scala di questa sala cambia completamente il passo della visita. Del palazzo in cui Enrico VIII trascorse parte dell’infanzia rimane soprattutto questo ambiente. Nei dettagli dell’arredo, però, si legge anche il restauro dei Courtauld e il modo in cui negli anni Trenta si immaginava una sala medievale.\n\n## Il palazzo visto dal fossato\n\nRiserva un po’ di tempo ai sentieri del giardino. Dal basso si capisce meglio il rapporto fra la casa e la sala, due parti molto diverse che il fossato e il verde aiutano a leggere insieme. Il ponte e l’acqua sono una buona conclusione dopo gli interni. Prima di partire consulta il calendario di English Heritage: vale la pena avere margine per vedere anche l’esterno, senza dover attraversare il giardino di fretta.",
+  "images": [
+    {
+      "src": "/assets/journal/Eltham Palace/eltham palace - 6.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Lucernario circolare sopra pareti curve rivestite in legno e sedute bianche",
+      "caption": "L’atrio di Rolf Engströmer introduce la casa dei Courtauld.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    },
+    {
+      "src": "/assets/journal/Eltham Palace/eltham palace - 1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "Visitatori sulla passerella di legno verso la sala in pietra e l’ala in mattoni",
+      "caption": "Dal giardino si vede dove la casa degli anni Trenta incontra la muratura antica.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    },
+    {
+      "src": "/assets/journal/Eltham Palace/eltham palace - 9.jpg",
+      "role": "detail",
+      "display_mode": "natural",
+      "alt": "Archi in legno sopra la Great Hall, con alte finestre lungo le pareti",
+      "caption": "La sala di Edoardo IV dà ancora la misura di questa parte della casa.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536
+    },
+    {
+      "src": "/assets/journal/Eltham Palace/eltham palace - 10.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Il ponte in pietra e un salice si riflettono nel fossato",
+      "caption": "Dal fossato il palazzo e il giardino si leggono da un’altra prospettiva.",
+      "credit": "Paolo Pastorino",
+      "width": 1536,
+      "height": 1920
+    }
+  ],
+  "practical": [
+    {
+      "label": "Indirizzo",
+      "value": "Court Yard, Eltham, SE9 5NP"
+    },
+    {
+      "label": "Biglietti",
+      "value": "A pagamento. Consulta il calendario di English Heritage."
+    },
+    {
+      "label": "Da vedere per primi",
+      "value": "L’atrio, la sala da pranzo e la Great Hall medievale."
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "crystal-palace-park"
+  ],
+  "sources": [
+    {
+      "label": "English Heritage — Eltham Palace and Gardens",
+      "url": "https://www.english-heritage.org.uk/visit/places/eltham-palace-and-gardens/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "English Heritage — Description of Eltham Palace",
+      "url": "https://www.english-heritage.org.uk/visit/places/eltham-palace-and-gardens/history-and-stories/history/description/",
+      "checked_at": "2026-11-30"
+    },
+    {
+      "label": "English Heritage — Seely and Paget",
+      "url": "https://www.english-heritage.org.uk/visit/places/eltham-palace-and-gardens/history-and-stories/building-of-eltham/",
+      "checked_at": "2026-11-30"
+    }
+  ],
+  "reading_minutes": 2
+}
