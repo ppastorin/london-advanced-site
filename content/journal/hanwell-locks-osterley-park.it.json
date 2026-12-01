@@ -25,13 +25,25 @@
     },
     {
       "src": "/assets/journal/hanwell lock/hanwell lock - 2.jpg",
-      "role": "closing",
+      "role": "inline",
       "display_mode": "natural",
       "alt": "Travi bianche e nere sopra la vasca di una chiusa di Hanwell",
       "caption": "Accanto alla paratoia è facile confrontare il livello dell’acqua sui due lati.",
       "credit": "Paolo Pastorino",
       "width": 1228,
-      "height": 1536
+      "height": 1536,
+      "after_paragraph": 2
+    },
+    {
+      "src": "/assets/journal/Osterley house/osterley house.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 5,
+      "alt": "Colonne in pietra e un’ampia scalinata fra le ali in mattoni rossi di Osterley House",
+      "caption": "Il portico di Osterley House è l’ultima tappa del percorso lungo da Hanwell.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1367
     }
   ],
   "practical": [

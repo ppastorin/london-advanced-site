@@ -25,13 +25,25 @@
     },
     {
       "src": "/assets/journal/hanwell lock/hanwell lock - 2.jpg",
-      "role": "closing",
+      "role": "inline",
       "display_mode": "natural",
       "alt": "Black and white balance beams across a lock chamber at Hanwell",
       "caption": "Stop beside a gate and compare the water levels on either side.",
       "credit": "Paolo Pastorino",
       "width": 1228,
-      "height": 1536
+      "height": 1536,
+      "after_paragraph": 2
+    },
+    {
+      "src": "/assets/journal/Osterley house/osterley house.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 5,
+      "alt": "Stone columns and broad steps framed by the red-brick wings of Osterley House",
+      "caption": "The portico at Osterley House marks the end of the longer walk from Hanwell.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1367
     }
   ],
   "practical": [
