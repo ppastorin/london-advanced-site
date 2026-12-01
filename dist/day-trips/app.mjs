@@ -1,6 +1,7 @@
 import {COPY} from "./copy.mjs";
 import {availableDate, catalogueIndex, formatTime, LIMITS, londonToday, minutesOf, railTicketLink, searchTrips, STAGES} from "./engine.mjs";
 import {drawJourney, journeyPins, osmLink} from "./map.mjs";
+import {featuredThemes, iconMarkup} from "./icons.mjs";
 
 const locale = document.documentElement.lang.startsWith("it") ? "it" : "en";
 const t = COPY[locale];
@@ -39,8 +40,20 @@ async function load(file) {
 
 function tags(themes) {
   const list = node("ul", null, "dt-tags");
-  for (const theme of themes) list.append(node("li", t.themes[theme]));
+  for (const theme of themes) {
+    const badge = node("li");
+    badge.dataset.theme = theme;
+    badge.append(icon(theme), t.themes[theme]);
+    list.append(badge);
+  }
   return list;
+}
+
+function icon(name, className) {
+  const item = node("span", null, className);
+  item.setAttribute("aria-hidden", "true");
+  item.innerHTML = iconMarkup(name);
+  return item;
 }
 
 function tripName(trip) {
@@ -62,7 +75,7 @@ function showJourney(trip, timetable, date, fromButton) {
     status.hidden = false;
     groups.hidden = false;
     fromButton.focus({preventScroll: true});
-    fromButton.closest("article").scrollIntoView({block: "center", behavior: "instant"});
+    fromButton.scrollIntoView({block: "center", behavior: "instant"});
   };
   back.addEventListener("click", close);
   panel.onkeydown = event => {
@@ -178,7 +191,7 @@ try {
         return;
       }
       const filters = {
-        date, minutes: Number(form.elements.limit.value), theme: find("dt-feeling").value,
+        date, minutes: Number(form.elements.limit.value), theme: form.elements.feeling.value,
         terminal: terminal.value, railOnly: find("dt-rail").checked, villages: find("dt-villages").checked
       };
       const trips = searchTrips(index, timetable, filters);
@@ -188,21 +201,42 @@ try {
         if (!sectionTrips.length) continue;
         const section = node("section", null, "dt-band");
         section.append(node("h2", t.bands[bandIndex]));
-        const list = node("div", null, "dt-cards");
+        const list = node("ul", null, "dt-cards");
         for (const trip of sectionTrips) {
           const name = tripName(trip);
-          const card = node("article", null, "dt-card");
-          const button = node("button", t.select);
+          const theme = filters.theme || (trip.visits.length > 1 ? "villages" :
+            featuredThemes.find(key => trip.themes.includes(key)) ?? "any");
+          const row = node("li");
+          const button = node("button", null, "dt-card");
+          const origin = trip.plan.outward[0][0];
+          const start = timetable.stops[origin].name;
+          const station = origin === "LBG" ? start : start.replace(/^London /, "");
+          const usingBus = trip.plan.outward.some(leg => leg[4] !== "rail");
+          const usingRail = trip.plan.outward.some(leg => leg[4] === "rail");
+          const mode = usingBus ? (usingRail ? t.usesBus : t.bus) : t.train;
           button.type = "button";
-          button.setAttribute("aria-label", `${t.select} · ${name}`);
+          button.dataset.theme = theme;
+          button.setAttribute("aria-label", `${t.select} · ${name} · ${fmt(trip.minutes)} · ${mode} · ${start} · ${t.themes[theme] ?? t.any}`);
           button.setAttribute("aria-controls", panel.id);
           button.addEventListener("click", () => showJourney(trip, timetable, date, button));
-          const start = timetable.stops[trip.plan.outward[0][0]].name;
-          const end = timetable.stops[trip.plan.outward.at(-1)[1]].name;
-          const usingBus = trip.plan.outward.some(leg => leg[4] !== "rail");
-          card.append(node("h3", name), node("p", `${fmt(trip.minutes)} · ${usingBus ? t.usesBus : t.train}`, "dt-duration"),
-            node("p", `${start} → ${end}`, "dt-route"), tags(trip.themes), button);
-          list.append(card);
+
+          const identity = node("span", null, "dt-card-identity");
+          const meta = node("span", null, "dt-card-meta");
+          meta.append(node("span", t.shortThemes[theme], "dt-card-theme"),
+            node("span", station, "dt-card-station"));
+          identity.append(node("strong", name), meta);
+
+          const travel = node("span", null, "dt-card-travel");
+          travel.append(node("span", fmt(trip.minutes), "dt-duration"));
+          const modeIcons = node("span", null, "dt-card-mode");
+          modeIcons.title = mode;
+          if (usingRail) modeIcons.append(icon("train"));
+          if (usingBus) modeIcons.append(icon("bus"));
+          travel.append(modeIcons);
+
+          button.append(icon(theme, "dt-card-icon"), identity, travel);
+          row.append(button);
+          list.append(row);
         }
         section.append(list);
         groups.append(section);

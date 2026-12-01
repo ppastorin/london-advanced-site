@@ -2,6 +2,7 @@ import {copyFile, mkdir, readFile, writeFile} from "node:fs/promises";
 import {footer, navigation, pageHead} from "./build-journal.mjs";
 import {COPY} from "../day-trips/copy.mjs";
 import {LIMITS} from "../day-trips/engine.mjs";
+import {iconMarkup} from "../day-trips/icons.mjs";
 
 const routes = {en: "/day-trips/", it: "/it/strumenti/gite-da-londra/"};
 const source = "content/day-trips";
@@ -11,7 +12,7 @@ export async function buildDayTrips() {
     JSON.parse(await readFile(`${source}/${file}.json`, "utf8"))));
   await Promise.all([mkdir("dist/day-trips", {recursive: true}), mkdir("dist/data/day-trips", {recursive: true})]);
   await Promise.all([
-    ...["app.mjs", "copy.mjs", "day-trips.css", "engine.mjs", "map.mjs"].map(file =>
+    ...["app.mjs", "copy.mjs", "day-trips.css", "engine.mjs", "map.mjs", "icons.mjs"].map(file =>
       copyFile(`day-trips/${file}`, `dist/day-trips/${file}`)),
     ...["catalogue", "timetable"].map(file =>
       copyFile(`${source}/${file}.json`, `dist/data/day-trips/${file}.json`))
@@ -36,9 +37,13 @@ export async function buildDayTrips() {
       <fieldset class="dt-budget"><legend>${t.budget}</legend><div>
         ${LIMITS.map((limit, i) => `<label><input type="radio" name="limit" value="${limit}"${limit === 120 ? " checked" : ""}><span>${t.time[i]}</span></label>`).join("")}
       </div></fieldset>
-      <label>${t.feeling}<select id="dt-feeling"><option value="">${t.any}</option>
-        ${catalogue.themes.map(theme => `<option value="${theme}">${t.themes[theme]}</option>`).join("")}</select>
-      </label>
+      <fieldset class="dt-feelings"><legend>${t.feeling}</legend>
+        <div>${["any", ...catalogue.themes].map(theme => {
+          const label = t.themes[theme] ?? t.any;
+          const value = theme === "any" ? "" : theme;
+          return `<label data-theme="${theme}" title="${label}"><input type="radio" name="feeling" value="${value}" aria-label="${label}"${value ? "" : " checked"}><span>${iconMarkup(theme)}${t.shortThemes[theme]}</span></label>`;
+        }).join("")}</div>
+      </fieldset>
       <details class="dt-options"><summary>${t.more}</summary><div>
       <label>${t.terminal}<select id="dt-terminal"><option value="">${t.any}</option></select></label>
       <label>${t.date}<input type="date" id="dt-date" required></label>

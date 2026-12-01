@@ -3,10 +3,10 @@
   --dt-green: #244b3f;
   --dt-border: #d1d9ce;
   --dt-surface: #fffdf8;
-  width: min(1240px, calc(100% - 48px));
+  width: min(1210px, calc(100% - 48px));
   color: var(--dt-ink);
   margin: 0 auto;
-  padding: 42px 0 50px;
+  padding: 32px 0 50px;
   font-family: "DM Sans", system-ui, sans-serif;
 }
 .dt-main [hidden] { display: none !important; }
@@ -18,22 +18,22 @@
 .dt-intro p { margin-top: 12px; }
 .dt-filters {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(295px, 1fr) minmax(0, 2fr);
   align-items: end;
-  gap: 16px 28px;
-  margin: 24px 0;
-  padding: 20px;
-  background: #eaf0e8;
+  gap: 12px 20px;
+  margin: 20px 0;
+  padding: 16px;
+  background: linear-gradient(110deg, #e5efdf, #f6eddd);
   border: 1px solid var(--dt-border);
   border-radius: 14px;
 }
 .dt-filters label, .dt-filters legend { font-weight: 700; }
 .dt-filters label { display: grid; gap: 6px; min-width: 0; }
-.dt-budget { min-width: 0; margin: 0; padding: 0; border: 0; }
-.dt-budget legend { padding: 0; margin-bottom: 6px; }
+.dt-budget, .dt-feelings { min-width: 0; margin: 0; padding: 0; border: 0; }
+.dt-budget legend, .dt-feelings legend { padding: 0; margin-bottom: 6px; }
 .dt-budget > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.dt-budget label { position: relative; }
-.dt-budget input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.dt-budget label, .dt-feelings label { position: relative; cursor: pointer; }
+.dt-budget input, .dt-feelings input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .dt-budget span {
   display: grid;
   place-items: center;
@@ -64,30 +64,108 @@
 .dt-filters .dt-check { display: flex; align-items: center; gap: 8px; min-height: 36px; }
 .dt-filters :is([type="checkbox"]) { width: 18px; height: 18px; accent-color: var(--dt-green); }
 .dt-main :is(a, button, input, select, summary, h2):focus-visible,
-.dt-budget input:focus-visible + span { outline: 3px solid #a4512a; outline-offset: 3px; }
+.dt-budget input:focus-visible + span, .dt-feelings input:focus-visible + span { outline: 3px solid #a4512a; outline-offset: 3px; }
 .dt-main a { color: var(--dt-green); text-decoration: underline; text-underline-offset: .2em; }
-.dt-main > [role="status"] { margin: 16px 0 24px; font-weight: 700; }
-.dt-band + .dt-band { margin-top: 26px; }
-.dt-band h2 { font-size: 1.26rem; margin-bottom: 12px; }
-.dt-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 258px), 1fr)); gap: 12px; }
-.dt-card {
-  position: relative;
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
-  gap: 7px;
-  padding: 16px 17px;
-  border: 1px solid var(--dt-border);
-  border-radius: 10px;
+.dt-main [data-theme] { --theme-ink: #284f46; --theme-wash: #e3ede7; }
+.dt-main [data-theme="heritage"] { --theme-ink: #774716; --theme-wash: #f9e8cc; }
+.dt-main [data-theme="culture"] { --theme-ink: #633f84; --theme-wash: #efe3f7; }
+.dt-main [data-theme="nature"] { --theme-ink: #335b28; --theme-wash: #e5efd8; }
+.dt-main [data-theme="hiking"] { --theme-ink: #855016; --theme-wash: #f8ebcf; }
+.dt-main [data-theme="coast"] { --theme-ink: #205780; --theme-wash: #dceefa; }
+.dt-main [data-theme="gardens"] { --theme-ink: #84365b; --theme-wash: #f6e3ee; }
+.dt-main [data-theme="villages"] { --theme-ink: #853b30; --theme-wash: #f9e4dc; }
+.dt-feelings > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.dt-feelings label > span {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #a6a99b;
+  border-radius: 7px;
   background: var(--dt-surface);
+  color: var(--theme-ink);
+  font-size: .86rem;
 }
-.dt-card:is(:hover, :focus-within) { border-color: var(--dt-green); }
-.dt-card h3 { font-size: 1.24rem; line-height: 1.25; }
-.dt-card .dt-duration { color: var(--dt-green); font-weight: 700; }
-.dt-card .dt-route, .dt-detail-summary { color: #4b6259; font-size: .94rem; }
+.dt-feelings svg { flex: none; width: 17px; height: 17px; }
+.dt-feelings label:hover > span { background: var(--theme-wash); }
+.dt-feelings input:checked + span {
+  background: var(--theme-wash);
+  border-color: var(--theme-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-ink);
+}
+.dt-main > [role="status"] { margin: 12px 0 16px; font-size: .95rem; font-weight: 600; }
+.dt-band + .dt-band { margin-top: 20px; }
+.dt-band h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 8px;
+  font-size: 1.08rem;
+}
+.dt-band h2::after { content: ""; flex: 1; border-top: 1px solid var(--dt-border); }
+.dt-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.dt-cards > li { display: grid; min-width: 0; }
+.dt-card {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 59px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--dt-border);
+  border-radius: 9px;
+  background: var(--dt-surface);
+  color: var(--dt-ink);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.dt-card:is(:hover, :focus-visible) { border-color: var(--theme-ink); }
+.dt-card:hover .dt-card-identity strong { text-decoration: underline; text-underline-offset: .17em; }
+.dt-card-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: var(--theme-wash);
+  color: var(--theme-ink);
+}
+.dt-card-identity { display: grid; gap: 3px; min-width: 0; line-height: 1.22; }
+.dt-card-identity strong { font-size: 1rem; overflow-wrap: anywhere; }
+.dt-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; font-size: .83rem; color: #4b6259; }
+.dt-card-theme { color: var(--theme-ink); font-weight: 700; }
+.dt-card-station { min-width: 0; overflow-wrap: anywhere; }
+.dt-card-station::before { content: "· "; }
+.dt-card-travel { display: grid; justify-items: end; gap: 3px; }
+.dt-duration { font-size: .9rem; font-variant-numeric: tabular-nums; font-weight: 750; white-space: nowrap; }
+.dt-card-mode { display: flex; gap: 3px; color: #4b6259; }
+.dt-card-mode svg { display: block; width: 15px; height: 15px; }
+.dt-detail-summary { color: #4b6259; font-size: .94rem; }
 .dt-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-.dt-tags li { background: #edf0e7; padding: 3px 7px; border-radius: 4px; font-size: .81rem; }
-.dt-card button, .dt-back {
-  justify-self: start;
+.dt-tags li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--theme-wash);
+  color: var(--theme-ink);
+  font-size: .86rem;
+  font-weight: 600;
+}
+.dt-tags svg { display: block; width: 16px; height: 16px; }
+.dt-back {
   min-height: 44px;
   padding: 5px 0;
   border: 0;
@@ -99,7 +177,6 @@
   text-underline-offset: .2em;
   cursor: pointer;
 }
-.dt-card button::after { position: absolute; inset: 0; content: ""; }
 .dt-details { scroll-margin-top: 83px; }
 .dt-details .dt-detail-summary { margin: 8px 0 11px; }
 .dt-details h2 { font-size: clamp(2.4rem, 5vw, 4.3rem); }
@@ -124,11 +201,24 @@
 .dt-main .dt-notice { margin-top: 8px; font-size: .92rem; }
 .dt-source { margin: 26px 0; border-top: 1px solid var(--dt-border); padding: 12px 0; }
 .dt-source p { margin: 9px 0; max-width: 80ch; }
+@media (max-width: 1080px) {
+  .dt-filters { grid-template-columns: minmax(0, 1fr); }
+  .dt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 740px) {
-  .dt-main { width: calc(100% - 30px); padding-top: 26px; }
+  .dt-main { width: calc(100% - 30px); padding-top: 22px; }
   .dt-filters, .dt-detail-grid { grid-template-columns: minmax(0, 1fr); }
-  .dt-filters { padding: 12px; gap: 13px; }
+  .dt-intro h1 { font-size: clamp(2.45rem, 9.5vw, 3.7rem); }
+  .dt-intro p { margin-top: 8px; }
+  .dt-filters { padding: 10px; gap: 9px; margin: 15px 0; }
+  .dt-feelings > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dt-options { padding-top: 8px; }
+  .dt-cards { grid-template-columns: minmax(0, 1fr); gap: 5px; }
   .dt-options > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dt-options label:has(#dt-terminal) { grid-column: 1 / -1; }
   .dt-map-tiles { height: 330px; }
+}
+@media (max-width: 360px) {
+  .dt-feelings svg { width: 15px; height: 15px; }
+  .dt-feelings label > span { font-size: .79rem; }
 }
