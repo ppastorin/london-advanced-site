@@ -4,13 +4,14 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { buildItalian, routes as italianRoutes } from "./build-italian.mjs";
 import { buildFareCalculator } from "./build-fare-calculator.mjs";
-import { buildJournal } from "./build-journal.mjs";
+import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
 import { buildSearch } from "./build-search.mjs";
 import { buildSitemap } from "./build-sitemap.mjs";
 import { buildGuidePages } from "./build-guide-pages.mjs";
 import { buildLegalPages } from "./build-legal.mjs";
 import { buildTalks } from "./build-talks.mjs";
+import { talksPages } from "./talks-content.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { KOFI_URL } from "./site-config.mjs";
@@ -36,6 +37,26 @@ function addPressNavigation(html, relativePath) {
   const methodPattern = new RegExp(`(<a[^>]*href="${methodHref.replaceAll("/", "\\/")}"[^>]*>[\\s\\S]*?<\\/a>)`, "g");
   const updatedHeader = header.replace(methodPattern, `$1${pressLink}`);
   return html.replace(header, updatedHeader);
+}
+
+export function addTalksNavigation(html, relativePath) {
+  const header = html.match(/<header class="site-nav[^"]*">[\s\S]*?<\/header>/)?.[0];
+  if (!header) return html;
+
+  const it = relativePath.startsWith("it/");
+  const page = talksPages[it ? "it" : "en"];
+  const label = escapeHtml(page.title);
+  const current = relativePath === `${page.route.slice(1)}index.html` ? ' aria-current="page"' : "";
+  const description = it ? "Incontri per associazioni e gruppi" : "Illustrated talks for groups and societies";
+  const content = header.includes("legal-nav") ? label : `<span>${description}</span><strong>${label}</strong>`;
+  const talksLink = `<a href="${page.route}"${current}>${content}</a>`;
+  const pressLink = new RegExp(`<a\\b[^>]*\\shref="${page.pressPath}"[^>]*>[\\s\\S]*?<\\/a>`, "g");
+
+  const updated = header.replace(pressLink, (link, offset) => {
+    const next = header.slice(offset + link.length).trimStart();
+    return next.startsWith(`<a href="${page.route}"`) ? link : link + talksLink;
+  });
+  return html.replace(header, updated);
 }
 
 async function walkFiles(dir) {
@@ -982,7 +1003,8 @@ export async function prerender() {
     if (!file.endsWith(".html")) continue;
     const original = await readFile(file, "utf8");
     const relative = path.relative(distRoot, file).replaceAll(path.sep, "/");
-    let updated = addSitewideSupport(addPressNavigation(original, relative), relative)
+    const withPress = addPressNavigation(original, relative);
+    let updated = addSitewideSupport(addTalksNavigation(withPress, relative), relative)
       .replaceAll("{{KOFI_URL}}", KOFI_URL)
       .replaceAll("1,100+", "1,450+")
       .replaceAll("over 800 places", "over 1,450 places")
