@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readdir, readFile} from "node:fs/promises";
 import test from "node:test";
 import {availableDate, catalogueIndex, londonToday, minutesOf, railTicketLink, searchTrips} from "../day-trips/engine.mjs";
 
@@ -145,4 +145,33 @@ test("expanded bus corridors expose the actual stops for both directions on the 
   assert.ok(bus[7].every(id => pins.some(pin => pin.kind === "stop" && pin.id === id)));
   assert.ok(shere.plan.return[0][7].every(id => pins.some(pin => pin.id === id)));
   assert.ok(!sample({date: "2026-12-02", railOnly: true}).some(trip => trip.id === "shere"));
+});
+
+test("Day Trips is discoverable on both homepages and in the public site navigation", async () => {
+  const routes = {en: "/day-trips/", it: "/it/strumenti/gite-da-londra/"};
+  for (const locale of ["en", "it"]) {
+    const homepage = await readFile(locale === "en" ? "dist/index.html" : "dist/it/index.html", "utf8");
+    assert.ok(homepage.match(/<div class="app-grid">[\s\S]*?<\/section>/)?.[0]
+      .includes(`href="${routes[locale]}"`), locale);
+    const searchIndex = JSON.parse(await readFile(`dist/data/search-index.${locale}.json`, "utf8"));
+    assert.ok(searchIndex.records.some(record => record.id === `tool:day-trips:${locale}` && record.url === routes[locale]), locale);
+  }
+
+  const files = await readdir("dist", {recursive: true});
+  const standaloneHeaders = /^(?:site-nav(?: legal-nav)?|search-header|calendar-nav|portal-nav)$/;
+  let checked = 0;
+  for (const file of files.filter(file => file.endsWith(".html"))) {
+    const html = await readFile(`dist/${file}`, "utf8");
+    const locale = /<html[^>]* lang="it/.test(html) ? "it" : "en";
+    const header = html.match(/<header class="([^"]+)">[\s\S]*?<\/header>/);
+    if (!header || !standaloneHeaders.test(header[1])) continue;
+    const panels = [...header[0].matchAll(/<div class="[^"]*\b(?:tools-menu-panel|mobile-menu-panel|portal-tools-panel|portal-mobile-panel)\b[^"]*">([\s\S]*?)<\/div>/g)];
+    const menus = panels.length ? panels.map(panel => panel[1]) : [header[0]];
+    for (const menu of menus) {
+      assert.equal(menu.split(`href="${routes[locale]}"`).length - 1, 1, file);
+      assert.ok(!menu.includes(`href="${routes[locale === "en" ? "it" : "en"]}"`), file);
+    }
+    checked++;
+  }
+  assert.ok(checked > 0);
 });

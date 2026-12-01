@@ -93,6 +93,15 @@ window.LONDON_ADVANCED={
       "href": "/it/strumenti/mercati/",
       "embedUrl": "/it/strumenti/mercati/",
       "icon": "calendar"
+    },
+    {
+      "id": "day-trips",
+      "name": "Gite da Londra",
+      "short": "Fino a tre ore da Londra",
+      "description": "Scopri coste, campagne e città storiche in treno o autobus. Filtra per durata del viaggio, data e interessi.",
+      "href": "/it/strumenti/gite-da-londra/",
+      "embedUrl": "/it/strumenti/gite-da-londra/",
+      "icon": "route"
     }
   ],
   "stories": [

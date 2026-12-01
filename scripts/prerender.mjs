@@ -60,6 +60,51 @@ export function addTalksNavigation(html, relativePath) {
   return html.replace(header, updated);
 }
 
+function addDayTripsNavigation(html, relativePath) {
+  const it = /<html[^>]* lang="it/.test(html);
+  const href = it ? "/it/strumenti/gite-da-londra/" : "/day-trips/";
+  const name = it ? "Gite da Londra" : "Day trips from London";
+  const short = it ? "Gite da Londra" : "Day trips";
+  const description = it ? "Fino a tre ore da Londra" : "Up to three hours from London";
+  const link = `<a href="${href}" data-day-trips-nav>${short}</a>`;
+  const menuLink = `<a href="${href}"><span>${description}</span><strong>${name}</strong></a>`;
+
+  let updated = html.replace(/<header class="(?:site-nav(?: legal-nav)?|portal-nav|search-header|calendar-nav)">[\s\S]*?<\/header>/, header => {
+    if (header.includes("tools-menu-panel") || header.includes("portal-tools-panel")) {
+      return header.replace(
+        /(<div class="[^"]*\b(tools-menu-panel|mobile-menu-panel|portal-tools-panel|portal-mobile-panel)\b[^"]*">)([\s\S]*?)(<\/div>)/g,
+        (panel, open, kind, content, close) => {
+          if (content.includes(`href="${href}"`)) return panel;
+          const addition = kind.startsWith("portal-") ? link : menuLink;
+          const exploreHeading = /<(?:p class="mobile-menu-heading"|strong)>(?:Explore|Esplora)<\/(?:p|strong)>/;
+          const headingAt = content.search(exploreHeading);
+          const position = headingAt === -1 ? content.length : headingAt;
+          return open + content.slice(0, position) + addition + content.slice(position) + close;
+        }
+      );
+    }
+    if (header.includes(`href="${href}"`)) return header;
+    if (header.includes("search-language")) return header.replace('<a class="search-language"', link + '<a class="search-language"');
+    if (header.includes("calendar-nav")) return header.replace('<a href="/">Explore London Advanced</a>', link + '<a href="/">Explore London Advanced</a>');
+    return header.includes("</nav>") ? header.replace("</nav>", link + "</nav>") : header.replace("</header>", link + "</header>");
+  });
+
+  if (relativePath === "about/index.html" && !updated.includes("plan a day trip from London</a>")) {
+    updated = updated.replace("9 free tools", "10 free tools")
+      .replace("website’s nine free tools", "website’s ten free tools")
+      .replace("Nine practical ways to plan", "Ten practical ways to plan")
+      .replace('data-market-about href="/markets/">find the next market to visit</a>,',
+        '$& <a href="/day-trips/">plan a day trip from London</a>,');
+  }
+  if (relativePath === "it/chi-sono/index.html" && !updated.includes("organizza una gita da Londra</a>")) {
+    updated = updated.replace("10 strumenti gratuiti", "11 strumenti gratuiti")
+      .replace("I suoi dieci strumenti gratuiti", "I suoi undici strumenti gratuiti")
+      .replace('data-market-about href="/it/strumenti/mercati/">scegli il prossimo mercato</a>,',
+        '$& <a href="/it/strumenti/gite-da-londra/">organizza una gita da Londra</a>,');
+  }
+  return updated;
+}
+
 async function walkFiles(dir) {
   const files = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -770,7 +815,7 @@ async function renderHomepage(feed) {
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="London Advanced">
   <meta property="og:title" content="London Advanced — unusual places, tools and local guides">
-  <meta property="og:description" content="Find unusual things to do in London, original field notes, local routes and nine practical tools for exploring the city more intelligently.">
+  <meta property="og:description" content="Find unusual things to do in London, original field notes, local routes and ten practical tools for exploring the city more intelligently.">
   <meta property="og:url" content="${canonicalOrigin}/">
   <meta property="og:image" content="${canonicalOrigin}/assets/london-map.jpg">
   <meta name="twitter:card" content="summary_large_image">
@@ -1006,7 +1051,7 @@ export async function prerender() {
     const original = await readFile(file, "utf8");
     const relative = path.relative(distRoot, file).replaceAll(path.sep, "/");
     const withPress = addPressNavigation(original, relative);
-    let updated = addSitewideSupport(addTalksNavigation(withPress, relative), relative)
+    let updated = addSitewideSupport(addDayTripsNavigation(addTalksNavigation(withPress, relative), relative), relative)
       .replaceAll("{{KOFI_URL}}", KOFI_URL)
       .replaceAll("1,100+", "1,450+")
       .replaceAll("over 800 places", "over 1,450 places")

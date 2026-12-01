@@ -19,6 +19,10 @@ const TOOL_PATHS = {
     it: ["Librerie", "/it/strumenti/librerie/", "Esplora librerie indipendenti, specializzate e dell’usato."]
   },
   "markets": { en: ["Markets calendar", "/markets/", "Find market dates, hours and organiser links."], it: ["Calendario dei mercati", "/it/strumenti/mercati/", "Trova date, orari e link agli organizzatori."] },
+  "day-trips": {
+    en: ["Day trips from London", "/day-trips/", "Up to three hours from London"],
+    it: ["Gite da Londra", "/it/strumenti/gite-da-londra/", "Fino a tre ore da Londra"]
+  },
   "london-dashboard": {
     en: ["London Dashboard", "/home/london-dashboard/", "Check weather, transport, air quality and events before leaving."],
     it: ["Dashboard di Londra", "/it/strumenti/dashboard-londra/", "Controlla meteo, trasporti, qualità dell’aria ed eventi prima di partire."]
@@ -192,17 +196,18 @@ function injectFigures(bodyHtml, images) {
   return result;
 }
 
-function toolLinks(locale) {
+function toolLinks(locale, active) {
   return NAV_TOOLS.map(tool => {
     const [name, href, description] = tool[locale];
-    return `<a href="${href}"><span>${escapeHtml(description)}</span><strong>${escapeHtml(name)}</strong></a>`;
+    const current = active === "day-trips" && tool === TOOL_PATHS["day-trips"] ? ' aria-current="page"' : "";
+    return `<a href="${href}"${current}><span>${escapeHtml(description)}</span><strong>${escapeHtml(name)}</strong></a>`;
   }).join("");
 }
 
 export function navigation(locale, active = "journal", alternatePath = locale === "en" ? "/it/journal/" : "/journal/") {
   const it = locale === "it";
   const home = it ? "/it/" : "/";
-  const tools = toolLinks(locale);
+  const tools = toolLinks(locale, active);
   const guide = it ? "/it/the-other-london/" : "/the-other-london/";
   const labels = it ? {
     nav: "Navigazione principale", tools: "Strumenti", guide: "Guida", week: "Questa settimana", journal: "Journal", itineraries: "Itinerari",

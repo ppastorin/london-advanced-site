@@ -34,7 +34,7 @@ function appCards() {
     <a class="app-card app-${index + 1}" href="${app.href}" data-track="app:${app.name}">
       <div class="app-visual visual-${app.icon}">
         ${icon(app.icon)}
-        <span class="app-number">0${index + 1}</span>
+        <span class="app-number">${String(index + 1).padStart(2, "0")}</span>
         ${visualMotifs[app.icon] || ""}
       </div>
       <div class="app-copy">
@@ -219,7 +219,7 @@ function renderEventCard(event, index) {
   return `
     <article class="event-card">
       <div class="event-card-top">
-        <span class="event-index">0${index + 1}</span>
+        <span class="event-index">${String(index + 1).padStart(2, "0")}</span>
         <span class="event-price">${escapeHtml(event.price.display.replace(/^Free\b/i, "Gratis").replace(/\bpumpkin\b/gi, "zucca").replace(/\bper person\b/gi, "a persona"))}</span>
       </div>
       <p class="event-date">${escapeHtml(formatEventDate(event))}</p>
@@ -351,7 +351,7 @@ function render() {
 
     <section class="hero">
       <div class="hero-intro">
-        <span class="eyebrow">Guida indipendente di Londra · 10 strumenti gratuiti</span>
+        <span class="eyebrow">Guida indipendente di Londra · 11 strumenti gratuiti</span>
         <h1>La città oltre<br><em>l’ovvio.</em></h1>
         <p>Trova luoghi insoliti, organizza spostamenti più intelligenti e scopri l’atmosfera di Londra prima di partire.</p>
         <div class="hero-actions"><button class="button primary" type="button" data-scroll-target="tools">Esplora gli strumenti</button><a class="text-link" href="${DATA.links.guideLanding}" data-track="guide:hero">Scopri la guida →</a></div>
@@ -375,7 +375,7 @@ function render() {
     </section>
 
     <section id="tools" class="tools section-wrap">
-      <div class="section-heading tool-heading"><div><span>01 / Londra pratica</span><h2>Scegli ciò che ti serve adesso.</h2></div><p>Dieci strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico.</p></div>
+      <div class="section-heading tool-heading"><div><span>01 / Londra pratica</span><h2>Scegli ciò che ti serve adesso.</h2></div><p>Undici strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico.</p></div>
       <div class="app-grid">${appCards()}</div>
     </section>
 

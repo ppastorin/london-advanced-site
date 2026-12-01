@@ -94,6 +94,15 @@ window.LONDON_ADVANCED = {
       "href": "/markets/",
       "embedUrl": "/markets/",
       "icon": "calendar"
+    },
+    {
+      id: "day-trips",
+      name: "Day trips from London",
+      short: "Up to three hours from London",
+      description: "Find coast, countryside and historic towns by train or bus. Filter by journey time, date and what you feel like doing.",
+      href: "/day-trips/",
+      embedUrl: "/day-trips/",
+      icon: "route"
     }
   ],
   stories: [
