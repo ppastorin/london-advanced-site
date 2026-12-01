@@ -21,7 +21,8 @@ for (const [locale, page] of Object.entries(talksPages)) {
     assert.ok(html.includes(`hreflang="${alternateLang}" href="${origin}${alternate.route}"`));
     assert.ok(html.includes(`class="language-switch" href="${alternate.route}"`));
     assert.ok(html.includes(`href="${page.pressPath}"`));
-    assert.equal([...press.matchAll(new RegExp(`href="${page.route}"`, "g"))].length, 2);
+    assert.match(press.match(/<main>[\s\S]*?<\/main>/)?.[0] || "", new RegExp(`href="${page.route}"`));
+    assert.match(press.match(/<footer>[\s\S]*?<\/footer>/)?.[0] || "", new RegExp(`href="${page.route}"`));
     assert.equal([...html.matchAll(/<article class="talks-option">/g)].length, 3);
     const mailLinks = [...html.matchAll(/href="mailto:info@londonadvanced.com\?subject=([^"]+)"/g)];
     assert.equal(mailLinks.length, 3);
@@ -40,5 +41,25 @@ test("talks images use correctly sized WebP derivatives of the Journal originals
     const { format, width: actualWidth, height: actualHeight } = await sharp(`dist/assets/talks/${id}-${width}.webp`).metadata();
     assert.equal(format, "webp");
     assert.deepEqual([actualWidth, actualHeight], [width, height]);
+  }
+});
+
+test("both languages expose the talks link alongside Press in desktop and mobile menus", async () => {
+  for (const [locale, page] of Object.entries(talksPages)) {
+    const home = locale === "it" ? "dist/it/index.html" : "dist/index.html";
+    const talks = `dist${page.route}index.html`;
+    for (const file of [home, talks]) {
+      const html = await readFile(file, "utf8");
+      for (const [panel, end] of [["project-menu-panel", "</nav>"], ["mobile-menu-panel", "</header>"]]) {
+        const start = html.indexOf(`<div class="nav-menu-panel ${panel}">`);
+        assert.ok(start >= 0, `${file} is missing ${panel}`);
+        const menu = html.slice(start, html.indexOf(end, start));
+        const press = menu.indexOf(`href="${page.pressPath}"`);
+        const link = menu.indexOf(`href="${page.route}"`);
+        assert.ok(press >= 0 && link > press, `${file} ${panel} should link to Talks after Press`);
+        assert.equal(link, menu.lastIndexOf(`href="${page.route}"`));
+        if (file === talks) assert.ok(menu.includes(`href="${page.route}" aria-current="page"`));
+      }
+    }
   }
 });
