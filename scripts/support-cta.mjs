@@ -42,13 +42,18 @@ const shellTools = new Set([
 
 const homepages = new Set(["index.html", "it/index.html"]);
 const markets = new Set(["markets/index.html", "it/strumenti/mercati/index.html"]);
+const dayTrips = new Set([
+  "day-trips/index.html",
+  "it/strumenti/gite-da-londra/index.html"
+]);
 
 export const sitewideSupportRoutes = new Set([
   ...homepages,
   ...mainAnchors.keys(),
   ...toolAnchors.keys(),
   ...shellTools,
-  ...markets
+  ...markets,
+  ...dayTrips
 ]);
 
 function isItalian(relativePath) {
@@ -94,6 +99,10 @@ export function addSitewideSupport(html, relativePath) {
   } else if (markets.has(relativePath)) {
     if (!updated.includes('class="markets-support')) throw new Error(`Markets support block missing in ${relativePath}.`);
     updated = markExisting(updated, "markets-support");
+  } else if (dayTrips.has(relativePath)) {
+    const intro = /(<header\s+class="[^"]*\bdt-intro\b[^"]*"[\s\S]*?<\/header>)/;
+    if (!intro.test(updated)) throw new Error(`Day Trips intro missing in ${relativePath}.`);
+    updated = updated.replace(intro, `$1${renderSitewideSupport(locale, "tool")}`);
   } else if (shellTools.has(relativePath)) {
     const cta = renderSitewideSupport(locale, "tool-shell");
     const shellAnchor = /<\/header>\s*<main class="tool-stage">/;
