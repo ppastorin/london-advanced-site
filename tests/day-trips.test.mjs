@@ -1,0 +1,148 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {availableDate, catalogueIndex, londonToday, minutesOf, railTicketLink, searchTrips} from "../day-trips/engine.mjs";
+
+import {journeyPins, osmLink} from "../day-trips/map.mjs";
+
+const catalogue = JSON.parse(await readFile("content/day-trips/catalogue.json", "utf8"));
+const timetable = JSON.parse(await readFile("content/day-trips/timetable.json", "utf8"));
+const index = catalogueIndex(catalogue);
+const dates = Object.keys(timetable.dates);
+const sample = (filters = {}) => searchTrips(index, timetable, {date: dates[0], minutes: 180, ...filters});
+
+test("every imported row has a unique destination or sight and all references resolve", () => {
+  const rows = [...catalogue.destinations, ...catalogue.pois].flatMap(place => place.sourceRows);
+  assert.deepEqual(rows.sort((a, b) => a - b), Array.from({length: 105}, (_, i) => i + 1));
+  const duplicate = catalogue.pois.find(poi => poi.id === "hatfield-house");
+  assert.deepEqual(duplicate.sourceRows, [48, 75]);
+  assert.ok(index.every(trip => trip.visits.every(visit => visit.id) &&
+    trip.themes.every(theme => catalogue.themes.includes(theme))));
+});
+
+test("production pages retain rail attribution and exclude the exact release URL", async () => {
+  const paths = ["day-trips/index.html", "it/strumenti/gite-da-londra/index.html",
+    "day-trips/app.mjs", "data/day-trips/timetable.json"];
+  assert.ok(timetable.source.url);
+  for (const path of paths) {
+    const body = await readFile(`dist/${path}`, "utf8");
+    assert.ok(!body.includes(timetable.source.url), path);
+    if (path.endsWith(".html")) {
+      assert.match(body, /https:\/\/planarnetwork\.github\.io\/gb-transit\/feeds\/using-this-data\/#sources-and-licences/);
+    }
+  }
+  const published = JSON.parse(await readFile("dist/data/day-trips/timetable.json", "utf8"));
+  const expected = structuredClone(timetable);
+  delete expected.source.url;
+  assert.deepEqual(published, expected);
+});
+
+test("every destination and sight has a secure visitor link and POI pins carry it", () => {
+  for (const place of [...catalogue.destinations, ...catalogue.pois]) {
+    assert.equal(new URL(place.website).protocol, "https:", place.id);
+  }
+  const cavesTrip = sample().find(trip => trip.id === "chislehurst");
+  const cavesPin = journeyPins(cavesTrip, timetable.stops).find(pin => pin.id === "chislehurst-caves");
+  assert.equal(new URL(cavesPin.website).hostname, "chislehurst-caves.co.uk");
+});
+
+test("date, terminal, theme and cumulative time filters use the selected departure", () => {
+  assert.equal(availableDate(dates, "2026-12-01", "0"), "2026-12-06");
+  assert.equal(londonToday(new Date("2026-07-01T23:30:00Z")), "2026-07-02");
+  assert.equal(availableDate(dates, "2027-03-01"), undefined);
+  assert.deepEqual(sample({date: "2026-12-25"}), []);
+  const find = (id, filters) => sample(filters).find(trip => trip.id === id);
+  assert.equal(find("frome").band, 120);
+  assert.equal(find("frome", {date: "2026-12-05"}).band, 180);
+  assert.equal(find("frome", {date: "2026-12-05", minutes: 120}), undefined);
+  assert.equal(find("oxford", {terminal: "PAD", minutes: 60}).band, 60);
+  assert.equal(find("oxford", {terminal: "WAT", minutes: 60}), undefined);
+  assert.ok(sample({themes: ["coast"], minutes: 120}).every(result =>
+    result.themes.includes("coast") && result.minutes <= 120));
+});
+
+test("multiple themes return the union once, and clearing themes restores all trips", () => {
+  const search = themes => sample({themes, date: "2026-12-02", minutes: 120}).map(trip => trip.id);
+  const coast = search(["coast"]);
+  const villages = search(["villages"]);
+  assert.ok(coast.some(id => !villages.includes(id)));
+  assert.ok(villages.some(id => !coast.includes(id)));
+  const combined = search(["coast", "villages"]);
+  assert.deepEqual([...combined].sort(), [...new Set([...coast, ...villages])].sort());
+  assert.deepEqual(search([]), search(undefined));
+});
+
+test("bus itineraries count connection waits and disappear when buses are excluded", () => {
+  const find = filters => sample(filters).find(trip => trip.id === "stonehenge");
+  const stonehenge = find();
+  assert.ok(stonehenge.minutes > 120 && stonehenge.minutes <= 180);
+  assert.equal(stonehenge.plan.outward.at(-1)[4], "bus");
+  assert.equal(stonehenge.minutes, minutesOf(stonehenge.plan.outward));
+  assert.ok(stonehenge.minutes > stonehenge.plan.outward.reduce((sum, leg) => sum + leg[3] - leg[2], 0));
+  assert.equal(find({railOnly: true}), undefined);
+  assert.equal(find({minutes: 120}), undefined);
+});
+
+test("village group has both visits, local train and same-day return", () => {
+  const trips = sample({themes: ["villages"]});
+  const trip = trips.find(result => result.id === "darent-valley-villages");
+  assert.ok(trip);
+  assert.deepEqual(trip.visits.map(place => place.id), ["eynsford", "shoreham-kent"]);
+  assert.equal(trip.plan.local[0][0], "EYN");
+  assert.equal(trip.plan.return[0][0], "SEH");
+  assert.ok(trip.plan.return[0][2] - trip.plan.local.at(-1)[3] >= 105);
+});
+
+test("all rendered plans use valid stops, non-overlapping legs and usable return windows", () => {
+  for (const profile of timetable.profiles) {
+    for (const [id, options] of Object.entries(profile)) {
+      const trip = index.find(candidate => candidate.id === id);
+      assert.ok(trip, id);
+      for (const [out, local, back] of options) {
+        const outward = out.map(id => timetable.legs[id]);
+        const between = local.map(id => timetable.legs[id]);
+        const returning = back.map(id => timetable.legs[id]);
+        for (const stage of [outward, between, returning]) {
+          assert.ok(stage.slice(1).every((leg, i) => leg[0] === stage[i][1] && leg[2] >= stage[i][3]));
+          for (const [origin, dest, dep, arr, , , via, boarding = []] of stage) {
+            assert.ok([origin, dest, ...via, ...boarding].every(code => timetable.stops[code]?.point.length === 2));
+            assert.ok(arr > dep);
+          }
+        }
+        assert.ok(minutesOf(outward) <= 180);
+        assert.ok(outward[0][2] >= 480 && outward[0][2] <= 660);
+        assert.ok(returning.at(-1)[3] <= 1410);
+        assert.equal(outward[0][0], returning.at(-1)[1]);
+        if (between.length) {
+          assert.ok(between[0][2] - outward.at(-1)[3] >= trip.minVisitMinutes[0]);
+          assert.ok(returning[0][2] - between.at(-1)[3] >= trip.minVisitMinutes[1]);
+        } else assert.ok(returning[0][2] - outward.at(-1)[3] >= 180);
+      }
+    }
+  }
+});
+
+test("rail timetable and OpenStreetMap links include the relevant inputs", () => {
+  const rail = new URL(railTicketLink("WAT", "SAL", "2026-12-01", 500));
+  assert.equal(rail.hostname, "www.nationalrail.co.uk");
+  assert.equal(rail.searchParams.get("leavingDate"), "011226");
+  assert.equal(rail.searchParams.get("leavingHour"), "08");
+  assert.equal(rail.searchParams.get("leavingMin"), "15");
+  const map = new URL(osmLink({point: [-1.8, 51.2]}));
+  assert.equal(map.hostname, "www.openstreetmap.org");
+  assert.equal(map.searchParams.get("mlat"), "51.2");
+  assert.equal(map.searchParams.get("mlon"), "-1.8");
+});
+
+test("expanded bus corridors expose the actual stops for both directions on the pin map", () => {
+  const shere = sample({date: "2026-12-02"}).find(trip => trip.id === "shere");
+  assert.ok(shere);
+  const [train, bus] = shere.plan.outward;
+  assert.equal(bus[4], "bus");
+  assert.ok(bus[2] - train[3] >= 12);
+  const pins = journeyPins(shere, timetable.stops);
+  assert.ok(pins.some(pin => pin.kind === "place" && pin.name === "Shere"));
+  assert.ok(bus[7].every(id => pins.some(pin => pin.kind === "stop" && pin.id === id)));
+  assert.ok(shere.plan.return[0][7].every(id => pins.some(pin => pin.id === id)));
+  assert.ok(!sample({date: "2026-12-02", railOnly: true}).some(trip => trip.id === "shere"));
+});
