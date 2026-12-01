@@ -10,6 +10,7 @@ import { buildSearch } from "./build-search.mjs";
 import { buildSitemap } from "./build-sitemap.mjs";
 import { buildGuidePages } from "./build-guide-pages.mjs";
 import { buildLegalPages } from "./build-legal.mjs";
+import { buildTalks } from "./build-talks.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { KOFI_URL } from "./site-config.mjs";
@@ -957,6 +958,7 @@ export async function prerender() {
   await buildFullToolNavigation();
   await buildGuidePages();
   await buildMarkets();
+  await buildTalks();
   await buildSearch();
   await buildLegalPages();
   await buildPressPages();
@@ -971,6 +973,7 @@ export async function prerender() {
     writeFile(path.join(distRoot, "analytics.js"), analyticsSource.replace("__LA_ANALYTICS_CONFIG__", JSON.stringify(analyticsConfig))),
     copyFile(path.join(projectRoot, "analytics.css"), path.join(distRoot, "analytics.css")),
     copyFile(path.join(projectRoot, "legal.js"), path.join(distRoot, "legal.js")),
+    copyFile(path.join(projectRoot, "talks.css"), path.join(distRoot, "talks.css")),
     copyFile(path.join(projectRoot, "press.css"), path.join(distRoot, "press.css")),
     copyFile(path.join(projectRoot, "support-cta.css"), path.join(distRoot, "support-cta.css"))
   ]);

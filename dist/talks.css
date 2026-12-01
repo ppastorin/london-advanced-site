@@ -1,0 +1,190 @@
+.talks-page {
+  background: var(--press-paper);
+  color: var(--press-ink);
+}
+
+.talks-page h1,
+.talks-page h2,
+.talks-page h3 {
+  margin: 0;
+  font-family: "Libre Caslon Display", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.talks-page h1 {
+  font-size: clamp(2.8rem, 5vw, 4.7rem);
+}
+
+.talks-page h2 {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+}
+
+.talks-page h3 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.talks-page main p {
+  font-size: 1rem;
+  line-height: 1.65;
+  margin: 0.8rem 0;
+}
+
+.talks-page main a:not(.press-button) {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.talks-page main a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.talks-hero {
+  padding: clamp(30px, 5vw, 64px) 0;
+  background: var(--press-green);
+  color: white;
+}
+
+.talks-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+
+.talks-hero .talks-heading {
+  color: #f3bb96;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+}
+
+.talks-hero .press-button {
+  color: var(--press-green);
+  background: white;
+  border-color: white;
+}
+
+.talks-page .press-button:focus-visible {
+  outline-color: var(--press-ink);
+}
+
+.talks-hero .press-button:focus-visible {
+  outline-color: white;
+}
+
+.talks-page .press-button {
+  margin-top: 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.talks-photo {
+  margin: 0;
+}
+
+.talks-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}
+
+.talks-photo figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  text-align: right;
+}
+
+.talks-options {
+  padding: clamp(32px, 5vw, 58px) 0 0;
+}
+
+.talks-options h2 {
+  margin-bottom: 0.5rem;
+}
+
+.talks-option,
+.talks-details {
+  display: grid;
+  grid-template-columns: minmax(0, 0.52fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 60px);
+  align-items: start;
+  padding: clamp(28px, 4vw, 46px) 0;
+}
+
+.talks-option {
+  grid-template-areas: "photo copy";
+}
+
+.talks-option .talks-photo {
+  grid-area: photo;
+}
+
+.talks-option-copy {
+  grid-area: copy;
+}
+
+.talks-option + .talks-option,
+.talks-bio {
+  border-top: 1px solid var(--press-line);
+}
+
+.talks-option dl {
+  margin: 1rem 0 0;
+}
+
+.talks-option dl div {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-top: 1px solid var(--press-line);
+}
+
+.talks-option dt {
+  font-weight: 700;
+}
+
+.talks-option dd {
+  margin: 0;
+}
+
+.talks-enquiry {
+  background: #e0e9e2;
+}
+
+.talks-details p:first-child {
+  margin-top: 0;
+}
+
+.talks-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0.75rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 760px) {
+  .talks-page .press-shell {
+    width: calc(100% - 32px);
+  }
+
+  .talks-hero-grid,
+  .talks-option,
+  .talks-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .talks-photo-hero img {
+    max-height: 235px;
+    object-fit: cover;
+    object-position: center 34%;
+  }
+
+  .talks-option {
+    grid-template-areas: "copy" "photo";
+  }
+}

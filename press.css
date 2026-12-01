@@ -386,3 +386,26 @@
     min-height: 0;
   }
 }
+
+.press-talks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--press-line);
+}
+
+.press-talks h2 {
+  margin: 0;
+  font: 400 clamp(1.65rem, 3vw, 2.25rem)/1.1 "Libre Caslon Display", Georgia, serif;
+}
+
+.press-talks p {
+  margin: 0.35rem 0 0;
+}
+
+.press-talks a {
+  text-decoration: underline;
+}

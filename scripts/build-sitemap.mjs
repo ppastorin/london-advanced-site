@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { talksPages, talksUpdated } from "./talks-content.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const defaultDist = path.join(root, "dist");
@@ -168,18 +169,22 @@ export async function buildSitemap({ dist = defaultDist } = {}) {
   const pageMetadata = await collectIndexablePageMetadata(dist);
   const canonicalUrls = new Set(pageMetadata.keys());
   const metadata = new Map(currentEntries.map(entry => [entry.loc, entry]));
-  const itineraryEntries = await itineraryMetadata();
+  const currentDates = await itineraryMetadata();
+  for (const { route } of Object.values(talksPages)) {
+    const loc = `${canonicalOrigin}${route}`;
+    currentDates.set(loc, { loc, lastmod: talksUpdated });
+  }
   const ordered = [];
   const seen = new Set();
 
   for (const entry of currentEntries) {
     if (canonicalUrls.has(entry.loc) && !seen.has(entry.loc)) {
-      ordered.push({ ...(itineraryEntries.get(entry.loc) || entry), alternates: pageMetadata.get(entry.loc)?.alternates || [] });
+      ordered.push({ ...(currentDates.get(entry.loc) || entry), alternates: pageMetadata.get(entry.loc)?.alternates || [] });
       seen.add(entry.loc);
     }
   }
   for (const loc of [...canonicalUrls].sort()) {
-    if (!seen.has(loc)) ordered.push({ ...(itineraryEntries.get(loc) || metadata.get(loc) || { loc }), alternates: pageMetadata.get(loc)?.alternates || [] });
+    if (!seen.has(loc)) ordered.push({ ...(currentDates.get(loc) || metadata.get(loc) || { loc }), alternates: pageMetadata.get(loc)?.alternates || [] });
   }
 
   const xml = [
