@@ -25,13 +25,36 @@
     },
     {
       "src": "/assets/journal/wood street/wood street market - 2.jpg",
-      "role": "closing",
+      "role": "inline",
       "display_mode": "natural",
       "alt": "Old record sleeves next to lamps and a small table inside the market",
       "caption": "Look closely at the shelves. Even a record sleeve can turn out to carry an east London address.",
       "credit": "Paolo Pastorino",
       "width": 1367,
-      "height": 1708
+      "height": 1708,
+      "after_paragraph": 2
+    },
+    {
+      "src": "/assets/journal/old house walthamstow/old house walthamstow.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 3,
+      "alt": "The Ancient House on Church Lane, with dark timber framing and a white weatherboarded wing",
+      "caption": "From Church Lane you can see where the exposed timber frame meets the weatherboarded wing.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/god's own junkyard/gods own junkyard.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 4,
+      "alt": "Neon signs and red café chairs outside the white-brick entrance to God’s Own Junkyard",
+      "caption": "The signs have already spilled out onto the façade at Ravenswood Industrial Estate.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1536
     }
   ],
   "practical": [

@@ -25,13 +25,36 @@
     },
     {
       "src": "/assets/journal/wood street/wood street market - 2.jpg",
-      "role": "closing",
+      "role": "inline",
       "display_mode": "natural",
       "alt": "Custodie di vecchi dischi e lampade esposte su un tavolino nel mercato",
       "caption": "Anche la custodia di un disco può conservare l’indirizzo di un vecchio negozio dell’East London.",
       "credit": "Paolo Pastorino",
       "width": 1367,
-      "height": 1708
+      "height": 1708,
+      "after_paragraph": 2
+    },
+    {
+      "src": "/assets/journal/old house walthamstow/old house walthamstow.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "after_paragraph": 3,
+      "alt": "L’Ancient House su Church Lane, con il graticcio scuro e un’ala rivestita di assi bianche",
+      "caption": "Da Church Lane si vede il punto in cui il graticcio incontra l’ala rivestita di assi.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1365
+    },
+    {
+      "src": "/assets/journal/god's own junkyard/gods own junkyard.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "after_paragraph": 4,
+      "alt": "Insegne al neon e sedie rosse davanti all’ingresso in mattoni bianchi di God’s Own Junkyard",
+      "caption": "Al Ravenswood Industrial Estate le insegne cominciano già sulla facciata del capannone.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1536
     }
   ],
   "practical": [
