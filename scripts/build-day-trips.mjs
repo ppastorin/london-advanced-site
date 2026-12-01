@@ -8,14 +8,16 @@ const routes = {en: "/day-trips/", it: "/it/strumenti/gite-da-londra/"};
 const source = "content/day-trips";
 
 export async function buildDayTrips() {
-  const [catalogue, buses] = await Promise.all(["catalogue", "buses"].map(async file =>
+  const [catalogue, buses, timetable] = await Promise.all(["catalogue", "buses", "timetable"].map(async file =>
     JSON.parse(await readFile(`${source}/${file}.json`, "utf8"))));
+  // Keep the exact release reference in the source catalogue, outside the public build.
+  delete timetable.source.url;
   await Promise.all([mkdir("dist/day-trips", {recursive: true}), mkdir("dist/data/day-trips", {recursive: true})]);
   await Promise.all([
     ...["app.mjs", "copy.mjs", "day-trips.css", "engine.mjs", "map.mjs", "icons.mjs"].map(file =>
       copyFile(`day-trips/${file}`, `dist/day-trips/${file}`)),
-    ...["catalogue", "timetable"].map(file =>
-      copyFile(`${source}/${file}.json`, `dist/data/day-trips/${file}.json`))
+    copyFile(`${source}/catalogue.json`, "dist/data/day-trips/catalogue.json"),
+    writeFile("dist/data/day-trips/timetable.json", JSON.stringify(timetable) + "\n")
   ]);
   for (const [locale, route] of Object.entries(routes)) {
     const t = COPY[locale];
@@ -60,7 +62,7 @@ export async function buildDayTrips() {
     <summary>${t.source}</summary>
     <p id="day-trip-coverage"></p>
     <p>${t.methodology}</p>
-    <p><a id="day-trip-rail-source" href="https://planarnetwork.github.io/gb-transit/feeds/">${t.railSource}</a>
+    <p><a href="https://planarnetwork.github.io/gb-transit/feeds/using-this-data/#sources-and-licences">${t.railSource}</a>
     · <a href="https://raildata.org.uk/">Rail Delivery Group</a>
     · <a href="https://naptan.dft.gov.uk/">Department for Transport / NaPTAN</a>
     · <a href="https://www.nationalrail.co.uk/developers/knowledgebase-data-feeds/">National Rail Enquiries</a>

@@ -20,6 +20,23 @@ test("every imported row has a unique destination or sight and all references re
     trip.themes.every(theme => catalogue.themes.includes(theme))));
 });
 
+test("production pages retain rail attribution and exclude the exact release URL", async () => {
+  const paths = ["day-trips/index.html", "it/strumenti/gite-da-londra/index.html",
+    "day-trips/app.mjs", "data/day-trips/timetable.json"];
+  assert.ok(timetable.source.url);
+  for (const path of paths) {
+    const body = await readFile(`dist/${path}`, "utf8");
+    assert.ok(!body.includes(timetable.source.url), path);
+    if (path.endsWith(".html")) {
+      assert.match(body, /https:\/\/planarnetwork\.github\.io\/gb-transit\/feeds\/using-this-data\/#sources-and-licences/);
+    }
+  }
+  const published = JSON.parse(await readFile("dist/data/day-trips/timetable.json", "utf8"));
+  const expected = structuredClone(timetable);
+  delete expected.source.url;
+  assert.deepEqual(published, expected);
+});
+
 test("every destination and sight has a secure visitor link and POI pins carry it", () => {
   for (const place of [...catalogue.destinations, ...catalogue.pois]) {
     assert.equal(new URL(place.website).protocol, "https:", place.id);

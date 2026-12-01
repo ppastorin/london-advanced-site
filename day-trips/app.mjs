@@ -188,7 +188,6 @@ try {
   originChoices.sort((a, b) => timetable.stops[a].name.localeCompare(timetable.stops[b].name));
   for (const code of originChoices) terminal.add(new Option(timetable.stops[code].name, code));
   find("day-trip-coverage").textContent = `${t.coverage} ${formatDate(dates[0])} ${t.to} ${formatDate(lastDay)}.`;
-  find("day-trip-rail-source").href = timetable.source.url;
   root.hidden = false;
   if (!firstDay) {
     form.hidden = true;
