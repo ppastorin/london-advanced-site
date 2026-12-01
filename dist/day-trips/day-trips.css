@@ -233,8 +233,7 @@
   .dt-feelings > div { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .dt-options { padding-top: 8px; }
   .dt-cards { grid-template-columns: minmax(0, 1fr); gap: 5px; }
-  .dt-options > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dt-options label:has(#dt-terminal) { grid-column: 1 / -1; }
+  .dt-options > div { grid-template-columns: minmax(0, 1fr); }
   .dt-map-tiles { height: 330px; }
 }
 @media (max-width: 360px) {
