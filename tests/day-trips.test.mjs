@@ -175,3 +175,11 @@ test("Day Trips is discoverable on both homepages and in the public site navigat
   }
   assert.ok(checked > 0);
 });
+
+test("mobile journey options use one column so date controls cannot overlap", async () => {
+  const css = await readFile("day-trips/day-trips.css", "utf8");
+  const mobile = css.match(/@media \(max-width: 740px\) \{([\s\S]*?)\n\}/)?.[1];
+  assert.ok(mobile);
+  assert.match(mobile, /\.dt-options > div \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.doesNotMatch(mobile, /\.dt-options > div \{ grid-template-columns: repeat\(2,/);
+});
