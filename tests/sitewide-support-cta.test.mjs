@@ -14,7 +14,8 @@ const englishTools = [
   "loo/index.html",
   "charity-shops/index.html",
   "bookshops/index.html",
-  "markets/index.html"
+  "markets/index.html",
+  "day-trips/index.html"
 ];
 
 const italianTools = [
@@ -27,6 +28,7 @@ const italianTools = [
   "it/strumenti/negozi-di-beneficenza/index.html",
   "it/strumenti/librerie/index.html",
   "it/strumenti/mercati/index.html",
+  "it/strumenti/gite-da-londra/index.html",
   "meteo-dress/index.html"
 ];
 
@@ -67,7 +69,17 @@ test("main English and Italian pages have one prominent support CTA", async () =
 test("support CTA stylesheet is responsive and tool shells allocate a grid row", async () => {
   const css = await read("support-cta.css");
   assert.match(css, /\.sitewide-support\s*\{[^}]*display:\s*grid[^}]*border-left:\s*4px solid/s);
-  assert.match(css, /\.sitewide-support__action\s*\{[^}]*min-height:\s*44px/s);
+  assert.match(css, /\.sitewide-support\s+\.sitewide-support__action\s*\{[^}]*min-height:\s*44px[^}]*color:\s*#fff[^}]*text-decoration:\s*none/s);
   assert.match(css, /\.tool-shell\[data-has-sitewide-support="true"\]\s*\{[^}]*grid-template-rows:\s*auto auto minmax\(0,\s*1fr\) auto/s);
   assert.match(css, /@media \(max-width:\s*720px\)[\s\S]*\.sitewide-support__action\s*\{[^}]*width:\s*100%/s);
+});
+
+test("Day Trips places the support CTA between the introduction and filters", async () => {
+  for (const path of ["day-trips/index.html", "it/strumenti/gite-da-londra/index.html"]) {
+    const html = await read(path);
+    const intro = html.indexOf('class="dt-intro"');
+    const cta = html.indexOf('data-sitewide-support="true"');
+    const filters = html.indexOf('class="dt-filters"');
+    assert.ok(intro >= 0 && intro < cta && cta < filters, `${path} has the wrong CTA placement`);
+  }
 });
