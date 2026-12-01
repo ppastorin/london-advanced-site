@@ -37,11 +37,10 @@ export async function buildDayTrips() {
       <fieldset class="dt-budget"><legend>${t.budget}</legend><div>
         ${LIMITS.map((limit, i) => `<label><input type="radio" name="limit" value="${limit}"${limit === 120 ? " checked" : ""}><span>${t.time[i]}</span></label>`).join("")}
       </div></fieldset>
-      <fieldset class="dt-feelings"><legend>${t.feeling}</legend>
-        <div>${["any", ...catalogue.themes].map(theme => {
-          const label = t.themes[theme] ?? t.any;
-          const value = theme === "any" ? "" : theme;
-          return `<label data-theme="${theme}" title="${label}"><input type="radio" name="feeling" value="${value}" aria-label="${label}"${value ? "" : " checked"}><span>${iconMarkup(theme)}${t.shortThemes[theme]}</span></label>`;
+      <fieldset class="dt-feelings"><legend>${t.feeling} <small>${t.feelingHint}</small></legend>
+        <div><button type="button" id="dt-any-theme" data-theme="any" aria-pressed="true">${iconMarkup("any")}${t.shortThemes.any}</button>
+        ${catalogue.themes.map(theme => {
+          return `<label data-theme="${theme}" title="${t.themes[theme]}"><input type="checkbox" name="feeling" value="${theme}" aria-label="${t.themes[theme]}"><span>${iconMarkup(theme)}${t.shortThemes[theme]}</span></label>`;
         }).join("")}</div>
       </fieldset>
       <details class="dt-options"><summary>${t.more}</summary><div>
@@ -51,7 +50,6 @@ export async function buildDayTrips() {
         ${[1, 2, 3, 4, 5, 6, 0].map(day => `<option value="${day}">${t.days[day]}</option>`).join("")}</select>
       </label>
       <label class="dt-check"><input type="checkbox" id="dt-rail"> ${t.rail}</label>
-      <label class="dt-check"><input type="checkbox" id="dt-villages"> ${t.villages}</label>
       </div></details>
     </form>
   </section>

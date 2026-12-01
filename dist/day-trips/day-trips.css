@@ -75,7 +75,7 @@
 .dt-main [data-theme="gardens"] { --theme-ink: #84365b; --theme-wash: #f6e3ee; }
 .dt-main [data-theme="villages"] { --theme-ink: #853b30; --theme-wash: #f9e4dc; }
 .dt-feelings > div { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
-.dt-feelings label > span {
+.dt-feelings label > span, .dt-feelings button {
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -86,11 +86,20 @@
   border-radius: 7px;
   background: var(--dt-surface);
   color: var(--theme-ink);
+  font-family: inherit;
   font-size: .86rem;
+  font-weight: 700;
+}
+.dt-feelings button { cursor: pointer; }
+.dt-feelings legend small {
+  margin-inline-start: 4px;
+  color: #4b6259;
+  font-size: .82rem;
+  font-weight: 500;
 }
 .dt-feelings svg { flex: none; width: 17px; height: 17px; }
-.dt-feelings label:hover > span { background: var(--theme-wash); }
-.dt-feelings input:checked + span {
+.dt-feelings label:hover > span, .dt-feelings button:hover { background: var(--theme-wash); }
+.dt-feelings input:checked + span, .dt-feelings button[aria-pressed="true"] {
   background: var(--theme-wash);
   border-color: var(--theme-ink);
   box-shadow: inset 0 0 0 1px var(--theme-ink);
@@ -220,5 +229,9 @@
 }
 @media (max-width: 360px) {
   .dt-feelings svg { width: 15px; height: 15px; }
-  .dt-feelings label > span { font-size: .79rem; }
+  .dt-feelings label > span, .dt-feelings button {
+    flex-direction: column;
+    gap: 1px;
+    font-size: .79rem;
+  }
 }

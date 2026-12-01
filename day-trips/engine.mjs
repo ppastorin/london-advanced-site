@@ -36,9 +36,9 @@ export function formatTime(minutes) {
 export function searchTrips(index, timetable, filters) {
   const profile = timetable.profiles[timetable.dates[filters.date]] ?? {};
   const matching = [];
+  const themes = filters.themes ?? [];
   for (const trip of index) {
-    if ((filters.villages && trip.visits.length < 2) ||
-        (filters.theme && !trip.themes.includes(filters.theme))) continue;
+    if (themes.length && !themes.some(theme => trip.themes.includes(theme))) continue;
     const eligible = (profile[trip.id] ?? []).map(option =>
       Object.fromEntries(STAGES.map((stage, i) => [stage, option[i].map(id => timetable.legs[id])]))
     ).filter(({outward, local, return: back}) =>

@@ -164,6 +164,8 @@ try {
   const dateInput = find("dt-date");
   const dayInput = find("dt-weekday");
   const terminal = find("dt-terminal");
+  const anyTheme = find("dt-any-theme");
+  const themeInputs = Array.from(form.querySelectorAll('input[name="feeling"]'));
   const firstDay = availableDate(dates, today);
   const lastDay = dates.at(-1);
   const originChoices = timetable.terminals.filter(code =>
@@ -183,6 +185,8 @@ try {
     dateInput.value = availableDate(dates, tomorrow) ?? firstDay;
 
     function render() {
+      const themes = themeInputs.filter(input => input.checked).map(input => input.value);
+      anyTheme.setAttribute("aria-pressed", String(!themes.length));
       const date = dayInput.value ? availableDate(dates, today, dayInput.value) : dateInput.value;
       if (dayInput.value) dateInput.value = date ?? "";
       groups.replaceChildren();
@@ -191,8 +195,8 @@ try {
         return;
       }
       const filters = {
-        date, minutes: Number(form.elements.limit.value), theme: form.elements.feeling.value,
-        terminal: terminal.value, railOnly: find("dt-rail").checked, villages: find("dt-villages").checked
+        date, minutes: Number(form.elements.limit.value), themes,
+        terminal: terminal.value, railOnly: find("dt-rail").checked
       };
       const trips = searchTrips(index, timetable, filters);
       status.textContent = trips.length ? `${t.result} ${formatDate(date)} (${trips.length})` : t.empty;
@@ -204,7 +208,8 @@ try {
         const list = node("ul", null, "dt-cards");
         for (const trip of sectionTrips) {
           const name = tripName(trip);
-          const theme = filters.theme || (trip.visits.length > 1 ? "villages" :
+          const selectedTheme = featuredThemes.find(key => themes.includes(key) && trip.themes.includes(key));
+          const theme = selectedTheme ?? (trip.visits.length > 1 ? "villages" :
             featuredThemes.find(key => trip.themes.includes(key)) ?? "any");
           const row = node("li");
           const button = node("button", null, "dt-card");
@@ -243,6 +248,10 @@ try {
       }
     }
 
+    anyTheme.addEventListener("click", () => {
+      for (const input of themeInputs) input.checked = false;
+      render();
+    });
     form.addEventListener("submit", event => event.preventDefault());
     form.addEventListener("change", event => {
       if (event.target === dateInput) dayInput.value = "";

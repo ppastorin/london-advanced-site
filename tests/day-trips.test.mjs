@@ -31,8 +31,19 @@ test("date, terminal, theme and cumulative time filters use the selected departu
   assert.equal(find("frome", {date: "2026-12-05", minutes: 120}), undefined);
   assert.equal(find("oxford", {terminal: "PAD", minutes: 60}).band, 60);
   assert.equal(find("oxford", {terminal: "WAT", minutes: 60}), undefined);
-  assert.ok(sample({theme: "coast", minutes: 120}).every(result =>
+  assert.ok(sample({themes: ["coast"], minutes: 120}).every(result =>
     result.themes.includes("coast") && result.minutes <= 120));
+});
+
+test("multiple themes return the union once, and clearing themes restores all trips", () => {
+  const search = themes => sample({themes, date: "2026-12-02", minutes: 120}).map(trip => trip.id);
+  const coast = search(["coast"]);
+  const villages = search(["villages"]);
+  assert.ok(coast.some(id => !villages.includes(id)));
+  assert.ok(villages.some(id => !coast.includes(id)));
+  const combined = search(["coast", "villages"]);
+  assert.deepEqual([...combined].sort(), [...new Set([...coast, ...villages])].sort());
+  assert.deepEqual(search([]), search(undefined));
 });
 
 test("bus itineraries count connection waits and disappear when buses are excluded", () => {
@@ -47,7 +58,7 @@ test("bus itineraries count connection waits and disappear when buses are exclud
 });
 
 test("village group has both visits, local train and same-day return", () => {
-  const trips = sample({villages: true});
+  const trips = sample({themes: ["villages"]});
   const trip = trips.find(result => result.id === "darent-valley-villages");
   assert.ok(trip);
   assert.deepEqual(trip.visits.map(place => place.id), ["eynsford", "shoreham-kent"]);
