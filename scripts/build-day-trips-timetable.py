@@ -109,10 +109,13 @@ def routes_for_day(archive, pairs, days):
     return stops, result, transfer_minutes
 
 
-def insert_buses(stops, connections, days, buses):
+def insert_buses(stops, connections, days, buses, transfers):
     for bus in buses:
         code, rail = bus["stop"]["id"], bus["gateway"]
         stops[code] = bus["stop"]
+        stops.update(bus.get("boardingStops", {}))
+        for pair in ((rail, code), (code, rail)):
+            transfers[pair] = bus.get("transferMinutes", 12)
         for day, pairs in zip(days, connections, strict=True):
             if not bus["from"] <= day <= bus["until"] or day in bus["excluded"]:
                 continue
@@ -120,10 +123,15 @@ def insert_buses(stops, connections, days, buses):
             for profile in profiles:
                 if "days" in profile and date.fromisoformat(day).weekday() not in profile["days"]:
                     continue
+                if "dates" in profile and day not in profile["dates"]:
+                    continue
                 for key, origin, end in (("out", rail, code), ("back", code, rail)):
                     for dep, arr in profile[key]:
-                        pairs[origin, end].add((origin, end, int(minutes(dep)), int(minutes(arr)),
-                                                "bus", f'{bus["operator"]} {bus["route"]}', ()))
+                        leg = (origin, end, int(minutes(dep)), int(minutes(arr)),
+                               "bus", f'{bus["operator"]} {bus["route"]}', ())
+                        if "boardAt" in bus:
+                            leg = (*leg, tuple(bus["boardAt"][key]))
+                        pairs[origin, end].add(leg)
 
 
 def path_legs(pairs, path, transfer_minutes, previous=()):
@@ -133,7 +141,8 @@ def path_legs(pairs, path, transfer_minutes, previous=()):
     for leg in pairs[path[0], path[1]]:
         if previous:
             last = previous[-1]
-            change = max(12 if is_bus(last) or is_bus(leg) else 8, transfer_minutes[path[0]])
+            change = max(12 if is_bus(last) or is_bus(leg) else 8, transfer_minutes[path[0]],
+                         transfer_minutes.get(last[:2], 0), transfer_minutes.get(leg[:2], 0))
             if not change <= leg[2] - last[3] <= 100:
                 continue
         yield from path_legs(pairs, path[1:], transfer_minutes, (*previous, leg))
@@ -238,10 +247,10 @@ def main():
                 for i in range((end - args.from_date).days + 1)]
         stops, by_day, transfers = routes_for_day(archive, pairs, days)
 
-    insert_buses(stops, by_day, days, buses)
+    insert_buses(stops, by_day, days, buses, transfers)
     if used_codes - stops.keys():
         parser.error(f"Unknown stations: {sorted(used_codes - stops.keys())}")
-    providers = {b["stop"]["id"]: {"source": b["source"], "tickets": b["tickets"]} for b in buses}
+    providers = {b["stop"]["id"]: {"source": b["source"], "tickets": b.get("tickets")} for b in buses}
     legs = []
     leg_ids = {}
     profiles = []
@@ -270,7 +279,10 @@ def main():
             profiles.append(plans)
         date_profiles[day] = profile_ids[key]
 
-    used_codes.update(code for leg in legs for code in (leg[0], leg[1], *leg[6]))
+    for leg in legs:
+        used_codes.update((leg[0], leg[1], *leg[6]))
+        if len(leg) > 7:
+            used_codes.update(leg[7])
     with args.archive.open("rb") as stream:
         checksum = hashlib.file_digest(stream, "sha256").hexdigest()
     payload = {

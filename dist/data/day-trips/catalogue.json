@@ -52,7 +52,12 @@
         2
       ],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_THAXTED",
+        "via": [
+          "SSD"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -112,7 +117,12 @@
         6
       ],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_TILFORD",
+        "via": [
+          "FNH"
+        ],
+        "localityGateway": true
       }
     },
     {
@@ -176,8 +186,12 @@
         9
       ],
       "access": {
-        "status": "review",
-        "suggestedRailGateway": "GOM"
+        "status": "configured",
+        "stop": "BUS_SHERE",
+        "via": [
+          "GLD"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -413,7 +427,12 @@
         21
       ],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_LAVENHAM",
+        "via": [
+          "SUY"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -472,15 +491,20 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_BODIAM",
+        "via": [
+          "HGS"
+        ],
+        "localityGateway": false
       }
     },
     {
       "id": "sissinghurst",
       "name": "Sissinghurst",
       "point": [
-        0.582583,
-        51.115401
+        0.5593884,
+        51.1090789
       ],
       "themes": [
         "gardens",
@@ -489,15 +513,20 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_SISSINGHURST",
+        "via": [
+          "SPU"
+        ],
+        "localityGateway": false
       }
     },
     {
       "id": "lamberhurst",
       "name": "Lamberhurst",
       "point": [
-        0.408234,
-        51.092833
+        0.39156,
+        51.0999883
       ],
       "themes": [
         "gardens",
@@ -507,7 +536,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_LAMBERHURST",
+        "via": [
+          "FRT"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -525,8 +559,12 @@
         27
       ],
       "access": {
-        "status": "review",
-        "suggestedRailGateway": "WLC"
+        "status": "configured",
+        "stop": "BUS_WALTHAM_ABBEY",
+        "via": [
+          "WLC"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -543,7 +581,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_ARDINGLY",
+        "via": [
+          "TBD"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -561,7 +604,12 @@
         29
       ],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_CASTLE_HEDINGHAM",
+        "via": [
+          "SUY"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -602,7 +650,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_STUDLAND",
+        "via": [
+          "BMH"
+        ],
+        "localityGateway": true
       }
     },
     {
@@ -821,7 +874,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_BURWASH",
+        "via": [
+          "ETC"
+        ],
+        "localityGateway": true
       }
     },
     {
@@ -862,7 +920,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_WEST_WYCOMBE",
+        "via": [
+          "HWY"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -945,7 +1008,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_LACOCK",
+        "via": [
+          "CPM"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -985,7 +1053,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_RECULVER",
+        "via": [
+          "BCH"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -1096,7 +1169,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_WEST_WITTERING",
+        "via": [
+          "CCH"
+        ],
+        "localityGateway": true
       }
     },
     {
@@ -1424,7 +1502,12 @@
         77
       ],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_ALFRISTON",
+        "via": [
+          "BRK"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -1556,7 +1639,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_EAST_BERGHOLT",
+        "via": [
+          "COL"
+        ],
+        "localityGateway": true
       }
     },
     {
@@ -1614,7 +1702,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_HERSTMONCEUX",
+        "via": [
+          "PEV"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -1651,7 +1744,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_WEST_HORSLEY",
+        "via": [
+          "GLD"
+        ],
+        "localityGateway": true
       }
     },
     {
@@ -1668,7 +1766,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_COMPTON",
+        "via": [
+          "GLD"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -1710,7 +1813,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_CORFE_CASTLE",
+        "via": [
+          "WRM"
+        ],
+        "localityGateway": false
       }
     },
     {
@@ -1841,7 +1949,12 @@
       ],
       "sourceRows": [],
       "access": {
-        "status": "review"
+        "status": "configured",
+        "stop": "BUS_ALDEBURGH",
+        "via": [
+          "SAX"
+        ],
+        "localityGateway": false
       }
     },
     {

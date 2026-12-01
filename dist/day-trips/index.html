@@ -9,12 +9,13 @@
   <noscript><p>Turn on JavaScript to search the timetable.</p></noscript>
   <section data-day-trips hidden>
     <form class="dt-filters" id="day-trip-filters">
-      <label>One-way travel time
-        <select id="dt-limit"><option value="60">Up to 1 hour</option><option value="120" selected>Up to 2 hours</option><option value="180">Up to 3 hours</option></select>
-      </label>
+      <fieldset class="dt-budget"><legend>One-way travel time</legend><div>
+        <label><input type="radio" name="limit" value="60"><span>Up to 1 hour</span></label><label><input type="radio" name="limit" value="120" checked><span>Up to 2 hours</span></label><label><input type="radio" name="limit" value="180"><span>Up to 3 hours</span></label>
+      </div></fieldset>
       <label>I feel like<select id="dt-feeling"><option value="">Any</option>
         <option value="heritage">History and architecture</option><option value="culture">Arts and culture</option><option value="nature">Nature</option><option value="hiking">Walking and hiking</option><option value="coast">Coast</option><option value="gardens">Gardens</option><option value="villages">Village life</option></select>
       </label>
+      <details class="dt-options"><summary>Date, departure station and transport</summary><div>
       <label>London departure station<select id="dt-terminal"><option value="">Any</option></select></label>
       <label>Travel date<input type="date" id="dt-date" required></label>
       <label>Or pick a day of the week<select id="dt-weekday"><option value="">Use the date above</option>
@@ -22,13 +23,12 @@
       </label>
       <label class="dt-check"><input type="checkbox" id="dt-rail"> Train only</label>
       <label class="dt-check"><input type="checkbox" id="dt-villages"> Combine villages</label>
+      </div></details>
     </form>
   </section>
   <p id="day-trip-status" role="status" aria-live="polite">Loading the timetable…</p>
-  <div class="dt-workspace">
-    <div id="day-trip-results"></div>
-    <aside class="dt-details" id="day-trip-details" aria-labelledby="day-trip-detail-title" hidden></aside>
-  </div>
+  <div id="day-trip-results"></div>
+  <section class="dt-details" id="day-trip-details" aria-labelledby="day-trip-detail-title" hidden></section>
   <details class="dt-source">
     <summary>Timetable and coverage</summary>
     <p id="day-trip-coverage"></p>
@@ -37,13 +37,9 @@
     · <a href="https://raildata.org.uk/">Rail Delivery Group</a>
     · <a href="https://naptan.dft.gov.uk/">Department for Transport / NaPTAN</a>
     · <a href="https://www.nationalrail.co.uk/developers/knowledgebase-data-feeds/">National Rail Enquiries</a>
-    · <a href="https://www.naturalearthdata.com/">Map outline (Natural Earth)</a></p>
+    · <a href="https://www.gov.uk/guidance/find-and-use-bus-open-data">Bus Open Data Service</a></p>
     <p>Local bus coverage is limited to the routes and dates listed below.</p>
-    <ul><li><a href="https://www.thestonehengetour.info/bus-timetable/">Salisbury Reds ST</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/services/100-conquest-hospital-rye-lydd-new-romney">Stagecoach 100</a> · 1 Dec 2026 – 13 Dec 2026</li></ul>
-  </details>
-  <details class="dt-source">
-    <summary id="day-trip-review-summary">Places still to check</summary>
-    <ul id="day-trip-review-list"></ul>
+    <ul><li><a href="https://www.thestonehengetour.info/bus-timetable/">Salisbury Reds ST</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/services/100-conquest-hospital-rye-lydd-new-romney">Stagecoach 100</a> · 1 Dec 2026 – 13 Dec 2026</li><li><a href="https://bustimes.org/stops/390060202">Borderbus 521</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1400WE0370">Cuckmere Buses 126</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/4400CY0205">Metrobus 272</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1400HA0436">Stagecoach South East 349</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1400RA0019">Compass Travel 231</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/390011863">Hedingham & Chambers 86</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/40004412093A">Stagecoach South 46</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1200POA10058">morebus 40</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/150033095001">Ipswich Buses 93</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1400EB10082">Cuckmere Buses 49</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/4600WIA10661">Faresaver X34</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1400WE1346">Autocar Bus & Coach Services 256</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/390011861">Hedingham & Chambers 46</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/2400A042190A">YMS Travel 36</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/40004407985E">Compass Travel 32</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/2400A023130A">Arriva Kent and Surrey 5</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1290POX38418">morebus 50</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/1500IM187N">Stephensons of Essex 316</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/40004411356A">Stagecoach South 46</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/210021703460">Arriva Herts and Essex 66</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/40004407985A">Falcon Buses 479</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/4400CH0489">Stagecoach South 53</a> · 1 Dec 2026 – 28 Feb 2027</li><li><a href="https://bustimes.org/stops/040000002965">Red Rose Travel 40</a> · 1 Dec 2026 – 28 Feb 2027</li></ul>
   </details>
 </main>
 <footer><div><strong>London Advanced</strong><span>Independent tools and field notes for a less obvious London.</span></div><div class="footer-meta"><a href="/journal/">Journal</a><a href="/itineraries/">Itineraries</a><a href="/events/">This week</a><a href="/about/">About</a><a href="/methodology/">Methodology</a><a href="/press/">Press</a><a href="https://ko-fi.com/paolopastorino" target="_blank" rel="noopener noreferrer">Buy me a flat white</a></div><small>© 2026 Paolo Pastorino</small></footer><script type="module" src="/day-trips/app.mjs"></script><script src="/journal.js"></script>

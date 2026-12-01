@@ -47,3 +47,11 @@ Regression assertions for the reference snapshot need deliberate updates when ad
 - **If ticket certainty is the priority, evaluate [National Rail OJP](https://www.nationalrail.co.uk/developers/online-journey-planner-data-feeds/).** It can add real-time rail routes, fares and availability under the provider’s terms. Local buses would still need a separate integration.
 
 The branch generates English and Italian review routes with noindex and no main-menu or search entry. Existing navigation and deployment configuration are reused.
+
+## Second preview
+
+The review flow starts with duration and theme, with date, weekday, terminal and transport under optional filters. Selecting a destination opens a dedicated journey view with OpenStreetMap pins for the stations, exact bus stops and places to visit. The timetable panel provides dated National Rail links and operator or stop timetable links for each direction. Back to results restores the selection filters and focus. The original CSV catalogue remains in the repository, including locations with no qualifying itinerary.
+
+Twenty-three additional rail-to-bus corridors were built from the 27 November 2026 [DfT Bus Open Data GTFS releases](https://findtransportdata.dft.gov.uk/dataset/bus-open-data---download-all-timetable-data--18335fb19c4) for South East, East Anglia and South West England. The corridor records store source feed, operator, service number, NaPTAN boarding/alighting stops in both directions, dates including GTFS exceptions, and a transfer allowance between the station and bus stop. The two original bus corridors retain their original sources. Additional bus records in `content/day-trips/buses.json` use explicit groups of dates sharing a schedule. The compact stop pair in the eighth leg field, when present, points to the two actual boarding/alighting stops for the scheduled service. The first two leg fields still carry the logical endpoints used to evaluate connections.
+
+The expanded snapshot yields 77 searchable destinations plus the Eynsford–Shoreham combination on at least one day, up from 56 destinations plus the same combination. Twelve destinations have no qualifying plan within the checked date window. The source records are available for future research while results show trips supported on the chosen day. The host build contains no full transit feeds.

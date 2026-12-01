@@ -13,7 +13,7 @@ export async function buildDayTrips() {
   await Promise.all([
     ...["app.mjs", "copy.mjs", "day-trips.css", "engine.mjs", "map.mjs"].map(file =>
       copyFile(`day-trips/${file}`, `dist/day-trips/${file}`)),
-    ...["catalogue", "coastline", "timetable"].map(file =>
+    ...["catalogue", "timetable"].map(file =>
       copyFile(`${source}/${file}.json`, `dist/data/day-trips/${file}.json`))
   ]);
   for (const [locale, route] of Object.entries(routes)) {
@@ -33,12 +33,13 @@ export async function buildDayTrips() {
   <noscript><p>${t.nojs}</p></noscript>
   <section data-day-trips hidden>
     <form class="dt-filters" id="day-trip-filters">
-      <label>${t.budget}
-        <select id="dt-limit">${LIMITS.map((limit, i) => `<option value="${limit}"${limit === 120 ? " selected" : ""}>${t.time[i]}</option>`).join("")}</select>
-      </label>
+      <fieldset class="dt-budget"><legend>${t.budget}</legend><div>
+        ${LIMITS.map((limit, i) => `<label><input type="radio" name="limit" value="${limit}"${limit === 120 ? " checked" : ""}><span>${t.time[i]}</span></label>`).join("")}
+      </div></fieldset>
       <label>${t.feeling}<select id="dt-feeling"><option value="">${t.any}</option>
         ${catalogue.themes.map(theme => `<option value="${theme}">${t.themes[theme]}</option>`).join("")}</select>
       </label>
+      <details class="dt-options"><summary>${t.more}</summary><div>
       <label>${t.terminal}<select id="dt-terminal"><option value="">${t.any}</option></select></label>
       <label>${t.date}<input type="date" id="dt-date" required></label>
       <label>${t.weekday}<select id="dt-weekday"><option value="">${t.dateMode}</option>
@@ -46,13 +47,12 @@ export async function buildDayTrips() {
       </label>
       <label class="dt-check"><input type="checkbox" id="dt-rail"> ${t.rail}</label>
       <label class="dt-check"><input type="checkbox" id="dt-villages"> ${t.villages}</label>
+      </div></details>
     </form>
   </section>
   <p id="day-trip-status" role="status" aria-live="polite">${t.loading}</p>
-  <div class="dt-workspace">
-    <div id="day-trip-results"></div>
-    <aside class="dt-details" id="day-trip-details" aria-labelledby="day-trip-detail-title" hidden></aside>
-  </div>
+  <div id="day-trip-results"></div>
+  <section class="dt-details" id="day-trip-details" aria-labelledby="day-trip-detail-title" hidden></section>
   <details class="dt-source">
     <summary>${t.source}</summary>
     <p id="day-trip-coverage"></p>
@@ -61,13 +61,9 @@ export async function buildDayTrips() {
     · <a href="https://raildata.org.uk/">Rail Delivery Group</a>
     · <a href="https://naptan.dft.gov.uk/">Department for Transport / NaPTAN</a>
     · <a href="https://www.nationalrail.co.uk/developers/knowledgebase-data-feeds/">National Rail Enquiries</a>
-    · <a href="https://www.naturalearthdata.com/">${t.coast} (Natural Earth)</a></p>
+    · <a href="https://www.gov.uk/guidance/find-and-use-bus-open-data">Bus Open Data Service</a></p>
     <p>${t.busCoverage}</p>
     <ul>${buses.map(b => `<li><a href="${b.source}">${b.operator} ${b.route}</a> · ${localDate(b.from)} – ${localDate(b.until)}</li>`).join("")}</ul>
-  </details>
-  <details class="dt-source">
-    <summary id="day-trip-review-summary">${t.reviewed}</summary>
-    <ul id="day-trip-review-list"></ul>
   </details>
 </main>
 ${footer(locale)}<script type="module" src="/day-trips/app.mjs"></script><script src="/journal.js"></script>

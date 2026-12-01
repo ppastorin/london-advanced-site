@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {availableDate, catalogueIndex, londonToday, minutesOf, railTicketLink, searchTrips, transitLink} from "../day-trips/engine.mjs";
+import {availableDate, catalogueIndex, londonToday, minutesOf, railTicketLink, searchTrips} from "../day-trips/engine.mjs";
+
+import {journeyPins, osmLink} from "../day-trips/map.mjs";
 
 const catalogue = JSON.parse(await readFile("content/day-trips/catalogue.json", "utf8"));
 const timetable = JSON.parse(await readFile("content/day-trips/timetable.json", "utf8"));
@@ -65,8 +67,8 @@ test("all rendered plans use valid stops, non-overlapping legs and usable return
         const returning = back.map(id => timetable.legs[id]);
         for (const stage of [outward, between, returning]) {
           assert.ok(stage.slice(1).every((leg, i) => leg[0] === stage[i][1] && leg[2] >= stage[i][3]));
-          for (const [origin, dest, dep, arr, , , via] of stage) {
-            assert.ok([origin, dest, ...via].every(code => timetable.stops[code]?.point.length === 2));
+          for (const [origin, dest, dep, arr, , , via, boarding = []] of stage) {
+            assert.ok([origin, dest, ...via, ...boarding].every(code => timetable.stops[code]?.point.length === 2));
             assert.ok(arr > dep);
           }
         }
@@ -83,13 +85,27 @@ test("all rendered plans use valid stops, non-overlapping legs and usable return
   }
 });
 
-test("rail ticket and transit handoffs include the relevant route inputs", () => {
+test("rail timetable and OpenStreetMap links include the relevant inputs", () => {
   const rail = new URL(railTicketLink("WAT", "SAL", "2026-12-01", 500));
   assert.equal(rail.hostname, "www.nationalrail.co.uk");
   assert.equal(rail.searchParams.get("leavingDate"), "011226");
   assert.equal(rail.searchParams.get("leavingHour"), "08");
   assert.equal(rail.searchParams.get("leavingMin"), "15");
-  const map = new URL(transitLink({point: [-0.1, 51.5]}, {point: [-1.8, 51.2]}));
-  assert.equal(map.searchParams.get("travelmode"), "transit");
-  assert.equal(map.searchParams.get("destination"), "51.2,-1.8");
+  const map = new URL(osmLink({point: [-1.8, 51.2]}));
+  assert.equal(map.hostname, "www.openstreetmap.org");
+  assert.equal(map.searchParams.get("mlat"), "51.2");
+  assert.equal(map.searchParams.get("mlon"), "-1.8");
+});
+
+test("expanded bus corridors expose the actual stops for both directions on the pin map", () => {
+  const shere = sample({date: "2026-12-02"}).find(trip => trip.id === "shere");
+  assert.ok(shere);
+  const [train, bus] = shere.plan.outward;
+  assert.equal(bus[4], "bus");
+  assert.ok(bus[2] - train[3] >= 12);
+  const pins = journeyPins(shere, timetable.stops);
+  assert.ok(pins.some(pin => pin.kind === "place" && pin.name === "Shere"));
+  assert.ok(bus[7].every(id => pins.some(pin => pin.kind === "stop" && pin.id === id)));
+  assert.ok(shere.plan.return[0][7].every(id => pins.some(pin => pin.id === id)));
+  assert.ok(!sample({date: "2026-12-02", railOnly: true}).some(trip => trip.id === "shere"));
 });

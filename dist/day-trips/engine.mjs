@@ -55,14 +55,6 @@ export function searchTrips(index, timetable, filters) {
   return matching.sort((a, b) => a.minutes - b.minutes || a.id.localeCompare(b.id));
 }
 
-export function transitLink(origin, destination) {
-  const query = new URLSearchParams({
-    api: "1", origin: [...origin.point].reverse().join(","),
-    destination: [...destination.point].reverse().join(","), travelmode: "transit"
-  });
-  return `https://www.google.com/maps/dir/?${query}`;
-}
-
 export function railTicketLink(origin, destination, date, departure) {
   const [year, month, day] = date.split("-");
   const [leavingHour, leavingMin] = formatTime(Math.floor(departure / 15) * 15).split(":");
