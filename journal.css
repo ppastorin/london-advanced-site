@@ -204,6 +204,27 @@
 .journal-all-link { margin-top: 38px; display: inline-flex; gap: 10px; border-bottom: 1px solid; font-weight: 700; }
 
 @media (min-width: 981px) {
+  .journal-index-hero {
+    min-height: 0;
+    padding-block: 36px 38px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+    gap: 18px clamp(36px, 6vw, 96px);
+  }
+  .journal-index-hero h1 { font-size: clamp(58px, 5.6vw, 86px); }
+  .journal-index-hero > div { max-width: 420px; padding-bottom: 0; }
+  .journal-index-hero p { margin-bottom: 14px; font-size: 16px; line-height: 1.55; }
+  .journal-index-page .sitewide-support { margin-block: 16px; padding-block: 12px; }
+  .journal-index-page .sitewide-support__copy > strong { font-size: 20px; }
+  .journal-index-list { max-width: 1512px; margin-inline: auto; padding-block: 24px 76px; }
+  .journal-index-heading { margin-bottom: 20px; padding-bottom: 12px; }
+  .journal-index-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(20px, 2vw, 32px); }
+  .journal-index-grid .journal-card { display: grid; grid-template-rows: auto 1fr; }
+  .journal-index-grid .journal-card-image { min-height: 0; aspect-ratio: 3 / 2; margin-bottom: 14px; }
+  .journal-index-grid .journal-card > div { display: flex; flex-direction: column; }
+  .journal-index-grid .journal-card h2 { margin-block: 7px 8px; font-size: clamp(28px, 2.25vw, 36px); line-height: 1.06; }
+  .journal-index-grid .journal-card p { font-size: 15px; line-height: 1.55; }
+  .journal-index-grid .journal-card-meta { margin-top: auto; padding-top: 14px; gap: 10px; }
+
   .journal-breadcrumbs { padding: 14px clamp(30px, 4vw, 80px); }
   .article-header {
     padding: clamp(26px, 3vw, 46px) clamp(30px, 4vw, 80px) clamp(28px, 3vw, 44px);
