@@ -261,6 +261,27 @@
       "content": "Scegli il prossimo mercato Trova mercatini delle pulci, usato, produttori e artigianato per data e zona."
     },
     {
+      "id": "tool:day-trips:it",
+      "type": "tool",
+      "locale": "it",
+      "title": "Gite da Londra",
+      "summary": "Scopri coste, campagne e città storiche in treno o autobus. Filtra per durata del viaggio, data e interessi.",
+      "url": "/it/strumenti/gite-da-londra/",
+      "tags": [
+        "Fino a tre ore da Londra"
+      ],
+      "keywords": [
+        "gite da Londra",
+        "gite fuori Londra",
+        "fuori porta",
+        "gite in treno",
+        "senza auto",
+        "mare",
+        "passeggiate in campagna"
+      ],
+      "content": "Fino a tre ore da Londra Scopri coste, campagne e città storiche in treno o autobus. Filtra per durata del viaggio, data e interessi."
+    },
+    {
       "id": "article:blackheath-greenwich-walk:it",
       "type": "article",
       "locale": "it",

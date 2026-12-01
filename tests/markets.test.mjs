@@ -122,5 +122,5 @@ test('both homepages, search indexes, menus, article pathways and sitemap includ
   const sitemap=await readFile('dist/sitemap.xml','utf8');assert.ok(sitemap.includes('https://www.londonadvanced.com'+route));
  }
  const article=await readFile('dist/journal/london-food-markets-beyond-borough/index.html','utf8');assert.match(article,/class="markets-article-link"/);
- const itHome=await readFile('dist/it/index.html','utf8');assert.doesNotMatch(itHome,/Nine focused tools|Independent London guide/);assert.match(itHome,/10 strumenti gratuiti/);
+ const itHome=await readFile('dist/it/index.html','utf8');assert.doesNotMatch(itHome,/Ten focused tools|Independent London guide/);assert.match(itHome,/11 strumenti gratuiti/);
 });

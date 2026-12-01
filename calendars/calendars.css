@@ -57,7 +57,7 @@
 .calendar-closing a { padding-bottom: 5px; border-bottom: 1px solid; font-weight: 700; }
 
 @media (max-width: 980px) {
-  .calendar-nav nav a:not(:last-child) { display: none; }
+  .calendar-nav nav a[href^="#"] { display: none; }
   .calendar-hero { grid-template-columns: 1fr; }
   .calendar-hero-image { min-height: 0; }
   .calendar-product { grid-template-columns: 1fr; }
@@ -69,7 +69,8 @@
 
 @media (max-width: 600px) {
   .calendar-nav { min-height: 64px; padding: 0 18px; }
-  .calendar-nav nav a:last-child { font-size: 12px; }
+  .calendar-nav { gap: 12px; }
+  .calendar-nav nav { flex-wrap: wrap; justify-content: end; gap: 4px 12px; font-size: 12px; }
   .calendar-hero-copy { padding: 54px 18px; }
   .calendar-hero h1 { font-size: clamp(50px, 15vw, 66px); }
   .calendar-hero-actions { align-items: flex-start; flex-direction: column; }

@@ -213,6 +213,7 @@ try {
 }
 
 const expectedTools = new Map([
+  ["day-trips", { href: "/day-trips/", embedUrl: "/day-trips/", indexable: false }],
   ["markets", { href: "/markets/", embedUrl: "/markets/" }],
   ["london-dashboard", {
     href: "/home/london-dashboard/",
@@ -240,7 +241,7 @@ const expectedTools = new Map([
   ["bookshops", { href: "/bookshops/", embedUrl: "/bookshops/" }]
 ]);
 
-const nativeTools = new Set(["loo-finder", "charity-shops", "bookshops", "markets"]);
+const nativeTools = new Set(["loo-finder", "charity-shops", "bookshops", "markets", "day-trips"]);
 
 const homepageHtml = requireFile("dist/index.html");
 const italianHomepageHtml = requireFile("dist/it/index.html");
@@ -384,8 +385,8 @@ if (!sitemap.includes("https://www.londonadvanced.com/methodology/")) fail("Site
 if (!sitemap.includes("https://www.londonadvanced.com/newsletter/")) fail("Sitemap is missing /newsletter/.");
 if (!sitemap.includes("https://www.londonadvanced.com/wtm/")) fail("Sitemap is missing /wtm/.");
 if (!sitemap.includes("https://www.londonadvanced.com/wtm/operator/")) fail("Sitemap is missing /wtm/operator/.");
-for (const { href } of expectedTools.values()) {
-  if (!sitemap.includes(`https://www.londonadvanced.com${href}`)) fail(`Sitemap is missing ${href}`);
+for (const { href, indexable = true } of expectedTools.values()) {
+  if (indexable && !sitemap.includes(`https://www.londonadvanced.com${href}`)) fail(`Sitemap is missing ${href}`);
 }
 
 const italianRoutes = [
@@ -708,11 +709,11 @@ for (const { href } of expectedTools.values()) {
 }
 const aboutHtml = requireFile("dist/about/index.html");
 const italianAboutHtml = requireFile("dist/it/chi-sono/index.html");
-if (!aboutHtml.includes("website’s nine free tools") || !aboutHtml.includes("Nine practical ways to plan") || !aboutHtml.includes("9 free tools") || !aboutHtml.includes('href="/markets/"')) {
-  fail("The English About page must describe and link all nine tools.");
+if (!aboutHtml.includes("website’s ten free tools") || !aboutHtml.includes("Ten practical ways to plan") || !aboutHtml.includes("10 free tools") || !aboutHtml.includes('href="/markets/"')) {
+  fail("The English About page must describe and link all ten tools.");
 }
-if (!italianAboutHtml.includes("dieci strumenti gratuiti") || !italianAboutHtml.includes('href="/it/strumenti/mercati/"') || !italianAboutHtml.includes('href="/it/strumenti/trova-un-bagno/"') || !italianAboutHtml.includes('href="/it/strumenti/negozi-di-beneficenza/"') || !italianAboutHtml.includes('href="/it/strumenti/librerie/"') || !italianAboutHtml.includes('href="/meteo-dress/"')) {
-  fail("The Italian About page must describe and link all ten tools.");
+if (!italianAboutHtml.includes("undici strumenti gratuiti") || !italianAboutHtml.includes('href="/it/strumenti/mercati/"') || !italianAboutHtml.includes('href="/it/strumenti/trova-un-bagno/"') || !italianAboutHtml.includes('href="/it/strumenti/negozi-di-beneficenza/"') || !italianAboutHtml.includes('href="/it/strumenti/librerie/"') || !italianAboutHtml.includes('href="/meteo-dress/"')) {
+  fail("The Italian About page must describe and link all eleven tools.");
 }
 if (/five free tools|Five practical ways|5 free tools/i.test(aboutHtml) || /I cinque strumenti gratuiti/i.test(italianAboutHtml)) {
   fail("The About pages still contain the retired five-tool wording.");

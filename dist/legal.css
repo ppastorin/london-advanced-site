@@ -30,5 +30,5 @@
 .legal-note p{max-width:780px;margin:10px 0 0;line-height:1.65}
 .legal-nav .wordmark{letter-spacing:-.08em}
 .legal-page footer .footer-meta{justify-content:flex-end}
-@media(max-width:900px){.legal-section{grid-template-columns:1fr;gap:24px}.legal-nav nav{display:none}.legal-hero{background:var(--paper)}}
+@media(max-width:900px){.legal-section{grid-template-columns:1fr;gap:24px}.legal-nav nav a:not([data-day-trips-nav]){display:none}.legal-hero{background:var(--paper)}}
 @media(max-width:600px){.legal-hero{padding:64px 20px}.legal-hero h1{font-size:54px}.legal-section{padding:50px 0}.legal-page footer .footer-meta{align-items:flex-start;justify-content:flex-start}}

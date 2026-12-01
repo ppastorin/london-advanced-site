@@ -264,6 +264,27 @@
       "content": "Plan your next market visit Find London flea markets, car boots, farmers and craft markets by date and area."
     },
     {
+      "id": "tool:day-trips:en",
+      "type": "tool",
+      "locale": "en",
+      "title": "Day trips from London",
+      "summary": "Find coast, countryside and historic towns by train or bus. Filter by journey time, date and what you feel like doing.",
+      "url": "/day-trips/",
+      "tags": [
+        "Up to three hours from London"
+      ],
+      "keywords": [
+        "day trips",
+        "days out",
+        "out of London",
+        "train trips",
+        "car-free day trips",
+        "seaside",
+        "countryside walks"
+      ],
+      "content": "Up to three hours from London Find coast, countryside and historic towns by train or bus. Filter by journey time, date and what you feel like doing."
+    },
+    {
       "id": "article:blackheath-greenwich-walk:en",
       "type": "article",
       "locale": "en",
