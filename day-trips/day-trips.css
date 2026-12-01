@@ -188,6 +188,16 @@
 }
 .dt-details { scroll-margin-top: 83px; }
 .dt-details .dt-detail-summary { margin: 8px 0 11px; }
+.dt-visitor-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: .94rem;
+}
+.dt-sights li + li { margin-top: 6px; }
 .dt-details h2 { font-size: clamp(2.4rem, 5vw, 4.3rem); }
 .dt-detail-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 20px; margin: 20px 0; align-items: start; }
 .dt-map { margin: 0; min-width: 0; }

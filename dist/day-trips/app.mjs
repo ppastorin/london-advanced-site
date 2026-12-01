@@ -136,11 +136,26 @@ function showJourney(trip, timetable, date, fromButton) {
   }
   if (trip.visits.some(visit => visit.access.localityGateway)) journey.append(node("p", t.gateway, "dt-notice"));
   layout.append(figure, journey);
-  panel.replaceChildren(back, heading, summary, tags(trip.themes), layout);
+  panel.replaceChildren(back, heading, summary, tags(trip.themes));
+  const sightWebsites = new Set(trip.pois.map(poi => poi.website));
+  const visitorLinks = node("ul", null, "dt-visitor-links");
+  for (const place of trip.visits) {
+    if (!place.website || sightWebsites.has(place.website)) continue;
+    const label = trip.visits.length > 1 ? `${t.visitorInfo} · ${place.name}` : t.visitorInfo;
+    const item = node("li");
+    item.append(link(label, place.website));
+    visitorLinks.append(item);
+  }
+  if (visitorLinks.childElementCount) panel.append(visitorLinks);
+  panel.append(layout);
   if (trip.pois.length) {
     const sights = node("section", null, "dt-sights");
     const list = node("ul");
-    for (const poi of trip.pois) list.append(node("li", poi.name));
+    for (const poi of trip.pois) {
+      const item = node("li");
+      item.append(poi.website ? link(poi.name, poi.website) : poi.name);
+      list.append(item);
+    }
     sights.append(node("h3", t.visit), list, node("p", t.poisNote, "dt-notice"));
     panel.append(sights);
   }

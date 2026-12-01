@@ -20,6 +20,15 @@ test("every imported row has a unique destination or sight and all references re
     trip.themes.every(theme => catalogue.themes.includes(theme))));
 });
 
+test("every destination and sight has a secure visitor link and POI pins carry it", () => {
+  for (const place of [...catalogue.destinations, ...catalogue.pois]) {
+    assert.equal(new URL(place.website).protocol, "https:", place.id);
+  }
+  const cavesTrip = sample().find(trip => trip.id === "chislehurst");
+  const cavesPin = journeyPins(cavesTrip, timetable.stops).find(pin => pin.id === "chislehurst-caves");
+  assert.equal(new URL(cavesPin.website).hostname, "chislehurst-caves.co.uk");
+});
+
 test("date, terminal, theme and cumulative time filters use the selected departure", () => {
   assert.equal(availableDate(dates, "2026-12-01", "0"), "2026-12-06");
   assert.equal(londonToday(new Date("2026-07-01T23:30:00Z")), "2026-07-02");

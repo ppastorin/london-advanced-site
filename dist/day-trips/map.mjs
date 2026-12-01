@@ -53,9 +53,14 @@ export async function drawJourney(container, pins, fallback) {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(map);
   tiles.once("tileerror", fallback);
-  const points = pins.map(({name, point: [lon, lat], kind}) => {
-    const label = document.createElement("span");
+  const points = pins.map(({name, point: [lon, lat], kind, website}) => {
+    const label = document.createElement(website ? "a" : "span");
     label.textContent = name;
+    if (website) {
+      label.href = website;
+      label.target = "_blank";
+      label.rel = "noopener noreferrer";
+    }
     const marker = L.marker([lat, lon], {
       title: name,
       alt: name,
