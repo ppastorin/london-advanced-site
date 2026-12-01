@@ -14,6 +14,7 @@ import { buildTalks } from "./build-talks.mjs";
 import { talksPages } from "./talks-content.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
+import { buildDayTrips } from "./build-day-trips.mjs";
 import { KOFI_URL } from "./site-config.mjs";
 import { addSitewideSupport } from "./support-cta.mjs";
 
@@ -979,6 +980,7 @@ export async function prerender() {
   await buildFullToolNavigation();
   await buildGuidePages();
   await buildMarkets();
+  await buildDayTrips();
   await buildTalks();
   await buildSearch();
   await buildLegalPages();

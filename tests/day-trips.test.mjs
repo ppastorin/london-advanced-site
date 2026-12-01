@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import test from "node:test";
+import {availableDate, catalogueIndex, londonToday, minutesOf, railTicketLink, searchTrips, transitLink} from "../day-trips/engine.mjs";
+
+const catalogue = JSON.parse(await readFile("content/day-trips/catalogue.json", "utf8"));
+const timetable = JSON.parse(await readFile("content/day-trips/timetable.json", "utf8"));
+const index = catalogueIndex(catalogue);
+const dates = Object.keys(timetable.dates);
+const sample = (filters = {}) => searchTrips(index, timetable, {date: dates[0], minutes: 180, ...filters});
+
+test("every imported row has a unique destination or sight and all references resolve", () => {
+  const rows = [...catalogue.destinations, ...catalogue.pois].flatMap(place => place.sourceRows);
+  assert.deepEqual(rows.sort((a, b) => a - b), Array.from({length: 105}, (_, i) => i + 1));
+  const duplicate = catalogue.pois.find(poi => poi.id === "hatfield-house");
+  assert.deepEqual(duplicate.sourceRows, [48, 75]);
+  assert.ok(index.every(trip => trip.visits.every(visit => visit.id) &&
+    trip.themes.every(theme => catalogue.themes.includes(theme))));
+});
+
+test("date, terminal, theme and cumulative time filters use the selected departure", () => {
+  assert.equal(availableDate(dates, "2026-12-01", "0"), "2026-12-06");
+  assert.equal(londonToday(new Date("2026-07-01T23:30:00Z")), "2026-07-02");
+  assert.equal(availableDate(dates, "2027-03-01"), undefined);
+  assert.deepEqual(sample({date: "2026-12-25"}), []);
+  const find = (id, filters) => sample(filters).find(trip => trip.id === id);
+  assert.equal(find("frome").band, 120);
+  assert.equal(find("frome", {date: "2026-12-05"}).band, 180);
+  assert.equal(find("frome", {date: "2026-12-05", minutes: 120}), undefined);
+  assert.equal(find("oxford", {terminal: "PAD", minutes: 60}).band, 60);
+  assert.equal(find("oxford", {terminal: "WAT", minutes: 60}), undefined);
+  assert.ok(sample({theme: "coast", minutes: 120}).every(result =>
+    result.themes.includes("coast") && result.minutes <= 120));
+});
+
+test("bus itineraries count connection waits and disappear when buses are excluded", () => {
+  const find = filters => sample(filters).find(trip => trip.id === "stonehenge");
+  const stonehenge = find();
+  assert.ok(stonehenge.minutes > 120 && stonehenge.minutes <= 180);
+  assert.equal(stonehenge.plan.outward.at(-1)[4], "bus");
+  assert.equal(stonehenge.minutes, minutesOf(stonehenge.plan.outward));
+  assert.ok(stonehenge.minutes > stonehenge.plan.outward.reduce((sum, leg) => sum + leg[3] - leg[2], 0));
+  assert.equal(find({railOnly: true}), undefined);
+  assert.equal(find({minutes: 120}), undefined);
+});
+
+test("village group has both visits, local train and same-day return", () => {
+  const trips = sample({villages: true});
+  const trip = trips.find(result => result.id === "darent-valley-villages");
+  assert.ok(trip);
+  assert.deepEqual(trip.visits.map(place => place.id), ["eynsford", "shoreham-kent"]);
+  assert.equal(trip.plan.local[0][0], "EYN");
+  assert.equal(trip.plan.return[0][0], "SEH");
+  assert.ok(trip.plan.return[0][2] - trip.plan.local.at(-1)[3] >= 105);
+});
+
+test("all rendered plans use valid stops, non-overlapping legs and usable return windows", () => {
+  for (const profile of timetable.profiles) {
+    for (const [id, options] of Object.entries(profile)) {
+      const trip = index.find(candidate => candidate.id === id);
+      assert.ok(trip, id);
+      for (const [out, local, back] of options) {
+        const outward = out.map(id => timetable.legs[id]);
+        const between = local.map(id => timetable.legs[id]);
+        const returning = back.map(id => timetable.legs[id]);
+        for (const stage of [outward, between, returning]) {
+          assert.ok(stage.slice(1).every((leg, i) => leg[0] === stage[i][1] && leg[2] >= stage[i][3]));
+          for (const [origin, dest, dep, arr, , , via] of stage) {
+            assert.ok([origin, dest, ...via].every(code => timetable.stops[code]?.point.length === 2));
+            assert.ok(arr > dep);
+          }
+        }
+        assert.ok(minutesOf(outward) <= 180);
+        assert.ok(outward[0][2] >= 480 && outward[0][2] <= 660);
+        assert.ok(returning.at(-1)[3] <= 1410);
+        assert.equal(outward[0][0], returning.at(-1)[1]);
+        if (between.length) {
+          assert.ok(between[0][2] - outward.at(-1)[3] >= trip.minVisitMinutes[0]);
+          assert.ok(returning[0][2] - between.at(-1)[3] >= trip.minVisitMinutes[1]);
+        } else assert.ok(returning[0][2] - outward.at(-1)[3] >= 180);
+      }
+    }
+  }
+});
+
+test("rail ticket and transit handoffs include the relevant route inputs", () => {
+  const rail = new URL(railTicketLink("WAT", "SAL", "2026-12-01", 500));
+  assert.equal(rail.hostname, "www.nationalrail.co.uk");
+  assert.equal(rail.searchParams.get("leavingDate"), "011226");
+  assert.equal(rail.searchParams.get("leavingHour"), "08");
+  assert.equal(rail.searchParams.get("leavingMin"), "15");
+  const map = new URL(transitLink({point: [-0.1, 51.5]}, {point: [-1.8, 51.2]}));
+  assert.equal(map.searchParams.get("travelmode"), "transit");
+  assert.equal(map.searchParams.get("destination"), "51.2,-1.8");
+});
