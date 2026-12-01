@@ -6,6 +6,7 @@ const copy = pageLocale === "it" ? {
   prompt: "Cerca un luogo, un articolo o ciò che ti serve a Londra.",
   count: count => `${count} ${count === 1 ? "risultato" : "risultati"}`,
   article: "Articolo",
+  page: "Pagina",
   event: "Evento",
   guide: "Guida",
   tool: "Strumento",
@@ -20,6 +21,7 @@ const copy = pageLocale === "it" ? {
   prompt: "Search for a place, an article or something you need in London.",
   count: count => `${count} ${count === 1 ? "result" : "results"}`,
   article: "Article",
+  page: "Page",
   event: "Event",
   guide: "Guide",
   tool: "Tool",
@@ -122,7 +124,7 @@ function renderResults(query) {
 
     const meta = document.createElement("span");
     meta.className = "search-result-type";
-    meta.textContent = record.type === "tool" ? copy.tool : record.type === "guide" ? copy.guide : record.type === "location" ? copy.location : record.type === "event" ? copy.event : copy.article;
+    meta.textContent = record.type === "itinerary" ? copy.article : (copy[record.type] || copy.article);
 
     const title = document.createElement("h2");
     const link = document.createElement("a");

@@ -23,6 +23,25 @@
       "content": "Aree edifici musei curiosità parchi luoghi religiosi shopping panorami anteprima gratuita"
     },
     {
+      "id": "page:talks:it",
+      "type": "page",
+      "locale": "it",
+      "title": "Incontri e presentazioni",
+      "summary": "Incontri con Paolo Pastorino sulla Londra meno conosciuta, la fotografia di strada e le idee da cui sono nati gli strumenti gratuiti di London Advanced.",
+      "url": "/it/incontri/",
+      "keywords": [
+        "incontri culturali",
+        "presentazioni",
+        "relatore",
+        "conferenze",
+        "Paolo Pastorino",
+        "u3a",
+        "Spin Cycle"
+      ],
+      "content": "L’altra Londra — otto anni di esplorazione oltre i luoghi più noti Associazioni culturali, gruppi di storia locale e architettura, biblioteche e gruppi u3a. Fotografare la città che passa inosservata Circoli fotografici, gruppi di arti visive e programmi di formazione per adulti. Un modo più intelligente di scoprire Londra Comunità professionali anglo-italiane, associazioni universitarie e gruppi che si occupano di innovazione e prodotti digitali.",
+      "updated_at": "2026-12-01"
+    },
+    {
       "id": "tool:london-dashboard:it",
       "type": "tool",
       "locale": "it",

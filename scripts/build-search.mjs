@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import vm from "node:vm";
+import { talksPages, talksUpdated } from "./talks-content.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -167,6 +168,21 @@ function toolRecords(locale, portal, searchConfig) {
   return records;
 }
 
+function talksRecord(locale) {
+  const page = talksPages[locale];
+  return {
+    id: `page:talks:${locale}`,
+    type: "page",
+    locale,
+    title: page.title,
+    summary: page.description,
+    url: page.route,
+    keywords: page.keywords,
+    content: page.options.map(option => `${option.title} ${option.audience}`).join(" "),
+    updated_at: talksUpdated
+  };
+}
+
 function guideRecord(locale) {
   const it = locale === "it";
   return {
@@ -286,8 +302,8 @@ export async function buildSearch() {
   ]);
   const englishEvents = eventRecords("en", eventsFeed);
   const italianEvents = eventRecords("it", eventsFeed);
-  const english = [guideRecord("en"), ...toolRecords("en", englishPortal, searchConfig), ...articles.filter(article => article.locale === "en"), ...itineraryRecords.filter(item => item.locale === "en"), ...englishEvents];
-  const italian = [guideRecord("it"), ...toolRecords("it", italianPortal, searchConfig), ...articles.filter(article => article.locale === "it"), ...itineraryRecords.filter(item => item.locale === "it"), ...italianEvents];
+  const english = [guideRecord("en"), talksRecord("en"), ...toolRecords("en", englishPortal, searchConfig), ...articles.filter(article => article.locale === "en"), ...itineraryRecords.filter(item => item.locale === "en"), ...englishEvents];
+  const italian = [guideRecord("it"), talksRecord("it"), ...toolRecords("it", italianPortal, searchConfig), ...articles.filter(article => article.locale === "it"), ...itineraryRecords.filter(item => item.locale === "it"), ...italianEvents];
 
   await Promise.all([
     mkdir(path.join(dist, "search"), { recursive: true }),

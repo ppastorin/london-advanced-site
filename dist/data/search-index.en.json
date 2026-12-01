@@ -23,6 +23,26 @@
       "content": "Areas buildings museums oddities parks religious places shopping views free sampler"
     },
     {
+      "id": "page:talks:en",
+      "type": "page",
+      "locale": "en",
+      "title": "Talks & Guest Presentations",
+      "summary": "Illustrated talks by Paolo Pastorino on overlooked London, street photography and the ideas behind London Advanced’s free digital tools.",
+      "url": "/talks/",
+      "keywords": [
+        "speaker",
+        "guest talk",
+        "illustrated talks",
+        "guest presentation",
+        "public speaking",
+        "Paolo Pastorino",
+        "u3a",
+        "Spin Cycle"
+      ],
+      "content": "The Other London — Eight years of exploring beyond the obvious Cultural associations, local history and architecture societies, libraries and u3a groups. Photographing the overlooked city Photography clubs, visual arts groups and adult learning programmes. Building a smarter way to discover London Anglo-Italian professional groups, university societies and digital product communities.",
+      "updated_at": "2026-12-01"
+    },
+    {
       "id": "tool:london-dashboard:en",
       "type": "tool",
       "locale": "en",
