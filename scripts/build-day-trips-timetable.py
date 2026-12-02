@@ -226,8 +226,8 @@ def main():
         stops = [a["stop"] for a in access]
         vias = []
         for a in access:
-            paths = [(), *((code,) for code in a["via"])]
-            if a["stop"] in local_buses:
+            paths = [tuple(path) for path in a["paths"]] if "paths" in a else [(), *((code,) for code in a["via"])]
+            if "paths" not in a and a["stop"] in local_buses:
                 bus = local_buses[a["stop"]]
                 paths.extend((via, bus["gateway"]) for via in bus.get("railVia", []))
             vias.append(paths)
@@ -254,7 +254,12 @@ def main():
     insert_buses(stops, by_day, days, buses, transfers)
     if used_codes - stops.keys():
         parser.error(f"Unknown stations: {sorted(used_codes - stops.keys())}")
-    providers = {b["stop"]["id"]: {"source": b["source"], "tickets": b.get("tickets")} for b in buses}
+    providers = {b["stop"]["id"]: {"source": b["source"], "tickets": b.get("tickets"),
+                 "service": f'{b["operator"]} {b["route"]}'} for b in buses}
+    # A locality can have different services from different rail gateways.
+    providers.update({f'{b["gateway"]}:{b["stop"]["id"]}': {
+        "source": b["source"], "tickets": b.get("tickets"),
+        "service": f'{b["operator"]} {b["route"]}'} for b in buses})
     legs = []
     leg_ids = {}
     profiles = []

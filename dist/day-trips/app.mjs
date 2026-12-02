@@ -120,7 +120,9 @@ function showJourney(trip, timetable, date, fromButton) {
         node("strong", `${formatTime(arrival)} ${timetable.stops[boarding[1]].name}`)
       );
       if (mode === "bus") {
-        const provider = timetable.busProviders[destination] ?? timetable.busProviders[origin];
+        const providers = [timetable.busProviders[destination], timetable.busProviders[origin]].filter(Boolean);
+        const provider = providers.find(provider => provider.service === operator) ??
+          Object.values(timetable.busProviders).find(provider => provider.service === operator) ?? providers[0];
         const timetableUrl = boarding[0] !== origin ?
           `https://bustimes.org/stops/${boarding[0]}` : provider?.source;
         if (timetableUrl && !busLinks.has(timetableUrl)) {
@@ -137,6 +139,15 @@ function showJourney(trip, timetable, date, fromButton) {
   if (trip.visits.some(visit => visit.access.localityGateway)) journey.append(node("p", t.gateway, "dt-notice"));
   layout.append(figure, journey);
   panel.replaceChildren(back, heading, summary, tags(trip.themes));
+  for (const place of trip.visits) {
+    if (place.description?.[locale]) panel.append(node("p", place.description[locale]));
+    if (place.distance) panel.append(node("p", `${place.distance.km} km · ${t.distance}`, "dt-notice"));
+    if (place.access.note?.[locale]) {
+      const note = node("p", place.access.note[locale], "dt-notice");
+      if (place.access.source) note.append(" ", link(t.accessInfo, place.access.source));
+      panel.append(note);
+    }
+  }
   const sightWebsites = new Set(trip.pois.map(poi => poi.website));
   const visitorLinks = node("ul", null, "dt-visitor-links");
   for (const place of trip.visits) {
@@ -243,6 +254,8 @@ try {
           const meta = node("span", null, "dt-card-meta");
           meta.append(node("span", t.shortThemes[theme], "dt-card-theme"),
             node("span", station, "dt-card-station"));
+          const walk = trip.visits.find(place => place.access.walk)?.access.walk;
+          if (walk) meta.append(node("span", `+ ${walk.distanceKm} km ${t.onFoot}`, "dt-card-station"));
           identity.append(node("strong", name), meta);
 
           const travel = node("span", null, "dt-card-travel");

@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "id": "825d18d0600519b51f41",
+  "filename": "Out of London- 20261202.csv",
+  "createdAt": "2026-12-02T10:49:30.076Z",
+  "status": "published",
+  "candidates": [
+    {
+      "row": 107,
+      "name": "Reading",
+      "address": "",
+      "website": "https://www.visit-reading.com/",
+      "description": "Abbey ruins, Reading Museum and riverside walks around the Thames and Kennet.",
+      "point": [
+        -0.9787475,
+        51.45512009999999
+      ],
+      "themes": [
+        "heritage",
+        "culture",
+        "nature"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-0.9787475 51.45512009999999)",
+        "name": "Reading",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Reading",
+          "label": "Reading, England, United Kingdom",
+          "point": [
+            -0.9700664,
+            51.4564242
+          ],
+          "website": "https://www.reading.gov.uk/",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/115074",
+          "parent": "Reading",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "reading",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 108,
+      "name": "Royal Tunbridge Wells",
+      "address": "",
+      "website": "https://visittunbridgewells.com/",
+      "description": "The Pantiles, spa-town architecture and the paths of Tunbridge Wells Common.",
+      "point": [
+        0.263695,
+        51.132377
+      ],
+      "themes": [
+        "heritage",
+        "culture",
+        "gardens"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (0.263695 51.132377)",
+        "name": "Royal Tunbridge Wells",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Royal Tunbridge Wells",
+          "label": "Royal Tunbridge Wells, Tunbridge Wells, Kent, England, TN1 2DL, United Kingdom",
+          "point": [
+            0.2673446,
+            51.1371483
+          ],
+          "website": "",
+          "type": "town",
+          "source": "https://www.openstreetmap.org/node/17776697",
+          "parent": "Royal Tunbridge Wells",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "royal-tunbridge-wells",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 109,
+      "name": "Southend-on-Sea",
+      "address": "",
+      "website": "https://www.visitsouthend.co.uk/",
+      "description": "The seafront, Southend Pier and its museum, reached on foot from Southend Central.",
+      "point": [
+        0.7077123,
+        51.5459269
+      ],
+      "themes": [
+        "coast",
+        "culture",
+        "heritage"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (0.7077123 51.5459269)",
+        "name": "Southend-on-Sea",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Southend-on-Sea",
+          "label": "Southend-on-Sea, Essex, England, United Kingdom",
+          "point": [
+            0.7128137,
+            51.5388241
+          ],
+          "website": "https://www.southend.gov.uk/",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/76489",
+          "parent": "Southend-on-Sea",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "southend-on-sea",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 110,
+      "name": "Brooklands Museum",
+      "address": "",
+      "website": "https://www.brooklandsmuseum.com/",
+      "description": "Motor racing and aviation collections on the historic Brooklands site; continue on foot from Weybridge.",
+      "point": [
+        -0.4646239,
+        51.3549958
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-0.4646239 51.3549958)",
+        "name": "Brooklands Museum",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Brooklands Museum",
+          "label": "Brooklands Museum, Weybridge, Elmbridge, Surrey, England, KT13 0SL, United Kingdom",
+          "point": [
+            -0.4632702,
+            51.3552383
+          ],
+          "website": "https://www.brooklandsmuseum.com/",
+          "type": "museum",
+          "source": "https://www.openstreetmap.org/way/246300057",
+          "parent": "Weybridge",
+          "themes": [
+            "culture"
+          ]
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "brooklands-museum",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 111,
+      "name": "Ashridge Estate",
+      "address": "",
+      "website": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate",
+      "description": "Woodland walks in the Chilterns, with the Bridgewater Monument and visitor centre.",
+      "point": [
+        -0.5935363,
+        51.8075565
+      ],
+      "themes": [
+        "nature",
+        "hiking"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-0.5935363 51.8075565)",
+        "name": "National Trust - Ashridge Estate",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "ashridge-estate",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 112,
+      "name": "Ivinghoe Beacon",
+      "address": "",
+      "website": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate/ashridge-estate-boundary-trail",
+      "description": "A Chilterns hilltop walk with an Iron Age hillfort and wide views. Reached by a substantial walk from Cheddington.",
+      "point": [
+        -0.6057549999999999,
+        51.841985
+      ],
+      "themes": [
+        "nature",
+        "hiking",
+        "heritage"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-0.6057549999999999 51.841985)",
+        "name": "Ivinghoe Beacon",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Ivinghoe Beacon",
+          "label": "Ivinghoe Beacon, B489, Ivinghoe, Ivinghoe Aston, Buckinghamshire, England, LU7 9DJ, United Kingdom",
+          "point": [
+            -0.6076,
+            51.8419
+          ],
+          "website": "",
+          "type": "archaeological_site",
+          "source": "https://www.openstreetmap.org/node/257598905",
+          "parent": "Ivinghoe Aston",
+          "themes": []
+        },
+        {
+          "name": "Ivinghoe Beacon",
+          "label": "Ivinghoe Beacon, B489, Ivinghoe, Ivinghoe Aston, Buckinghamshire, England, LU7 9DJ, United Kingdom",
+          "point": [
+            -0.6082347,
+            51.8420104
+          ],
+          "website": "",
+          "type": "viewpoint",
+          "source": "https://www.openstreetmap.org/node/1679011426",
+          "parent": "Ivinghoe Aston",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "ivinghoe-beacon",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 113,
+      "name": "Bibury",
+      "address": "",
+      "website": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/bibury",
+      "description": "Arlington Row and the River Coln in a Cotswold village. The rail-and-bus journey uses changes at Kemble and Cirencester.",
+      "point": [
+        -1.8307755,
+        51.7588076
+      ],
+      "themes": [
+        "villages",
+        "heritage",
+        "nature"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-1.8307755 51.7588076)",
+        "name": "Bibury",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Bibury",
+          "label": "Bibury, Cotswold, Gloucestershire, England, United Kingdom",
+          "point": [
+            -1.8321036,
+            51.7583795
+          ],
+          "website": "",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/6102442",
+          "parent": "Cotswold",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "bibury",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 114,
+      "name": "Cirencester",
+      "address": "",
+      "website": "https://coriniummuseum.org/plan-your-visit/visit-cirencester/",
+      "description": "Roman collections at the Corinium Museum and the historic market-town centre.",
+      "point": [
+        -1.968243,
+        51.718495
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-1.968243 51.718495)",
+        "name": "Cirencester",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Cirencester",
+          "label": "Cirencester, Stratton, Cotswold, Gloucestershire, England, United Kingdom",
+          "point": [
+            -1.9661616,
+            51.7171029
+          ],
+          "website": "https://cirencester.gov.uk/",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/6078184",
+          "parent": "Cirencester",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "cirencester",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 115,
+      "name": "Wells",
+      "address": "",
+      "website": "https://www.wellssomerset.com/",
+      "description": "Wells Cathedral, Vicars’ Close and the Bishop’s Palace and Gardens in Somerset.",
+      "point": [
+        -2.6467584,
+        51.2104862
+      ],
+      "themes": [
+        "heritage",
+        "culture",
+        "gardens"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-2.6467584 51.2104862)",
+        "name": "Wells",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Wells",
+          "label": "Wells, Somerset, England, United Kingdom",
+          "point": [
+            -2.6451203,
+            51.2094511
+          ],
+          "website": "",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/2922198",
+          "parent": "Wells",
+          "themes": []
+        },
+        {
+          "name": "Wells-Next-the-Sea",
+          "label": "Wells-Next-the-Sea, North Norfolk, Norfolk, England, United Kingdom",
+          "point": [
+            0.8515402,
+            52.9549725
+          ],
+          "website": "",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/1022463",
+          "parent": "Wells-Next-the-Sea",
+          "themes": []
+        },
+        {
+          "name": "Wells",
+          "label": "Wells, Winterfold, Warnham, Kingsfold, Horsham, West Sussex, England, United Kingdom",
+          "point": [
+            -0.3575651,
+            51.0991218
+          ],
+          "website": "",
+          "type": "water",
+          "source": "https://www.openstreetmap.org/way/444306913",
+          "parent": "Horsham",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "wells-somerset",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 116,
+      "name": "Bath",
+      "address": "",
+      "website": "https://www.visitbath.co.uk/",
+      "description": "The Roman Baths and Georgian streets in a compact city centre near Bath Spa station.",
+      "point": [
+        -2.3596827,
+        51.3781018
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-2.3596827 51.3781018)",
+        "name": "Bath",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Bath",
+          "label": "Bath, Bath and North East Somerset, West of England, England, United Kingdom",
+          "point": [
+            -2.3596963,
+            51.3813864
+          ],
+          "website": "",
+          "type": "city",
+          "source": "https://www.openstreetmap.org/relation/5342409",
+          "parent": "Bath",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "bath",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 117,
+      "name": "Bradford on Avon",
+      "address": "",
+      "website": "https://www.bradfordonavon.co.uk/",
+      "description": "A riverside historic town with the medieval Tithe Barn and canal walks.",
+      "point": [
+        -2.2518656,
+        51.3456196
+      ],
+      "themes": [
+        "heritage",
+        "hiking",
+        "culture"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-2.2518656 51.3456196)",
+        "name": "Bradford on Avon",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Bradford on Avon",
+          "label": "Bradford on Avon, Wiltshire, England, United Kingdom",
+          "point": [
+            -2.2504329,
+            51.346715
+          ],
+          "website": "https://bradfordonavontowncouncil.gov.uk/",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/3410643",
+          "parent": "Bradford on Avon",
+          "themes": []
+        },
+        {
+          "name": "Bradford-on-Avon",
+          "label": "Bradford-on-Avon, Station Approach, Bradford on Avon, Wiltshire, England, BA15 1LA, United Kingdom",
+          "point": [
+            -2.2527549,
+            51.344789
+          ],
+          "website": "",
+          "type": "station",
+          "source": "https://www.openstreetmap.org/node/3195751158",
+          "parent": "Bradford on Avon",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "bradford-on-avon",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 118,
+      "name": "Cheddar Gorge",
+      "address": "",
+      "website": "https://www.cheddargorge.co.uk/",
+      "description": "Limestone cliffs, caves and steep walking trails. The checked train-and-bus route is beyond the three-hour search limit.",
+      "point": [
+        -2.7602778,
+        51.2863889
+      ],
+      "themes": [
+        "nature",
+        "hiking",
+        "heritage"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-2.7602778 51.2863889)",
+        "name": "Cheddar Gorge",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Cheddar Gorge & Caves",
+          "label": "Cheddar Gorge & Caves, Cliff Road, Cheddar, Somerset, England, BS27 3QF, United Kingdom",
+          "point": [
+            -2.7656541,
+            51.2825942
+          ],
+          "website": "https://www.cheddargorge.co.uk/",
+          "type": "attraction",
+          "source": "https://www.openstreetmap.org/node/3761594634",
+          "parent": "Cheddar",
+          "themes": []
+        },
+        {
+          "name": "Cheddar Gorge",
+          "label": "Cheddar Gorge, Cliff Road, Cheddar, Somerset, England, BS27 3QF, United Kingdom",
+          "point": [
+            -2.7667415,
+            51.2818183
+          ],
+          "website": "",
+          "type": "map",
+          "source": "https://www.openstreetmap.org/node/12102607580",
+          "parent": "Cheddar",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "cheddar-gorge",
+      "publicationStatus": "published"
+    },
+    {
+      "row": 119,
+      "name": "Avebury",
+      "address": "",
+      "website": "https://www.nationaltrust.org.uk/visit/wiltshire/avebury",
+      "description": "A village within a prehistoric stone circle, with walks through the surrounding monument landscape.",
+      "point": [
+        -1.853046,
+        51.42945599999999
+      ],
+      "themes": [
+        "heritage",
+        "hiking",
+        "villages"
+      ],
+      "parent": "",
+      "raw": {
+        "WKT": "POINT (-1.853046 51.42945599999999)",
+        "name": "Avebury",
+        "description": ""
+      },
+      "classification": "new",
+      "match": "",
+      "selected": true,
+      "matches": [
+        {
+          "name": "Avebury Stone Circle",
+          "label": "Avebury Stone Circle, High Street, Avebury Trusloe, Beckhampton, Avebury, Wiltshire, England, SN8 1RF, United Kingdom",
+          "point": [
+            -1.8517041,
+            51.4286099
+          ],
+          "website": "https://www.english-heritage.org.uk/visit/places/avebury",
+          "type": "nature_reserve",
+          "source": "https://www.openstreetmap.org/way/353244910",
+          "parent": "Beckhampton",
+          "themes": [
+            "nature"
+          ]
+        },
+        {
+          "name": "Avebury",
+          "label": "Avebury, Wiltshire, England, United Kingdom",
+          "point": [
+            -1.8597896,
+            51.4277697
+          ],
+          "website": "",
+          "type": "administrative",
+          "source": "https://www.openstreetmap.org/relation/5488977",
+          "parent": "Avebury",
+          "themes": []
+        }
+      ],
+      "discoveryStatus": "Verified and published",
+      "destinationId": "avebury",
+      "publicationStatus": "published"
+    }
+  ],
+  "pending": [],
+  "reviewedAt": "2026-12-02",
+  "destinationIds": [
+    "reading",
+    "royal-tunbridge-wells",
+    "southend-on-sea",
+    "brooklands-museum",
+    "ashridge-estate",
+    "ivinghoe-beacon",
+    "bibury",
+    "cirencester",
+    "wells-somerset",
+    "bath",
+    "bradford-on-avon",
+    "cheddar-gorge",
+    "avebury"
+  ]
+}
