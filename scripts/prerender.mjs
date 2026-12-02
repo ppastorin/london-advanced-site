@@ -2,7 +2,7 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
-import { buildItalian, routes as italianRoutes } from "./build-italian.mjs";
+import { buildItalian, meteoDressToolLinks, routes as italianRoutes } from "./build-italian.mjs";
 import { buildFareCalculator } from "./build-fare-calculator.mjs";
 import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
@@ -233,6 +233,22 @@ async function buildFullToolNavigation() {
       await writeFile(file, html, "utf8");
     }
   }
+}
+
+async function buildMeteoDressToolNavigation() {
+  const file = path.join(distRoot, "meteo-dress/index.html");
+  const html = await readFile(file, "utf8");
+  const desktop = /(<div class="portal-dropdown-panel portal-tools-panel">)[\s\S]*?(<\/div>)/;
+  const mobile = /(<div class="portal-mobile-panel">\s*<strong>Strumenti<\/strong>)[\s\S]*?(<strong>Esplora<\/strong>)/;
+  if (!desktop.test(html) || !mobile.test(html)) {
+    throw new Error("Could not build the tools menus for Meteo Dress.");
+  }
+
+  const links = meteoDressToolLinks().map(link => `\n          ${link}`).join("");
+  const updated = html
+    .replace(desktop, (_, open, close) => open + links + "\n        " + close)
+    .replace(mobile, (_, open, heading) => open + links + "\n          " + heading);
+  await writeFile(file, updated, "utf8");
 }
 
 function looAboutPanel(locale) {
@@ -1023,6 +1039,7 @@ export async function prerender() {
   await buildNativeCharityPages();
   await buildNativeBookshopPages();
   await buildFullToolNavigation();
+  await buildMeteoDressToolNavigation();
   await buildGuidePages();
   await buildMarkets();
   await buildDayTrips();

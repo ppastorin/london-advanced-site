@@ -199,6 +199,19 @@ test("Meteo Dress exposes the standard Italian portal navigation", () => {
   assert.match(html, /class="portal-mobile-actions"/);
   assert.match(css, /\.portal-nav/);
   assert.match(css, /@media\s*\(max-width:\s*1120px\)/);
+
+  const homepage = fs.readFileSync("dist/it/index.html", "utf8");
+  const homepageTools = homepage.match(/<div class="nav-menu-panel tools-menu-panel">([\s\S]*?)<\/div>/)?.[1];
+  const desktopTools = html.match(/<div class="portal-dropdown-panel portal-tools-panel">([\s\S]*?)<\/div>/)?.[1];
+  const mobileTools = html.match(/<strong>Strumenti<\/strong>([\s\S]*?)<strong>Esplora<\/strong>/)?.[1];
+  const routesIn = (panel) => [...panel.matchAll(/href="([^"]+)"/g)].map(([, route]) => route);
+
+  assert.ok(homepageTools && desktopTools && mobileTools);
+  const expectedRoutes = routesIn(homepageTools);
+  for (const panel of [desktopTools, mobileTools]) {
+    assert.deepEqual(routesIn(panel), expectedRoutes);
+    assert.match(panel, /href="\/meteo-dress\/" aria-current="page"/);
+  }
 });
 
 
