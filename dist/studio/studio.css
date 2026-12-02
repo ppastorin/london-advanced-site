@@ -1,4 +1,5 @@
 html, body { min-height: 100%; background: #f7efed; }
+.studio-day-trips-link { bottom: 60px !important; }
 body::before {
   content: "LONDON ADVANCED · STUDIO";
   position: fixed;
