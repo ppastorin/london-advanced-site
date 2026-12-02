@@ -153,6 +153,15 @@ const tools = [
 ];
 
 function esc(value) { return String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]); }
+
+const meteoDressTool = { route: "/meteo-dress/", name: "Meteo Dress" };
+
+export function meteoDressToolLinks() {
+  return [...tools, meteoDressTool].map(({ route, name }) => {
+    const current = route === meteoDressTool.route ? ' aria-current="page"' : "";
+    return `<a href="${route}"${current}>${esc(name)}</a>`;
+  });
+}
 function json(value) { return JSON.stringify(value, null, 2).replaceAll("<", "\\u003c"); }
 function pairLinks(en, it) { return `<link rel="alternate" hreflang="en-GB" href="${origin}${en}">\n  <link rel="alternate" hreflang="it-IT" href="${origin}${it}">\n  <link rel="alternate" hreflang="x-default" href="${origin}${en}">`; }
 function logo() { return `<svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.5"/><path class="brand-needle" d="m23.7 10.3-3.2 10.2-10.2 3.2 3.2-10.2 10.2-3.2Z"/><circle class="brand-centre" cx="18" cy="18" r="2.2"/></svg>`; }
@@ -212,9 +221,9 @@ function contentJs(){return `window.LONDON_ADVANCED=${json({brand:{name:"London 
 
 function addMeteoDressPromotion(source) {
   const menuLink = `
-    <a href="/meteo-dress/" data-track="app-menu:Meteo Dress">
+    <a href="${meteoDressTool.route}" data-track="app-menu:${meteoDressTool.name}">
       <span>Come vestirsi con il meteo di Londra</span>
-      <strong>Meteo Dress</strong>
+      <strong>${meteoDressTool.name}</strong>
     </a>`;
   const banner = `
 
