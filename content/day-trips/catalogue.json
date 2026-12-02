@@ -2089,6 +2089,599 @@
         "localityGateway": false
       },
       "website": "https://www.english-heritage.org.uk/visit/places/stonehenge/prices-and-opening-times"
+    },
+    {
+      "id": "reading",
+      "name": "Reading",
+      "point": [
+        -0.9787475,
+        51.45512009999999
+      ],
+      "themes": [
+        "heritage",
+        "culture",
+        "nature"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 107
+      },
+      "access": {
+        "status": "configured",
+        "stop": "RDG",
+        "via": [],
+        "localityGateway": false
+      },
+      "website": "https://www.visit-reading.com/",
+      "description": {
+        "en": "Abbey ruins, Reading Museum and riverside walks around the Thames and Kennet.",
+        "it": "Le rovine dell’abbazia, il Reading Museum e le passeggiate lungo il Tamigi e il Kennet."
+      },
+      "distance": {
+        "km": 59,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "royal-tunbridge-wells",
+      "name": "Royal Tunbridge Wells",
+      "point": [
+        0.263695,
+        51.132377
+      ],
+      "themes": [
+        "heritage",
+        "culture",
+        "gardens"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 108
+      },
+      "access": {
+        "status": "configured",
+        "stop": "TBW",
+        "via": [
+          "TON"
+        ],
+        "localityGateway": false
+      },
+      "website": "https://visittunbridgewells.com/",
+      "description": {
+        "en": "The Pantiles, spa-town architecture and the paths of Tunbridge Wells Common.",
+        "it": "Il colonnato dei Pantiles, l’architettura della città termale e i sentieri del Common."
+      },
+      "distance": {
+        "km": 50,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "southend-on-sea",
+      "name": "Southend-on-Sea",
+      "point": [
+        0.7077123,
+        51.5459269
+      ],
+      "themes": [
+        "coast",
+        "culture",
+        "heritage"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 109
+      },
+      "access": {
+        "status": "configured",
+        "stop": "SOC",
+        "via": [],
+        "localityGateway": false
+      },
+      "website": "https://www.visitsouthend.co.uk/",
+      "description": {
+        "en": "The seafront, Southend Pier and its museum, reached on foot from Southend Central.",
+        "it": "Il lungomare, il Southend Pier e il suo museo, raggiungibili a piedi da Southend Central."
+      },
+      "distance": {
+        "km": 58,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "brooklands-museum",
+      "name": "Brooklands Museum",
+      "point": [
+        -0.4646239,
+        51.3549958
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 110
+      },
+      "access": {
+        "status": "configured",
+        "stop": "WYB",
+        "via": [
+          "WOK"
+        ],
+        "localityGateway": true,
+        "note": {
+          "en": "Weybridge station is about 1 mile (1.6 km), a 20–30 minute walk from the museum. The time filter ends at the station; allow this walk in both directions.",
+          "it": "Dalla stazione di Weybridge il museo dista circa 1,6 km, 20–30 minuti a piedi. Il filtro considera il viaggio fino alla stazione: aggiungi la camminata in entrambe le direzioni."
+        },
+        "source": "https://www.brooklandsmuseum.com/visit/getting-here/",
+        "walk": {
+          "distanceKm": 1.6,
+          "minutes": 30,
+          "timeBasis": "estimate"
+        }
+      },
+      "website": "https://www.brooklandsmuseum.com/",
+      "description": {
+        "en": "Motor racing and aviation collections on the historic Brooklands site; continue on foot from Weybridge.",
+        "it": "Collezioni di automobilismo e aviazione nello storico circuito di Brooklands; da Weybridge si prosegue a piedi."
+      },
+      "distance": {
+        "km": 29,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "ashridge-estate",
+      "name": "Ashridge Estate",
+      "point": [
+        -0.5935363,
+        51.8075565
+      ],
+      "themes": [
+        "nature",
+        "hiking"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 111
+      },
+      "access": {
+        "status": "configured",
+        "stop": "TRI",
+        "via": [],
+        "localityGateway": true,
+        "note": {
+          "en": "Tring station is about 3.4 miles (5.5 km) from the visitor centre, around 75–90 minutes on foot. The estate boundary is nearer. The time filter ends at Tring; walking is additional in both directions.",
+          "it": "Il centro visitatori dista circa 5,5 km dalla stazione di Tring: calcola 75–90 minuti a piedi. Il confine della tenuta è più vicino. Il filtro considera il viaggio fino a Tring; aggiungi la camminata in entrambe le direzioni."
+        },
+        "source": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate/duncombe-terrace-walk",
+        "walk": {
+          "distanceKm": 5.5,
+          "minutes": 90,
+          "timeBasis": "estimate"
+        }
+      },
+      "website": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate",
+      "description": {
+        "en": "Woodland walks in the Chilterns, with the Bridgewater Monument and visitor centre.",
+        "it": "Passeggiate nei boschi dei Chilterns, con il Bridgewater Monument e il centro visitatori."
+      },
+      "distance": {
+        "km": 46,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "ivinghoe-beacon",
+      "name": "Ivinghoe Beacon",
+      "point": [
+        -0.6057549999999999,
+        51.841985
+      ],
+      "themes": [
+        "nature",
+        "hiking",
+        "heritage"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 112
+      },
+      "access": {
+        "status": "configured",
+        "stop": "CED",
+        "via": [
+          "TRI"
+        ],
+        "localityGateway": true,
+        "note": {
+          "en": "Cheddington station is about 3½ miles (5.5 km) from Ivinghoe Beacon. Allow around 90 minutes each way on foot, depending on the path and conditions. The time filter covers the train to Cheddington, not arrival at the hilltop.",
+          "it": "Ivinghoe Beacon dista circa 5,5 km dalla stazione di Cheddington. Calcola circa 90 minuti a piedi per tratta, secondo il percorso e le condizioni. Il filtro considera il treno fino a Cheddington, non l’arrivo sulla cima."
+        },
+        "source": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate/ashridge-estate-boundary-trail",
+        "walk": {
+          "distanceKm": 5.5,
+          "minutes": 90,
+          "timeBasis": "estimate"
+        }
+      },
+      "website": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate/ashridge-estate-boundary-trail",
+      "description": {
+        "en": "A Chilterns hilltop walk with an Iron Age hillfort and wide views. Reached by a substantial walk from Cheddington.",
+        "it": "Un’escursione sui Chilterns tra panorami e un sito fortificato dell’età del ferro. Dalla stazione di Cheddington occorre una lunga camminata."
+      },
+      "distance": {
+        "km": 50,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "bibury",
+      "name": "Bibury",
+      "point": [
+        -1.8307755,
+        51.7588076
+      ],
+      "themes": [
+        "villages",
+        "heritage",
+        "nature"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 113
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BUS_BIBURY",
+        "via": [],
+        "localityGateway": false,
+        "paths": [
+          [
+            "KEM",
+            "BUS_CIRENCESTER"
+          ],
+          [
+            "RDG",
+            "KEM",
+            "BUS_CIRENCESTER"
+          ],
+          [
+            "SWI",
+            "BUS_CIRENCESTER"
+          ],
+          [
+            "RDG",
+            "SWI",
+            "BUS_CIRENCESTER"
+          ]
+        ],
+        "note": {
+          "en": "In Cirencester, bus 51 arrives at Bingham House; walk to The Forum for bus 855. The plan includes at least 12 minutes for this change. Check both bus timetables before travelling.",
+          "it": "A Cirencester il bus 51 arriva a Bingham House; raggiungi a piedi The Forum per il bus 855. Il viaggio include almeno 12 minuti per il cambio. Controlla gli orari di entrambi gli autobus."
+        },
+        "source": "https://www.oxfordbus.co.uk/services/PULH/855",
+        "eligibility": {
+          "status": "outside-time-budget",
+          "checkedOn": "2026-12-02",
+          "minutesLimit": 180,
+          "reason": {
+            "en": "No qualifying journey with a same-day return within the checked timetable and morning departure window.",
+            "it": "Nessun viaggio entro il limite con rientro in giornata negli orari verificati e nella fascia di partenza mattutina."
+          }
+        }
+      },
+      "website": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/bibury",
+      "description": {
+        "en": "Arlington Row and the River Coln in a Cotswold village. Travel by train and two buses via Swindon or Kemble and Cirencester.",
+        "it": "Arlington Row e il fiume Coln in un borgo dei Cotswolds. Si viaggia in treno e con due autobus, passando da Swindon o Kemble e Cirencester."
+      },
+      "distance": {
+        "km": 121,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "cirencester",
+      "name": "Cirencester",
+      "point": [
+        -1.968243,
+        51.718495
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 114
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BUS_CIRENCESTER",
+        "via": [
+          "KEM",
+          "SWI"
+        ],
+        "localityGateway": false,
+        "note": {
+          "en": "Bus 882 connects Kemble with The Forum; bus 51 connects Swindon with Bingham House (outward) and The Forum (return). Check the boarding stop shown for each direction.",
+          "it": "Il bus 882 collega Kemble a The Forum; il bus 51 collega Swindon a Bingham House all’andata e parte da The Forum al ritorno. Controlla la fermata indicata per ciascuna direzione."
+        },
+        "source": "https://tis-kml-stagecoach.s3.amazonaws.com/PdfTimetables/XSBO051.pdf"
+      },
+      "website": "https://coriniummuseum.org/plan-your-visit/visit-cirencester/",
+      "description": {
+        "en": "Roman collections at the Corinium Museum and the historic market-town centre.",
+        "it": "Le collezioni romane del Corinium Museum e il centro storico della cittadina."
+      },
+      "distance": {
+        "km": 129,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "wells-somerset",
+      "name": "Wells",
+      "point": [
+        -2.6467584,
+        51.2104862
+      ],
+      "themes": [
+        "heritage",
+        "culture",
+        "gardens"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 115
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BUS_WELLS",
+        "via": [
+          "BRI"
+        ],
+        "localityGateway": false
+      },
+      "website": "https://www.wellssomerset.com/",
+      "description": {
+        "en": "Wells Cathedral, Vicars’ Close and the Bishop’s Palace and Gardens in Somerset.",
+        "it": "La cattedrale, Vicars’ Close e il Bishop’s Palace con i suoi giardini, nel Somerset."
+      },
+      "distance": {
+        "km": 178,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "bath",
+      "name": "Bath",
+      "point": [
+        -2.3596827,
+        51.3781018
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 116
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BTH",
+        "via": [
+          "RDG"
+        ],
+        "localityGateway": false
+      },
+      "website": "https://www.visitbath.co.uk/",
+      "description": {
+        "en": "The Roman Baths and Georgian streets in a compact city centre near Bath Spa station.",
+        "it": "Le terme romane e le vie georgiane in un centro raccolto, vicino alla stazione di Bath Spa."
+      },
+      "distance": {
+        "km": 155,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "bradford-on-avon",
+      "name": "Bradford on Avon",
+      "point": [
+        -2.2518656,
+        51.3456196
+      ],
+      "themes": [
+        "heritage",
+        "hiking",
+        "culture"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 117
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BOA",
+        "via": [
+          "BTH",
+          "WSB"
+        ],
+        "localityGateway": false
+      },
+      "website": "https://www.bradfordonavon.co.uk/",
+      "description": {
+        "en": "A riverside historic town with the medieval Tithe Barn and canal walks.",
+        "it": "Una cittadina storica sul fiume, con il granaio medievale Tithe Barn e le passeggiate lungo il canale."
+      },
+      "distance": {
+        "km": 148,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "cheddar-gorge",
+      "name": "Cheddar Gorge",
+      "point": [
+        -2.7602778,
+        51.2863889
+      ],
+      "themes": [
+        "nature",
+        "hiking",
+        "heritage"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 118
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BUS_CHEDDAR",
+        "via": [
+          "WSM"
+        ],
+        "localityGateway": false,
+        "eligibility": {
+          "status": "outside-time-budget",
+          "checkedOn": "2026-12-02",
+          "minutesLimit": 180,
+          "reason": {
+            "en": "No qualifying journey with a same-day return within the checked timetable and morning departure window.",
+            "it": "Nessun viaggio entro il limite con rientro in giornata negli orari verificati e nella fascia di partenza mattutina."
+          }
+        }
+      },
+      "website": "https://www.cheddargorge.co.uk/",
+      "description": {
+        "en": "Limestone cliffs, caves and steep walking trails. The checked train-and-bus route is beyond the three-hour search limit.",
+        "it": "Falesie calcaree, grotte e sentieri ripidi. Il collegamento verificato in treno e autobus supera il limite di tre ore della ricerca."
+      },
+      "distance": {
+        "km": 184,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
+    },
+    {
+      "id": "avebury",
+      "name": "Avebury",
+      "point": [
+        -1.853046,
+        51.42945599999999
+      ],
+      "themes": [
+        "heritage",
+        "hiking",
+        "villages"
+      ],
+      "sourceRows": [],
+      "import": {
+        "batch": "825d18d0600519b51f41",
+        "row": 119
+      },
+      "access": {
+        "status": "configured",
+        "stop": "BUS_AVEBURY",
+        "via": [
+          "SWI"
+        ],
+        "localityGateway": false,
+        "note": {
+          "en": "Bus 49 departs from Fleming Way in Swindon, a walk from the railway station. A 15-minute transfer allowance is included; check the boarding stop in the journey.",
+          "it": "Il bus 49 parte da Fleming Way a Swindon, raggiungibile a piedi dalla stazione ferroviaria. Il viaggio include 15 minuti per il cambio: controlla la fermata indicata."
+        },
+        "source": "https://www.nationaltrust.org.uk/visit/wiltshire/avebury/sustainable-travel-to-avebury"
+      },
+      "website": "https://www.nationaltrust.org.uk/visit/wiltshire/avebury",
+      "description": {
+        "en": "A village within a prehistoric stone circle, with walks through the surrounding monument landscape.",
+        "it": "Un villaggio all’interno di un cerchio di pietre preistorico, con passeggiate tra i monumenti del paesaggio circostante."
+      },
+      "distance": {
+        "km": 120,
+        "basis": "straight-line",
+        "origin": "Central London",
+        "point": [
+          -0.1278,
+          51.5074
+        ]
+      }
     }
   ],
   "pois": [
@@ -3017,6 +3610,246 @@
         105
       ],
       "website": "https://www.english-heritage.org.uk/visit/places/stonehenge/prices-and-opening-times"
+    },
+    {
+      "id": "reading-museum",
+      "destination": "reading",
+      "name": "Reading Museum",
+      "point": [
+        -0.9698271,
+        51.4571473
+      ],
+      "themes": [
+        "culture",
+        "heritage"
+      ],
+      "sourceRows": [],
+      "website": "https://www.readingmuseum.org.uk/your-visit",
+      "coordinateSource": "https://www.openstreetmap.org/way/96174000"
+    },
+    {
+      "id": "reading-abbey-ruins",
+      "destination": "reading",
+      "name": "Reading Abbey Ruins",
+      "point": [
+        -0.9650458,
+        51.456203
+      ],
+      "themes": [
+        "heritage"
+      ],
+      "sourceRows": [],
+      "website": "https://www.readingmuseum.org.uk/your-visit/reading-abbey-quarter",
+      "coordinateSource": "https://www.openstreetmap.org/way/599374827"
+    },
+    {
+      "id": "the-pantiles",
+      "destination": "royal-tunbridge-wells",
+      "name": "The Pantiles",
+      "point": [
+        0.2586805,
+        51.1266111
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "website": "https://visittunbridgewells.com/things-to-do/top-attractions/the-pantiles/",
+      "coordinateSource": "https://www.openstreetmap.org/way/35576981"
+    },
+    {
+      "id": "southend-pier",
+      "destination": "southend-on-sea",
+      "name": "Southend Pier",
+      "point": [
+        0.7148713,
+        51.5333469
+      ],
+      "themes": [
+        "coast",
+        "heritage"
+      ],
+      "sourceRows": [],
+      "website": "https://www.southendpier.co.uk/things-to-do",
+      "coordinateSource": "https://www.openstreetmap.org/node/7729101949"
+    },
+    {
+      "id": "brooklands-museum-site",
+      "destination": "brooklands-museum",
+      "name": "Brooklands Museum",
+      "point": [
+        -0.4632702,
+        51.3552383
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "website": "https://www.brooklandsmuseum.com/",
+      "coordinateSource": "https://www.openstreetmap.org/way/246300057"
+    },
+    {
+      "id": "ivinghoe-beacon-hillfort",
+      "destination": "ivinghoe-beacon",
+      "name": "Ivinghoe Beacon hillfort",
+      "point": [
+        -0.6076,
+        51.8419
+      ],
+      "themes": [
+        "heritage",
+        "hiking",
+        "nature"
+      ],
+      "sourceRows": [],
+      "website": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate/ashridge-estate-boundary-trail",
+      "coordinateSource": "https://www.openstreetmap.org/node/257598905"
+    },
+    {
+      "id": "arlington-row",
+      "destination": "bibury",
+      "name": "Arlington Row",
+      "point": [
+        -1.8347987,
+        51.7584968
+      ],
+      "themes": [
+        "heritage",
+        "villages"
+      ],
+      "sourceRows": [],
+      "website": "https://www.nationaltrust.org.uk/visit/gloucestershire-cotswolds/bibury/things-to-do-in-bibury",
+      "coordinateSource": "https://www.openstreetmap.org/way/226141186"
+    },
+    {
+      "id": "corinium-museum",
+      "destination": "cirencester",
+      "name": "Corinium Museum",
+      "point": [
+        -1.9706796,
+        51.7174829
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "website": "https://coriniummuseum.org/",
+      "coordinateSource": "https://www.openstreetmap.org/way/84302238"
+    },
+    {
+      "id": "wells-cathedral",
+      "destination": "wells-somerset",
+      "name": "Wells Cathedral",
+      "point": [
+        -2.643538,
+        51.2103879
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "website": "https://www.wellscathedral.org.uk/visit/how-to-find-us",
+      "coordinateSource": "https://www.openstreetmap.org/way/74360068"
+    },
+    {
+      "id": "roman-baths",
+      "destination": "bath",
+      "name": "The Roman Baths",
+      "point": [
+        -2.3595544,
+        51.3810327
+      ],
+      "themes": [
+        "heritage",
+        "culture"
+      ],
+      "sourceRows": [],
+      "website": "https://www.romanbaths.co.uk/visit",
+      "coordinateSource": "https://www.openstreetmap.org/relation/2617911"
+    },
+    {
+      "id": "bradford-on-avon-tithe-barn",
+      "destination": "bradford-on-avon",
+      "name": "Bradford on Avon Tithe Barn",
+      "point": [
+        -2.2553371,
+        51.3427174
+      ],
+      "themes": [
+        "heritage"
+      ],
+      "sourceRows": [],
+      "website": "https://www.english-heritage.org.uk/visit/places/bradford-on-avon-tithe-barn/",
+      "coordinateSource": "https://www.openstreetmap.org/way/126504516"
+    },
+    {
+      "id": "avebury-stone-circle",
+      "destination": "avebury",
+      "name": "Avebury Stone Circle",
+      "point": [
+        -1.8517041,
+        51.4286099
+      ],
+      "themes": [
+        "heritage",
+        "hiking"
+      ],
+      "sourceRows": [],
+      "website": "https://www.english-heritage.org.uk/visit/places/avebury/",
+      "coordinateSource": "https://www.openstreetmap.org/way/353244910"
+    },
+    {
+      "id": "bridgewater-monument",
+      "destination": "ashridge-estate",
+      "name": "Bridgewater Monument",
+      "point": [
+        -0.5942755,
+        51.8083049
+      ],
+      "themes": [
+        "heritage",
+        "hiking"
+      ],
+      "sourceRows": [],
+      "website": "https://www.nationaltrust.org.uk/visit/essex-bedfordshire-hertfordshire/ashridge-estate",
+      "coordinateSource": "https://www.openstreetmap.org/way/265117304"
+    },
+    {
+      "id": "bishops-palace-wells",
+      "destination": "wells-somerset",
+      "name": "The Bishop’s Palace and Gardens",
+      "point": [
+        -2.6423762,
+        51.2092921
+      ],
+      "themes": [
+        "heritage",
+        "gardens"
+      ],
+      "sourceRows": [],
+      "website": "https://bishopspalace.org.uk/visit/",
+      "coordinateSource": "https://www.openstreetmap.org/way/85665418"
+    },
+    {
+      "id": "cheddar-gorge-caves",
+      "destination": "cheddar-gorge",
+      "name": "Cheddar Gorge & Caves",
+      "point": [
+        -2.7656541,
+        51.2825942
+      ],
+      "themes": [
+        "nature",
+        "heritage",
+        "hiking"
+      ],
+      "sourceRows": [],
+      "website": "https://www.cheddargorge.co.uk/",
+      "coordinateSource": "https://www.openstreetmap.org/node/3761594634"
     }
   ],
   "aliases": [
@@ -3579,6 +4412,93 @@
       "minVisitMinutes": [
         75,
         105
+      ]
+    },
+    {
+      "id": "reading",
+      "visits": [
+        "reading"
+      ]
+    },
+    {
+      "id": "royal-tunbridge-wells",
+      "visits": [
+        "royal-tunbridge-wells"
+      ]
+    },
+    {
+      "id": "southend-on-sea",
+      "visits": [
+        "southend-on-sea"
+      ]
+    },
+    {
+      "id": "brooklands-museum",
+      "visits": [
+        "brooklands-museum"
+      ],
+      "minVisitMinutes": [
+        240
+      ]
+    },
+    {
+      "id": "ashridge-estate",
+      "visits": [
+        "ashridge-estate"
+      ],
+      "minVisitMinutes": [
+        360
+      ]
+    },
+    {
+      "id": "ivinghoe-beacon",
+      "visits": [
+        "ivinghoe-beacon"
+      ],
+      "minVisitMinutes": [
+        360
+      ]
+    },
+    {
+      "id": "bibury",
+      "visits": [
+        "bibury"
+      ]
+    },
+    {
+      "id": "cirencester",
+      "visits": [
+        "cirencester"
+      ]
+    },
+    {
+      "id": "wells-somerset",
+      "visits": [
+        "wells-somerset"
+      ]
+    },
+    {
+      "id": "bath",
+      "visits": [
+        "bath"
+      ]
+    },
+    {
+      "id": "bradford-on-avon",
+      "visits": [
+        "bradford-on-avon"
+      ]
+    },
+    {
+      "id": "cheddar-gorge",
+      "visits": [
+        "cheddar-gorge"
+      ]
+    },
+    {
+      "id": "avebury",
+      "visits": [
+        "avebury"
       ]
     }
   ]

@@ -11,6 +11,47 @@ const index = catalogueIndex(catalogue);
 const dates = Object.keys(timetable.dates);
 const sample = (filters = {}) => searchTrips(index, timetable, {date: dates[0], minutes: 180, ...filters});
 
+test("December draft batch resolves all 13 places with visitor details and provenance", async () => {
+  const batch = JSON.parse(await readFile("content/day-trips/imports/825d18d0600519b51f41.json", "utf8"));
+  assert.equal(batch.status, "published");
+  assert.equal(batch.candidates.length, 13);
+  assert.deepEqual(batch.pending, []);
+  for (const candidate of batch.candidates) {
+    const destination = catalogue.destinations.find(place => place.id === candidate.destinationId);
+    assert.equal(destination.import.row, candidate.row);
+    assert.equal(destination.access.status, "configured");
+    assert.ok(destination.description.en && destination.description.it);
+    assert.ok(destination.themes.length && destination.website.startsWith("https://"));
+    assert.ok(destination.distance.km > 0);
+    assert.equal(destination.distance.basis, "straight-line");
+    assert.ok(catalogue.pois.some(poi => poi.destination === destination.id && poi.website));
+  }
+});
+
+test("rural journeys use dated connections and require buses in both directions", () => {
+  for (const id of ["cirencester", "wells-somerset", "avebury"]) {
+    const trip = sample({date: "2026-12-12"}).find(trip => trip.id === id);
+    assert.ok(trip, id);
+    assert.ok(trip.plan.outward.some(leg => leg[4] === "bus"));
+    assert.ok(trip.plan.return.some(leg => leg[4] === "bus"));
+    assert.ok(!sample({date: "2026-12-12", railOnly: true}).some(trip => trip.id === id));
+  }
+  const bibury = catalogue.destinations.find(place => place.id === "bibury");
+  assert.ok(bibury.access.paths.some(path => path.includes("SWI") && path.includes("BUS_CIRENCESTER")));
+  assert.ok(bibury.access.paths.some(path => path.includes("KEM")));
+});
+
+test("walking gateways reserve time for both walks and Cheddar has no false qualifying plan", () => {
+  for (const id of ["brooklands-museum", "ashridge-estate", "ivinghoe-beacon"]) {
+    const trip = sample({date: "2026-12-02"}).find(trip => trip.id === id);
+    assert.ok(trip, id);
+    const access = trip.visits[0].access;
+    assert.ok(access.note.en && access.note.it && access.source);
+    assert.ok(trip.plan.return[0][2] - trip.plan.outward.at(-1)[3] >= 180 + 2 * access.walk.minutes);
+  }
+  for (const id of ["bibury", "cheddar-gorge"]) assert.ok(!timetable.profiles.some(profile => profile[id]));
+});
+
 test("every imported row has a unique destination or sight and all references resolve", () => {
   const rows = [...catalogue.destinations, ...catalogue.pois].flatMap(place => place.sourceRows);
   assert.deepEqual(rows.sort((a, b) => a - b), Array.from({length: 105}, (_, i) => i + 1));
