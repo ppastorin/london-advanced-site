@@ -203,6 +203,10 @@ def main():
     parser.add_argument("--from", dest="from_date", required=True, type=date.fromisoformat)
     args = parser.parse_args()
     catalogue = json.loads((ROOT / "catalogue.json").read_text())
+    visited = {destination for trip in catalogue["trips"] for destination in trip["visits"]}
+    for destination in catalogue["destinations"]:
+        if destination["id"] not in visited:
+            catalogue["trips"].append({"id": destination["id"], "visits": [destination["id"]]})
     buses = json.loads((ROOT / "buses.json").read_text())
     destinations = {d["id"]: d["access"] for d in catalogue["destinations"]}
     local_buses = {b["stop"]["id"]: b for b in buses}

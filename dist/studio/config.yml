@@ -47,6 +47,76 @@ slug:
   sanitize_replacement: "-"
 
 collections:
+  - name: day_trips
+    label: Day Trips database
+    description: Add destinations and visitor links. Save a draft for transport validation before publishing a new destination.
+    i18n: false
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: catalogue
+        label: Destinations and places of interest
+        file: content/day-trips/catalogue.json
+        format: json
+        fields:
+          - {name: schemaVersion, widget: hidden, default: 1}
+          - {name: importSource, widget: hidden}
+          - {name: themes, widget: hidden}
+          - {name: aliases, widget: hidden}
+          - {name: trips, widget: hidden}
+          - label: Destinations
+            name: destinations
+            widget: list
+            collapsed: true
+            summary: '{{fields.name}} · {{fields.id}}'
+            hint: Add a city or village here, then attach its attractions below. New entries remain outside public results until transport validation is completed.
+            fields:
+              - {label: Permanent ID, name: id, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase words separated by hyphens.'], hint: 'Example petworth. Never change an existing ID.'}
+              - {label: Name, name: name, widget: string}
+              - {label: Official visitor link, name: website, widget: string, pattern: ['^https://[^\s]+$', 'Enter an HTTPS website link.']}
+              - label: Map coordinates
+                name: point
+                widget: list
+                min: 2
+                max: 2
+                hint: Longitude first, latitude second. For example -0.61 then 50.99. Use the location pin rather than the railway station.
+                field: {label: Coordinate, name: coordinate, widget: number, value_type: float}
+              - label: I feel like
+                name: themes
+                widget: select
+                multiple: true
+                min: 1
+                options: &day_trip_themes
+                  - {label: History, value: heritage}
+                  - {label: Culture, value: culture}
+                  - {label: Nature, value: nature}
+                  - {label: Walks, value: hiking}
+                  - {label: Coast, value: coast}
+                  - {label: Gardens, value: gardens}
+                  - {label: Villages, value: villages}
+              - {name: sourceRows, widget: hidden, default: []}
+              - {name: access, widget: hidden, default: {status: review}}
+          - label: Places of interest
+            name: pois
+            widget: list
+            collapsed: true
+            summary: '{{fields.name}} · {{fields.destination}}'
+            fields:
+              - {label: Permanent ID, name: id, widget: string, pattern: ['^[a-z0-9]+(?:-[a-z0-9]+)*$', 'Use lowercase words separated by hyphens.']}
+              - {label: Destination ID, name: destination, widget: string, hint: Must match the permanent ID of a destination above.}
+              - {label: Place name, name: name, widget: string}
+              - {label: Official visitor link, name: website, widget: string, pattern: ['^https://[^\s]+$', 'Enter an HTTPS website link.']}
+              - label: Map coordinates
+                name: point
+                widget: list
+                min: 2
+                max: 2
+                hint: Longitude first, latitude second.
+                field: {label: Coordinate, name: coordinate, widget: number, value_type: float}
+              - {label: I feel like, name: themes, widget: select, multiple: true, min: 1, options: *day_trip_themes}
+              - {name: sourceRows, widget: hidden, default: []}
+              - {name: sourceNote, widget: hidden, required: false}
   - name: social_settings
     label: Instagram settings
     description: The shared voice, cadence and safety rules used when drafts are generated for @londonadvanced. These are instructions, not credentials.

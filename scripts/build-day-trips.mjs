@@ -3,20 +3,22 @@ import {footer, navigation, pageHead} from "./build-journal.mjs";
 import {COPY} from "../day-trips/copy.mjs";
 import {LIMITS} from "../day-trips/engine.mjs";
 import {iconMarkup} from "../day-trips/icons.mjs";
+import {prepareCatalogue} from "../day-trips/catalogue.mjs";
 
 const routes = {en: "/day-trips/", it: "/it/strumenti/gite-da-londra/"};
 const source = "content/day-trips";
 
 export async function buildDayTrips() {
-  const [catalogue, buses, timetable] = await Promise.all(["catalogue", "buses", "timetable"].map(async file =>
+  const [rawCatalogue, buses, timetable] = await Promise.all(["catalogue", "buses", "timetable"].map(async file =>
     JSON.parse(await readFile(`${source}/${file}.json`, "utf8"))));
+  const catalogue = prepareCatalogue(rawCatalogue);
   // Keep the exact release reference in the source catalogue, outside the public build.
   delete timetable.source.url;
   await Promise.all([mkdir("dist/day-trips", {recursive: true}), mkdir("dist/data/day-trips", {recursive: true})]);
   await Promise.all([
     ...["app.mjs", "copy.mjs", "day-trips.css", "engine.mjs", "map.mjs", "icons.mjs"].map(file =>
       copyFile(`day-trips/${file}`, `dist/day-trips/${file}`)),
-    copyFile(`${source}/catalogue.json`, "dist/data/day-trips/catalogue.json"),
+    writeFile("dist/data/day-trips/catalogue.json", JSON.stringify(catalogue, null, 2) + "\n"),
     writeFile("dist/data/day-trips/timetable.json", JSON.stringify(timetable) + "\n")
   ]);
   for (const [locale, route] of Object.entries(routes)) {
