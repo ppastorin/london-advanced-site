@@ -1,5 +1,7 @@
 import { handleMeteoDressProducts } from "./meteo-dress-products.mjs";
 import { handleMeteoDressWeather } from "./meteo-dress-weather.mjs";
+import { mergeImport } from "../studio/day-trips/import.mjs";
+import { prepareCatalogue } from "../day-trips/catalogue.mjs";
 const MAX_BODY_BYTES = 12_000;
 const MIN_COMPLETION_MS = 2_000;
 const MAX_COMPLETION_MS = 2 * 60 * 60 * 1_000;
@@ -941,9 +943,67 @@ export async function handleMediaCommit(request, fetchImpl = fetch) {
   });
 }
 
+export async function handleDayTripsImport(request, fetchImpl = fetch) {
+  if(request.method !== 'POST') return jsonResponse({ok:false,message:'Use POST.'},405);
+  if(!ALLOWED_ORIGINS.has(request.headers.get('Origin'))) return jsonResponse({ok:false,message:'Studio origin required.'},403);
+  const token = (request.headers.get('Authorization') || '').replace(/^Bearer /,'');
+  if(!token) return jsonResponse({ok:false,message:'Connect GitHub first.'},401);
+  const raw = await request.text();
+  if(new TextEncoder().encode(raw).length > 1_000_000) return jsonResponse({ok:false,message:'Import exceeds 1 MB.'},413);
+  let body; try {body=JSON.parse(raw);} catch {return jsonResponse({ok:false,message:'Invalid JSON.'},400);}
+  const repo = `/repos/${MEDIA_REPOSITORY}`;
+  const access = await githubMediaRequest(fetchImpl,token,repo);
+  if(!access.ok || !access.payload.permissions?.push) return jsonResponse({ok:false,message:'GitHub write access required.'},403);
+  if(body.action === 'discover') {
+    const q = clean(body.query,200);
+    if(!q) return jsonResponse({ok:true,matches:[]});
+    const target = new URL('https://nominatim.openstreetmap.org/search');
+    target.search = new URLSearchParams({q,format:'jsonv2',countrycodes:'gb',limit:'3',addressdetails:'1',extratags:'1'}).toString();
+    try {
+      const response = await fetchImpl(target,{headers:{'User-Agent':'LondonAdvanced/1.0 (https://www.londonadvanced.com)','Accept':'application/json'},cf:{cacheTtl:86400,cacheEverything:true}});
+      if(!response.ok) throw new Error('Location discovery is temporarily unavailable. Your CSV can still be saved as a draft.');
+      const hits = await response.json();
+      return jsonResponse({ok:true,matches:hits.map(hit=>({name:hit.name || hit.display_name.split(',')[0],label:hit.display_name,point:[Number(hit.lon),Number(hit.lat)],website:hit.extratags?.website || hit.extratags?.['contact:website'] || '',type:hit.type,source:`https://www.openstreetmap.org/${hit.osm_type}/${hit.osm_id}`,parent:hit.address?.town || hit.address?.city || hit.address?.village || '',themes:({village:['villages'],hamlet:['villages'],museum:['culture'],castle:['heritage'],church:['heritage'],cathedral:['heritage'],garden:['gardens'],nature_reserve:['nature'],beach:['coast'],forest:['nature','hiking']})[hit.type] || []}))});
+    } catch(error) {return jsonResponse({ok:false,message:error.message},502);}
+  }
+  if(body.action !== 'save' || !Array.isArray(body.candidates) || !body.candidates.length || body.candidates.length>500) return jsonResponse({ok:false,message:'Choose between 1 and 500 rows.'},400);
+  try {
+    const get = async path => {const r=await githubMediaRequest(fetchImpl,token,repo+path);if(!r.ok) throw new Error(r.payload.message||'GitHub read failed.');return r.payload;};
+    const post = async (path,data) => {const r=await githubMediaRequest(fetchImpl,token,repo+path,{method:'POST',body:JSON.stringify(data)});if(!r.ok) throw new Error(r.payload.message||'GitHub save failed.');return r.payload;};
+    const ref=await get('/git/ref/heads/main'), head=ref.object.sha;
+    const commit=await get('/git/commits/'+head);
+    const file=await get('/contents/content/day-trips/catalogue.json?ref='+head);
+    const decode = value => new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+    const current=JSON.parse(decode(file.content));
+    const result=mergeImport(current,body.candidates);
+    prepareCatalogue(result.catalogue);
+    const bytes = new TextEncoder().encode(JSON.stringify(body.candidates));
+    const digest=await crypto.subtle.digest('SHA-256',bytes);
+    const batchId=[...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join('').slice(0,20);
+    const branch='studio-day-trips/import-'+batchId;
+    const existing=await githubMediaRequest(fetchImpl,token,repo+'/git/ref/heads/'+branch);
+    if(existing.ok){
+      const pulls=await get('/pulls?state=all&head='+encodeURIComponent('ppastorin:'+branch));
+      if(pulls[0]?.html_url)return jsonResponse({ok:true,url:pulls[0].html_url,added:0,pending:result.pending.length,alreadySaved:true});
+      return jsonResponse({ok:false,message:'This import already has a saved branch. Review it in GitHub before saving again.'},409);
+    }
+    if(existing.status!==404)throw new Error('Could not check whether this batch was already saved.');
+    const batch={schemaVersion:1,id:batchId,filename:clean(body.filename,200),createdAt:new Date().toISOString(),status:'review',candidates:body.candidates,pending:result.pending};
+    const entries=[{path:`content/day-trips/imports/${batchId}.json`,content:JSON.stringify(batch,null,2)+'\n',mode:'100644',type:'blob'}];
+    const added=result.catalogue.destinations.length+result.catalogue.pois.length-current.destinations.length-current.pois.length;
+    if(added) entries.push(...['content/day-trips/catalogue.json','dist/data/day-trips/catalogue.json'].map(path=>({path,content:JSON.stringify(result.catalogue,null,2)+'\n',mode:'100644',type:'blob'})));
+    const tree=await post('/git/trees',{base_tree:commit.tree.sha,tree:entries});
+    const next=await post('/git/commits',{message:'day trips: import '+clean(body.filename,100),tree:tree.sha,parents:[head]});
+    await post('/git/refs',{ref:'refs/heads/'+branch,sha:next.sha});
+    const pull=await post('/pulls',{title:'Day Trips CSV import: '+clean(body.filename,100),head:branch,base:'main',draft:true,body:`CSV discovery batch. ${added} complete records added; ${result.pending.length} incomplete discoveries preserved for enrichment. Validate location matches, categories, destination/POI relationships and transport before publishing. New destinations remain in transport review.`});
+    return jsonResponse({ok:true,url:pull.html_url,added,pending:result.pending.length});
+  } catch(error) {return jsonResponse({ok:false,message:error.message},502);}
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/api/studio/day-trips/import') return handleDayTripsImport(request);
     if (url.pathname === "/api/meteo-dress-products") return handleMeteoDressProducts(request, env);
     if (url.pathname === "/api/meteo-dress-weather") return handleMeteoDressWeather(request, env);
     if (url.pathname === "/api/contact") {
