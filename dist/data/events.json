@@ -1,78 +1,79 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-11-30T10:36:17+00:00",
-  "valid_from": "2026-11-30",
+  "generated_at": "2026-12-03T11:05:48+00:00",
+  "valid_from": "2026-12-03",
   "valid_until": "2026-12-06",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
-    "eel-pie-island-winter-open-studios-2026",
-    "wrap-up-london-sorting-hub-2026"
+    "barts-great-hall-hogarth-stair-open-day-2026",
+    "cockpit-deptford-friday-open-studios-2026",
+    "painted-hall-first-sunday-2026"
   ],
   "events": [
     {
-      "id": "wrap-up-london-sorting-hub-2026",
-      "title_en": "Wrap Up London Sorting Hub",
-      "title_it": "Volontari al centro di smistamento di Wrap Up London",
-      "summary_en": "Join a four-hour volunteer shift inside Wrap Up London's South Woodford hub, checking and packing donated winter coats for more than 80 frontline charities.",
-      "summary_it": "Un turno di volontariato di quattro ore nel centro di South Woodford per controllare e imballare cappotti invernali destinati a oltre 80 organizzazioni sul territorio.",
-      "start": "2026-12-05T10:00:00+00:00",
-      "end": "2026-12-05T14:00:00+00:00",
+      "id": "cockpit-deptford-friday-open-studios-2026",
+      "title_en": "Cockpit Deptford Friday Open Studios",
+      "title_it": "Studi aperti del venerdì a Cockpit Deptford",
+      "summary_en": "Cockpit opens its Deptford workshops for a Friday evening, offering rare access to meet more than 70 independent makers and see the studios where their work is made.",
+      "summary_it": "Cockpit apre di venerdì sera i laboratori di Deptford: un'occasione rara per incontrare oltre 70 artigiani indipendenti e vedere gli studi in cui lavorano.",
+      "start": "2026-12-04T17:00:00+00:00",
+      "end": "2026-12-04T21:00:00+00:00",
       "venue": {
-        "name": "Safestore South Woodford",
-        "address": "1 Raven Road, London",
-        "postcode": "E18 1HB",
-        "borough": "Redbridge"
+        "name": "Cockpit Deptford",
+        "address": "18-22 Creekside, London",
+        "postcode": "SE8 3DZ",
+        "borough": "Lewisham"
       },
       "price": {
-        "amount_gbp": 0,
-        "display": "Free",
-        "classification": "free"
+        "amount_gbp": 6,
+        "display": "£6 general admission",
+        "classification": "cheap"
       },
       "booking": {
         "required": true,
         "status": "required",
-        "url": "https://www.eventbrite.co.uk/e/volunteer-at-the-wrap-up-london-sorting-hub-tickets-2003605029579"
+        "url": "https://cockpit.artsvp.com/703d06"
       },
-      "category": "community",
+      "category": "art-design",
       "advanced": {
         "score": 8,
-        "reason": "A hands-on shift inside London's largest winter-coat campaign offers unusual access, direct local impact and exceptional value at no cost.",
+        "reason": "Rare public access to working craft studios combines independent London making, a one-off evening format and strong value.",
         "breakdown": {
-          "non_obvious": 3,
+          "non_obvious": 2,
           "place_story": 1,
-          "unusual_access": 1,
+          "unusual_access": 2,
           "local_character": 1,
           "value": 2
         }
       },
       "newsletter_sources": [
-        "Cheapskate London"
+        "ianVisits"
       ],
-      "official_url": "https://www.handsonlondon.org.uk/community-volunteering",
+      "official_url": "https://cockpitstudios.org/event/winter-2026-deptford/",
       "verification": {
-        "verified_at": "2026-11-30T10:36:17+00:00",
+        "verified_at": "2026-12-03T11:05:48+00:00",
         "confidence": "high",
-        "source_url": "https://www.handsonlondon.org.uk/community-volunteering"
+        "source_url": "https://cockpit.artsvp.com/703d06"
       },
       "publication_status": "approved",
-      "publish_at": "2026-11-30T10:36:17+00:00",
-      "expire_at": "2026-12-05T14:15:00+00:00",
-      "duplicate_key": "wrap-up-london-sorting-hub-2026-12-05"
+      "publish_at": "2026-12-03T11:05:48+00:00",
+      "expire_at": "2026-12-04T21:15:00+00:00",
+      "duplicate_key": "cockpit-deptford-friday-open-studios-2026-12-04"
     },
     {
-      "id": "eel-pie-island-winter-open-studios-2026",
-      "title_en": "Eel Pie Island Winter Open Studios",
-      "title_it": "Studi aperti d'inverno a Eel Pie Island",
-      "summary_en": "The private Thames island opens its footbridge and working boatyard studios for one weekend, giving ticket holders rare access to meet 26 resident artists.",
-      "summary_it": "L'isola privata sul Tamigi apre per un weekend la passerella e gli studi nel cantiere nautico, offrendo un raro accesso per incontrare 26 artisti residenti.",
-      "start": "2026-12-05T11:00:00+00:00",
-      "end": "2026-12-06T17:00:00+00:00",
+      "id": "barts-great-hall-hogarth-stair-open-day-2026",
+      "title_en": "Barts Great Hall and Hogarth Stair Open Day",
+      "title_it": "Apertura della Great Hall e della scala di Hogarth a Barts",
+      "summary_en": "The restored 1730s North Wing of St Bartholomew's Hospital opens free on its monthly Sunday, revealing Hogarth's monumental murals and the gilded Great Hall.",
+      "summary_it": "L'ala nord settecentesca del St Bartholomew's Hospital apre gratuitamente per la domenica mensile, con i grandi murali di Hogarth e la Great Hall dorata.",
+      "start": "2026-12-06T10:00:00+00:00",
+      "end": "2026-12-06T16:00:00+00:00",
       "venue": {
-        "name": "Eel Pie Island Artist Studios",
-        "address": "Eel Pie Boatyard, Eel Pie Island, Twickenham",
-        "postcode": "TW1 3DY",
-        "borough": "Richmond upon Thames"
+        "name": "Barts North Wing",
+        "address": "St Bartholomew's Hospital, West Smithfield, London",
+        "postcode": "EC1A 7BE",
+        "borough": "City of London"
       },
       "price": {
         "amount_gbp": 0,
@@ -80,14 +81,14 @@
         "classification": "free"
       },
       "booking": {
-        "required": true,
-        "status": "required",
-        "url": "https://www.eventbrite.co.uk/e/eel-pie-island-artists-winter-open-studios-sat-5th-sun-6th-december-tickets-2003700339654"
+        "required": false,
+        "status": "drop-in",
+        "url": null
       },
-      "category": "urban-exploration",
+      "category": "heritage-history",
       "advanced": {
         "score": 10,
-        "reason": "Rare temporary access to a private island, working boatyard and artist community combines London river history, unusual place and exceptional value.",
+        "reason": "A free monthly opening gives rare access to restored Grade I-listed interiors, Hogarth murals and a deep City of London story.",
         "breakdown": {
           "non_obvious": 3,
           "place_story": 2,
@@ -97,18 +98,68 @@
         }
       },
       "newsletter_sources": [
-        "Londonist"
+        "ianVisits"
       ],
-      "official_url": "https://www.eelpieislandartists.co.uk/pages/open-studios",
+      "official_url": "https://bartsnorthwing.org.uk/visit/",
       "verification": {
-        "verified_at": "2026-11-30T10:36:17+00:00",
+        "verified_at": "2026-12-03T11:05:48+00:00",
         "confidence": "high",
-        "source_url": "https://www.eelpieislandartists.co.uk/pages/open-studios"
+        "source_url": "https://bartsnorthwing.org.uk/visit/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-11-30T10:36:17+00:00",
+      "publish_at": "2026-12-03T11:05:48+00:00",
+      "expire_at": "2026-12-06T16:15:00+00:00",
+      "duplicate_key": "barts-great-hall-hogarth-stair-open-day-2026-12-06"
+    },
+    {
+      "id": "painted-hall-first-sunday-2026",
+      "title_en": "Painted Hall First Sunday",
+      "title_it": "Prima domenica nella Painted Hall",
+      "summary_en": "First Sunday admission opens Greenwich's Baroque Painted Hall, Skittle Alley and daily history talks for £5 instead of the usual full-price visit.",
+      "summary_it": "La prima domenica del mese apre la Painted Hall barocca di Greenwich, la Skittle Alley e le visite storiche giornaliere con ingresso ridotto a £5.",
+      "start": "2026-12-06T10:00:00+00:00",
+      "end": "2026-12-06T17:00:00+00:00",
+      "venue": {
+        "name": "Old Royal Naval College",
+        "address": "King William Walk, Greenwich, London",
+        "postcode": "SE10 9NN",
+        "borough": "Greenwich"
+      },
+      "price": {
+        "amount_gbp": 5,
+        "display": "£5 adult; children free",
+        "classification": "cheap"
+      },
+      "booking": {
+        "required": true,
+        "status": "required",
+        "url": "https://ornc.digitickets.co.uk/event-tickets/47912?catID=65149"
+      },
+      "category": "architecture",
+      "advanced": {
+        "score": 7,
+        "reason": "The monthly £5 ticket makes a major Baroque London landmark and its history programme unusually accessible.",
+        "breakdown": {
+          "non_obvious": 1,
+          "place_story": 2,
+          "unusual_access": 1,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "ianVisits"
+      ],
+      "official_url": "https://ornc.org/whats-on/first-sundays/",
+      "verification": {
+        "verified_at": "2026-12-03T11:05:48+00:00",
+        "confidence": "high",
+        "source_url": "https://ornc.digitickets.co.uk/event-tickets/47912?catID=65149"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-03T11:05:48+00:00",
       "expire_at": "2026-12-06T17:15:00+00:00",
-      "duplicate_key": "eel-pie-island-winter-open-studios-2026-12-05"
+      "duplicate_key": "painted-hall-first-sunday-2026-12-06"
     }
   ]
 }
