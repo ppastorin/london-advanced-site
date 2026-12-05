@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-03-mithraeum",
+  "internal_title": "London Mithraeum",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Il London Mithraeum cambia il ritmo di una passeggiata nella City: dalle strade si passa a un ambiente sotterraneo, con resti archeologici e luce controllata.\n\nQueste fotografie d’archivio mostrano il sito da tre punti diversi. Prima di organizzare la visita consultate il sito ufficiale per prenotazione e accesso. Le immagini raccontano lo spazio, non sostituiscono le condizioni di ingresso aggiornate.",
+  "caption_en": "",
+  "hashtags": [
+    "#LondonMithraeum",
+    "#RomanLondon",
+    "#CityOfLondon"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-03T10:00:00+00:00",
+  "location": "London Mithraeum",
+  "media_folder": "mithraeum",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/mithraeum/mithraeum - 1.jpg",
+      "alt": "I resti del tempio del London Mithraeum in uno spazio sotterraneo illuminato. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/mithraeum/mithraeum - 2.jpg",
+      "alt": "Una veduta frontale del sito archeologico, fra muri bassi e luce controllata. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/mithraeum/mithraeum - 3.jpg",
+      "alt": "Dettagli dei resti del tempio con una vetrina sul fondo. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.londonmithraeum.com/",
+    "url": "https://www.londonmithraeum.com/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 ed29ccb483bea8be2788ae63c670cfcfb6e1bb2eae7daa1c4d5c61690be5b085,a6ddd7dbc265920d990eb80e2ef0398d9a813f5faa2c942efd67a2140ca97936,738f762ed06e25433f7f53dd8d97b56187f7036b9e698a9c6f9529c9ce0f49aa"
+}

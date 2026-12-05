@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-29-blue-plaques",
+  "internal_title": "Le targhe blu di Londra",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Le targhe blu fanno cambiare direzione allo sguardo: prima una facciata, poi un nome, infine la domanda su che cosa accadesse dietro quelle finestre.\n\nQuesta selezione d’archivio raccoglie tre incontri con le targhe londinesi. Per approfondire una persona e trovare l’indirizzo corretto, il catalogo di @englishheritage è più utile di un giro casuale. Si guarda dalla strada, senza confondere una casa abitata con un museo.",
+  "caption_en": "",
+  "hashtags": [
+    "#BluePlaques",
+    "#EnglishHeritage",
+    "#LondonHistory"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-29T18:30:00+00:00",
+  "location": "Le targhe blu di Londra",
+  "media_folder": "blue plaques",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/blue plaques/blue plaques - 1.jpg",
+      "alt": "Una targa blu dedicata ad Alan Turing su una facciata chiara. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/blue plaques/blue plaques - 2.jpg",
+      "alt": "Una targa blu su una facciata in mattoni fra due finestre. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/blue plaques/blue plaques - 3.jpg",
+      "alt": "Una targa blu sopra l’ingresso di una casa con vasi e vegetazione. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.english-heritage.org.uk/visit/blue-plaques/",
+    "url": "https://www.english-heritage.org.uk/visit/blue-plaques/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 524f2d2ac45a64f6c962cda739a74d7fcb186e160a5f5d4b0e2acdfde87c66be,4286a9859979bffba5b5916218ab7cdcbc06c372f7ca69efe72f6d0c3a0d01d9,07a189955cb06a0b5a2070418607f2ebeb478e7e5227032c4e078e47a77a6508"
+}

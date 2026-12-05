@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-10-nunhead-cemetery",
+  "internal_title": "Nunhead Cemetery",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "A Nunhead Cemetery, le tombe emergono fra alberi, foglie e sentieri. Il dettaglio scolpito e la vegetazione hanno entrambi un posto in queste fotografie d’archivio.\n\nÈ una passeggiata da fare con attenzione ai luoghi e alle persone che vi sono ricordate. Per accessi, percorsi e visite guidate consultate @nunheadcemetery. Le immagini sono state scattate in un’altra stagione, non descrivono le condizioni attuali dei sentieri.",
+  "caption_en": "",
+  "hashtags": [
+    "#NunheadCemetery",
+    "#Nunhead",
+    "#LondonWalks"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-10T10:00:00+00:00",
+  "location": "Nunhead Cemetery",
+  "media_folder": "nunhead cemetery",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/nunhead cemetery/nunhead cemetery - 1.jpg",
+      "alt": "Una tomba monumentale in pietra fra gli alberi di Nunhead Cemetery. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/nunhead cemetery/nunhead cemetery - 10.jpg",
+      "alt": "Un sentiero del cimitero con monumenti e obelischi. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/nunhead cemetery/nunhead cemetery - 2.jpg",
+      "alt": "Tombe e croci in pietra avvolte dalla vegetazione. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.fonc.org.uk/",
+    "url": "https://www.fonc.org.uk/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 8ccc9df39cbaeca114b73d6c3dcc8a988efbfba8e189698e8aed7ee431c0c4bf,f16380e4012480955267ec68d852dadf8827129a81fb9f93b78c813bca4e7594,42919d60df81b18899329b38d8b7b085cf1b94bd6e8b7b0eafe5f1514dbdc527"
+}

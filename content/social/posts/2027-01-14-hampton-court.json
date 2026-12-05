@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-14-hampton-court",
+  "internal_title": "Hampton Court Palace",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Hampton Court attraverso tre dettagli dei giardini: una finestra in mattoni che incornicia l’acqua, le statue sul prato e gli alberi potati davanti al palazzo.\n\nLe foto d’archivio sono una scelta di prospettive, non una descrizione del giardino invernale. Prima della visita controllate sul sito di Historic Royal Palaces quali aree sono aperte e quali biglietti occorrono. Palazzo e giardini meritano tempi realistici.",
+  "caption_en": "",
+  "hashtags": [
+    "#HamptonCourtPalace",
+    "#LondonGardens",
+    "#HistoricGardens"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-14T10:00:00+00:00",
+  "location": "Hampton Court Palace",
+  "media_folder": "hampton court",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/hampton court/hampton court - 1.jpg",
+      "alt": "Un’apertura in mattoni incornicia l’acqua e un vaso di fiori nei giardini di Hampton Court. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/hampton court/hampton court - 10.jpg",
+      "alt": "Statue in pietra su piedistalli lungo un prato. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/hampton court/hampton court - 11.jpg",
+      "alt": "I giardini del palazzo con alberi potati e una lunga facciata. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.hrp.org.uk/hampton-court-palace/",
+    "url": "https://www.hrp.org.uk/hampton-court-palace/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 a40c1afe40ebf309955f5e461ba6c2f07b77248fcffeeb261d561468d8fb3b93,9bb0a75542c1af4247fdeca536f13549d02b956da74c0a5558c3525101e4e93c,6492e60509e677944b4b81d12db32d16d85c87ece238ad70401a33dd0ba46466"
+}

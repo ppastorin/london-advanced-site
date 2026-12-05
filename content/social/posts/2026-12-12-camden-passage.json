@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-12-camden-passage",
+  "internal_title": "Camden Passage",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Camden Passage è a Islington. Il nome può trarre in inganno, ma il percorso delle foto è quello dei passaggi pedonali, delle vetrine e dei tavolini vicino ad Angel.\n\nSono immagini d’archivio: negozi, banchi e giorni di mercato possono cambiare. Conviene controllare il sito del quartiere commerciale prima di andarci per una bottega precisa. Il giro resta piacevole anche guardando ingressi e facciate.",
+  "caption_en": "",
+  "hashtags": [
+    "#CamdenPassage",
+    "#Islington",
+    "#LondonShops"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-12T10:00:00+00:00",
+  "location": "Camden Passage",
+  "media_folder": "camden passage",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/camden passage/camden passage - 1.jpg",
+      "alt": "Passaggio pedonale con vetrine e persone a Camden Passage. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/camden passage/camden passage - 2.jpg",
+      "alt": "Facciate in mattoni e negozi lungo il passaggio. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/camden passage/camden passage - 3.jpg",
+      "alt": "Tavolini all’aperto sotto un albero e lampioni. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.camdenpassageislington.co.uk/",
+    "url": "https://www.camdenpassageislington.co.uk/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 50b63b3417f87a250f94b438740cdcd7e1b8b62b6b79e9ed439e31e69d8b812d,a85b74c96e6493d64adc4daa3680e40bda643786d220817c2be2dd4d45998188,70d985a46319c8715c50b8ce75f2e00902d5f9ef43b3cb79f513e25561409e35"
+}

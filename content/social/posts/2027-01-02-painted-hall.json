@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-02-painted-hall",
+  "internal_title": "Painted Hall, Greenwich",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Al Painted Hall di Greenwich il soffitto richiede tempo. Le fotografie d’archivio seguono la pittura in alto, le colonne e il pavimento della sala: dettagli che cambiano molto spostandosi di pochi passi.\n\nIl luogo fa parte dell’Old Royal Naval College. Per biglietti e accesso alla sala controllate @oldroyalnavalcollege. Gli spazi esterni del complesso e la visita agli interni hanno condizioni diverse.",
+  "caption_en": "",
+  "hashtags": [
+    "#PaintedHall",
+    "#Greenwich",
+    "#LondonInteriors"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-02T10:00:00+00:00",
+  "location": "Painted Hall, Greenwich",
+  "media_folder": "painted hall",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/painted hall/painted hall - 1.jpg",
+      "alt": "Il soffitto dipinto del Painted Hall di Greenwich. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/painted hall/painted hall - 2.jpg",
+      "alt": "Colonne e decorazioni della sala fotografate verso l’alto. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/painted hall/painted hall - 3.jpg",
+      "alt": "Il pavimento geometrico e le panche per osservare il soffitto. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://ornc.org/",
+    "url": "https://ornc.org/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 569bc83b4568cd590db6088b291eda50241b6cb5022e1e7ebbc412262cb4a3d8,a345011e37a95f3a2400410307f2b1c80d9e3f81dc71e3aa5c336bfc90411019,527ca89d49109069ee0612aa8de30a8e6de4dc45c59d450b22faee967de7533f"
+}

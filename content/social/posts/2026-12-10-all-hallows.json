@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-10-all-hallows",
+  "internal_title": "All Hallows by the Tower",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "All Hallows by the Tower: dalla navata luminosa si scende negli ambienti in pietra della cripta. Sono due modi molto diversi di leggere lo stesso edificio, a pochi passi dalla Torre di Londra.\n\nNelle foto d’archivio, la chiesa e i suoi spazi sotterranei. Per la visita controllate @allhallowstower: è una chiesa in attività e le funzioni hanno la precedenza sulle visite turistiche.",
+  "caption_en": "",
+  "hashtags": [
+    "#AllHallowsByTheTower",
+    "#CityOfLondon",
+    "#LondonChurches"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-10T10:00:00+00:00",
+  "location": "All Hallows by the Tower",
+  "media_folder": "All hallows",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/All hallows/all hallows - 1.jpg",
+      "alt": "La navata di All Hallows by the Tower, con banchi di legno, archi e grande finestra. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/All hallows/all hallows - 2.jpg",
+      "alt": "Un ambiente della cripta con cancellata e simboli cristiani. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/All hallows/all hallows - 3.jpg",
+      "alt": "Uno spazio in pietra della cripta con panche e volta bassa. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.ahbtt.org.uk/",
+    "url": "https://www.ahbtt.org.uk/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 52d62334f45554efd9a69dd87e130fbf88608a2bafcc321c80e0c612d47e33e3,52217edd427110adc9e5b04ce084b9d54c91c339d815df33f9ef65071fb227d7,763872c7b0031906c8b23b1061b9cd6be02f8404bfa2b585b2aad5657b084026"
+}

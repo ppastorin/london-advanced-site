@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-17-national-army-museum",
+  "internal_title": "National Army Museum",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Uniformi, oggetti e grandi spazi espositivi al National Army Museum di Chelsea. Una visita che riguarda anche il modo in cui la storia militare viene raccolta e raccontata.\n\nLe immagini d’archivio passano dalle vetrine agli allestimenti del museo. Per mostre, aperture e condizioni della visita il riferimento è @nam_london; le fotografie non garantiscono che ogni oggetto sia ancora esposto nello stesso punto.",
+  "caption_en": "",
+  "hashtags": [
+    "#NationalArmyMuseum",
+    "#Chelsea",
+    "#LondonMuseums"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-17T10:00:00+00:00",
+  "location": "National Army Museum",
+  "media_folder": "National army museum",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/National army museum/national army museum - 2.jpg",
+      "alt": "La grande galleria del National Army Museum con un elicottero sospeso. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/National army museum/national army museum - 3.jpg",
+      "alt": "Uniformi e oggetti storici esposti nelle vetrine. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/National army museum/national army museum - 1.jpg",
+      "alt": "Un allestimento interattivo del museo con tubi e illuminazione rossa. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.nam.ac.uk/",
+    "url": "https://www.nam.ac.uk/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 c6c6db38852d35470f7e11c02ff5b0d436bc3bc2836e8cdfff19fdf8e3e4814a,a12dd6758a4eaec690a1800190dec0db99e139fa18a5362c1f91a192450fba8d,460344360fc21319fbcf5d6e04ab777410251df5a70dff0250f5404dbd5f468d"
+}
