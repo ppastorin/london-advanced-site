@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-27-chiesa-greca-ortodossa",
+  "internal_title": "St Sophia, Bayswater",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "A St Sophia, Bayswater, lo sguardo sale verso i mosaici della cupola. Blu, oro e figure si susseguono dagli archi alle parti più alte della chiesa.\n\nQueste tre foto d’archivio si fermano sugli interni della cattedrale greco-ortodossa. Prima della visita controllate le indicazioni ufficiali: gli orari di accesso e quelli delle funzioni non sono la stessa cosa, e la visita deve rispettare il culto.",
+  "caption_en": "",
+  "hashtags": [
+    "#StSophia",
+    "#Bayswater",
+    "#LondonChurches"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-27T10:00:00+00:00",
+  "location": "St Sophia, Bayswater",
+  "media_folder": "chiesa greca ortodossa",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/chiesa greca ortodossa/chiesa greca ortodossa - 1.jpg",
+      "alt": "Mosaici dorati, archi e iconostasi nella cattedrale di St Sophia. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/chiesa greca ortodossa/chiesa greca ortodossa - 2.jpg",
+      "alt": "La cupola decorata con figure religiose su sfondo blu e oro. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/chiesa greca ortodossa/chiesa greca ortodossa - 3.jpg",
+      "alt": "Una veduta degli archi e dei mosaici interni di St Sophia. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://stsophia.org.uk/",
+    "url": "https://stsophia.org.uk/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 893b8fc40c69d800b9091ef458fbb1833259623ae9bc5fe2ab05540e27290b41,7ab466eb719aac9a25448923d334bd30dc2f56360c1782aa70c4f64318bb0bd2,ea1fd438ba75a986424f767f21e48efe2fa1c78bac5c74af6c2c7db292d9665d"
+}

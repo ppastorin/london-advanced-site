@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-07-john-soane",
+  "internal_title": "Sir John Soane’s Museum",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Frammenti scolpiti, vetri colorati e passaggi stretti al Sir John Soane’s Museum. Qui le pareti diventano parte della collezione: non si guardano soltanto gli oggetti, ma anche come occupano lo spazio.\n\nLe foto d’archivio seguono tre dettagli della casa-museo. Informazioni e regole aggiornate per la visita: @soanemuseum. Gli ambienti sono raccolti e conviene lasciare tempo per guardarli con calma.",
+  "caption_en": "",
+  "hashtags": [
+    "#SoaneMuseum",
+    "#LondonMuseums",
+    "#LondonArchitecture"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-07T10:00:00+00:00",
+  "location": "Sir John Soane’s Museum",
+  "media_folder": "john soane",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/john soane/john soane - 4.jpg",
+      "alt": "Sculture e frammenti architettonici raccolti lungo le pareti del museo di Soane. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/john soane/john soane - 6.jpg",
+      "alt": "Un dettaglio di vetri colorati e decorati nel museo. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/john soane/john soane - 7.jpg",
+      "alt": "Un ambiente fitto di sculture, urne e reperti, con un arco sullo sfondo. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.soane.org/",
+    "url": "https://www.soane.org/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 5866f6b6238bd089705fd400ba1f694b4d07714eee3a6d8644a6a60faead6000,dc643c21dbbf74941dcf9557544042254d4eaa0a5a95a0823e5400083175ff39,f1c48144be35292bfb506574c5a8c2e08bf79a6ec9f5dbf390aff7a4813233a4"
+}

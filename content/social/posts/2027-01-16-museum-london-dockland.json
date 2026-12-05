@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-16-museum-london-dockland",
+  "internal_title": "London Museum Docklands",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Al London Museum Docklands, magazzini, macchinari e oggetti aiutano a leggere il rapporto fra Londra e il suo porto. Le fotografie d’archivio si soffermano sulle ambientazioni e sui dettagli degli allestimenti.\n\nÈ un tema da affrontare anche attraverso lavoro, commerci e conseguenze sociali, non soltanto contando le vecchie navi. Per il programma e le indicazioni di visita aggiornate: @wearelondonmuseum. Questa sede è ai Docklands.",
+  "caption_en": "",
+  "hashtags": [
+    "#LondonMuseumDocklands",
+    "#Docklands",
+    "#LondonHistory"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-16T10:00:00+00:00",
+  "location": "London Museum Docklands",
+  "media_folder": "museum london dockland",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/museum london dockland/museum london dockland - 10.jpg",
+      "alt": "Una sala del museo con un grande macchinario e una proiezione. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/museum london dockland/museum london dockland - 2.jpg",
+      "alt": "Un allestimento dietro una finestra con oggetti e ruote di legno. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/museum london dockland/museum london dockland - 1.jpg",
+      "alt": "Un pannello No. 1 Warehouse all’interno del museo dei Docklands. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.londonmuseum.org.uk/docklands/",
+    "url": "https://www.londonmuseum.org.uk/docklands/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 1730dec9ccd518f433c4460da4eb0dc798ba971fb46fb7e7fa1d526afead86b3,b318688d2ebaf9a8338c6a484dc6af026ac7efb2440cf4438126215416d893d7,74fe0067d6a2121df9db6f6c98beda7b9398e931519a56b4a0474fee3f08be0f"
+}

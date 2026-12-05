@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-17-royal-opera",
+  "internal_title": "Royal Ballet and Opera",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Vetrate, ferro e spazi per fermarsi al Royal Ballet and Opera di Covent Garden. Le fotografie d’archivio guardano anche gli ambienti attorno alle sale degli spettacoli, con i passaggi e le grandi strutture interne.\n\nPer capire quali spazi si possono visitare nella giornata scelta controllate @royalballetandopera. Accesso alle aree pubbliche, prenotazione di un tavolo e biglietto per uno spettacolo sono esperienze diverse.",
+  "caption_en": "",
+  "hashtags": [
+    "#RoyalBalletAndOpera",
+    "#CoventGarden",
+    "#LondonArchitecture"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-17T10:00:00+00:00",
+  "location": "Royal Ballet and Opera",
+  "media_folder": "royal opera",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/royal opera/royal opera house - 1.jpg",
+      "alt": "Uno spazio di ristorazione con piante e vetrate al Royal Ballet and Opera. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/royal opera/royal opera house - 2.jpg",
+      "alt": "Il bancone e la struttura in legno di un’area pubblica del teatro. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/royal opera/royal opera house - 3.jpg",
+      "alt": "La grande struttura in ferro e vetro di un ambiente del teatro. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.rbo.org.uk/",
+    "url": "https://www.rbo.org.uk/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 a041c7bb5826b3375a1ceb8fef749ea291209204017c55d04b54e93ce2c611c4,ca16b75120dcfc972602f96ddf452b09628e291ab2f98e8aaaf37217d7cfed1a,5cad357ccf1ae8b4aad3b707ff3d90377be7f83a9e7f9ae25d577d5702bf4df0"
+}

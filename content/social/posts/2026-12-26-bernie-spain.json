@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-26-bernie-spain",
+  "internal_title": "Bernie Spain Gardens",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Un prato e un percorso fra le aiuole, con il profilo degli edifici della South Bank dietro gli alberi. Sono i Bernie Spain Gardens.\n\nLe foto d’archivio mostrano il giardino con la vegetazione estiva: in inverno cambiano colori e luce, ma resta interessante il rapporto fra spazio verde, abitazioni e lungofiume. Una tappa da riconoscere durante una passeggiata lungo il Tamigi.",
+  "caption_en": "",
+  "hashtags": [
+    "#BernieSpainGardens",
+    "#SouthBank",
+    "#LondonGardens"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-26T10:00:00+00:00",
+  "location": "Bernie Spain Gardens",
+  "media_folder": "Bernie spain",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/Bernie spain/bernie spain - 2.jpg",
+      "alt": "Sentiero fra le aiuole dei Bernie Spain Gardens, con edifici della South Bank sullo sfondo. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/Bernie spain/bernie spain - 3.jpg",
+      "alt": "Il prato dei giardini con persone sedute e alberi. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/Bernie spain/bernie spain - 4.jpg",
+      "alt": "Fiori e abitazioni lungo i Bernie Spain Gardens, sotto i grattacieli. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.coinstreet.org/",
+    "url": "https://www.coinstreet.org/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 0431cdc1dae3151b0c0f058dc995c4b341d19d3143fd21a295032c0eb22b6edb,987cb3295f85b21bda8a1c625e6fdecb79cf5fa5673f57459a944dafbac8b37b,1e181a612011df666f9aed115ac6f62721fdfb32c272fd2d37cea5313dcf61dc"
+}

@@ -1,0 +1,60 @@
+{
+  "post_id": "2026-12-31-kingston",
+  "internal_title": "Kingston upon Thames",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "A Kingston upon Thames, il corso d’acqua accanto alle facciate a graticcio è un buon punto da cui cominciare a guardare il centro. Nelle foto seguono una pietra commemorativa e un pannello sulla storia locale.\n\nUna selezione d’archivio per una passeggiata fra architettura e tracce del passato, senza una lista di attrazioni da spuntare. Per orientarsi e controllare il programma locale: @inkingstonuk.",
+  "caption_en": "",
+  "hashtags": [
+    "#KingstonUponThames",
+    "#LondonWalks",
+    "#Thames"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2026-12-31T10:00:00+00:00",
+  "location": "Kingston upon Thames",
+  "media_folder": "kingston",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/kingston/kingston - 1.jpg",
+      "alt": "Facciate a graticcio accanto a un corso d’acqua a Kingston. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/kingston/kingston - 2.jpg",
+      "alt": "Una pietra commemorativa in un recinto blu, con iscrizioni. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/kingston/kingston - 3.jpg",
+      "alt": "Un pannello sulla storia di Kingston intitolato Town of Kings. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.kingstonuponthames.info/",
+    "url": "https://www.kingstonuponthames.info/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 36ef4e20cb98c9ad08a59683d9042682b28f746252c76d9f9edda44d74606d24,96895d07c41739132c8c57e244012b458393384c8bbf9cc8715992c4481e9fe4,53561ce2c7bee623fccf00c02295f20987ed9adcd8feaf22958cfe0f24df5db8"
+}

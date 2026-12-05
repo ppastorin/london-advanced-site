@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-12-highgate-west",
+  "internal_title": "Highgate Cemetery",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Highgate Cemetery nelle immagini d’archivio: un sentiero, un rilievo scolpito e un passaggio fra la vegetazione. Il carosello si ferma sui particolari dell’area occidentale, senza trasformare la visita in una caccia ai nomi famosi.\n\nLe modalità di accesso alle diverse aree vanno controllate sul sito ufficiale prima di partire. Foto di un’altra stagione: luce, vegetazione e condizioni dei percorsi possono essere diverse.",
+  "caption_en": "",
+  "hashtags": [
+    "#HighgateCemetery",
+    "#Highgate",
+    "#LondonHistory"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-12T18:30:00+00:00",
+  "location": "Highgate Cemetery",
+  "media_folder": "highgate west",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/highgate west/highgate west - 1.jpg",
+      "alt": "Un sentiero del cimitero occidentale di Highgate con alberi e tombe. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/highgate west/highgate west - 10.jpg",
+      "alt": "Una lapide decorata con un rilievo fra le foglie. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/highgate west/highgate west - 11.jpg",
+      "alt": "Un ingresso in pietra nel cimitero occidentale, circondato dalla vegetazione. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://highgatecemetery.org/",
+    "url": "https://highgatecemetery.org/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 4a998a58f9bd8279e3b79e786a1409f228afc4360a36413ea5d6fda2deb682b6,2d1956ba034893ae1eb113bd419480364c0c92283941fe81122ea71e29a391c2,923241ccf899d56396cb58afeca7222bdcd6aaa0f3e23f281d7a675394410e42"
+}

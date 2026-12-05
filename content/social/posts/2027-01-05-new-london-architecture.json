@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-05-new-london-architecture",
+  "internal_title": "The London Centre",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "Londra in miniatura al London Centre: il fiume, gli isolati e gli edifici diventano leggibili tutti insieme. Nei modelli si può seguire un percorso già fatto a piedi e scoprire quanto poco se ne fosse visto dal marciapiede.\n\nLe foto d’archivio mostrano diversi dettagli dei plastici. Per la sede, le esposizioni e le aperture attuali controllate @nlalondon, prima di organizzare una visita.",
+  "caption_en": "",
+  "hashtags": [
+    "#TheLondonCentre",
+    "#LondonArchitecture",
+    "#Urbanism"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-05T18:30:00+00:00",
+  "location": "The London Centre",
+  "media_folder": "new london architecture",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/new london architecture/new london architecture - 1.jpg",
+      "alt": "Un plastico di Londra, con il Tamigi e gli isolati. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/new london architecture/new london architecture - 10.jpg",
+      "alt": "Una seconda porzione del plastico con edifici e parchi. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/new london architecture/new london architecture - 11.jpg",
+      "alt": "Modelli tridimensionali di grattacieli in una sala espositiva. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://nla.london/",
+    "url": "https://nla.london/",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 980c767d21df505fe5a3b758b5e08fba30ef931ec2c077b02f4f485732cf5244,08e3b677d838c44c8bfe535e136976908f1896ba22e474943062024ffa1c5dbe,630ebbedd7a521a354aaa494000bcc348ab9ef9bb28a3f0e7f7a5a0e15fc8680"
+}

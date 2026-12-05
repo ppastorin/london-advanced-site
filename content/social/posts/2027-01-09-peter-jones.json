@@ -1,0 +1,60 @@
+{
+  "post_id": "2027-01-09-peter-jones",
+  "internal_title": "Peter Jones, Sloane Square",
+  "editorial_status": "approved",
+  "language_mode": "italian-only",
+  "caption_it": "I tetti di Chelsea dalle finestre di Peter Jones, a Sloane Square. Nelle immagini d’archivio il panorama cambia con il cielo, poi il percorso torna all’interno del grande magazzino.\n\nUn punto di osservazione quotidiano, da abbinare a una sosta se il servizio è aperto. Prima di andarci apposta controllate sul sito di @johnlewis gli orari di Peter Jones e della ristorazione: una foto non riserva un tavolo.",
+  "caption_en": "",
+  "hashtags": [
+    "#PeterJones",
+    "#SloaneSquare",
+    "#Chelsea"
+  ],
+  "post_format": "carousel",
+  "scheduled_for": "2027-01-09T10:00:00+00:00",
+  "location": "Peter Jones, Sloane Square",
+  "media_folder": "peter jones",
+  "overlay": {
+    "enabled": false,
+    "kicker": "",
+    "headline": "",
+    "position": "",
+    "rendered_src": ""
+  },
+  "images": [
+    {
+      "order": 1,
+      "src": "/assets/instagram/peter jones/peter jones - 1.jpg",
+      "alt": "Tetti e un edificio con cupola verde visti dalle finestre di Peter Jones. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 2,
+      "src": "/assets/instagram/peter jones/peter jones - 2.jpg",
+      "alt": "Il panorama dei tetti di Chelsea sotto un cielo nuvoloso. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    },
+    {
+      "order": 3,
+      "src": "/assets/instagram/peter jones/peter jones - 3.jpg",
+      "alt": "L’interno del grande magazzino con balaustre curve e finestre. Foto d’archivio di Paolo Pastorino.",
+      "focal_x": 50,
+      "focal_y": 50
+    }
+  ],
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-05T07:00:00+00:00"
+  },
+  "source": {
+    "type": "official-site",
+    "reference": "https://www.johnlewis.com/our-shops/peter-jones",
+    "url": "https://www.johnlewis.com/our-shops/peter-jones",
+    "checked_at": "2026-12-05"
+  },
+  "metricool": {},
+  "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 9e86809e075f53ccd163ad3a737fe58d87ec36dd33f28bb97e0c2c10d088e621,f9550bc71c52a513bf34223cd94f9be28e3a10815f17cd526b9f90dfecadab74,7fd1ba2022424463a866daafd4c6c0769ac98d53912522f995b9453c0d77c4ef"
+}
