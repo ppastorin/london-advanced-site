@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-05-new-london-architecture",
   "internal_title": "The London Centre",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Londra in miniatura al London Centre: il fiume, gli isolati e gli edifici diventano leggibili tutti insieme. Nei modelli si può seguire un percorso già fatto a piedi e scoprire quanto poco se ne fosse visto dal marciapiede.\n\nLe foto d’archivio mostrano diversi dettagli dei plastici. Per la sede, le esposizioni e le aperture attuali controllate @nlalondon, prima di organizzare una visita.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://nla.london/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455142631",
+    "scheduled_at": "2026-12-05T07:39:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 3407974585862605689. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=3407974585862605689"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 980c767d21df505fe5a3b758b5e08fba30ef931ec2c077b02f4f485732cf5244,08e3b677d838c44c8bfe535e136976908f1896ba22e474943062024ffa1c5dbe,630ebbedd7a521a354aaa494000bcc348ab9ef9bb28a3f0e7f7a5a0e15fc8680"
 }

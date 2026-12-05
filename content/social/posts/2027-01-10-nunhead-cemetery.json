@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-10-nunhead-cemetery",
   "internal_title": "Nunhead Cemetery",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "A Nunhead Cemetery, le tombe emergono fra alberi, foglie e sentieri. Il dettaglio scolpito e la vegetazione hanno entrambi un posto in queste fotografie d’archivio.\n\nÈ una passeggiata da fare con attenzione ai luoghi e alle persone che vi sono ricordate. Per accessi, percorsi e visite guidate consultate @nunheadcemetery. Le immagini sono state scattate in un’altra stagione, non descrivono le condizioni attuali dei sentieri.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.fonc.org.uk/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455142817",
+    "scheduled_at": "2026-12-05T07:39:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 1252685426196303546. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=1252685426196303546"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 8ccc9df39cbaeca114b73d6c3dcc8a988efbfba8e189698e8aed7ee431c0c4bf,f16380e4012480955267ec68d852dadf8827129a81fb9f93b78c813bca4e7594,42919d60df81b18899329b38d8b7b085cf1b94bd6e8b7b0eafe5f1514dbdc527"
 }

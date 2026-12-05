@@ -1,7 +1,7 @@
 {
   "post_id": "2026-12-26-bernie-spain",
   "internal_title": "Bernie Spain Gardens",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Un prato e un percorso fra le aiuole, con il profilo degli edifici della South Bank dietro gli alberi. Sono i Bernie Spain Gardens.\n\nLe foto d’archivio mostrano il giardino con la vegetazione estiva: in inverno cambiano colori e luce, ma resta interessante il rapporto fra spazio verde, abitazioni e lungofiume. Una tappa da riconoscere durante una passeggiata lungo il Tamigi.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.coinstreet.org/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455142042",
+    "scheduled_at": "2026-12-05T07:38:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID -8293964208329439953. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=-8293964208329439953"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 0431cdc1dae3151b0c0f058dc995c4b341d19d3143fd21a295032c0eb22b6edb,987cb3295f85b21bda8a1c625e6fdecb79cf5fa5673f57459a944dafbac8b37b,1e181a612011df666f9aed115ac6f62721fdfb32c272fd2d37cea5313dcf61dc"
 }

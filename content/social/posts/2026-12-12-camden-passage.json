@@ -1,7 +1,7 @@
 {
   "post_id": "2026-12-12-camden-passage",
   "internal_title": "Camden Passage",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Camden Passage è a Islington. Il nome può trarre in inganno, ma il percorso delle foto è quello dei passaggi pedonali, delle vetrine e dei tavolini vicino ad Angel.\n\nSono immagini d’archivio: negozi, banchi e giorni di mercato possono cambiare. Conviene controllare il sito del quartiere commerciale prima di andarci per una bottega precisa. Il giro resta piacevole anche guardando ingressi e facciate.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.camdenpassageislington.co.uk/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455141825",
+    "scheduled_at": "2026-12-05T07:37:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID -6515903443461127722. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=-6515903443461127722"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 50b63b3417f87a250f94b438740cdcd7e1b8b62b6b79e9ed439e31e69d8b812d,a85b74c96e6493d64adc4daa3680e40bda643786d220817c2be2dd4d45998188,70d985a46319c8715c50b8ce75f2e00902d5f9ef43b3cb79f513e25561409e35"
 }

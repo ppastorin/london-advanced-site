@@ -1,7 +1,7 @@
 {
   "post_id": "2026-12-19-hollyhock",
   "internal_title": "Hollyhock Café, Richmond",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Una poltrona accanto al camino, la vetrina dei dolci e i tavolini di Hollyhock Café, nei Terrace Gardens di Richmond. Un piccolo racconto per immagini di una sosta durante una passeggiata.\n\nSono foto d’archivio, non il menu del giorno. Per aperture e servizio aggiornati controllate i riferimenti del café su VisitRichmond. Non serve trasformare ogni pausa in un itinerario completo: ogni tanto bastano un giardino e un tavolo.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.visitrichmond.co.uk/food-and-drink/hollyhock-cafe-p1583521",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455141938",
+    "scheduled_at": "2026-12-05T07:37:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 7863288164323512224. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=7863288164323512224"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 498771504eecc6b1d8af3e15fe3314a04532f9d3b68d00062039b2acd7d27fa6,93cdd792bc72afbe65ab8521c32439d4d29e6d79727b9724463a98c484070cb9,63185f764f3ae31eb0cc106def539a93e1a51708a5d46d578d5e957c9149928a"
 }

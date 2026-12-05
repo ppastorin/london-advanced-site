@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-03-mithraeum",
   "internal_title": "London Mithraeum",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Il London Mithraeum cambia il ritmo di una passeggiata nella City: dalle strade si passa a un ambiente sotterraneo, con resti archeologici e luce controllata.\n\nQueste fotografie d’archivio mostrano il sito da tre punti diversi. Prima di organizzare la visita consultate il sito ufficiale per prenotazione e accesso. Le immagini raccontano lo spazio, non sostituiscono le condizioni di ingresso aggiornate.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.londonmithraeum.com/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455142481",
+    "scheduled_at": "2026-12-05T07:38:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 1397606561488389555. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=1397606561488389555"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 ed29ccb483bea8be2788ae63c670cfcfb6e1bb2eae7daa1c4d5c61690be5b085,a6ddd7dbc265920d990eb80e2ef0398d9a813f5faa2c942efd67a2140ca97936,738f762ed06e25433f7f53dd8d97b56187f7036b9e698a9c6f9529c9ce0f49aa"
 }

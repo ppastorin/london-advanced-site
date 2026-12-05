@@ -1,7 +1,7 @@
 {
   "post_id": "2026-12-10-all-hallows",
   "internal_title": "All Hallows by the Tower",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "All Hallows by the Tower: dalla navata luminosa si scende negli ambienti in pietra della cripta. Sono due modi molto diversi di leggere lo stesso edificio, a pochi passi dalla Torre di Londra.\n\nNelle foto d’archivio, la chiesa e i suoi spazi sotterranei. Per la visita controllate @allhallowstower: è una chiesa in attività e le funzioni hanno la precedenza sulle visite turistiche.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.ahbtt.org.uk/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455141693",
+    "scheduled_at": "2026-12-05T07:37:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 3465581802804759805. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=3465581802804759805"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 52d62334f45554efd9a69dd87e130fbf88608a2bafcc321c80e0c612d47e33e3,52217edd427110adc9e5b04ce084b9d54c91c339d815df33f9ef65071fb227d7,763872c7b0031906c8b23b1061b9cd6be02f8404bfa2b585b2aad5657b084026"
 }

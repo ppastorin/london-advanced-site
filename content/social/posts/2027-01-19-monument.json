@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-19-monument",
   "internal_title": "The Monument",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Il Monument si vede fra i palazzi molto prima di arrivare alla sua base. Poi la prospettiva cambia: la colonna dal basso e il Tamigi dall’alto raccontano due scale della City.\n\nLe foto d’archivio accostano queste viste. Per salire, controllate biglietti, orari e modalità di accesso con @visitthemonument; la fotografia del panorama non è una promessa di visibilità nella giornata scelta.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.themonument.org.uk/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455143349",
+    "scheduled_at": "2026-12-05T07:40:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 2711659671435034875. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=2711659671435034875"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 3c6c8f306adf8be0d6b5dadb3c210d89b1b7faa024a3c7cb58330174d2de913e,0168861af02b50ea59d2de5f20d35a0d4af2bea83f902bd36e959b6d298e2768,f53000e6415ba4cd6250a684b3afde1fe72fa06cc2291a3b17e493268d01807b"
 }

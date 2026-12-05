@@ -1,7 +1,7 @@
 {
   "post_id": "2026-12-17-national-army-museum",
   "internal_title": "National Army Museum",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Uniformi, oggetti e grandi spazi espositivi al National Army Museum di Chelsea. Una visita che riguarda anche il modo in cui la storia militare viene raccolta e raccontata.\n\nLe immagini d’archivio passano dalle vetrine agli allestimenti del museo. Per mostre, aperture e condizioni della visita il riferimento è @nam_london; le fotografie non garantiscono che ogni oggetto sia ancora esposto nello stesso punto.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.nam.ac.uk/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455141885",
+    "scheduled_at": "2026-12-05T07:37:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID -7758384246066625964. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=-7758384246066625964"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 c6c6db38852d35470f7e11c02ff5b0d436bc3bc2836e8cdfff19fdf8e3e4814a,a12dd6758a4eaec690a1800190dec0db99e139fa18a5362c1f91a192450fba8d,460344360fc21319fbcf5d6e04ab777410251df5a70dff0250f5404dbd5f468d"
 }
