@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-16-museum-london-dockland",
   "internal_title": "London Museum Docklands",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Al London Museum Docklands, magazzini, macchinari e oggetti aiutano a leggere il rapporto fra Londra e il suo porto. Le fotografie d’archivio si soffermano sulle ambientazioni e sui dettagli degli allestimenti.\n\nÈ un tema da affrontare anche attraverso lavoro, commerci e conseguenze sociali, non soltanto contando le vecchie navi. Per il programma e le indicazioni di visita aggiornate: @wearelondonmuseum. Questa sede è ai Docklands.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.londonmuseum.org.uk/docklands/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455143154",
+    "scheduled_at": "2026-12-05T07:40:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 1480987550555721640. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=1480987550555721640"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 1730dec9ccd518f433c4460da4eb0dc798ba971fb46fb7e7fa1d526afead86b3,b318688d2ebaf9a8338c6a484dc6af026ac7efb2440cf4438126215416d893d7,74fe0067d6a2121df9db6f6c98beda7b9398e931519a56b4a0474fee3f08be0f"
 }

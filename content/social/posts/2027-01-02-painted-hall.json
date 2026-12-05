@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-02-painted-hall",
   "internal_title": "Painted Hall, Greenwich",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Al Painted Hall di Greenwich il soffitto richiede tempo. Le fotografie d’archivio seguono la pittura in alto, le colonne e il pavimento della sala: dettagli che cambiano molto spostandosi di pochi passi.\n\nIl luogo fa parte dell’Old Royal Naval College. Per biglietti e accesso alla sala controllate @oldroyalnavalcollege. Gli spazi esterni del complesso e la visita agli interni hanno condizioni diverse.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://ornc.org/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455142421",
+    "scheduled_at": "2026-12-05T07:38:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 6894356838997378096. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=6894356838997378096"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 569bc83b4568cd590db6088b291eda50241b6cb5022e1e7ebbc412262cb4a3d8,a345011e37a95f3a2400410307f2b1c80d9e3f81dc71e3aa5c336bfc90411019,527ca89d49109069ee0612aa8de30a8e6de4dc45c59d450b22faee967de7533f"
 }

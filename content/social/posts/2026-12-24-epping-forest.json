@@ -1,7 +1,7 @@
 {
   "post_id": "2026-12-24-epping-forest",
   "internal_title": "Epping Forest",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Epping Forest comincia anche da un sentiero fra gli alberi e dall’acqua di un laghetto. Le fotografie d’archivio seguono questi due paesaggi e un edificio ai margini del verde.\n\nPer una camminata scegliete prima un percorso e un punto di partenza sul sito ufficiale della City of London. In inverno tenete conto delle ore di luce e delle condizioni dei sentieri: queste immagini non descrivono la situazione di oggi.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.cityoflondon.gov.uk/things-to-do/green-spaces/epping-forest",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455141993",
+    "scheduled_at": "2026-12-05T07:38:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID 7802149257572271021. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=7802149257572271021"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 f2bfa9ea57942819145d86fb67c1c458d5c1afb2a904256960ad0951d48cef18,a901a919c2285f52d399e7c3ae0960ea32d53ba102e5fcbbbdf7b57823026115,6485e1c6e3324b08c0ead5f9d537980f4982d6d838743ebff2ca3928f1bcea98"
 }

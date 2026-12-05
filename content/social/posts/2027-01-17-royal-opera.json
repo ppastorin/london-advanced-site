@@ -1,7 +1,7 @@
 {
   "post_id": "2027-01-17-royal-opera",
   "internal_title": "Royal Ballet and Opera",
-  "editorial_status": "approved",
+  "editorial_status": "scheduled",
   "language_mode": "italian-only",
   "caption_it": "Vetrate, ferro e spazi per fermarsi al Royal Ballet and Opera di Covent Garden. Le fotografie d’archivio guardano anche gli ambienti attorno alle sale degli spettacoli, con i passaggi e le grandi strutture interne.\n\nPer capire quali spazi si possono visitare nella giornata scelta controllate @royalballetandopera. Accesso alle aree pubbliche, prenotazione di un tavolo e biglietto per uno spettacolo sono esperienze diverse.",
   "caption_en": "",
@@ -55,6 +55,12 @@
     "url": "https://www.rbo.org.uk/",
     "checked_at": "2026-12-05"
   },
-  "metricool": {},
+  "metricool": {
+    "planner_id": "455143256",
+    "scheduled_at": "2026-12-05T07:40:00+00:00",
+    "published_url": "",
+    "last_sync_at": "2026-12-05T07:40:52.839023+00:00",
+    "sync_note": "Verified auto-publish, caption, all 3 image descriptions and publication time. Metricool UUID -5604818790293222099. Planner: https://app.metricool.com/planner/calendar?blogId=5985082&openWithPostUuid=-5604818790293222099"
+  },
   "notes": "Explicit owner instruction 5 December 2026: 20 new posts at 3 or 4 weekly; batch cadence overrides the normal two-slot preparation cadence. Original archive photos; no overlays. SHA256 a041c7bb5826b3375a1ceb8fef749ea291209204017c55d04b54e93ce2c611c4,ca16b75120dcfc972602f96ddf452b09628e291ab2f98e8aaaf37217d7cfed1a,5cad357ccf1ae8b4aad3b707ff3d90377be7f83a9e7f9ae25d577d5702bf4df0"
 }
