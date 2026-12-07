@@ -1,78 +1,28 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-03T11:05:48+00:00",
-  "valid_from": "2026-12-03",
-  "valid_until": "2026-12-06",
+  "generated_at": "2026-12-07T10:38:09+00:00",
+  "valid_from": "2026-12-07",
+  "valid_until": "2026-12-13",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
-    "barts-great-hall-hogarth-stair-open-day-2026",
-    "cockpit-deptford-friday-open-studios-2026",
-    "painted-hall-first-sunday-2026"
+    "poster-for-peace-va-east-2026",
+    "aldgate-in-winter-festival-2026",
+    "haunted-christmas-walk-2026"
   ],
   "events": [
     {
-      "id": "cockpit-deptford-friday-open-studios-2026",
-      "title_en": "Cockpit Deptford Friday Open Studios",
-      "title_it": "Studi aperti del venerdì a Cockpit Deptford",
-      "summary_en": "Cockpit opens its Deptford workshops for a Friday evening, offering rare access to meet more than 70 independent makers and see the studios where their work is made.",
-      "summary_it": "Cockpit apre di venerdì sera i laboratori di Deptford: un'occasione rara per incontrare oltre 70 artigiani indipendenti e vedere gli studi in cui lavorano.",
-      "start": "2026-12-04T17:00:00+00:00",
-      "end": "2026-12-04T21:00:00+00:00",
+      "id": "aldgate-in-winter-festival-2026",
+      "title_en": "Aldgate in Winter Festival",
+      "title_it": "Festival invernale di Aldgate",
+      "summary_en": "Aldgate's free community festival marks ten years with a lantern parade, live performances, a tree switch-on, workshops and a community feast across the neighbourhood.",
+      "summary_it": "Il festival di quartiere gratuito di Aldgate celebra dieci anni con parata di lanterne, spettacoli, accensione dell'albero, laboratori e una cena comunitaria.",
+      "start": "2026-12-11T12:30:00+00:00",
+      "end": "2026-12-11T19:30:00+00:00",
       "venue": {
-        "name": "Cockpit Deptford",
-        "address": "18-22 Creekside, London",
-        "postcode": "SE8 3DZ",
-        "borough": "Lewisham"
-      },
-      "price": {
-        "amount_gbp": 6,
-        "display": "£6 general admission",
-        "classification": "cheap"
-      },
-      "booking": {
-        "required": true,
-        "status": "required",
-        "url": "https://cockpit.artsvp.com/703d06"
-      },
-      "category": "art-design",
-      "advanced": {
-        "score": 8,
-        "reason": "Rare public access to working craft studios combines independent London making, a one-off evening format and strong value.",
-        "breakdown": {
-          "non_obvious": 2,
-          "place_story": 1,
-          "unusual_access": 2,
-          "local_character": 1,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "ianVisits"
-      ],
-      "official_url": "https://cockpitstudios.org/event/winter-2026-deptford/",
-      "verification": {
-        "verified_at": "2026-12-03T11:05:48+00:00",
-        "confidence": "high",
-        "source_url": "https://cockpit.artsvp.com/703d06"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-03T11:05:48+00:00",
-      "expire_at": "2026-12-04T21:15:00+00:00",
-      "duplicate_key": "cockpit-deptford-friday-open-studios-2026-12-04"
-    },
-    {
-      "id": "barts-great-hall-hogarth-stair-open-day-2026",
-      "title_en": "Barts Great Hall and Hogarth Stair Open Day",
-      "title_it": "Apertura della Great Hall e della scala di Hogarth a Barts",
-      "summary_en": "The restored 1730s North Wing of St Bartholomew's Hospital opens free on its monthly Sunday, revealing Hogarth's monumental murals and the gilded Great Hall.",
-      "summary_it": "L'ala nord settecentesca del St Bartholomew's Hospital apre gratuitamente per la domenica mensile, con i grandi murali di Hogarth e la Great Hall dorata.",
-      "start": "2026-12-06T10:00:00+00:00",
-      "end": "2026-12-06T16:00:00+00:00",
-      "venue": {
-        "name": "Barts North Wing",
-        "address": "St Bartholomew's Hospital, West Smithfield, London",
-        "postcode": "EC1A 7BE",
+        "name": "Devonshire Square (main festival hub)",
+        "address": "Devonshire Square, London",
+        "postcode": "EC2M 4YE",
         "borough": "City of London"
       },
       "price": {
@@ -85,10 +35,111 @@
         "status": "drop-in",
         "url": null
       },
-      "category": "heritage-history",
+      "category": "local-culture",
+      "advanced": {
+        "score": 9,
+        "reason": "A free tenth-anniversary festival turns Aldgate's squares and streets into a local lantern parade, stage and shared feast for one day.",
+        "breakdown": {
+          "non_obvious": 2,
+          "place_story": 2,
+          "unusual_access": 2,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "Londonist",
+        "Cheapskate London"
+      ],
+      "official_url": "https://aldgateconnect.london/aldgateinwinterfestival/",
+      "verification": {
+        "verified_at": "2026-12-07T10:38:09+00:00",
+        "confidence": "high",
+        "source_url": "https://aldgateconnect.london/aldgateinwinterfestival/"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-07T10:38:09+00:00",
+      "expire_at": "2026-12-11T19:45:00+00:00",
+      "duplicate_key": "aldgate-in-winter-festival-2026-12-11"
+    },
+    {
+      "id": "wrap-up-london-sorting-hub-2026",
+      "title_en": "Wrap Up London Sorting Hub",
+      "title_it": "Centro di smistamento di Wrap Up London",
+      "summary_en": "Spend a Saturday shift sorting and quality-checking donated coats in South Woodford before HandsOn London distributes them to homelessness groups, refuges and family centres.",
+      "summary_it": "Un turno del sabato per selezionare e controllare i cappotti donati a South Woodford, prima della distribuzione a servizi per senzatetto, rifugi e centri familiari.",
+      "start": "2026-12-12T10:00:00+00:00",
+      "end": "2026-12-12T14:00:00+00:00",
+      "venue": {
+        "name": "Safestore South Woodford",
+        "address": "1 Raven Road, South Woodford, London",
+        "postcode": "E18 1HB",
+        "borough": "Redbridge"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": true,
+        "status": "required",
+        "url": "https://www.eventbrite.co.uk/e/volunteer-at-the-wrap-up-london-sorting-hub-tickets-2003605301392"
+      },
+      "category": "community",
+      "advanced": {
+        "score": 8,
+        "reason": "A hands-on look behind London's coat drive offers meaningful, time-limited access to a large volunteer sorting operation at no cost.",
+        "breakdown": {
+          "non_obvious": 3,
+          "place_story": 1,
+          "unusual_access": 1,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "Cheapskate London"
+      ],
+      "official_url": "https://handsonlondon.webflow.io/community-volunteering",
+      "verification": {
+        "verified_at": "2026-12-07T10:38:09+00:00",
+        "confidence": "high",
+        "source_url": "https://www.eventbrite.co.uk/e/volunteer-at-the-wrap-up-london-sorting-hub-tickets-2003605301392"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-07T10:38:09+00:00",
+      "expire_at": "2026-12-12T14:15:00+00:00",
+      "duplicate_key": "wrap-up-london-sorting-hub-2026-12-12"
+    },
+    {
+      "id": "poster-for-peace-va-east-2026",
+      "title_en": "Poster for Peace at V&A East",
+      "title_it": "Poster for Peace al V&A East",
+      "summary_en": "A real parachute fills V&A East Storehouse for a free three-hour work of dance, sound and collective reflection by Hackney-based Van Huynh Company; visitors may come and go.",
+      "summary_it": "Un vero paracadute riempie il V&A East Storehouse per tre ore gratuite di danza, suono e riflessione collettiva con la compagnia di Hackney Van Huynh; si entra e si esce liberamente.",
+      "start": "2026-12-12T15:00:00+00:00",
+      "end": "2026-12-12T18:00:00+00:00",
+      "venue": {
+        "name": "V&A East Storehouse",
+        "address": "2 Parkes Street, Queen Elizabeth Olympic Park, London",
+        "postcode": "E20 3AX",
+        "borough": "Hackney"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "art-design",
       "advanced": {
         "score": 10,
-        "reason": "A free monthly opening gives rare access to restored Grade I-listed interiors, Hogarth murals and a deep City of London story.",
+        "reason": "A free one-off durational performance brings rare participatory access, a refugee artist's story and a Hackney company's work into the museum storehouse.",
         "breakdown": {
           "non_obvious": 3,
           "place_story": 2,
@@ -98,49 +149,50 @@
         }
       },
       "newsletter_sources": [
-        "ianVisits"
+        "Londonist",
+        "London x London"
       ],
-      "official_url": "https://bartsnorthwing.org.uk/visit/",
+      "official_url": "https://www.vam.ac.uk/event/LPpg2WzoY7/poster-for-peace-dec-2026",
       "verification": {
-        "verified_at": "2026-12-03T11:05:48+00:00",
+        "verified_at": "2026-12-07T10:38:09+00:00",
         "confidence": "high",
-        "source_url": "https://bartsnorthwing.org.uk/visit/"
+        "source_url": "https://www.vam.ac.uk/event/LPpg2WzoY7/poster-for-peace-dec-2026"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-03T11:05:48+00:00",
-      "expire_at": "2026-12-06T16:15:00+00:00",
-      "duplicate_key": "barts-great-hall-hogarth-stair-open-day-2026-12-06"
+      "publish_at": "2026-12-07T10:38:09+00:00",
+      "expire_at": "2026-12-12T18:15:00+00:00",
+      "duplicate_key": "poster-for-peace-va-east-2026-12-12"
     },
     {
-      "id": "painted-hall-first-sunday-2026",
-      "title_en": "Painted Hall First Sunday",
-      "title_it": "Prima domenica nella Painted Hall",
-      "summary_en": "First Sunday admission opens Greenwich's Baroque Painted Hall, Skittle Alley and daily history talks for £5 instead of the usual full-price visit.",
-      "summary_it": "La prima domenica del mese apre la Painted Hall barocca di Greenwich, la Skittle Alley e le visite storiche giornaliere con ingresso ridotto a £5.",
-      "start": "2026-12-06T10:00:00+00:00",
-      "end": "2026-12-06T17:00:00+00:00",
+      "id": "haunted-christmas-walk-2026",
+      "title_en": "Haunted Christmas Walk",
+      "title_it": "Passeggiata natalizia tra fantasmi e luci",
+      "summary_en": "A small-group route from Marble Arch threads festive Mayfair, Piccadilly and the royal parks together with Belgravia ghost stories, raising funds for Streets Kitchen.",
+      "summary_it": "Un percorso in piccolo gruppo da Marble Arch unisce le luci di Mayfair e Piccadilly, i parchi reali e le storie di fantasmi di Belgravia, raccogliendo fondi per Streets Kitchen.",
+      "start": "2026-12-13T11:00:00+00:00",
+      "end": "2026-12-13T13:00:00+00:00",
       "venue": {
-        "name": "Old Royal Naval College",
-        "address": "King William Walk, Greenwich, London",
-        "postcode": "SE10 9NN",
-        "borough": "Greenwich"
+        "name": "Marble Arch meeting point",
+        "address": "23 North Row, London",
+        "postcode": "W1K 7JA",
+        "borough": "Westminster"
       },
       "price": {
-        "amount_gbp": 5,
-        "display": "£5 adult; children free",
+        "amount_gbp": 1,
+        "display": "£1 minimum donation",
         "classification": "cheap"
       },
       "booking": {
         "required": true,
         "status": "required",
-        "url": "https://ornc.digitickets.co.uk/event-tickets/47912?catID=65149"
+        "url": "https://www.eventbrite.co.uk/e/haunted-christmas-walk-tickets-2005206971029"
       },
-      "category": "architecture",
+      "category": "urban-exploration",
       "advanced": {
-        "score": 7,
-        "reason": "The monthly £5 ticket makes a major Baroque London landmark and its history programme unusually accessible.",
+        "score": 8,
+        "reason": "A low-cost independent walk pairs central London's festive streets with local ghost lore in a one-off charity route.",
         "breakdown": {
-          "non_obvious": 1,
+          "non_obvious": 2,
           "place_story": 2,
           "unusual_access": 1,
           "local_character": 1,
@@ -148,18 +200,18 @@
         }
       },
       "newsletter_sources": [
-        "ianVisits"
+        "Cheapskate London"
       ],
-      "official_url": "https://ornc.org/whats-on/first-sundays/",
+      "official_url": "https://www.eventbrite.co.uk/e/haunted-christmas-walk-tickets-2005206971029",
       "verification": {
-        "verified_at": "2026-12-03T11:05:48+00:00",
+        "verified_at": "2026-12-07T10:38:09+00:00",
         "confidence": "high",
-        "source_url": "https://ornc.digitickets.co.uk/event-tickets/47912?catID=65149"
+        "source_url": "https://www.eventbrite.co.uk/e/haunted-christmas-walk-tickets-2005206971029"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-03T11:05:48+00:00",
-      "expire_at": "2026-12-06T17:15:00+00:00",
-      "duplicate_key": "painted-hall-first-sunday-2026-12-06"
+      "publish_at": "2026-12-07T10:38:09+00:00",
+      "expire_at": "2026-12-13T13:15:00+00:00",
+      "duplicate_key": "haunted-christmas-walk-2026-12-13"
     }
   ]
 }
