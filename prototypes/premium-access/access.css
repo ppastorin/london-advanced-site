@@ -1,0 +1,52 @@
+#premium-preview, #premium-dialog { font-family: var(--sans); }
+#premium-preview {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .65rem 1rem; margin: 0 0 1.5rem; padding: .8rem 1rem;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--cream);
+}
+.premium-preview-links, .premium-preview-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .85rem; }
+.premium-preview-links a { font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; }
+.premium-preview-links a[aria-current] { font-weight: 700; }
+.premium-preview-controls label { font-size: .875rem; }
+.premium-preview-controls select { padding: .35rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid #82755e; border-radius: 6px; }
+#premium-preview .button { min-height: 40px; padding: .4em .9em; cursor: pointer; }
+#premium-status, .premium-badge {
+  display: inline-block; border: 1px solid #a98c55; border-radius: 99px;
+  padding: .15em .55em; font-weight: 700; font-size: .78rem; color: #533b17; background: #f8ebce;
+}
+#premium-status[data-access="premium"] { background: #e2efe8; color: #254c35; border-color: #5d846b; }
+#premium-status[data-access="expired"] { background: #f4e0dc; color: #752f25; border-color: #a7655c; }
+.premium-gate, .market-controls button.premium-gate, .dt-budget button.premium-gate {
+  min-height: 44px; width: fit-content; padding: .5em .75em; color: var(--ink);
+  border: 1px solid #927b52; border-radius: 8px; background: #fffaf0;
+  font: 700 .875rem var(--sans); cursor: pointer; white-space: normal; text-align: left;
+}
+#bookshop-results .premium-gate { margin: .6rem 0; }
+#premium-dialog {
+  width: min(610px, calc(100% - 24px)); max-height: calc(100dvh - 24px);
+  overflow: auto; padding: clamp(16px, 4vw, 28px); color: var(--ink);
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+}
+#premium-dialog::backdrop { background: rgba(23, 23, 23, .55); }
+.premium-dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+#premium-title { margin: 0; font: 400 clamp(2rem, 6vw, 2.75rem)/1.05 var(--serif); }
+#premium-close { min-height: 44px; cursor: pointer; }
+#premium-dialog p { margin: .65rem 0; line-height: 1.45; }
+#premium-prices fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .65rem; padding: 0; border: 0; margin: .85rem 0; }
+#premium-prices legend { margin-bottom: .45rem; font-weight: 700; }
+.premium-plan {
+  display: grid; grid-template-columns: auto 1fr; gap: .5rem; align-items: start; cursor: pointer;
+  padding: .75rem; border: 1px solid #a99a81; border-radius: 10px; background: #fffaf5;
+}
+.premium-plan:has(:checked) { border-color: #573814; box-shadow: inset 0 0 0 1px #573814; background: #fbf0dc; }
+.premium-plan input { margin: .25em 0 0; accent-color: #573814; }
+.premium-plan strong, .premium-plan small { display: block; }
+.premium-plan b { display: block; margin: .2em 0; font-size: 1.2rem; }
+.premium-plan small { font-size: .875rem; line-height: 1.25; }
+#premium-dialog .primary { margin-top: .3rem; cursor: pointer; }
+#premium-dialog .premium-note { font-size: .875rem; color: #4b4237; }
+#premium-preview :focus-visible, #premium-dialog :focus-visible, .premium-gate:focus-visible { outline: 2px solid #864411; outline-offset: 3px; }
+[data-premium-preview] [hidden] { display: none !important; }
+[data-premium-preview] .markets-support, [data-premium-preview] [data-sitewide-support], [data-premium-preview] a[href*="ko-fi.com"], [data-premium-preview] a[href*="photo-portal.shop"] { display: none !important; }
+.dt-budget button.premium-gate { width: 100%; text-align: center; padding-inline: .25rem; }
+.market-controls button.premium-gate { grid-column: 1 / -1; grid-row: 3; }

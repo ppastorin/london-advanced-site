@@ -5,6 +5,7 @@ import {featuredThemes, iconMarkup} from "./icons.mjs";
 
 const locale = document.documentElement.lang.startsWith("it") ? "it" : "en";
 const t = COPY[locale];
+const premium = window.laPremium;
 const root = document.querySelector("[data-day-trips]");
 const find = id => document.getElementById(id);
 const status = find("day-trip-status");
@@ -275,6 +276,18 @@ try {
       }
     }
 
+    const longTrip = form.querySelector('input[name="limit"][value="180"]');
+    premium?.gate(longTrip.closest("label"), "Up to 3 hours", "Find more destinations within three hours of London.", () => {
+      longTrip.checked = true;
+      render();
+      longTrip.focus();
+    });
+    premium?.subscribe(() => {
+      if (premium.isPremium() || !longTrip.checked) return;
+      form.querySelector('input[name="limit"][value="120"]').checked = true;
+      panel.querySelector(".dt-back")?.click();
+      render();
+    });
     anyTheme.addEventListener("click", () => {
       for (const input of themeInputs) input.checked = false;
       render();
