@@ -39,6 +39,9 @@ export function adaptNavigatorPage(html) {
           <div id="navigator-preview" aria-labelledby="navigator-preview-title">
             <h3 id="navigator-preview-title" tabindex="-1">Detours along your route</h3>
             <p id="navigator-preview-status" role="status">Choose two points to see what’s along the walk.</p>
+            <div id="navigator-premium-callout" hidden>
+              <p>See every matching stop and add detours to your itinerary.</p>
+            </div>
             <button id="navigator-example" type="button" class="text-button" disabled>Try Waterloo to St Paul’s</button>
             <ul id="navigator-categories" aria-label="Matching places by category" hidden></ul>
             <a href="#results-section" id="navigator-view-detours" hidden>View detours</a>
@@ -91,7 +94,7 @@ export function adaptNavigator(source) {
   }`);
   app = replace(app, 'function renderMatchViews(){', `const premium = window.laPremium;
 const demoPlaces = () => premium.sample(state.matches, "places", 1);
-const preview = document.getElementById("navigator-preview");
+const premiumCallout = document.getElementById("navigator-premium-callout");
 const previewTitle = document.getElementById("navigator-preview-title");
 const previewStatus = document.getElementById("navigator-preview-status");
 const previewCategories = document.getElementById("navigator-categories");
@@ -103,7 +106,8 @@ function setPreviewStatus(text) {
   previewCategories.hidden = true;
   previewLink.hidden = true;
   previewWiden.hidden = true;
-  premium.resultGate(preview, 0);
+  premiumCallout.hidden = true;
+  premium.resultGate(premiumCallout, 0);
 }
 
 function renderPreview(visible) {
@@ -132,7 +136,9 @@ function renderPreview(visible) {
   previewLink.hidden = !visible.length;
   previewLink.textContent = free ? "View the demo stop" : "View detours";
   previewWiden.hidden = Boolean(total || !selectedCategory || state.corridor === 500);
-  premium.resultGate(preview, total - visible.length, "Unlock all the matching stops along this walking route.", () => previewTitle.focus());
+  const lockedCount = total - visible.length;
+  premiumCallout.hidden = !free || lockedCount === 0;
+  premium.resultGate(premiumCallout, lockedCount, "Unlock all the matching stops along this walking route.", () => previewTitle.focus());
 }
 function dropHiddenStops() {
   if (premium.isPremium()) return false;
