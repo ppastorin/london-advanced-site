@@ -24,11 +24,13 @@
   const isPremium = () => access.status === 'premium';
   let onUnlock;
   let opener;
+  let areaRenderer;
 
   function updateToolbar() {
     scenario.value = access.status;
     status.textContent = {free: 'Free demo', premium: 'Premium active', expired: 'Access expired'}[access.status];
     status.dataset.access = access.status;
+    if (crossSell) crossSell.hidden = isPremium();
     entry.textContent = isPremium() ? 'Account & billing' : access.status === 'expired' ? 'Renew access' : 'See premium plans';
   }
 
@@ -79,6 +81,8 @@
     else setAccess({status: scenario.value});
   });
   entry.addEventListener('click', () => open());
+  const crossSell = document.querySelector('[data-premium-cross-sell]');
+  crossSell?.addEventListener('click', () => open('London Advanced Premium unlocks Bookshops, Charity Shops, Markets, Day Trips, Smart Navigator and London by Mood.'));
   dialog.addEventListener('close', () => {
     if (opener?.isConnected && !opener.hidden && opener.getClientRects().length) opener.focus({preventScroll: true});
     else if (!dialog.contains(document.activeElement) && document.activeElement !== document.body) return;
@@ -97,28 +101,40 @@
   window.laPremium = {
     isPremium,
     subscribe: listener => toolbar.addEventListener('premiumchange', listener),
-    button(label, onClick) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'premium-gate';
-      button.setAttribute('aria-haspopup', 'dialog');
-      button.append(label);
-      const badge = document.createElement('small');
-      badge.className = 'premium-badge';
-      badge.textContent = 'Premium';
-      button.append(' ', badge);
-      button.addEventListener('click', onClick);
-      return button;
+    sample(rows, scope, limit, key = row => row.id) {
+      if (isPremium()) return rows;
+      return rows.filter(row => window.laPreviewSamples[scope].has(key(row))).slice(0, limit);
     },
-    gate(control, label, message, unlock) {
-      const button = this.button(label, () => open(message, unlock));
-      control.before(button);
-      const sync = () => {
-        control.hidden = !isPremium();
-        button.hidden = isPremium();
-      };
-      this.subscribe(sync);
-      sync();
+    resultGate(host, count, message, unlock) {
+      const previous = host.querySelector(':scope > .premium-result-gate');
+      if (count <= 0 || isPremium()) {
+        previous?.remove();
+        return;
+      }
+      const button = previous || document.createElement('button');
+      button.type = 'button';
+      button.className = 'premium-gate premium-result-gate';
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.textContent = `Unlock ${count.toLocaleString('en-GB')} more with London Advanced Premium`;
+      button.onclick = () => open(message, unlock);
+      if (!previous) host.append(button);
+    },
+    showShopAreas(layer, shops, leaflet) {
+      const cells = new Map();
+      for (const {lat, lon} of shops) {
+        const row = Math.floor(lat / 0.018);
+        const column = Math.floor(lon / 0.029);
+        cells.set(`${row},${column}`, [(row + 0.5) * 0.018, (column + 0.5) * 0.029]);
+      }
+      areaRenderer ??= leaflet.svg();
+      for (const center of cells.values()) {
+        leaflet.circleMarker(center, {
+          renderer: areaRenderer,
+          radius: 8, color: '#31594c', fillColor: '#e2efe8', fillOpacity: .85,
+          weight: 2, interactive: false, className: 'premium-area-pin'
+        }).addTo(layer);
+      }
+      return [...cells.values()];
     },
     open
   };

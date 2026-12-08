@@ -1,15 +1,27 @@
-import {cp, mkdir, readFile, writeFile} from "node:fs/promises";
+import {cp, mkdir, readFile, readdir, writeFile} from "node:fs/promises";
 import path from "node:path";
+import {gzipSync} from "node:zlib";
+import {adaptMood, adaptNavigator} from "../prototypes/premium-access/mood-integration.mjs";
 
-const requested = process.argv[2];
-if (!requested) throw new Error("Provide a separate output directory for the premium sandbox.");
+const [requested, moodCheckout, placesSnapshot, hostManifest] = process.argv.slice(2);
+if (!requested || !moodCheckout || !placesSnapshot) {
+  throw new Error("Provide a separate output directory, the Mood checkout and its public places snapshot.");
+}
 const output = path.resolve(requested);
 const dist = path.resolve("dist");
 if (output === dist || output.startsWith(dist + path.sep) || dist.startsWith(output + path.sep)) {
   throw new Error("The sandbox output must be separate from production dist.");
 }
 
-const routes = {"bookshops": "Bookshops", "markets": "Markets Calendar", "day-trips": "Day Trips"};
+const restricted = {
+  "bookshops": "Bookshops", "charity-shops": "Charity Shops", "markets": "Markets Calendar",
+  "day-trips": "Day Trips", "home/smart-navigation": "Smart Navigator", "home/london-by-mood": "London by Mood"
+};
+const free = {
+  "loo": "Loo Finder", "home/london-dashboard": "Dashboard", "home/escape-the-crowds": "Escape the Crowds",
+  "home/travel-fare-calculator": "Travel Fare Calculator"
+};
+const routes = {...restricted, ...free};
 const production = "https://www.londonadvanced.com";
 const prototype = "prototypes/premium-access";
 
@@ -32,17 +44,21 @@ const dialog = `<dialog id="premium-dialog" aria-labelledby="premium-title">
 </dialog>`;
 
 function toolbar(current) {
-  const links = Object.entries(routes).map(([route, name]) =>
-    `<a href="/${route}/"${route === current ? ' aria-current="page"' : ''}>${name}</a>`).join("");
+  const group = (items, label) => `<div class="premium-tool-group"><span>${label}</span>${Object.entries(items).map(([route, name]) =>
+    `<a href="/${route}/"${route === current ? ' aria-current="page"' : ''}>${name}</a>`).join("")}</div>`;
   return `<aside id="premium-preview" aria-label="Premium access sandbox">
-    <div class="premium-preview-links"><strong>Premium sandbox</strong><nav class="premium-preview-links" aria-label="Sandbox tools">${links}</nav></div>
+    <div><strong>Premium sandbox</strong></div>
     <div class="premium-preview-controls">
       <label for="premium-scenario">Preview as</label>
       <select id="premium-scenario"><option value="free">Free</option><option value="premium">Premium</option><option value="expired">Expired</option></select>
       <span id="premium-status" role="status"></span>
       <button class="button" id="premium-entry" type="button" aria-haspopup="dialog">See premium plans</button>
     </div>
-  </aside>${dialog}<script src="/premium-access/access.js"></script>`;
+    <details class="premium-tool-picker"><summary>Sandbox tools</summary><nav class="premium-preview-links" aria-label="Sandbox tools">
+      ${group(restricted, "Demo and Premium")}${group(free, "Always free")}
+    </nav></details>
+    ${Object.hasOwn(free, current) ? '<button class="premium-gate" type="button" data-premium-cross-sell aria-haspopup="dialog">Unlock the other tools with London Advanced Premium</button>' : ""}
+  </aside>${dialog}<script src="/premium-access/samples.js"></script><script src="/premium-access/access.js"></script>`;
 }
 
 function sandboxPage(html, route) {
@@ -52,18 +68,23 @@ function sandboxPage(html, route) {
     .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "")
     .replace(/\b(href|action)="\/(?!\/)([^"]*)"/g, (full, attr, asset) => {
       if (/\.(css|svg|m?js)(?:\?|$)/.test(asset)) return full;
-      if (Object.hasOwn(routes, asset.split("/")[0])) return full;
+      if (Object.hasOwn(routes, asset.replace(/\/$/, "")) || asset.startsWith("apps/")) return full;
       return `${attr}="${production}/${asset}"`;
     })
     .replace("<title>", '<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/premium-access/access.css"><title>Sandbox · ')
     .replace("<body", "<body data-premium-preview")
     .replace(/<main\b[^>]*>/, main => main + toolbar(route))
-    .replaceAll("All researched bookshops", "Matching bookshops");
+    .replaceAll("All researched bookshops", "Matching bookshops")
+    .replace(/<section data-markets-fallback>[\s\S]*?<\/section>/, '<section data-markets-fallback hidden></section>');
 }
 
 await mkdir(output, {recursive: true});
 const assets = [
-  "styles.css", "tool-page.css", "journal.js", "search.css", "analytics.css", "support-cta.css",
+  "styles.css", "tool-page.css", "tool-page.js", "journal.js", "search.css", "analytics.css", "support-cta.css",
+  "editorial.css", "editorial.js", "content.js", "apps/fare-calculator/en", "apps/fare-calculator/fare-calculator-app.mjs",
+  "apps/fare-calculator/fare-calculator.css", "apps/fare-calculator/fare-config.mjs", "apps/fare-calculator/fare-engine.mjs",
+  "apps/fare-calculator/translations.mjs", "data/charity-shops.json", "data/loos.json",
+  "charity-shops/charity-shops.js", "charity-shops/charity-shops.css", "charity-shops/charity-shops-mobile.css", "loo/loo.js", "loo/loo.css",
   "assets/favicon.svg", "assets/london-advanced-logo.svg", "data/bookshops.json", "data/markets.json", "data/day-trips",
   "bookshops/bookshops.js", "bookshops/bookshops.css", "bookshops/bookshops-extra.css",
   "markets/app.mjs", "markets/engine.mjs", "markets/copy.mjs", "markets/render.mjs", "markets/markets.css", "markets/images",
@@ -74,10 +95,62 @@ await Promise.all(assets.map(async asset => {
   await cp(path.join(dist, asset), path.join(output, asset), {recursive: true});
 }));
 await mkdir(path.join(output, "premium-access"), {recursive: true});
-await Promise.all(["access.css", "access.js"].map(file => cp(path.join(prototype, file), path.join(output, "premium-access", file))));
+await Promise.all(["access.css", "access.js", "samples.js"].map(file => cp(path.join(prototype, file), path.join(output, "premium-access", file))));
+const moodPublic = path.join(moodCheckout, "public");
+const moodPages = {"home/london-by-mood": "index.html", "home/smart-navigation": "smart-navigation/index.html"};
+const moodAssets = ["styles.css", "ranking.js", "place-localization.js", "i18n.js", "favicon.svg",
+  "smart-navigation/i18n.js", "smart-navigation/itinerary.js", "smart-navigation/styles.css", "smart-navigation/map-picking.css"];
+await Promise.all(moodAssets.map(async file => {
+  const target = path.join(output, "premium-mood", file);
+  await mkdir(path.dirname(target), {recursive: true});
+  await cp(path.join(moodPublic, file), target);
+}));
+const toolCode = [["app.js", adaptMood], ["smart-navigation/app.js", adaptNavigator]];
+for (const [file, adapt] of toolCode) {
+  const source = await readFile(path.join(moodPublic, file), "utf8");
+  await writeFile(path.join(output, "premium-mood", file), adapt(source));
+}
+const moodStyles = path.join(output, "premium-mood", "styles.css");
+await writeFile(moodStyles, (await readFile(moodStyles, "utf8")).replace("url('/london-map.jpg')", "url('/premium-mood/london-map.jpg')"));
+await cp(path.join(dist, "assets", "london-map.jpg"), path.join(output, "premium-mood", "london-map.jpg"));
+const snapshot = JSON.parse(await readFile(placesSnapshot, "utf8"));
+if (!snapshot.ok || !Array.isArray(snapshot.places) || !snapshot.places.length) throw new Error("Invalid public places snapshot.");
+await writeFile(path.join(output, "data", "premium-places.json"), JSON.stringify(snapshot));
+
 for (const route of Object.keys(routes)) {
-  const page = sandboxPage(await readFile(path.join(dist, route, "index.html"), "utf8"), route);
-  await writeFile(path.join(output, route, "index.html"), page);
-  if (route === "bookshops") await writeFile(path.join(output, "index.html"), page);
+  const moodFile = moodPages[route];
+  let html = moodFile
+    ? (await readFile(path.join(moodPublic, moodFile), "utf8")).replace(/\b(href|src)="\/(?!\/)/g, '$1="/premium-mood/')
+    : await readFile(path.join(dist, route, "index.html"), "utf8");
+  html = sandboxPage(html, route);
+  await mkdir(path.join(output, route), {recursive: true});
+  await writeFile(path.join(output, route, "index.html"), html);
+  if (route === "bookshops") await writeFile(path.join(output, "index.html"), html);
+}
+
+if (hostManifest) {
+  const manifest = JSON.parse(await readFile(hostManifest, "utf8"));
+  if (!manifest.project_id || manifest.static) throw new Error("Expected a Worker hosting manifest.");
+  const types = {
+    ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
+    ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
+    ".json": "application/json", ".jpg": "image/jpeg", ".svg": "image/svg+xml"
+  };
+  const packed = {};
+  for (const file of await readdir(output, {recursive: true, withFileTypes: true})) {
+    if (!file.isFile()) continue;
+    const filePath = path.join(file.parentPath, file.name);
+    const relative = path.relative(output, filePath);
+    if (relative.startsWith("server/") || relative.startsWith(".openai/")) continue;
+    const route = "/" + relative.replace(/(^|\/)index\.html$/, "$1");
+    const type = types[path.extname(filePath)];
+    if (!type) throw new Error(`Unknown sandbox asset type: ${filePath}`);
+    packed[route] = [type, gzipSync(await readFile(filePath)).toString("base64")];
+  }
+  const handler = await readFile(path.join(prototype, "preview-worker.mjs"), "utf8");
+  await mkdir(path.join(output, ".openai"), {recursive: true});
+  await mkdir(path.join(output, "server"), {recursive: true});
+  await cp(hostManifest, path.join(output, ".openai", "hosting.json"));
+  await writeFile(path.join(output, "server", "index.js"), `const ASSETS = ${JSON.stringify(packed)};\n${handler}`);
 }
 console.log(`Built premium sandbox at ${output}`);

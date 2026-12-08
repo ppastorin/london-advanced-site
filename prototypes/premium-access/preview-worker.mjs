@@ -1,0 +1,66 @@
+const origins = {
+  places: "https://london-by-mood.ppastorin.workers.dev",
+  site: "https://www.londonadvanced.com"
+};
+const lookups = new Map([
+  ["/api/geocode", ["GET", "places"]],
+  ["/api/route", ["POST", "places"]],
+  ["/api/bikepoints", ["GET", "places"]],
+  ["/api/bookshop-geocode", ["GET", "site"]],
+  ["/api/charity-geocode", ["GET", "site"]],
+  ["/api/loo-geocode", ["GET", "site"]]
+]);
+
+function responseHeaders(type) {
+  return {
+    "Content-Type": type,
+    "Cache-Control": "private, no-store",
+    "X-Robots-Tag": "noindex, nofollow",
+    "X-Content-Type-Options": "nosniff"
+  };
+}
+
+async function lookup(request, url, [method, origin]) {
+  const headers = responseHeaders("application/json; charset=utf-8");
+  if (method !== request.method) return new Response(null, {status: 405, headers: {...headers, Allow: method}});
+  if (request.headers.get("Sec-Fetch-Site") === "cross-site") return new Response(null, {status: 403, headers});
+  const endpoint = new URL(url.pathname, origins[origin]);
+  endpoint.search = url.search;
+  const upstreamHeaders = {Accept: "application/json"};
+  let body;
+  if (method === "POST") {
+    body = await request.text();
+    if (body.length > 16384) return new Response(null, {status: 413, headers});
+    upstreamHeaders["Content-Type"] = "application/json";
+  }
+  try {
+    const upstream = await fetch(endpoint, {method, body, headers: upstreamHeaders, redirect: "error", signal: AbortSignal.timeout(18000)});
+    if (!upstream.headers.get("Content-Type")?.includes("application/json")) throw new Error("Invalid response");
+    return new Response(upstream.body, {status: upstream.status, headers});
+  } catch {
+    return new Response(JSON.stringify({ok: false, error: "This lookup is temporarily unavailable.", message: "This lookup is temporarily unavailable."}), {status: 502, headers});
+  }
+}
+
+function previewFetch(request) {
+  const url = new URL(request.url);
+  const api = lookups.get(url.pathname);
+  if (api) return lookup(request, url, api);
+  if (!["GET", "HEAD"].includes(request.method)) return new Response(null, {status: 405});
+  const canonical = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+  if (!Object.hasOwn(ASSETS, url.pathname) && Object.hasOwn(ASSETS, canonical)) {
+    const target = new URL(canonical + url.search, url.origin);
+    return Response.redirect(target, 308);
+  }
+  const assetPath = url.pathname === "/api/loos" ? "/data/loos.json" : url.pathname;
+  const asset = Object.hasOwn(ASSETS, assetPath) ? ASSETS[assetPath] : null;
+  if (!asset) return new Response("Page not found", {status: 404, headers: responseHeaders("text/plain")});
+  const [type, data] = asset;
+  const headers = responseHeaders(type);
+  if (request.method === "HEAD") return new Response(null, {headers});
+  const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
+  const body = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  return new Response(body, {headers});
+}
+
+export default {fetch: previewFetch};

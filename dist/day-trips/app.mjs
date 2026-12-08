@@ -227,10 +227,14 @@ try {
       const trips = searchTrips(index, timetable, filters);
       status.textContent = trips.length ? `${t.result} ${formatDate(date)} (${trips.length})` : t.empty;
       for (const [bandIndex, limit] of LIMITS.entries()) {
-        const sectionTrips = trips.filter(trip => trip.band === limit);
-        if (!sectionTrips.length) continue;
+        const matches = trips.filter(trip => trip.band === limit);
+        if (!matches.length) continue;
+        const sectionTrips = premium ? premium.sample(matches, "trips", 2) : matches;
         const section = node("section", null, "dt-band");
-        section.append(node("h2", t.bands[bandIndex]));
+        const heading = node("h2", t.bands[bandIndex]);
+        heading.dataset.tripBand = limit;
+        heading.tabIndex = -1;
+        section.append(heading);
         const list = node("ul", null, "dt-cards");
         for (const trip of sectionTrips) {
           const name = tripName(trip);
@@ -272,19 +276,14 @@ try {
           list.append(row);
         }
         section.append(list);
+        if (!sectionTrips.length) section.append(node("p", "No demo destinations match these filters in this band."));
+        premium?.resultGate(section, matches.length - sectionTrips.length, "Unlock all matching day trips in this travel band.",
+          () => groups.querySelector(`[data-trip-band="${limit}"]`)?.focus());
         groups.append(section);
       }
     }
 
-    const longTrip = form.querySelector('input[name="limit"][value="180"]');
-    premium?.gate(longTrip.closest("label"), "Up to 3 hours", "Find more destinations within three hours of London.", () => {
-      longTrip.checked = true;
-      render();
-      longTrip.focus();
-    });
     premium?.subscribe(() => {
-      if (premium.isPremium() || !longTrip.checked) return;
-      form.querySelector('input[name="limit"][value="120"]').checked = true;
       panel.querySelector(".dt-back")?.click();
       render();
     });

@@ -1,11 +1,22 @@
 # Premium access prototype
 
-Iteration 1 uses the existing English tools and public datasets in an isolated preview. The simulated state is shared across the three tools for the lifetime of the browser tab. Both products represent the same future `TOOLS_FULL` entitlement. Free and expired access show the same demo tools.
+Iteration 1 is an English-only private sandbox. Free and Expired share the same demo access. Both simulated plans use the same future `TOOLS_FULL` entitlement. The browser tab holds the mock state.
 
 | Tool | Free demo | Simulated premium |
 | --- | --- | --- |
-| Bookshops | First 12 matching shops on the map and in the list, with existing filters | All matching shops with the same filters |
-| Markets Calendar | Single-date calendar, monthly list, this-weekend shortcut and filters | Custom start and end dates |
-| Day Trips | One- and two-hour journeys with the existing filters and details | Three-hour journeys |
+| Bookshops and Charity Shops | One matching demo shop, approximate map areas and full match counts | All matches and exact pins |
+| Markets Calendar | Full date-range controls, daily counts and one matching demo listing | All listings with existing pagination |
+| Day Trips | Up to two matching demo trips in each of the one-, two- and three-hour bands | All matching trips |
+| Smart Navigator | Walking route, matching stop count and one demo stop | Full discovery and itinerary tools |
+| London by Mood | One matching demo place | The regular ranked results |
+| Loo Finder, Dashboard, Escape the Crowds and Travel Fare Calculator | Existing access with a prompt for the other tools | Same tool access |
 
-Run `npm ci`, `npm run build` and `node scripts/build-premium-preview.mjs /absolute/separate/dist` from the repository root. Serve that separate output over HTTP. The production build does not load the preview controls. Bookshop text search uses nearby stations, names and addresses from the snapshot. Calendar and timetable coverage come from the build's public datasets.
+Fixed sample sets bound what browsing can reveal. Filters that exclude the sample can still show a count and upgrade prompt. Source catalogues are public preview data. Server-side entitlement enforcement belongs to the next approved implementation phase.
+
+## Rebuild
+
+1. Run `npm ci` and `npm run build` in the main site checkout.
+2. Check out `ppastorin/london-by-mood` at `309f2a237c4ea053523b77cf65697110fea1827a`. Export a public snapshot from `https://london-by-mood.ppastorin.workers.dev/api/pois?limit=2000`.
+3. Run `node scripts/build-premium-preview.mjs /absolute/sandbox-output /absolute/mood-checkout /absolute/places-snapshot.json /absolute/private-host-manifest.json`. The Worker manifest contains the private sandbox project ID. Package the resulting `dist/server/index.js` with `dist/.openai/hosting.json` for the sandbox host.
+
+The private preview Worker forwards specific geocoding, route calculation and bike availability requests to the existing public services. It serves the build's public place, market and timetable snapshots. It sends no browser cookies or authorisation headers upstream. Dashboard and Escape the Crowds retain their existing embeds.

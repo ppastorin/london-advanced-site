@@ -6,7 +6,7 @@ const locale=document.documentElement.lang.startsWith('it')?'it':'en',t=COPY[loc
 const today=londonToday(),params=new URLSearchParams(location.search);
 const categories=['all','flea','carboot','farmers','craft','flowers','food'];
 const premium=window.laPremium;
-const initialRange=(!premium||premium.isPremium())?rangeBounds(params.get('from'),params.get('until')):null;
+const initialRange=rangeBounds(params.get('from'),params.get('until'));
 const state={date:initialRange?.[0]||(validDate(params.get('date'))?params.get('date'):today),from:initialRange?.[0]||'',until:initialRange?.[1]||'',query:params.get('q')||'',category:categories.includes(params.get('category'))?params.get('category'):'all',area:['North','South','East','West','Central'].includes(params.get('area'))?params.get('area'):'all',view:params.get('view')==='list'?'list':'calendar',weekend:params.get('weekend')==='1',limit:20};
 let feed,events=[];
 const $=id=>document.getElementById(id);
@@ -47,8 +47,13 @@ function render() {
  const range=state.weekend?weekendRange(today):customRange||(state.view==='list'?[monthStart(state.date),monthEnd(state.date)]:null);
  const selected=range?filterMarkets(filtered,{from:range[0],until:range[1]}):filtered.filter(m=>m.date===state.date);
  $('market-agenda-title').textContent=state.weekend?t.weekend:customRange?(customRange[0]===customRange[1]?dateLabel(customRange[0],locale,{weekday:'long',year:'numeric'}):`${dateLabel(customRange[0],locale,{year:'numeric'})} ${t.rangeTo} ${dateLabel(customRange[1],locale,{year:'numeric'})}`):state.view==='list'?dateLabel(state.date,locale,{day:undefined,month:'long',year:'numeric'}):dateLabel(state.date,locale,{weekday:'long'});
- $('market-agenda').innerHTML=selected.length?selected.slice(0,state.limit).map(m=>marketCard(m,locale,today)).join(''):`<div class="market-empty"><h3>${t.none}</h3><p>${t.empty}</p><button type="button" data-next-available>${t.nextAvailable}</button></div>`;
- $('market-more').hidden=selected.length<=state.limit;
+ const visible=premium&&!premium.isPremium()?premium.sample(selected,'markets',1):selected.slice(0,state.limit);
+ $('market-agenda').innerHTML=visible.length?visible.map(m=>marketCard(m,locale,today)).join(''):selected.length?'<p>No demo markets match these dates and filters.</p>':`<div class="market-empty"><h3>${t.none}</h3><p>${t.empty}</p><button type="button" data-next-available>${t.nextAvailable}</button></div>`;
+ $('market-more').hidden=(premium&&!premium.isPremium())||selected.length<=state.limit;
+ premium?.resultGate($('market-agenda'),selected.length-visible.length,'Unlock every market listing for the dates and filters you selected.',()=>{
+  $('market-agenda-title').tabIndex=-1;
+  $('market-agenda-title').focus();
+ });
  $('market-coverage').textContent=today>feed.coverageEnd?t.expired:`${t.coverage} ${dateLabel(feed.coverageEnd,locale,{year:'numeric'})}. ${t.later}`;
  $('market-updated').textContent=`${t.updated} ${dateLabel(feed.updated,locale,{year:'numeric'})}${isStale(feed.updated,today)?' · '+t.stale:''}`;
  status(selected.length); syncUrl();
@@ -87,13 +92,7 @@ $('market-area').addEventListener('change',event=>{state.area=event.target.value
 $('market-date-from').addEventListener('change',event=>changeRange('from',event.target.value));
 $('market-date-until').addEventListener('change',event=>changeRange('until',event.target.value));
 try {
- const rangeControl=$('market-date-from').closest('.date-range');
- premium?.gate(rangeControl,'Custom date range','Search the calendar across the exact dates you’ll be in London.',()=>$('market-date-from').focus());
- premium?.subscribe(()=>{
-  if(!feed)return;
-  if(!premium.isPremium())Object.assign(state,{from:'',until:'',limit:20});
-  render();
- });
+ premium?.subscribe(()=>{if(feed)render();});
  const response=await fetch('/data/markets.json');if(!response.ok)throw new Error('HTTP '+response.status);
  feed=await response.json();events=expandMarkets(feed).filter(m=>m.date>=today);
  if(!params.has('date')&&!initialRange)state.date=events[0]?.date||today;

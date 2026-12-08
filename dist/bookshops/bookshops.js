@@ -27,7 +27,7 @@ function setMobileView(view){
     button.classList.toggle("active",active);
     button.setAttribute("aria-pressed",String(active));
   });
-  if(view==="map"&&state.map)setTimeout(()=>state.map.invalidateSize(),80);
+  if(view==="map"&&state.map)setTimeout(()=>{state.map.invalidateSize();if(premium)render(true)},80);
 }
 
 function closeMobileFilters(){
@@ -116,30 +116,30 @@ function tagsFor(shop){
 }
 function render(fit=false){
   const matches=filtered();
-  const shops=premium&&!premium.isPremium()?matches.slice(0,12):matches;
-  const limited=shops.length<matches.length;
-  state.markers.clearLayers();for(const shop of shops)state.markers.addLayer(marker(shop));
+  const shops=premium?premium.sample(matches,"bookshops",1):matches;
+  state.markers.clearLayers();
+  const areas=premium&&!premium.isPremium()?premium.showShopAreas(state.markers,matches,L):null;
+  if(!areas) for(const shop of shops)state.markers.addLayer(marker(shop));
   if(state.originLayer){state.map.removeLayer(state.originLayer);state.originLayer=null}if(state.radiusLayer){state.map.removeLayer(state.radiusLayer);state.radiusLayer=null}
   if(state.origin){
     state.originLayer=L.circleMarker([state.origin.lat,state.origin.lon],{radius:7,color:"#fff",weight:2,fillColor:"#a44732",fillOpacity:1}).bindPopup(copy.map).addTo(state.map);
     state.radiusLayer=L.circle([state.origin.lat,state.origin.lon],{radius:state.radius,color:"#31594c",weight:1,fillColor:"#31594c",fillOpacity:.06}).addTo(state.map);
-    state.map.fitBounds(state.radiusLayer.getBounds(),{padding:[18,18]});
-  } else if(fit&&shops.length){
-    const bounds=L.latLngBounds(shops.map(shop=>[shop.lat,shop.lon]));state.map.fitBounds(bounds,{padding:[20,20],maxZoom:12});
+    if(!premium||state.map.getContainer().clientWidth)state.map.fitBounds(state.radiusLayer.getBounds(),{padding:[18,18]});
+  } else if(fit&&matches.length){
+    const bounds=L.latLngBounds(areas||shops.map(shop=>[shop.lat,shop.lon]));state.map.fitBounds(bounds,{padding:[20,20],maxZoom:12});
   }
   $("#result-title").textContent=state.origin?`${copy.near} ${state.label}`:(premium?"Matching bookshops":copy.allTitle);
   const countSuffix=activeCount()?` · ${activeCount()} ${copy.active}`:"";
   $("#result-count").textContent=`${shops.length} ${shops.length===1?copy.result:copy.results}${countSuffix}`;
-  const head=$("#bookshop-results .results-head");
-  $("#bookshop-results > .premium-gate")?.remove();
-  if(limited){
-    $("#result-count").tabIndex=-1;
-    $("#result-count").textContent=`Showing ${shops.length} of ${matches.length} matches${countSuffix}`;
-    head.after(premium.button("Show all matching bookshops",()=>premium.open("See the rest of the matching bookshops in your current search.",()=>$("#result-count").focus({preventScroll:true}))));
+  if(premium){
+    const count=$("#result-count");
+    if(!premium.isPremium())count.textContent=`Showing ${shops.length} of ${matches.length} matches · map shows approximate areas`;
+    count.tabIndex=-1;
+    premium.resultGate($("#bookshop-results"),matches.length-shops.length,"Unlock every matching bookshop and its exact location.",()=>count.focus());
   }
   updateMobileControls(shops.length);
   const list=$("#shop-results");
-  if(!shops.length){list.innerHTML=`<div class="empty-state">${esc(copy.empty)}</div>`;return}
+  if(!shops.length){list.innerHTML=`<div class="empty-state">${matches.length?"There’s no demo bookshop in these matches.":esc(copy.empty)}</div>`;return}
   list.innerHTML=shops.map(shop=>{
     const description=IT?(shop.description_it||shop.description):shop.description;
     const heritage=IT?(shop.heritage_it||shop.heritage):shop.heritage;
@@ -163,24 +163,11 @@ function bindFilters(){
   $("#reset-filters").addEventListener("click",reset);
 }
 function initAbout(){const panel=$("#bookshop-about-panel");document.querySelectorAll("[data-bookshop-about]").forEach(button=>button.addEventListener("click",()=>panel.showModal()));panel.querySelector(".panel-close").addEventListener("click",()=>panel.close());panel.addEventListener("click",event=>{const b=panel.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)panel.close()})}
-function previewLocation(query){
-  const q=query.toLowerCase();
-  const score=value=>!value?0:value.toLowerCase()===q?2:value.toLowerCase().includes(q)?1:0;
-  const candidates=state.shops.flatMap(shop=>[
-    {shop,label:shop.station,score:score(shop.station)},
-    {shop,label:shop.name,score:score(shop.name)},
-    {shop,label:shop.address,score:score(shop.address)},
-    {shop,label:shop.postcode,score:score(shop.postcode)}
-  ]).sort((a,b)=>b.score-a.score);
-  const match=candidates[0];
-  if(!match?.score)throw new Error("No match in the preview. Try a nearby station such as Waterloo, or a bookshop name.");
-  return {ok:true,lat:match.shop.lat,lon:match.shop.lon,label:match.label};
-}
 async function start(){
   initMap();initAbout();bindFilters();initMobileUI();
   try{await load()}catch(error){$("#bookshop-status").textContent=error.message;return}
   premium?.subscribe(()=>render(true));
   $("#use-location").addEventListener("click",()=>{if(!navigator.geolocation){$("#bookshop-status").textContent=copy.locationError;return}$("#bookshop-status").textContent=copy.finding;navigator.geolocation.getCurrentPosition(position=>{$("#bookshop-status").textContent="";setOrigin({lat:position.coords.latitude,lon:position.coords.longitude},copy.nearYou)},()=>{$("#bookshop-status").textContent=copy.locationError},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
-  $("#bookshop-search").addEventListener("submit",async event=>{event.preventDefault();const q=$("#bookshop-where").value.trim();if(q.length<2){$("#bookshop-status").textContent=copy.enter;return}$("#bookshop-status").textContent=`${IT?"Cerco":"Finding"} ${q}…`;try{if(premium){const place=previewLocation(q);$("#bookshop-status").textContent="";setOrigin(place,place.label);return}const response=await fetch(`/api/bookshop-geocode?q=${encodeURIComponent(q)}`,{headers:{Accept:"application/json"}});const payload=await response.json();if(!response.ok||!payload.ok)throw new Error(payload.message||copy.notFound);$("#bookshop-status").textContent="";setOrigin({lat:payload.lat,lon:payload.lon},payload.label)}catch(error){$("#bookshop-status").textContent=error.message||copy.notFound}});
+  $("#bookshop-search").addEventListener("submit",async event=>{event.preventDefault();const q=$("#bookshop-where").value.trim();if(q.length<2){$("#bookshop-status").textContent=copy.enter;return}$("#bookshop-status").textContent=`${IT?"Cerco":"Finding"} ${q}…`;try{const response=await fetch(`/api/bookshop-geocode?q=${encodeURIComponent(q)}`,{headers:{Accept:"application/json"}});const payload=await response.json();if(!response.ok||!payload.ok)throw new Error(payload.message||copy.notFound);$("#bookshop-status").textContent="";setOrigin({lat:payload.lat,lon:payload.lon},payload.label)}catch(error){$("#bookshop-status").textContent=error.message||copy.notFound}});
 }
 start();

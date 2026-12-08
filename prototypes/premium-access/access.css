@@ -50,3 +50,27 @@
 [data-premium-preview] .markets-support, [data-premium-preview] [data-sitewide-support], [data-premium-preview] a[href*="ko-fi.com"], [data-premium-preview] a[href*="photo-portal.shop"] { display: none !important; }
 .dt-budget button.premium-gate { width: 100%; text-align: center; padding-inline: .25rem; }
 .market-controls button.premium-gate { grid-column: 1 / -1; grid-row: 3; }
+#premium-preview, #premium-dialog, .premium-gate {
+  --paper: #f7efed; --cream: #eee5d4; --ink: #171717; --line: #1717172e;
+  --sans: "DM Sans", Arial, sans-serif; --serif: "Libre Caslon Display", Georgia, serif;
+}
+#premium-preview .premium-preview-links nav { display: flex; }
+#premium-preview .premium-tool-group { display: flex; flex-wrap: wrap; gap: .25rem .8rem; }
+.premium-tool-picker { grid-column: 1 / -1; }
+.premium-tool-picker summary { min-height: 36px; cursor: pointer; font-weight: 700; padding: .4rem 0; }
+.premium-tool-picker nav { display: grid; gap: .65rem; padding-bottom: .4rem; }
+.premium-tool-group span { flex-basis: 100%; color: #5b4d3b; font-size: .8rem; }
+.premium-result-gate { margin: .8rem 0; }
+[data-premium-preview] a[href*="payhip.com"] { display: none !important; }
+[data-premium-preview] .tool-stage > #premium-preview { margin: .75rem; }
+[data-premium-preview] .tool-stage #premium-preview + #premium-dialog { position: fixed; }
+#premium-dialog .button, #premium-preview .button {
+  display: inline-flex; justify-content: center; align-items: center; padding: .55em 1em;
+  font: 700 .875rem var(--sans); border: 1px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink);
+}
+#premium-dialog .button.primary { background: var(--ink); color: #fff; }
+[data-premium-preview] .tool-stage:has(#tool-frame) {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr);
+}
+[data-premium-preview] .tool-stage > #premium-preview { position: relative; z-index: 3; }

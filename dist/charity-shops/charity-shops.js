@@ -4,6 +4,7 @@ const copy=IT?{
 }:{
   loading:"Loading charity shops…",finding:"Finding your location…",locationError:"Location access was not available. Search for a station, street or landmark instead.",enter:"Enter a London station, street or landmark.",notFound:"Place not found.",near:"Near",nearYou:"Near you",prompt:"Choose a location to see shops within the selected radius.",results:"results",result:"result",empty:"No shops match this radius and filter combination. Increase the distance or remove a filter.",directions:"Directions",source:"Source",hours:"Hours",feature:"Distinctive feature",verify:"Check the details before travelling.",all:"All",selected:"charities selected",mapPoint:"Search point",map:"Map",list:"List",filters:"Filters",apply:"Show results",close:"Close filters",filterTitle:"Choose filters",reset:"Reset filters"
 };
+const premium=window.laPremium;
 const $=selector=>document.querySelector(selector);
 const state={shops:[],origin:null,label:"",radius:500,subtype:"all",organisations:new Set(),map:null,markers:null,originLayer:null,radiusLayer:null,mobileView:"map",filterTrigger:null};
 
@@ -19,7 +20,7 @@ function icon(name){const paths={filter:'<path d="M4 6h16M7 12h10M10 18h4"/>',ma
 function setMobileView(view){
   state.mobileView=view;document.body.classList.toggle("mobile-list-view",view==="list");document.body.classList.toggle("mobile-map-view",view==="map");
   document.querySelectorAll("[data-mobile-view]").forEach(button=>{const active=button.dataset.mobileView===view;button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
-  if(view==="map"&&state.map)setTimeout(()=>state.map.invalidateSize(),80);
+  if(view==="map"&&state.map)setTimeout(()=>{state.map.invalidateSize();if(premium)render(true)},80);
 }
 function focusableIn(element){return[...element.querySelectorAll('button:not([disabled]),input:not([disabled]),summary,[href],[tabindex]:not([tabindex="-1"])')].filter(item=>!item.hidden&&item.offsetParent!==null)}
 function closeMobileFilters(){const controls=$(".charity-controls");if(!controls?.classList.contains("mobile-open"))return;controls.classList.remove("mobile-open");controls.setAttribute("aria-hidden","true");$(".mobile-filter-backdrop")?.setAttribute("hidden","");document.body.classList.remove("mobile-filters-open");state.filterTrigger?.focus({preventScroll:true})}
@@ -40,7 +41,8 @@ function initMobileUI(){
 async function load(){
   if(state.shops.length)return;
   $("#charity-status").textContent=copy.loading;
-  const response=await fetch("/api/charity-shops?v=20261105-princess-alice",{headers:{Accept:"application/json"}});
+  const headers={Accept:"application/json"};
+  const response=premium?await fetch("/data/charity-shops.json",{headers}):await fetch("/api/charity-shops?v=20261105-princess-alice",{headers});
   if(!response.ok)throw new Error(IT?"Impossibile caricare i dati.":"Could not load charity-shop data.");
   const payload=await response.json();state.shops=payload.shops||[];state.organisations=new Set(state.shops.map(shop=>shop.organization));
   buildOrganisationOptions();render(true);$("#charity-status").textContent="";
@@ -67,12 +69,36 @@ function filtered(){
 }
 
 function render(fit=false){
-  const shops=filtered();state.markers.clearLayers();for(const shop of shops)state.markers.addLayer(marker(shop));
+  const matches=filtered();
+  const demo=premium&&!premium.isPremium();
+  const shops=premium?premium.sample(matches,"charity",1):matches;
+  state.markers.clearLayers();
+  const areas=demo?premium.showShopAreas(state.markers,matches,L):null;
+  if(!areas) for(const shop of shops)state.markers.addLayer(marker(shop));
   updateMobileControls(shops.length);
-  if(!state.origin){$("#result-title").textContent=IT?"Tutti i negozi":"All charity shops";$("#result-count").textContent=`${shops.length} ${shops.length===1?copy.result:copy.results}`;if(fit&&shops.length)state.map.fitBounds(L.latLngBounds(shops.map(shop=>[shop.lat,shop.lon])),{padding:[18,18],maxZoom:12})}
-  if(state.originLayer)state.map.removeLayer(state.originLayer);if(state.radiusLayer)state.map.removeLayer(state.radiusLayer);
-  if(state.origin){state.originLayer=L.circleMarker([state.origin.lat,state.origin.lon],{radius:7,color:"#fff",weight:2,fillColor:"#a44732",fillOpacity:1}).bindPopup(copy.mapPoint).addTo(state.map);state.radiusLayer=L.circle([state.origin.lat,state.origin.lon],{radius:state.radius,color:"#275e4a",weight:1,fillColor:"#275e4a",fillOpacity:.07}).addTo(state.map);state.map.fitBounds(state.radiusLayer.getBounds(),{padding:[18,18]});$("#result-title").textContent=`${copy.near} ${state.label}`;$("#result-count").textContent=`${shops.length} ${shops.length===1?copy.result:copy.results}`}
-  const list=$("#shop-results");if(!shops.length){list.innerHTML=`<div class="empty-state">${esc(copy.empty)}</div>`;return}
+
+  const count=$("#result-count");
+  $("#result-title").textContent=state.origin?`${copy.near} ${state.label}`:(IT?"Tutti i negozi":"All charity shops");
+  count.textContent=demo?`Showing ${shops.length} of ${matches.length} matches · map shows approximate areas`:`${shops.length} ${shops.length===1?copy.result:copy.results}`;
+  if(premium){
+    count.tabIndex=-1;
+    premium.resultGate($("#charity-results"),matches.length-shops.length,"Unlock every matching charity shop and its exact location.",()=>count.focus());
+  }
+
+  if(state.originLayer)state.map.removeLayer(state.originLayer);
+  if(state.radiusLayer)state.map.removeLayer(state.radiusLayer);
+  if(!state.origin){
+    if(fit&&matches.length){
+      const bounds=L.latLngBounds(areas||shops.map(shop=>[shop.lat,shop.lon]));
+      if(bounds.isValid())state.map.fitBounds(bounds,{padding:[18,18],maxZoom:12});
+    }
+  }else{
+    state.originLayer=L.circleMarker([state.origin.lat,state.origin.lon],{radius:7,color:"#fff",weight:2,fillColor:"#a44732",fillOpacity:1}).bindPopup(copy.mapPoint).addTo(state.map);
+    state.radiusLayer=L.circle([state.origin.lat,state.origin.lon],{radius:state.radius,color:"#275e4a",weight:1,fillColor:"#275e4a",fillOpacity:.07}).addTo(state.map);
+    if(!premium||state.map.getContainer().clientWidth)state.map.fitBounds(state.radiusLayer.getBounds(),{padding:[18,18]});
+  }
+  const list=$("#shop-results");
+  if(!shops.length){list.innerHTML=`<div class="empty-state">${matches.length?"There’s no demo charity shop in these matches.":esc(copy.empty)}</div>`;return}
   list.innerHTML=shops.map(shop=>`<details class="shop-card"><summary><div><p class="shop-org">${esc(shop.organization)}</p><h3>${esc(shop.branch)}</h3><div class="shop-meta"><span>${esc(local(shop,"subtype_label"))}</span>${shop.tfl_zone?`<span>${IT?"Zona":"Zone"} ${esc(shop.tfl_zone)}</span>`:""}</div></div><span class="shop-distance">${formatDistance(shop.distance)}</span></summary><div class="shop-details"><p>${esc(local(shop,"description"))}</p>${local(shop,"specialism")?`<p><strong>${copy.feature}:</strong> ${esc(local(shop,"specialism"))}</p>`:""}<p class="shop-address">${esc(shop.address)}${shop.postcode?`, ${esc(shop.postcode)}`:""}</p><p><strong>${copy.hours}:</strong> ${esc(local(shop,"opening_hours"))}</p>${shop.data_status!=="verified_inventory"?`<p class="shop-warning">${copy.verify}</p>`:""}<div class="shop-links"><a href="https://www.google.com/maps/dir/?api=1&destination=${shop.lat},${shop.lon}" target="_blank" rel="noopener">${copy.directions} ↗</a><a href="${esc(shop.source_url)}" target="_blank" rel="noopener">${copy.source} ↗</a></div></div></details>`).join("");
 }
 
@@ -91,6 +117,7 @@ function initAbout(){const panel=$("#charity-about-panel");document.querySelecto
 async function start(){
   initMap();initAbout();initMobileUI();
   try{await load()}catch(error){$("#charity-status").textContent=error.message;return}
+  premium?.subscribe(()=>render(true));
   $("#radius").addEventListener("input",event=>{$("#radius-output").textContent=`${event.target.value} m`;state.radius=Number(event.target.value);render()});
   document.querySelectorAll(".category-chip").forEach(button=>button.addEventListener("click",()=>{document.querySelectorAll(".category-chip").forEach(item=>item.classList.remove("active"));button.classList.add("active");state.subtype=button.dataset.subtype;render()}));
   $("#charity-options").addEventListener("change",syncOrganisations);
