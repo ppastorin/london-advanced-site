@@ -5,6 +5,9 @@ for (const file of missing) console.error(`Missing ${file}`);
 const failures=[];
 if(!missing.length) {
  const feed=JSON.parse(fs.readFileSync('content/markets.json','utf8'));
+ const holidayDates=new Set(feed.markets.flatMap(m=>(m.dates||[]).filter(d=>d.date>='2026-12-25'&&d.date<='2027-01-03').map(d=>d.date)));
+ for(const date of ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'])if(!holidayDates.has(date))failures.push(`missing confirmed holiday date ${date}`);
+ if(holidayDates.has('2026-12-25'))failures.push('invented Christmas Day market');
  const columbia=feed.markets.find(m=>m.id==='columbia-road-flower');
  if(!columbia||columbia.category!=='flowers'||columbia.recurrence?.days?.join()!=='0')failures.push('Columbia Road weekly schedule');
  const fleaIds=['flea-london-hackney-bridge','go-east-strongroom','adams-antiques','bermondsey-antiques','portobello-green','deptford-bric-a-brac','brick-lane-flea','wanstead-vintage-fair','chiswick-antique-vintage','camden-passage','slc-beckenham','stardust-hampstead','bottle-factory-festive-flea','canada-water-craft-flea','diy-christmas-art','independent-ceramics','satanic-flea','second-life-brick-lane','hampstead-antique-collectors','peckham-vintage-kilo','walthamstow-craft-flea','slc-creekside','peckham-salvage-yard'];

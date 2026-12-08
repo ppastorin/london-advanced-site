@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-11-21",
+  "updated": "2026-12-08",
   "coverageStart": "2026-11-20",
   "coverageEnd": "2027-02-28",
   "timezone": "Europe/London",
@@ -16,7 +16,7 @@
       "area": "South",
       "venue": "Henry Cavendish Primary School, Hydethorpe Road, SW12 0JA",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -29,7 +29,14 @@
         "end": "13:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "09:00",
+          "end": "13:00"
+        }
+      ]
     },
     {
       "id": "lfm-blackheath",
@@ -38,7 +45,7 @@
       "area": "South",
       "venue": "Blackheath Station car park, SE3 9LA",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -51,7 +58,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-ealing",
@@ -60,7 +74,7 @@
       "area": "West",
       "venue": "Leeland Road, W13 9HH",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -73,7 +87,14 @@
         "end": "13:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "09:00",
+          "end": "13:00"
+        }
+      ]
     },
     {
       "id": "lfm-highbury",
@@ -82,7 +103,7 @@
       "area": "North",
       "venue": "Highbury Crescent, N5 1RR",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -95,7 +116,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-kensington",
@@ -104,7 +132,7 @@
       "area": "West",
       "venue": "Phillimore Walk, W8 7RX",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -117,7 +145,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-islington",
@@ -126,7 +161,7 @@
       "area": "North",
       "venue": "Chapel Market, N1 9PZ",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -139,7 +174,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-marylebone",
@@ -148,7 +190,7 @@
       "area": "Central",
       "venue": "St Vincent Street and Aybrook Street, W1U 4DF",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -161,7 +203,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-notting-hill",
@@ -170,7 +219,7 @@
       "area": "West",
       "venue": "Fox Primary School, Edge Street, W8 7PP",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -183,7 +232,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-parliament-hill",
@@ -192,7 +248,7 @@
       "area": "North",
       "venue": "William Ellis School, Highgate Road, NW5 1RN",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -205,7 +261,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-pimlico-road",
@@ -214,7 +277,7 @@
       "area": "Central",
       "venue": "Orange Square, SW1W 8UT",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -227,7 +290,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "09:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-queens-park",
@@ -236,7 +306,7 @@
       "area": "North",
       "venue": "Salusbury Primary School, NW6 6RG",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -249,7 +319,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-south-kensington",
@@ -258,7 +335,7 @@
       "area": "West",
       "venue": "Bute Street, SW7 3EX",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -271,7 +348,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "09:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-swiss-cottage",
@@ -302,7 +386,7 @@
       "area": "West",
       "venue": "Holly Road Car Park, TW1 4HF",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -315,7 +399,14 @@
         "end": "13:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "09:00",
+          "end": "13:00"
+        }
+      ]
     },
     {
       "id": "lfm-walthamstow",
@@ -324,7 +415,7 @@
       "area": "East",
       "venue": "Town Square, E17 7JN",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -337,7 +428,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-west-hampstead",
@@ -346,7 +444,7 @@
       "area": "North",
       "venue": "Thameslink Station Forecourt, Iverson Road, NW6 1PF",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -359,7 +457,14 @@
         "end": "14:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "14:00"
+        }
+      ]
     },
     {
       "id": "lfm-wimbledon",
@@ -368,7 +473,7 @@
       "area": "South",
       "venue": "Wimbledon Park Primary School, Havana Road, SW19 8EJ",
       "source": "https://www.lfm.org.uk/markets-home/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -381,7 +486,14 @@
         "end": "13:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "09:00",
+          "end": "13:00"
+        }
+      ]
     },
     {
       "id": "herne",
@@ -552,7 +664,7 @@
       "area": "South",
       "venue": "Haynes Lane, SE19",
       "source": "https://www.crystalpalacefoodmarket.co.uk/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Local and sustainably sourced food, tucked away down Haynes Lane.",
         "it": "Prodotti locali e alimenti da filiere sostenibili, lungo Haynes Lane."
@@ -565,7 +677,14 @@
         "end": "15:00",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "15:00"
+        }
+      ]
     },
     {
       "id": "brockley",
@@ -596,7 +715,7 @@
       "area": "North",
       "venue": "Stoke Newington",
       "source": "https://growingcommunities.org/market",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Organic food from small farms, with almost all producers within 60 miles of London.",
         "it": "Alimenti biologici di piccole aziende agricole, quasi tutte entro 60 miglia da Londra."
@@ -764,7 +883,7 @@
       "area": "West",
       "venue": "The Pavilion, Dukes Meadows, W4 2RX",
       "source": "https://thefoodmarketchiswick.com/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -941,7 +1060,7 @@
       "area": "South",
       "venue": "Bandstand Terrace, Horniman Gardens, Forest Hill",
       "source": "https://www.horniman.ac.uk/event/horniman-market/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Seasonal food and produce from independent traders.",
         "it": "Prodotti di stagione e specialità di produttori indipendenti."
@@ -958,6 +1077,16 @@
       "dates": [
         {
           "date": "2026-12-06",
+          "start": "10:00",
+          "end": "15:00"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "10:00",
+          "end": "15:00"
+        },
+        {
+          "date": "2027-01-03",
           "start": "10:00",
           "end": "15:00"
         }
@@ -1071,7 +1200,7 @@
       "area": "South",
       "venue": "Greenwich Market",
       "source": "https://greenwichmarket.london/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Arts, crafts, antiques and independent traders. The stall mix varies by day.",
         "it": "Arte, artigianato, antiquariato e venditori indipendenti. I banchi cambiano secondo il giorno."
@@ -1090,7 +1219,54 @@
         "end": "17:30",
         "from": "2026-11-20",
         "until": "2027-02-28"
-      }
+      },
+      "dates": [
+        {
+          "date": "2026-12-26",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2026-12-27",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2027-01-01",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "17:30"
+        }
+      ]
     },
     {
       "id": "capital",
@@ -1099,7 +1275,7 @@
       "area": "Central",
       "venue": "Pimlico Academy, Chichester Street entrance, SW1V 3AT",
       "source": "https://www.capitalcarboot.com/",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Browse second-hand clothing, homewares and unexpected finds.",
         "it": "Abbigliamento usato, oggetti per la casa e occasioni da scoprire."
@@ -1227,7 +1403,7 @@
       "area": "North",
       "venue": "Tottenham Community Sports Centre, N17 8AD",
       "source": "https://www.countrysidepromotions.co.uk/car-boots/tottenham-car-boot",
-      "checked": "2026-11-20",
+      "checked": "2026-12-08",
       "description": {
         "en": "Browse second-hand clothing, homewares and unexpected finds.",
         "it": "Abbigliamento usato, oggetti per la casa e occasioni da scoprire."
@@ -1512,7 +1688,7 @@
       "area": "North",
       "venue": "Pierrepont Arcade, Camden Passage, N1 8EF",
       "source": "https://www.camdenpassageislington.co.uk/markets/pierrepont-arcade-market.html",
-      "checked": "2026-11-21",
+      "checked": "2026-12-08",
       "description": {
         "en": "Antiques and collectables on Wednesday, Friday and the weekend, plus vintage fashion and jewellery on Thursday.",
         "it": "Antiquariato e collezionismo il mercoledì, venerdì e nel fine settimana, con moda e gioielli vintage il giovedì."
@@ -1551,7 +1727,19 @@
       "note": {
         "en": "Opening days and hours can vary, especially around bank holidays. Check before travelling.",
         "it": "Giorni e orari possono variare, soprattutto nei periodi festivi. Controlla prima di partire."
-      }
+      },
+      "dates": [
+        {
+          "date": "2027-01-02",
+          "start": "08:30",
+          "end": "17:30"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "08:30",
+          "end": "17:30"
+        }
+      ]
     },
     {
       "id": "slc-beckenham",
@@ -2732,6 +2920,60 @@
       "note": {
         "en": "Entry costs £2 and card payment is accepted.",
         "it": "L'ingresso costa £2 ed è possibile pagare con carta."
+      }
+    },
+    {
+      "id": "old-spitalfields-daily",
+      "name": "Old Spitalfields Daily Market",
+      "category": "craft",
+      "area": "East",
+      "venue": "Old Spitalfields Market, 16 Horner Square, E1 6EW",
+      "source": "https://oldspitalfieldsmarket.com/journal/our-christmas-2026-new-year-opening-times",
+      "checked": "2026-12-08",
+      "description": {
+        "en": "Independent market stalls spanning fashion, art, accessories, gifts and food in the covered market hall.",
+        "it": "Banchi indipendenti di moda, arte, accessori, regali e cibo nel mercato coperto."
+      },
+      "dates": [
+        {
+          "date": "2026-12-27",
+          "start": "10:00",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-28",
+          "start": "10:00",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-29",
+          "start": "10:00",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-30",
+          "start": "10:00",
+          "end": "18:00"
+        },
+        {
+          "date": "2026-12-31",
+          "start": "10:00",
+          "end": "17:00"
+        },
+        {
+          "date": "2027-01-02",
+          "start": "10:00",
+          "end": "18:00"
+        },
+        {
+          "date": "2027-01-03",
+          "start": "10:00",
+          "end": "17:00"
+        }
+      ],
+      "note": {
+        "en": "Retail market stalls are closed on 25 and 26 December and 1 January.",
+        "it": "I banchi del mercato sono chiusi il 25 e 26 dicembre e il 1° gennaio."
       }
     }
   ]
