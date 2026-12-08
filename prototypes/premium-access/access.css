@@ -96,3 +96,8 @@
   font-size: .9375rem; line-height: 1.3; text-align: center;
 }
 #navigator-premium-callout .premium-result-gate:hover { background: #163a32; }
+
+#map .navigator-locked-pin {
+  border: 2px solid #fff; border-radius: 50%; background: #214c43;
+  box-shadow: 0 0 0 1px #214c43; pointer-events: none;
+}

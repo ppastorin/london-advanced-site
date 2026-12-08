@@ -7,11 +7,11 @@ Iteration 1 is an English-only private sandbox. Free and Expired share the same 
 | Bookshops and Charity Shops | One matching demo shop, approximate map areas and full match counts | All matches and exact pins |
 | Markets Calendar | Full date-range controls, daily counts and one matching demo listing | All listings with existing pagination |
 | Day Trips | Up to two matching demo trips in each of the one-, two- and three-hour bands | All matching trips |
-| Smart Navigator | Walking route, category counts and one fixed demo stop when available | Full discovery and itinerary tools |
+| Smart Navigator | Walking route, category counts and anonymous map dots for all matching stops | Full discovery and itinerary tools |
 | London by Mood | One matching demo place | The regular ranked results |
 | Loo Finder, Dashboard, Escape the Crowds and Travel Fare Calculator | Existing access with a prompt for the other tools | Same tool access |
 
-Smart Navigator shows route and category counts directly below its route controls, including when every matching stop is locked. The Waterloo to St Paul’s example uses an attributed openrouteservice walking route verified on 8 December 2026. Loading the example does not require the live routing API. Custom walks still use live routing. Fixed sample sets bound what browsing can reveal. Filters that exclude the sample can still show a count and upgrade prompt. Source catalogues are public preview data. Server-side entitlement enforcement belongs to the next approved implementation phase.
+Smart Navigator shows route and category counts directly below its route controls, including when every matching stop is locked. The Waterloo to St Paul’s example uses an attributed openrouteservice walking route verified on 8 December 2026. Loading the example does not require the live routing API. Custom walks still use live routing. Smart Navigator keeps stop details and the detour list behind the upgrade prompt. Other tools use fixed sample sets. Source catalogues are public preview data. Server-side entitlement enforcement belongs to the next approved implementation phase.
 
 ## Rebuild
 

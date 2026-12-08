@@ -40,7 +40,7 @@ export function adaptNavigatorPage(html) {
             <h3 id="navigator-preview-title" tabindex="-1">Detours along your route</h3>
             <p id="navigator-preview-status" role="status">Choose two points to see what’s along the walk.</p>
             <div id="navigator-premium-callout" hidden>
-              <p>See every matching stop and add detours to your itinerary.</p>
+              <p>Unlock stop names, descriptions and the full detour list.</p>
             </div>
             <button id="navigator-example" type="button" class="text-button" disabled>Try Waterloo to St Paul’s</button>
             <ul id="navigator-categories" aria-label="Matching places by category" hidden></ul>
@@ -93,7 +93,6 @@ export function adaptNavigator(source) {
     refreshItineraryRoute();
   }`);
   app = replace(app, 'function renderMatchViews(){', `const premium = window.laPremium;
-const demoPlaces = () => premium.sample(state.matches, "places", 1);
 const premiumCallout = document.getElementById("navigator-premium-callout");
 const previewTitle = document.getElementById("navigator-preview-title");
 const previewStatus = document.getElementById("navigator-preview-status");
@@ -110,7 +109,7 @@ function setPreviewStatus(text) {
   premium.resultGate(premiumCallout, 0);
 }
 
-function renderPreview(visible) {
+function renderPreview() {
   const total = state.matches.length;
   const free = !premium.isPremium();
   const scope = " within " + state.corridor + " m of the route";
@@ -118,11 +117,9 @@ function renderPreview(visible) {
   const status = total
     ? total + (total === 1 ? " matching place" : " matching places") + scope + "."
     : selectedCategory ? "No places match these filters" + scope + "." : "Select at least one category to find detours.";
-  const sample = total && free
-    ? visible.length ? " One demo stop is available." : " See the category counts below. The matching stops are available with Premium."
-    : "";
+  const mapHint = total && free ? " Dots on the map mark possible stops." : "";
   const source = state.baseRoute?.savedExample ? "Saved walking route. " : "";
-  previewStatus.textContent = source + status + sample;
+  previewStatus.textContent = source + status + mapHint;
   const counts = new Map();
   for (const place of state.matches) counts.set(place.category, (counts.get(place.category) || 0) + 1);
   const chips = [...counts.keys()].sort((a,b) => counts.get(b) - counts.get(a) ||
@@ -133,19 +130,14 @@ function renderPreview(visible) {
   });
   previewCategories.replaceChildren(...chips);
   previewCategories.hidden = !chips.length;
-  previewLink.hidden = !visible.length;
-  previewLink.textContent = free ? "View the demo stop" : "View detours";
+  previewLink.hidden = free || total === 0;
   previewWiden.hidden = Boolean(total || !selectedCategory || state.corridor === 500);
-  const lockedCount = total - visible.length;
-  premiumCallout.hidden = !free || lockedCount === 0;
-  premium.resultGate(premiumCallout, lockedCount, "Unlock all the matching stops along this walking route.", () => previewTitle.focus());
+  premiumCallout.hidden = !free || total === 0;
+  premium.resultGate(premiumCallout, total, "Unlock all the matching stops along this walking route.", () => previewTitle.focus());
 }
 function dropHiddenStops() {
-  if (premium.isPremium()) return false;
-  const allowed = new Set(demoPlaces().map(place => place.id));
-  const kept = state.selectedIds.filter(id => allowed.has(id));
-  if (kept.length === state.selectedIds.length) return false;
-  state.selectedIds = kept;
+  if (premium.isPremium() || !state.selectedIds.length) return false;
+  state.selectedIds = [];
   state.customOrder = false;
   return true;
 }
@@ -161,18 +153,24 @@ premium.subscribe(() => {
 });
 
 function renderMatchViews(){
-  const visible = demoPlaces();
-  renderPreview(visible);`);
+  const free = !premium.isPremium();
+  renderPreview();`);
   app = replace(app, 'el.results_list.replaceChildren(...state.matches.map(card));el.results_section.hidden=false;',
-    `el.results_list.replaceChildren(...visible.map(card));el.results_section.hidden=false;
-  if (!visible.length) {
+    `el.results_section.hidden = free;
+  el.results_list.replaceChildren(...(free ? [] : state.matches.map(card)));
+  if (free) {
+    const icon = L.divIcon({className:"navigator-locked-pin", iconSize:[14,14], iconAnchor:[7,7]});
+    for (const {lat, lon} of state.matches) {
+      const marker = L.marker([lat, lon], {icon, keyboard:false, interactive:false}).addTo(state.poiLayer);
+      marker.getElement()?.setAttribute("aria-hidden", "true");
+    }
+    return;
+  }
+  if (!state.matches.length) {
     const note = document.createElement("p");
-    note.textContent = state.matches.length
-      ? "Matching stops are locked. See the category counts and upgrade option above."
-      : "There are no matching stops for these route filters.";
+    note.textContent = "There are no matching stops for these route filters.";
     el.results_list.append(note);
   }`);
-  app = replace(app, '  for(const place of state.matches){\n    const selectedIndex', '  for(const place of visible){\n    const selectedIndex');
   // Use session storage so the private preview does not retain addresses or route stops after the tab closes.
   return app.replaceAll("localStorage.", "sessionStorage.");
 }
