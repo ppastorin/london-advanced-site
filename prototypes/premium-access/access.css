@@ -74,3 +74,15 @@
   grid-template-rows: auto minmax(0,1fr);
 }
 [data-premium-preview] .tool-stage > #premium-preview { position: relative; z-index: 3; }
+
+#navigator-preview { border-top: 1px solid #dcdeda; margin-top: 1rem; padding-top: .85rem; }
+#navigator-preview-title { margin: 0 0 .4rem; font-size: 1rem; }
+#navigator-preview-status { margin: 0 0 .5rem; color: #4e5963; }
+#navigator-preview .text-button, #navigator-view-detours {
+  display: inline-flex; min-height: 36px; align-items: center; padding: .3rem 0; color: #245d58;
+  font-size: .875rem; text-decoration: underline; text-underline-offset: .2em;
+}
+#navigator-preview .text-button:disabled { opacity: .5; }
+#navigator-categories { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .6rem 0; }
+#navigator-categories li { padding: .25rem .55rem; background: #edf1ec; border-radius: .5rem; }
+#navigator-preview .premium-result-gate { display: block; margin: .5rem 0 0; }

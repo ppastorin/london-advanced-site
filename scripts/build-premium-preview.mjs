@@ -1,7 +1,7 @@
 import {cp, mkdir, readFile, readdir, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {gzipSync} from "node:zlib";
-import {adaptMood, adaptNavigator} from "../prototypes/premium-access/mood-integration.mjs";
+import {adaptMood, adaptNavigator, adaptNavigatorPage} from "../prototypes/premium-access/mood-integration.mjs";
 
 const [requested, moodCheckout, placesSnapshot, hostManifest] = process.argv.slice(2);
 if (!requested || !moodCheckout || !placesSnapshot) {
@@ -122,6 +122,7 @@ for (const route of Object.keys(routes)) {
   let html = moodFile
     ? (await readFile(path.join(moodPublic, moodFile), "utf8")).replace(/\b(href|src)="\/(?!\/)/g, '$1="/premium-mood/')
     : await readFile(path.join(dist, route, "index.html"), "utf8");
+  if (route === "home/smart-navigation") html = adaptNavigatorPage(html);
   html = sandboxPage(html, route);
   await mkdir(path.join(output, route), {recursive: true});
   await writeFile(path.join(output, route, "index.html"), html);
