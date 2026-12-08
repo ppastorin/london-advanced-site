@@ -60,10 +60,17 @@ export function adaptNavigator(source) {
     el.end_query.value = state.end.label;
     setCategories(true);
     document.querySelector('#corridor button[data-value="200"]').click();
-    calculateBaseRoute({resetStops:true});
+    calculateBaseRoute({resetStops:true, savedExample:true});
   });
   document.getElementById("navigator-widen").addEventListener("click", () =>
     document.querySelector('#corridor button[data-value="500"]').click());`);
+  app = replace(app, 'async function calculateBaseRoute({resetStops=false,restoring=false}={}){',
+    'async function calculateBaseRoute({resetStops=false,restoring=false,savedExample=false}={}){');
+  app = replace(app,
+    'const payload=await api("/api/route",{method:"POST",body:JSON.stringify({start:state.start,end:state.end})});',
+    `const payload = savedExample ? await api("/premium-access/waterloo-st-pauls.json") :
+      await api("/api/route", {method:"POST",body:JSON.stringify({start:state.start,end:state.end})});`);
+  app = replace(app, 'state.baseRoute=payload;state.discoveryLine=', 'state.baseRoute={...payload,savedExample};state.discoveryLine=');
   app = replace(app, '  el.route_button.disabled=true;message(', `  setPreviewStatus("Calculating your walking route…");
   el.route_button.disabled=true;message(`);
   app = replace(app, '}catch(error){if(revision===state.routeRevision)message(localizeError(error.message),true)}finally{el.route_button.disabled=!(state.start&&state.end)}', ` }catch(error){
@@ -110,7 +117,8 @@ function renderPreview(visible) {
   const sample = total && free
     ? visible.length ? " One demo stop is available." : " See the category counts below. The matching stops are available with Premium."
     : "";
-  previewStatus.textContent = status + sample;
+  const source = state.baseRoute?.savedExample ? "Saved walking route. " : "";
+  previewStatus.textContent = source + status + sample;
   const counts = new Map();
   for (const place of state.matches) counts.set(place.category, (counts.get(place.category) || 0) + 1);
   const chips = [...counts.keys()].sort((a,b) => counts.get(b) - counts.get(a) ||

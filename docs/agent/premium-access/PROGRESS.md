@@ -11,7 +11,7 @@ Iteration 1 is an English-only private sandbox. Free and Expired share the same 
 | London by Mood | One matching demo place | The regular ranked results |
 | Loo Finder, Dashboard, Escape the Crowds and Travel Fare Calculator | Existing access with a prompt for the other tools | Same tool access |
 
-Smart Navigator shows route and category counts directly below its route controls, including when every matching stop is locked. The Waterloo to St Paul’s example calculates a real route. Fixed sample sets bound what browsing can reveal. Filters that exclude the sample can still show a count and upgrade prompt. Source catalogues are public preview data. Server-side entitlement enforcement belongs to the next approved implementation phase.
+Smart Navigator shows route and category counts directly below its route controls, including when every matching stop is locked. The Waterloo to St Paul’s example uses an attributed openrouteservice walking route verified on 8 December 2026. Loading the example does not require the live routing API. Custom walks still use live routing. Fixed sample sets bound what browsing can reveal. Filters that exclude the sample can still show a count and upgrade prompt. Source catalogues are public preview data. Server-side entitlement enforcement belongs to the next approved implementation phase.
 
 ## Rebuild
 

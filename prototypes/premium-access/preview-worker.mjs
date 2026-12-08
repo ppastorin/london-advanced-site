@@ -33,12 +33,20 @@ async function lookup(request, url, [method, origin]) {
     if (body.length > 16384) return new Response(null, {status: 413, headers});
     upstreamHeaders["Content-Type"] = "application/json";
   }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 18000);
   try {
-    const upstream = await fetch(endpoint, {method, body, headers: upstreamHeaders, redirect: "error", signal: AbortSignal.timeout(18000)});
-    if (!upstream.headers.get("Content-Type")?.includes("application/json")) throw new Error("Invalid response");
+    const upstream = await fetch(endpoint.href, {method, body, headers: upstreamHeaders, redirect: "manual", signal: controller.signal});
+    if (!upstream.headers.get("Content-Type")?.includes("application/json")) {
+      console.warn("Sandbox upstream returned a non-JSON response", url.pathname, upstream.status);
+      throw new Error("Invalid response");
+    }
     return new Response(upstream.body, {status: upstream.status, headers});
-  } catch {
+  } catch (error) {
+    console.warn("Sandbox lookup failed", url.pathname, error instanceof Error ? error.name : "UnknownError");
     return new Response(JSON.stringify({ok: false, error: "This lookup is temporarily unavailable.", message: "This lookup is temporarily unavailable."}), {status: 502, headers});
+  } finally {
+    clearTimeout(timer);
   }
 }
 

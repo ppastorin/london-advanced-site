@@ -96,6 +96,7 @@ await Promise.all(assets.map(async asset => {
 }));
 await mkdir(path.join(output, "premium-access"), {recursive: true});
 await Promise.all(["access.css", "access.js", "samples.js"].map(file => cp(path.join(prototype, file), path.join(output, "premium-access", file))));
+await cp(path.join(prototype, "data", "waterloo-st-pauls.json"), path.join(output, "premium-access", "waterloo-st-pauls.json"));
 const moodPublic = path.join(moodCheckout, "public");
 const moodPages = {"home/london-by-mood": "index.html", "home/smart-navigation": "smart-navigation/index.html"};
 const moodAssets = ["styles.css", "ranking.js", "place-localization.js", "i18n.js", "favicon.svg",
