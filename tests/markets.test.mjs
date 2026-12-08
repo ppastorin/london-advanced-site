@@ -41,6 +41,22 @@ test('winter breaks and holiday uncertainty never become invented recurring even
  assert.ok(all.some(m=>m.id==='duck-chiswick'&&m.date==='2026-12-24'&&m.evidence==='announced'));
  assert.ok(!all.some(m=>m.evidence==='regular'&&m.date>feed.coverageEnd));
 });
+test('confirmed Christmas and New Year openings replace the blanket holiday gap',()=>{
+ const holiday=all.filter(m=>m.date>='2026-12-25'&&m.date<='2027-01-03');
+ assert.ok(!holiday.some(m=>m.date==='2026-12-25'));
+ assert.deepEqual([...new Set(holiday.map(m=>m.date))],[
+  '2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'
+ ]);
+ assert.ok(holiday.every(m=>m.evidence==='announced'));
+ for(const date of ['2026-12-26','2026-12-27','2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03'])assert.ok(holiday.some(m=>m.id==='greenwich'&&m.date===date));
+ for(const id of ['lfm-balham','lfm-ealing','lfm-notting-hill','lfm-parliament-hill','lfm-pimlico-road','lfm-south-kensington','lfm-twickenham','lfm-west-hampstead','lfm-wimbledon'])assert.ok(holiday.some(m=>m.id===id&&m.date==='2027-01-02'));
+ for(const id of ['lfm-blackheath','lfm-highbury','lfm-kensington','lfm-islington','lfm-marylebone','lfm-queens-park','lfm-walthamstow'])assert.ok(holiday.some(m=>m.id===id&&m.date==='2027-01-03'));
+ assert.ok(holiday.some(m=>m.id==='crystal-food'&&m.date==='2027-01-02'));
+ assert.ok(holiday.some(m=>m.id==='camden-passage'&&m.date==='2027-01-02'));
+ assert.ok(holiday.some(m=>m.id==='horniman'&&m.date==='2026-12-27'));
+ assert.equal(holiday.filter(m=>m.id==='old-spitalfields-daily').length,7);
+ for(const id of ['capital','chiswick-food','growing','tottenham'])assert.ok(!holiday.some(m=>m.id===id));
+});
 test('announced hours and venue override the same recurring day',()=>{
  const hall=all.filter(m=>m.id==='hall-sun'&&m.date==='2026-12-06');assert.equal(hall.length,1);assert.match(hall[0].venue,/East Lawn/);assert.equal(hall[0].evidence,'announced');
  const horniman=all.find(m=>m.id==='horniman'&&m.date==='2026-12-06');assert.equal(horniman.start,'10:00');assert.equal(horniman.end,'15:00');
