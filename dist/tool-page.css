@@ -592,3 +592,41 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
 }
+
+.tool-shell.enriched-tool-page[data-tool-id="travel-fare-calculator"] {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+  overflow: visible;
+}
+
+.fare-landing-intro,
+.fare-landing-example {
+  width: min(100%, 1040px);
+  margin-inline: auto;
+  padding: 24px clamp(16px, 3vw, 32px);
+}
+
+.fare-landing-intro h1,
+.fare-landing-example h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+}
+
+.fare-landing-intro h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  line-height: 1.08;
+}
+
+.fare-landing-intro p,
+.fare-landing-example p {
+  max-width: 70ch;
+  margin: 8px 0 0;
+  line-height: 1.5;
+}
+
+.fare-landing-intro a,
+.fare-landing-example a { text-decoration: underline; }
+.fare-landing-frame { position: relative; }
+.fare-landing-frame .tool-frame { height: 70vh; }

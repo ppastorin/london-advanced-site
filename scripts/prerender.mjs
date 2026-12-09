@@ -4,6 +4,7 @@ import vm from "node:vm";
 import { fileURLToPath } from "node:url";
 import { buildItalian, meteoDressToolLinks, routes as italianRoutes } from "./build-italian.mjs";
 import { buildFareCalculator } from "./build-fare-calculator.mjs";
+import { renderFareLanding } from "./fare-landing.mjs";
 import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
 import { buildSearch } from "./build-search.mjs";
@@ -223,7 +224,9 @@ async function buildFullToolNavigation() {
       if (!html.includes('href="/styles.css"')) {
         html = html.replace('<link rel="stylesheet" href="/tool-page.css">', '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/tool-page.css">');
       }
-      if (!html.includes('<h1 class="visually-hidden">')) {
+      if (englishRoute === "/home/travel-fare-calculator/") {
+        html = renderFareLanding(html, locale);
+      } else if (!html.includes('<h1 class="visually-hidden">')) {
         html = html.replace('<main class="tool-stage">', `$&<h1 class="visually-hidden">${heading}</h1>`);
       }
       html = html.replace('src="/it/tool-page.js"', 'src="/tool-page.js"');

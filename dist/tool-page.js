@@ -40,6 +40,17 @@
 
   frame.addEventListener("load", () => {
     stage.classList.add("is-loaded");
+    if (toolId === "travel-fare-calculator") {
+      const app = frame.contentDocument?.getElementById("fare-calculator-app");
+      if (app) {
+        app.classList.add("is-embedded");
+        const resizeFrame = () => {
+          frame.style.height = `${Math.ceil(app.getBoundingClientRect().height)}px`;
+        };
+        resizeFrame();
+        new ResizeObserver(resizeFrame).observe(app);
+      }
+    }
   });
 
   if (aboutPanel && aboutClose) {
