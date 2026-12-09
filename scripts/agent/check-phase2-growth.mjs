@@ -9,8 +9,8 @@ const checks = [
   ["dist/journal/buddhapadipa-temple-wimbledon-visit/index.html", "<title>Buddhapadipa Thai Buddhist Temple, Wimbledon: Visitor Guide</title>"],
   ["dist/journal/camden-passage-angel-islington-guide/index.html", "<title>Camden Passage Market, Angel: Antiques and Opening Days</title>"],
   ["dist/journal/parkland-walk-london-lost-railway/index.html", "<title>Parkland Walk Route: Finsbury Park to Highgate</title>"],
-  ["dist/home/travel-fare-calculator/index.html", "<title>London Fare Calculator: Oyster vs Contactless | London Advanced</title>"],
-  ["dist/home/travel-fare-calculator/index.html", "<h1>London Fare Calculator</h1>"],
+  ["dist/home/travel-fare-calculator/index.html", "<title>London Tube Travel Cost Calculator | Oyster vs Contactless</title>"],
+  ["dist/home/travel-fare-calculator/index.html", "<h1>London Tube Travel Cost Calculator</h1>"],
   ["dist/loo/index.html", "<title>Public Toilets Near Me in London | London Advanced</title>"],
   ["dist/loo/index.html", "<h1>Find a public toilet near you.</h1>"]
 ];

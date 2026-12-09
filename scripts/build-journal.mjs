@@ -32,8 +32,8 @@ const TOOL_PATHS = {
     it: ["Evita la folla", "/it/strumenti/evita-la-folla/", "Confronta la probabile pressione della folla intorno alla destinazione."]
   },
   "travel-fare-calculator": {
-    en: ["Travel Fare Calculator", "/home/travel-fare-calculator/", "Compare London transport fares before travelling."],
-    it: ["Calcolatore tariffe", "/it/strumenti/calcolatore-tariffe-trasporti/", "Confronta le tariffe dei trasporti londinesi prima del viaggio."]
+    en: ["Oyster and contactless cost calculator", "/home/travel-fare-calculator/", "Compare travel costs for your London visit in Zones 1–2."],
+    it: ["Confronta i costi di Oyster e contactless", "/it/strumenti/calcolatore-tariffe-trasporti/", "Stima quanto spenderai nelle zone 1–2 durante il soggiorno a Londra."]
   },
   "smart-navigation": {
     en: ["Smart Navigation", "/home/smart-navigation/", "Add worthwhile places to the journey rather than only the destination."],
