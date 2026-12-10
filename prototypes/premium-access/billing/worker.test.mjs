@@ -3,7 +3,8 @@ import {readFile} from "node:fs/promises";
 import {DatabaseSync} from "node:sqlite";
 import test from "node:test";
 
-const source = await readFile(new URL("./worker.mjs", import.meta.url), "utf8");
+const source = (await Promise.all(["worker.mjs", "account-worker.mjs"].map(file =>
+  readFile(new URL(file, import.meta.url), "utf8")))).join("\n");
 const {handleMembership} = await import("data:text/javascript;base64," +
   Buffer.from(source + "\nexport {handleMembership};").toString("base64"));
 
@@ -169,9 +170,19 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   assert.equal((await call("", null, "someone-else")).profile.name, "");
   assert.equal((await call("/admin?after=bad-cursor")).status, 400);
   const adminPage = await call("/admin");
-  const owned = adminPage.members.find(member => member.email === "owner@example.test");
+  const owned = adminPage.members.find(member => member.accountEmail === "owner@example.test");
   assert.equal(owned.name, "Example Member");
   assert.equal(owned.billing.length, 2);
+  pass.customer_details = {email:"historical-stripe@example.test", name:"Historical Stripe Buyer"};
+  const managedEnv = {...env, AUTH_SANDBOX_URL:"https://example.supabase.co",
+    AUTH_SANDBOX_PUBLISHABLE_KEY:"sb_publishable_fixture"};
+  const managedAdmin = await call("/admin", null, "owner", managedEnv);
+  const historical = managedAdmin.members.find(member => member.id === owned.id);
+  assert.equal(historical.historicalOwner, true);
+  assert.equal(historical.accountEmail, null);
+  assert.deepEqual(historical.stripeEmails, ["historical-stripe@example.test"]);
+  assert.equal(historical.billing.find(payment => payment.plan === "pass").customerEmail, "historical-stripe@example.test");
+  assert.equal(historical.name, "Historical Stripe Buyer");
   assert.ok(!JSON.stringify(adminPage).includes("checkout.stripe.com"));
   for (let i = 0; i < 12; i++) await call("/profile", {name:"Member " + i}, "member-"+i);
   const first = await call("/admin");

@@ -16,7 +16,7 @@
     return result;
   }
 
-  function paymentLine(payment, memberEmail) {
+  function paymentLine(payment) {
     const cost = payment.currency === "gbp" && Number.isInteger(payment.amount)
       ? new Intl.NumberFormat("en-GB", {style:"currency", currency:"GBP"}).format(payment.amount / 100)
       : "";
@@ -24,9 +24,8 @@
     const paymentStatus = payment.paymentStatus && payment.paymentStatus !== payment.status
       ? "Payment: " + payment.paymentStatus.replaceAll("_", " ") : "";
     const access = payment.expiresAt && (payment.active ? "Access ends " : payment.status === "expired" ? "Access ended " : "");
-    const checkoutEmail = payment.customerEmail && payment.customerEmail.toLowerCase() !== memberEmail?.toLowerCase()
-      ? "Checkout email: " + payment.customerEmail : "";
-    return [plans[payment.plan], status, cost, paymentStatus, checkoutEmail,
+    const stripeEmail = payment.customerEmail ? "Stripe email: " + payment.customerEmail : "";
+    return [plans[payment.plan], status, cost, paymentStatus, stripeEmail,
       payment.paidAt ? (payment.status === "refunded" ? "Originally paid " : "Paid ") + date(payment.paidAt) : "",
       access ? access + date(payment.expiresAt) : ""
     ].filter(Boolean).join(" · ");
@@ -35,8 +34,14 @@
   function memberCard(member) {
     const section = element("section");
     section.className = "billing-admin-member";
-    section.append(element("h2", member.name || member.email || "Member " + member.id.slice(0, 8)));
-    if (member.name && member.email) section.append(element("p", member.email));
+    if (member.historicalOwner) {
+      const email = member.stripeEmails.length === 1 ? member.stripeEmails[0] : null;
+      section.append(element("h2", email || "Historical sandbox record"));
+      if (email) section.append(element("p", "Historical sandbox record"));
+    } else {
+      section.append(element("h2", member.name || member.accountEmail || "Member " + member.id.slice(0, 8)));
+      if (member.accountEmail) section.append(element("p", "Account email: " + member.accountEmail));
+    }
     const access = {premium:"Premium", free:"Free", unknown:"Status unavailable"}[member.membership.tier];
     const source = member.membership.source === "grant" ? "Manual grant" : plans[member.membership.plan];
     section.append(element("p", [access, source,
@@ -46,7 +51,7 @@
     section.append(element("p", "Newsletter: " + preference));
     if (member.billing.length) {
       const items = element("ul");
-      items.append(...member.billing.map(payment => element("li", paymentLine(payment, member.email))));
+      items.append(...member.billing.map(payment => element("li", paymentLine(payment))));
       section.append(items);
     }
     return section;

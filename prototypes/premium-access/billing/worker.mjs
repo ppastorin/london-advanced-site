@@ -276,7 +276,7 @@ function isSandboxBillingAdmin(env, email) {
   return Boolean(email && email === env.BILLING_SANDBOX_ADMIN_EMAIL?.trim().toLowerCase());
 }
 
-async function readSandboxMembers(env, cursor, now) {
+async function readSandboxMembers(env, cursor, now, historicalOwnerId) {
   const rows = (await env.DB.prepare(`WITH members AS (
     SELECT member_id FROM billing_member_profile UNION
     SELECT member_id FROM billing_checkout UNION
@@ -300,15 +300,19 @@ async function readSandboxMembers(env, cursor, now) {
       if (!sandboxStripeReady(env)) return fallback;
       try { return await checkoutStatus(env, row.member_id, checkout, now); } catch { return fallback; }
     }));
-    const customer = payments.find(payment => payment.customerEmail || payment.customerName);
+    const historicalOwner = row.member_id === historicalOwnerId;
+    const customer = payments.find(payment => payment.customerName);
+    const stripeEmails = [...new Set(payments.map(payment => payment.customerEmail?.trim().toLowerCase()).filter(Boolean))];
     const unavailable = Boolean(payments.some(payment => payment.status === "status unavailable"));
     const membership = effectiveMembership(row, payments, now);
     if (unavailable && membership.source === "default") {
       membership.tier = "unknown";
     }
     return {
-      id: row.member_id, name: row.name || customer?.customerName || null,
-      email: row.email || customer?.customerEmail || null,
+      id: row.member_id, historicalOwner,
+      name: (historicalOwner ? customer?.customerName : row.name || customer?.customerName) || null,
+      accountEmail: historicalOwner ? null : row.email,
+      stripeEmails,
       membership,
       newsletter: {optedIn: row.opted_in === 1, updatedAt: row.consent_at},
       billing: payments.map(({plan, status, active, amount, currency, paymentStatus, paidAt, expiresAt, customerEmail}) => ({
@@ -356,7 +360,7 @@ async function handleMembership(request, env, url) {
       if (!admin) throw billingError("This page is available to the sandbox administrator.", 403);
       const cursor = url.searchParams.get("after") || "";
       if (cursor && !/^[0-9a-f]{64}$/.test(cursor)) throw billingError("Invalid members page.", 400);
-      return billingJSON(await readSandboxMembers(env, cursor, now));
+      return billingJSON(await readSandboxMembers(env, cursor, now, managed ? member : null));
     }
     if (request.method === "POST") {
       if (!sameSandboxOrigin(request, url)) {
