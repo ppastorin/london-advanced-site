@@ -7,7 +7,7 @@ const source = (await Promise.all(["worker.mjs", "account-worker.mjs"].map(file 
 const {handleSandboxAccount, handleMembership} = await import("data:text/javascript;base64," +
   Buffer.from(source + "\nexport {handleSandboxAccount,handleMembership};").toString("base64"));
 
-test("verified account, purchase gate, password change and password reset", async t => {
+test("verified email link, purchase gate, password change and recovery link", async t => {
   const user = {id:"managed-identity", email:"tester@example.test", email_confirmed_at:"2026-12-10T12:00:00Z"};
   const token = "header.payload.signature";
   const calls = [];
@@ -24,8 +24,16 @@ test("verified account, purchase gate, password change and password reset", asyn
     const action = url.pathname.split("/").at(-1);
     const data = init.body ? JSON.parse(init.body) : null;
     calls.push({action, data});
-    if (action === "verify") emailConfirmed = true;
-    if (action === "token" || action === "verify") {
+    if (action === "signup" || action === "recover") {
+      assert.equal(url.searchParams.get("redirect_to"), "https://preview.example/account/");
+      assert.match(data.code_challenge, /^[A-Za-z0-9_-]{43}$/);
+      assert.equal(data.code_challenge_method, "s256");
+    }
+    if (url.searchParams.get("grant_type") === "pkce") {
+      assert.match(data.code_verifier, /^[A-Za-z0-9_-]{43}$/);
+      emailConfirmed = true;
+    }
+    if (action === "token") {
       return Response.json({user:emailConfirmed ? user : {...user,email_confirmed_at:null},access_token:token,expires_in:3600});
     }
     if (action === "user" && !data) return Response.json(user);
@@ -43,23 +51,39 @@ test("verified account, purchase gate, password change and password reset", asyn
     return handleSandboxAccount(req, env, new URL(req.url));
   }
   assert.equal((await account("signup", credentials, null, "https://other.example")).status, 403);
-  assert.equal((await account("signup", credentials)).headers.has("Set-Cookie"), false);
+  const cookieOf = (response, name) => response.headers.getSetCookie().find(cookie => cookie.startsWith(name + "="))?.split(";")[0];
+  const signup = await account("signup", credentials);
+  const pendingSignup = cookieOf(signup, "__Host-la_sandbox_email_link");
+  assert.match(pendingSignup, /signup\.[A-Za-z0-9_-]{43}$/);
+  assert.equal(cookieOf(signup, "__Host-la_sandbox_account"), undefined);
   assert.equal((await account("signin", credentials)).status, 403);
   const checkout = request("/api/membership/checkout",{plan:"pass"});
   assert.equal((await handleMembership(checkout, env, new URL(checkout.url))).status, 401);
-  const confirmation = await account("verify", {email:user.email,code:"123456"});
+  const linkCode = {code:"sandbox-link-code-123456"};
+  assert.equal((await account("email-link", linkCode)).status, 400);
+  const confirmation = await account("email-link", linkCode, pendingSignup);
   assert.equal(confirmation.status, 200);
-  const setCookie = confirmation.headers.get("Set-Cookie");
+  const setCookie = confirmation.headers.getSetCookie()[0];
   assert.match(setCookie, /HttpOnly; Secure; SameSite=Lax/);
   assert.doesNotMatch(await confirmation.text(), /header\.payload/);
   const cookie = setCookie.split(";")[0];
   assert.equal((await (await account("status", null, cookie)).json()).email, user.email);
   assert.equal((await account("password", {currentPassword:credentials.password,password:"new-sandbox-password"}, cookie)).status, 200);
   assert.equal(calls.at(-2).data.password, "new-sandbox-password");
-  assert.equal((await account("forgot", {email:user.email})).status, 200);
-  const reset = await account("reset", {email:user.email,code:"654321",password:"reset-sandbox-password"});
+  const forgot = await account("forgot", {email:user.email});
+  const pendingReset = cookieOf(forgot, "__Host-la_sandbox_email_link");
+  assert.match(pendingReset, /forgot\.[A-Za-z0-9_-]{43}$/);
+  const recoveryLink = await account("email-link", linkCode, pendingReset);
+  assert.equal((await recoveryLink.json()).recovery, true);
+  const recoveryCookie = cookieOf(recoveryLink, "__Host-la_sandbox_recovery");
+  assert.match(recoveryCookie, /header\.payload\.signature/);
+  assert.equal((await (await account("status", null, recoveryCookie)).json()).email, null);
+  const accountOnlyCheckout = request("/api/membership/checkout",{plan:"pass"},recoveryCookie);
+  assert.equal((await handleMembership(accountOnlyCheckout, env, new URL(accountOnlyCheckout.url))).status, 401);
+  assert.equal((await account("reset", {password:"reset-sandbox-password"}, cookie)).status, 403);
+  const reset = await account("reset", {password:"reset-sandbox-password"}, recoveryCookie);
   assert.equal(reset.status, 200);
-  assert.equal(calls.at(-3).data.type, "recovery");
+  assert.equal(calls.at(-2).data.password, "reset-sandbox-password");
   assert.match(reset.headers.get("Set-Cookie"), /Max-Age=0/);
   assert.equal((await account("signout", {}, cookie)).status, 200);
 });

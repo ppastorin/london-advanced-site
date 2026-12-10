@@ -1,24 +1,50 @@
 const accountCookie = "__Host-la_sandbox_account";
+const accountLinkCookie = "__Host-la_sandbox_email_link";
+const accountRecoveryCookie = "__Host-la_sandbox_recovery";
 const accountToken = token => typeof token === "string" && /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(token) && token.length < 3800;
 const accountEmail = email => typeof email === "string" && email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const accountPassword = value => typeof value === "string" && value.length >= 12 && value.length <= 128;
-const accountOtp = value => typeof value === "string" && /^\d{6,8}$/.test(value);
+
 
 function sandboxAccountsReady(env) {
   return /^https:\/\/[a-z0-9]+\.supabase\.co\/?$/.test(env.AUTH_SANDBOX_URL || "") &&
     /^sb_publishable_[a-zA-Z0-9_-]+$/.test(env.AUTH_SANDBOX_PUBLISHABLE_KEY || "");
 }
 
-function accountSessionToken(request) {
-  const token = request.headers.get("Cookie")?.split(/;\s*/).find(item => item.startsWith(accountCookie + "="))?.slice(accountCookie.length + 1);
+function accountCookieValue(request, name) {
+  return request.headers.get("Cookie")?.split(/;\s*/).find(item => item.startsWith(name + "="))?.slice(name.length + 1);
+}
+
+function accountSessionToken(request, name = accountCookie) {
+  const token = accountCookieValue(request, name);
   return accountToken(token) ? token : null;
 }
 
-function accountJSON(payload, token, maxAge = 0) {
-  const headers = {"Cache-Control":"private, no-store"};
-  if (token !== undefined) headers["Set-Cookie"] =
-    `${accountCookie}=${token}; Max-Age=${maxAge}; Path=/; HttpOnly; Secure; SameSite=Lax`;
+function accountJSON(payload, cookies = []) {
+  const headers = new Headers({"Cache-Control":"private, no-store"});
+  for (const [name, value = "", maxAge = 0] of cookies) {
+    headers.append("Set-Cookie", `${name}=${value}; Max-Age=${maxAge}; Path=/; HttpOnly; Secure; SameSite=Lax`);
+  }
   return Response.json(payload, {headers});
+}
+
+function base64url(buffer) {
+  return btoa(String.fromCharCode(...new Uint8Array(buffer))).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+}
+
+async function accountEmailLink(env, url, action, data) {
+  const verifier = base64url(crypto.getRandomValues(new Uint8Array(32)));
+  const challenge = base64url(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier)));
+  const redirect = new URLSearchParams({redirect_to: url.origin + "/account/"});
+  const resource = action === "signup" ? "signup" : "recover";
+  const result = await accountProvider(env, resource + "?" + redirect, {
+    data:{...data, code_challenge:challenge, code_challenge_method:"s256"}
+  });
+  if (result.access_token) throw billingError("Turn on Confirm email in the sandbox identity project before creating accounts.", 503);
+  const message = action === "signup"
+    ? "Check your email and open the verification link in this browser."
+    : "If an account exists, open the reset link from your email in this browser.";
+  return accountJSON({message}, [[accountLinkCookie, action + "." + verifier, 3600]]);
 }
 
 async function accountProvider(env, resource, options = {}) {
@@ -36,7 +62,7 @@ async function accountProvider(env, resource, options = {}) {
     if (result.status === 429) throw billingError("Too many account requests. Wait before trying again.", 429);
     if (result.status >= 400 && result.status < 500) {
       const status = result.status === 401 ? 401 : 400;
-      throw billingError("The account request was rejected. Check your email, password or verification code.", status);
+      throw billingError("The account request was rejected. Check your email, password or link and try again.", status);
     }
   } catch (error) {
     if (error.status) throw error;
@@ -57,12 +83,12 @@ async function currentSandboxAccount(request, env) {
   catch (error) { if (error.status === 401 || error.status === 400) return null; throw error; }
 }
 
-function accountSignedIn(result) {
+function accountSignedIn(result, extraCookies = []) {
   const user = verifiedSandboxAccount(result.user);
   if (!user || !accountToken(result.access_token)) throw billingError("Confirm your email before signing in.", 403);
   const lifetime = Number(result.expires_in);
   if (!Number.isFinite(lifetime) || lifetime < 1) throw billingError("Invalid Sandbox sign-in response.", 502);
-  return accountJSON({email:user.email}, result.access_token, Math.floor(Math.min(3600, lifetime)));
+  return accountJSON({email:user.email}, [[accountCookie, result.access_token, Math.floor(Math.min(3600, lifetime))], ...extraCookies]);
 }
 
 async function handleSandboxAccount(request, env, url) {
@@ -71,7 +97,7 @@ async function handleSandboxAccount(request, env, url) {
     const configured = sandboxAccountsReady(env);
     if (action === "status" && request.method === "GET") {
       const user = configured ? await currentSandboxAccount(request, env) : null;
-      return accountJSON({configured, email:user?.email || null});
+      return accountJSON({configured, email:user?.email || null, recovery: Boolean(configured && accountSessionToken(request, accountRecoveryCookie))});
     }
     if (request.method !== "POST" || !sameSandboxOrigin(request, url)) throw billingError("Invalid account request.", 403);
     if (!configured) throw billingError("The identity test project is not connected yet.", 503);
@@ -84,7 +110,7 @@ async function handleSandboxAccount(request, env, url) {
 
     if (action === "signout") {
       if (token) await accountProvider(env, "logout?scope=local", {token, method:"POST"}).catch(() => {});
-      return accountJSON({ok:true}, "");
+      return accountJSON({ok:true}, [[accountCookie], [accountRecoveryCookie], [accountLinkCookie]]);
     }
     if (action === "password") {
       const user = await currentSandboxAccount(request, env);
@@ -98,31 +124,43 @@ async function handleSandboxAccount(request, env, url) {
       if (verified.user?.id !== user.id || !accountToken(verified.access_token)) throw billingError("Current password verification failed.", 403);
       await accountProvider(env, "user", {method:"PUT", token:verified.access_token, data:{password:data.password}});
       await accountProvider(env, "logout?scope=global", {token:verified.access_token, method:"POST"}).catch(() => {});
-      return accountJSON({ok:true}, "");
+      return accountJSON({ok:true}, [[accountCookie], [accountRecoveryCookie], [accountLinkCookie]]);
+    }
+    if (action === "email-link") {
+      const flow = /^(signup|forgot)\.([A-Za-z0-9_-]{43})$/.exec(accountCookieValue(request, accountLinkCookie) || "");
+      if (!flow || typeof data.code !== "string" || !/^[A-Za-z0-9_-]{16,128}$/.test(data.code)) {
+        throw billingError("Open the latest email link in the browser where you started. If it expired, request another link.", 400);
+      }
+      const result = await accountProvider(env, "token?grant_type=pkce", {
+        data:{auth_code:data.code, code_verifier:flow[2]}
+      });
+      if (flow[1] === "signup") return accountSignedIn(result, [[accountLinkCookie], [accountRecoveryCookie]]);
+      const lifetime = Number(result.expires_in);
+      if (!verifiedSandboxAccount(result.user) || !accountToken(result.access_token) || !Number.isFinite(lifetime) || lifetime < 1) {
+        throw billingError("Password reset could not be verified.", 403);
+      }
+      return accountJSON({recovery:true}, [[accountCookie], [accountLinkCookie], [accountRecoveryCookie, result.access_token, Math.floor(Math.min(600, lifetime))]]);
+    }
+    if (action === "reset") {
+      const recovery = accountSessionToken(request, accountRecoveryCookie);
+      if (!recovery) throw billingError("Open a password reset link before choosing a new password.", 403);
+      if (!accountPassword(data.password)) throw billingError("Use a password between 12 and 128 characters.", 400);
+      await accountProvider(env, "user", {method:"PUT", token:recovery, data:{password:data.password}});
+      await accountProvider(env, "logout?scope=global", {token:recovery, method:"POST"}).catch(() => {});
+      return accountJSON({ok:true}, [[accountCookie], [accountRecoveryCookie], [accountLinkCookie]]);
     }
     if (!accountEmail(email)) throw billingError("Enter a valid email address.", 400);
-    if (["signup","signin","reset"].includes(action) && !accountPassword(data.password)) {
+    if (["signup","signin"].includes(action) && !accountPassword(data.password)) {
       throw billingError("Use a password between 12 and 128 characters.", 400);
     }
-    if (action === "signup") {
-      await accountProvider(env, "signup", {data:{email,password:data.password}});
-      return accountJSON({message:"Check your email for the verification code."});
-    }
+    if (action === "signup") return await accountEmailLink(env, url, action, {email,password:data.password});
     if (action === "signin") return accountSignedIn(await accountProvider(env, "token?grant_type=password", {data:{email,password:data.password}}));
     if (action === "forgot") {
-      await accountProvider(env, "recover", {data:{email}}).catch(error => {
+      try { return await accountEmailLink(env, url, action, {email}); }
+      catch (error) {
         if (error.status !== 400 && error.status !== 401) throw error;
-      });
-      return accountJSON({message:"If an account exists, a reset code will be sent to that address."});
-    }
-    if (action === "verify" || action === "reset") {
-      if (!accountOtp(data.code)) throw billingError("Enter the code from your email.", 400);
-      const result = await accountProvider(env, "verify", {data:{email, token:data.code, type:action === "verify" ? "signup" : "recovery"}});
-      if (action === "verify") return accountSignedIn(result);
-      if (!verifiedSandboxAccount(result.user) || !accountToken(result.access_token)) throw billingError("Password reset could not be verified.", 403);
-      await accountProvider(env, "user", {method:"PUT", token:result.access_token, data:{password:data.password}});
-      await accountProvider(env, "logout?scope=global", {token:result.access_token, method:"POST"}).catch(() => {});
-      return accountJSON({ok:true}, "");
+        return accountJSON({message:"If an account exists, open the reset link from your email in this browser."}, [[accountLinkCookie]]);
+      }
     }
     throw billingError("Account action unavailable.", 404);
   } catch (error) {

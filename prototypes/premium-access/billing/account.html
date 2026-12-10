@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
 <title>Your London Advanced account · Sandbox</title>
 <link rel="stylesheet" href="/styles.css">
@@ -27,29 +28,21 @@
       </div>
     </form>
     <div class="billing-actions account-links">
-      <button type="button" id="account-open-verify">Enter verification code</button>
       <button type="button" id="account-open-reset">Forgot password</button>
     </div>
-  </section>
-
-  <section id="account-verify-section" hidden>
-    <h2>Verify your email</h2>
-    <form method="post" data-action="verify" class="account-form">
-      <label>Email <input name="email" type="email" autocomplete="username" required></label>
-      <label>Verification code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
-      <button type="submit">Verify and continue</button>
-    </form>
   </section>
 
   <section id="account-reset-section" hidden>
     <h2>Reset your password</h2>
     <form method="post" data-action="forgot" class="account-form">
       <label>Email <input name="email" type="email" autocomplete="username" required></label>
-      <button type="submit">Send reset code</button>
+      <button type="submit">Send reset link</button>
     </form>
+  </section>
+
+  <section id="account-new-password" hidden>
+    <h2>Choose a new password</h2>
     <form method="post" data-action="reset" class="account-form">
-      <label>Email <input name="email" type="email" autocomplete="username" required></label>
-      <label>Reset code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
       <label>New password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
       <button type="submit">Reset password</button>
     </form>
