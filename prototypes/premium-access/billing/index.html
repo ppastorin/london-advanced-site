@@ -14,6 +14,14 @@
   <a href="/home/smart-navigation/">Back to the sandbox tools</a>
   <header><h1>Membership Sandbox</h1><p>Stripe test payments only. Use test card details in Checkout.</p></header>
   <p id="billing-message" tabindex="-1" role="status" aria-live="polite">Loading membership…</p>
+  <section aria-labelledby="account-heading">
+    <h2 id="account-heading">Your account</h2>
+    <p id="billing-account-email"></p>
+    <form id="billing-profile" class="billing-actions">
+      <label>Name <input type="text" name="name" autocomplete="name" maxlength="100" required disabled></label>
+      <button type="submit" disabled>Save profile</button>
+    </form>
+  </section>
   <section aria-labelledby="membership-heading">
     <h2 id="membership-heading">Your access</h2>
     <p id="billing-access">Checking…</p>
@@ -65,9 +73,10 @@
       <button type="submit" disabled>Save newsletter preference</button>
     </form>
   </section>
-  <section aria-labelledby="stripe-admin-heading">
+  <section id="billing-admin-links" aria-labelledby="stripe-admin-heading" hidden>
     <h2 id="stripe-admin-heading">Stripe Sandbox admin</h2>
     <div class="billing-actions">
+      <a href="/membership/admin/">Member overview</a>
       <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/subscriptions">Subscriptions</a>
       <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/customers">Customers</a>
       <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/payments">Payments</a>

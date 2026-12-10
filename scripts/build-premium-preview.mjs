@@ -134,9 +134,10 @@ for (const route of Object.keys(routes)) {
 }
 
 if (billingEnabled) {
-  await mkdir(path.join(output, "membership"), {recursive: true});
+  await mkdir(path.join(output, "membership", "admin"), {recursive: true});
   await cp(path.join(prototype, "billing/index.html"), path.join(output, "membership/index.html"));
-  for (const file of ["billing.css", "billing.js"]) {
+  await cp(path.join(prototype, "billing/admin.html"), path.join(output, "membership/admin/index.html"));
+  for (const file of ["billing.css", "billing.js", "billing-admin.js"]) {
     await cp(path.join(prototype, "billing", file), path.join(output, "premium-access", file));
   }
 }

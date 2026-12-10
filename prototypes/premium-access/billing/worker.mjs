@@ -130,7 +130,13 @@ async function checkoutStatus(env, member, row, now) {
       session.metadata?.plan !== row.plan || session.metadata?.price !== env[plan.price] || session.mode !== plan.mode) {
     throw billingError("Checkout did not match this sandbox membership.", 502);
   }
-  const info = {plan: row.plan, status: session.status, active: false, customer: session.customer, url: session.url};
+  const info = {
+    plan: row.plan, status: session.status, active: false, customer: session.customer, url: session.url,
+    customerName: session.customer_details?.individual_name || session.customer_details?.name || null,
+    customerEmail: session.customer_details?.email || null,
+    amount: session.amount_total, currency: session.currency, paymentStatus: session.payment_status,
+    startedAt: row.started_at
+  };
   if (session.status !== "complete" || session.payment_status !== "paid") return info;
   if (row.plan === "annual") return {...info, ...subscriptionAccess(session.subscription, env[plan.price], now)};
   const charge = session.payment_intent?.latest_charge;
@@ -138,7 +144,7 @@ async function checkoutStatus(env, member, row, now) {
   const verified = charge?.livemode === false && charge.paid === true && charge.captured === true &&
     charge.amount === plan.amount && charge.currency === "gbp" && !charge.refunded && !charge.disputed;
   return {...info, status: verified ? (expiresAt > now ? "paid" : "expired") : "inactive",
-    active: verified && expiresAt > now, expiresAt};
+    active: verified && expiresAt > now, expiresAt, paidAt: charge?.created || null};
 }
 
 function effectiveMembership(override, payments, now) {
@@ -232,6 +238,57 @@ function sameSandboxOrigin(request, url) {
     request.headers.get("Content-Type")?.split(";")[0].trim() === "application/json";
 }
 
+function sandboxMemberEmail(request) {
+  return (request.headers.get("oai-authenticated-user-email") || "").trim().toLowerCase();
+}
+
+function isSandboxBillingAdmin(env, email) {
+  return Boolean(email && email === env.BILLING_SANDBOX_ADMIN_EMAIL?.trim().toLowerCase());
+}
+
+async function readSandboxMembers(env, cursor, now) {
+  const rows = (await env.DB.prepare(`WITH members AS (
+    SELECT member_id FROM billing_member_profile UNION
+    SELECT member_id FROM billing_checkout UNION
+    SELECT member_id FROM billing_newsletter_preference UNION
+    SELECT member_id FROM billing_override
+  )
+    SELECT members.member_id, p.name, p.email, n.opted_in, n.updated_at AS consent_at,
+      g.access, g.expires_at
+    FROM members
+    LEFT JOIN billing_member_profile p USING (member_id)
+    LEFT JOIN billing_newsletter_preference n USING (member_id)
+    LEFT JOIN billing_override g USING (member_id)
+    WHERE members.member_id > ? ORDER BY members.member_id LIMIT 11`)
+    .bind(cursor).all()).results;
+  const visible = rows.slice(0, 10);
+  const members = await Promise.all(visible.map(async row => {
+    const checkouts = (await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ?").bind(row.member_id).all()).results;
+    const payments = await Promise.all(checkouts.map(async checkout => {
+      const fallback = {plan: checkout.plan, status: checkout.session_id ? "status unavailable" : "initiated",
+        active: false, startedAt: checkout.started_at};
+      if (!sandboxStripeReady(env)) return fallback;
+      try { return await checkoutStatus(env, row.member_id, checkout, now); } catch { return fallback; }
+    }));
+    const customer = payments.find(payment => payment.customerEmail || payment.customerName);
+    const unavailable = Boolean(payments.some(payment => payment.status === "status unavailable"));
+    const membership = effectiveMembership(row, payments, now);
+    if (unavailable && membership.source === "default") {
+      membership.tier = "unknown";
+    }
+    return {
+      id: row.member_id, name: row.name || customer?.customerName || null,
+      email: row.email || customer?.customerEmail || null,
+      membership,
+      newsletter: {optedIn: row.opted_in === 1, updatedAt: row.consent_at},
+      billing: payments.map(({plan, status, amount, currency, paymentStatus, startedAt, paidAt, expiresAt, endsAtPeriodEnd}) => ({
+        plan, status, amount, currency, paymentStatus, startedAt, paidAt, expiresAt, endsAtPeriodEnd
+      }))
+    };
+  }));
+  return {members, next: rows.length > visible.length ? visible.at(-1).member_id : null};
+}
+
 async function handleMembership(request, env, url) {
   try {
     // The hosted owner-private sandbox supplies this identity. Demo grants only affect that identity.
@@ -241,6 +298,8 @@ async function handleMembership(request, env, url) {
     const hashed = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity)));
     const member = Array.from(hashed, value => value.toString(16).padStart(2, "0")).join("");
     const now = Math.floor(Date.now() / 1000);
+    const email = sandboxMemberEmail(request);
+    const admin = isSandboxBillingAdmin(env, email);
     const route = url.pathname;
     const secretFromEnvironment = Boolean(env.STRIPE_SANDBOX_KEY);
     if (request.method === "POST" && route === "/api/membership/connect") {
@@ -252,6 +311,12 @@ async function handleMembership(request, env, url) {
       const storedKey = await readSandboxCredential(env, member);
       if (storedKey) env = {...env, STRIPE_SANDBOX_KEY: storedKey};
     }
+    if (route === "/api/membership/admin" && request.method === "GET") {
+      if (!admin) throw billingError("This page is available to the sandbox administrator.", 403);
+      const cursor = url.searchParams.get("after") || "";
+      if (cursor && !/^[0-9a-f]{64}$/.test(cursor)) throw billingError("Invalid members page.", 400);
+      return billingJSON(await readSandboxMembers(env, cursor, now));
+    }
     if (request.method === "POST") {
       if (!sameSandboxOrigin(request, url)) {
         throw billingError("Invalid membership request origin or format.", 403);
@@ -260,6 +325,17 @@ async function handleMembership(request, env, url) {
       if (route === "/api/membership/checkout") {
         return billingJSON({url: await withExplorerCheckoutLock(env, member, started =>
           createMembershipCheckout(env, member, data.plan, url.origin, started))});
+      }
+      if (route === "/api/membership/profile") {
+        const name = typeof data.name === "string" ? data.name.trim() : "";
+        if (!email) throw billingError("Your sign-in does not supply an email address.", 409);
+        if (!name || name.length > 100 || /[\u0000-\u001f\u007f]/.test(name)) {
+          throw billingError("Enter a name between 1 and 100 characters.", 400);
+        }
+        await env.DB.prepare(`INSERT INTO billing_member_profile VALUES (?, ?, ?, ?)
+          ON CONFLICT(member_id) DO UPDATE SET name = excluded.name, email = excluded.email, updated_at = excluded.updated_at`)
+          .bind(member, name, email, now).run();
+        return billingJSON({name, email});
       }
       if (route === "/api/membership/newsletter") {
         if (typeof data.optedIn !== "boolean") throw billingError("Choose whether to receive the newsletter.", 400);
@@ -301,6 +377,7 @@ async function handleMembership(request, env, url) {
       const verifiedReturn = url.searchParams.get("checkout");
       if (verifiedReturn && !rows.some(row => row.session_id === verifiedReturn)) throw billingError("That checkout does not belong to this membership.", 404);
       const override = await env.DB.prepare("SELECT * FROM billing_override WHERE member_id = ?").bind(member).first();
+      const profile = await env.DB.prepare("SELECT name FROM billing_member_profile WHERE member_id = ?").bind(member).first();
       const newsletter = await env.DB.prepare("SELECT opted_in, updated_at FROM billing_newsletter_preference WHERE member_id = ?").bind(member).first();
       const configured = sandboxStripeReady(env);
       const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
@@ -309,6 +386,8 @@ async function handleMembership(request, env, url) {
         configured, canConnect: !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")), portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
         membership: effectiveMembership(override, payments, now),
         purchaseBlocked: payments.some(blocksExplorerPurchase),
+        profile: {name: profile?.name || "", email},
+        admin,
         newsletter: {optedIn: newsletter?.opted_in === 1, updatedAt: newsletter?.updated_at ?? null},
         override: override?.expires_at > now ? {tier: override.access, expiresAt: override.expires_at} : null,
         syncUnavailable: states.some(state => state.status === "rejected"),

@@ -10,6 +10,9 @@
   const setup = document.querySelector("#billing-setup");
   const setupPanel = document.querySelector("#billing-connect-panel");
   const setupLabel = document.querySelector("#billing-connect-label");
+  const profile = document.querySelector("#billing-profile");
+  const accountEmail = document.querySelector("#billing-account-email");
+  const adminLinks = document.querySelector("#billing-admin-links");
   const newsletter = document.querySelector("#billing-newsletter");
   const planWarning = document.querySelector("#billing-plan-warning");
   const names = {pass: "Explorer Pass", annual: "Explorer Annual"};
@@ -34,6 +37,11 @@
     const session = returnParams.get("checkout");
     const data = await api(session ? "?checkout=" + encodeURIComponent(session) : "");
     const m = data.membership;
+    accountEmail.textContent = data.profile.email ? "Signed in as " + data.profile.email : "Your sign-in has no email address.";
+    profile.elements.name.value = data.profile.name;
+    profile.elements.name.disabled = !data.profile.email;
+    profile.querySelector("button").disabled = !data.profile.email;
+    adminLinks.hidden = !data.admin;
     const tier = m.tier === "premium" ? "Premium" : "Free";
     const origin = m.source === "grant" ? "temporary grant" : names[m.plan];
     access.textContent = tier + (origin ? ` · ${origin} until ${date(m.expiresAt)} UK time` : "");
@@ -102,6 +110,15 @@
     clear.disabled = true;
     try { await api("/grant", {access: "clear"}); await refresh(); }
     catch (error) { clear.disabled = false; message.textContent = error.message; }
+  });
+  profile.addEventListener("submit", event => {
+    event.preventDefault();
+    run(event.submitter, async () => {
+      const saved = await api("/profile", {name: profile.elements.name.value});
+      profile.elements.name.value = saved.name;
+      message.textContent = "Profile saved.";
+      message.focus();
+    });
   });
   newsletter.addEventListener("submit", event => {
     event.preventDefault();

@@ -13,6 +13,7 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   db.exec(await readFile(new URL("./drizzle/0000_sandbox_membership.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0001_sandbox_credential.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0002_checkout_lock_and_newsletter.sql", import.meta.url), "utf8"));
+  db.exec(await readFile(new URL("./drizzle/0003_sandbox_member_profile.sql", import.meta.url), "utf8"));
   const prepare = sql => ({
     bind(...params) {
       const query = db.prepare(sql);
@@ -28,7 +29,8 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
     STRIPE_SANDBOX_KEY: ["rk", "test", "fixture"].join("_"),
     STRIPE_SANDBOX_PASS_PRICE: "price_pass",
     STRIPE_SANDBOX_ANNUAL_PRICE: "price_annual",
-    STRIPE_SANDBOX_PORTAL_CONFIG: "bpc_test"
+    STRIPE_SANDBOX_PORTAL_CONFIG: "bpc_test",
+    BILLING_SANDBOX_ADMIN_EMAIL: "owner@example.test"
   };
   const now = Math.floor(Date.now() / 1000);
   const sessions = new Map();
@@ -65,7 +67,8 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   const origin = "https://sandbox.example";
   const call = async (path = "", payload, identity = "owner", runtime = env, requestOrigin = origin) => {
     const url = new URL("/api/membership" + path, origin);
-    const headers = {"oai-authenticated-user-id": identity, Origin: requestOrigin, "Content-Type": "application/json"};
+    const headers = {"oai-authenticated-user-id": identity, "oai-authenticated-user-email": identity + "@example.test",
+      Origin: requestOrigin, "Content-Type": "application/json"};
     const response = await handleMembership(new Request(url, {
       headers, method: payload ? "POST" : "GET", body: payload ? JSON.stringify(payload) : undefined
     }), runtime, url);
@@ -134,6 +137,22 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   assert.equal((await call("", null, "another-member")).newsletter.optedIn, false);
   assert.equal((await call("/newsletter", {optedIn:false})).status, 200);
   assert.equal((await call()).newsletter.optedIn, false);
+
+  assert.equal((await call("/admin", null, "someone-else")).status, 403);
+  assert.equal((await call("/profile", {name:"  Example Member ", email:"untrusted@example.test"})).email, "owner@example.test");
+  assert.equal((await call()).profile.name, "Example Member");
+  assert.equal((await call("", null, "someone-else")).profile.name, "");
+  assert.equal((await call("/admin?after=bad-cursor")).status, 400);
+  const adminPage = await call("/admin");
+  const owned = adminPage.members.find(member => member.email === "owner@example.test");
+  assert.equal(owned.name, "Example Member");
+  assert.equal(owned.billing.length, 2);
+  assert.ok(!JSON.stringify(adminPage).includes("checkout.stripe.com"));
+  for (let i = 0; i < 12; i++) await call("/profile", {name:"Member " + i}, "member-"+i);
+  const first = await call("/admin");
+  const second = await call("/admin?after="+first.next);
+  assert.equal(first.members.length, 10);
+  assert.ok(second.members.length > 0 && second.members.every(m => !first.members.some(x => x.id === m.id)));
 
   const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32)};
   const candidate = ["rk", "test", "A".repeat(24)].join("_");
