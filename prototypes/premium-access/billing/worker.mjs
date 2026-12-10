@@ -109,10 +109,26 @@ function stripeURL(url, host) {
   return value.href;
 }
 
-function legacyAnnualAccess(subscription, price, now) {
+async function legacyAnnualAccess(env, subscription, price, now) {
   const item = subscription?.items?.data?.find(entry => entry.price?.id === price);
   const expiresAt = Number(item?.current_period_end) || 0;
-  const paid = subscription?.livemode === false && subscription.latest_invoice?.status === "paid" && expiresAt > 0;
+  const invoice = subscription?.latest_invoice;
+  const paid = subscription?.livemode === false && invoice?.status === "paid" && expiresAt > 0;
+  if (paid) {
+    const payment = invoice.payments?.data?.find(entry =>
+      entry.invoice === invoice.id && entry.livemode === false && entry.status === "paid" && entry.is_default);
+    const intentId = payment?.payment?.payment_intent;
+    if (!billingId("pi", intentId)) throw billingError("The historical Annual invoice payment could not be verified.", 502);
+    const query = new URLSearchParams({"expand[0]": "latest_charge"});
+    const intent = await sandboxStripe(env, `payment_intents/${intentId}?${query}`);
+    const charge = intent.latest_charge;
+    if (charge?.livemode !== false || charge.paid !== true || charge.captured !== true ||
+        charge.currency !== "gbp" || charge.amount !== membershipPlans.annual.amount) {
+      throw billingError("The historical Annual payment could not be verified.", 502);
+    }
+    if (charge.refunded) return {status: "refunded", paymentStatus: "refunded", active: false, paidAt: charge.created};
+    if (charge.disputed) return {status: "inactive", active: false};
+  }
   const active = paid && subscription.status === "active" && expiresAt > now;
   if (paid && expiresAt <= now) return {status: "expired", active: false, expiresAt};
   if (subscription?.status === "canceled") return {status: "cancelled", active: false};
@@ -134,7 +150,7 @@ async function checkoutStatus(env, member, row, now) {
   const plan = membershipPlans[row.plan];
   const legacyPrice = env.STRIPE_SANDBOX_LEGACY_ANNUAL_PRICE;
   const query = new URLSearchParams({"expand[0]": "payment_intent.latest_charge"});
-  if (row.plan === "annual" && billingId("price", legacyPrice)) query.set("expand[1]", "subscription.latest_invoice");
+  if (row.plan === "annual" && billingId("price", legacyPrice)) query.set("expand[1]", "subscription.latest_invoice.payments");
   const session = await sandboxStripe(env, `checkout/sessions/${row.session_id}?${query}`);
   const legacy = row.plan === "annual" && session.mode === "subscription" &&
     billingId("price", legacyPrice) && session.metadata?.price === legacyPrice;
@@ -151,13 +167,13 @@ async function checkoutStatus(env, member, row, now) {
     startedAt: row.started_at
   };
   if (session.status !== "complete" || session.payment_status !== "paid") return info;
-  if (legacy) return {...info, ...legacyAnnualAccess(session.subscription, legacyPrice, now)};
+  if (legacy) return {...info, ...await legacyAnnualAccess(env, session.subscription, legacyPrice, now)};
   const charge = session.payment_intent?.latest_charge;
   const expiresAt = accessEnd(row.plan, charge?.created);
   const verified = expiresAt > 0 && charge?.livemode === false && charge.paid === true && charge.captured === true &&
     charge.amount === plan.amount && charge.currency === "gbp";
   if (!verified) return {...info, status: "inactive"};
-  if (charge.refunded) return {...info, status: "refunded", paidAt: charge.created};
+  if (charge.refunded) return {...info, status: "refunded", paymentStatus: "refunded", paidAt: charge.created};
   if (charge.disputed) return {...info, status: "inactive"};
   const active = expiresAt > now;
   return {...info, status: active ? "paid" : "expired", active, expiresAt, paidAt: charge.created};
@@ -295,8 +311,8 @@ async function readSandboxMembers(env, cursor, now) {
       email: row.email || customer?.customerEmail || null,
       membership,
       newsletter: {optedIn: row.opted_in === 1, updatedAt: row.consent_at},
-      billing: payments.map(({plan, status, amount, currency, paymentStatus, startedAt, paidAt, expiresAt, endsAtPeriodEnd}) => ({
-        plan, status, amount, currency, paymentStatus, startedAt, paidAt, expiresAt, endsAtPeriodEnd
+      billing: payments.map(({plan, status, active, amount, currency, paymentStatus, paidAt, expiresAt, customerEmail}) => ({
+        plan, status, active, amount, currency, paymentStatus, paidAt, expiresAt, customerEmail
       }))
     };
   }));

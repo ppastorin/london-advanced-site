@@ -16,14 +16,19 @@
     return result;
   }
 
-  function paymentLine(payment) {
+  function paymentLine(payment, memberEmail) {
     const cost = payment.currency === "gbp" && Number.isInteger(payment.amount)
       ? new Intl.NumberFormat("en-GB", {style:"currency", currency:"GBP"}).format(payment.amount / 100)
       : "";
-    return [plans[payment.plan], payment.status?.replaceAll("_", " "), cost,
-      payment.paymentStatus ? "Payment: " + payment.paymentStatus.replaceAll("_", " ") : "",
-      payment.paidAt ? "Paid " + date(payment.paidAt) : "",
-      payment.expiresAt ? (payment.endsAtPeriodEnd || payment.plan === "pass" ? "Access ends " : "Period ends ") + date(payment.expiresAt) : ""
+    const status = {refunded:"Refunded", cancelled:"Cancelled"}[payment.status] ?? payment.status?.replaceAll("_", " ");
+    const paymentStatus = payment.paymentStatus && payment.paymentStatus !== payment.status
+      ? "Payment: " + payment.paymentStatus.replaceAll("_", " ") : "";
+    const access = payment.expiresAt && (payment.active ? "Access ends " : payment.status === "expired" ? "Access ended " : "");
+    const checkoutEmail = payment.customerEmail && payment.customerEmail.toLowerCase() !== memberEmail?.toLowerCase()
+      ? "Checkout email: " + payment.customerEmail : "";
+    return [plans[payment.plan], status, cost, paymentStatus, checkoutEmail,
+      payment.paidAt ? (payment.status === "refunded" ? "Originally paid " : "Paid ") + date(payment.paidAt) : "",
+      access ? access + date(payment.expiresAt) : ""
     ].filter(Boolean).join(" · ");
   }
 
@@ -41,7 +46,7 @@
     section.append(element("p", "Newsletter: " + preference));
     if (member.billing.length) {
       const items = element("ul");
-      items.append(...member.billing.map(payment => element("li", paymentLine(payment))));
+      items.append(...member.billing.map(payment => element("li", paymentLine(payment, member.email))));
       section.append(items);
     }
     return section;

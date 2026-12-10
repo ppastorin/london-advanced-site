@@ -37,6 +37,7 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   let processed = 0;
   let priceFailure;
   let recurringPrice = false;
+  let legacyCharge;
   t.mock.method(globalThis, "fetch", async (url, init) => {
     assert.equal(init.redirect, "manual");
     assert.equal(new URL(url).origin, "https://api.stripe.com");
@@ -62,6 +63,10 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
       return Response.json(session);
     }
     if (path.startsWith("/v1/checkout/sessions/")) return Response.json(sessions.get(path.split("/").at(-1)));
+    if (path === "/v1/payment_intents/pi_annual") {
+      assert.equal(new URL(url).searchParams.get("expand[0]"), "latest_charge");
+      return Response.json({livemode:false, latest_charge:legacyCharge});
+    }
     assert.fail("Unexpected Stripe call " + path);
   });
   const origin = "https://sandbox.example";
@@ -122,11 +127,21 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   assert.match((await call("/checkout", {plan:"pass"})).error, /already have.*Explorer Annual/);
   assert.equal((await call("/portal", {})).status, 405);
 
+  legacyCharge = {...charge};
   Object.assign(annual, {mode:"subscription", metadata: {plan:"annual", price:"price_legacy_annual"}, subscription: {
-    livemode: false, status: "active", cancel_at_period_end: true, latest_invoice: {status: "paid"},
+    livemode: false, status: "active", cancel_at_period_end: true, latest_invoice: {id:"in_annual", status:"paid", payments:{data:[
+      {invoice:"in_annual", livemode:false, status:"paid", is_default:true, payment:{payment_intent:"pi_annual"}}
+    ]}},
     items: {data:[{price:{id:"price_legacy_annual"},current_period_end:now+30*86400}]}
   }});
   assert.equal((await call()).membership.expiresAt, now+30*86400);
+  legacyCharge.refunded = true;
+  const adminRefund = (await call("/admin")).members.find(member => member.billing.some(payment => payment.plan === "annual"));
+  assert.equal(adminRefund.membership.tier, "free");
+  assert.deepEqual(adminRefund.billing.find(payment => payment.plan === "annual"), {
+    plan:"annual", status:"refunded", paymentStatus:"refunded", active:false, paidAt:now, customerEmail:null
+  });
+  legacyCharge.refunded = false;
   annual.subscription.status = "canceled";
   assert.deepEqual((await call()).billing.find(payment => payment.plan === "annual"),
     {plan: "annual", status: "cancelled", active: false});
