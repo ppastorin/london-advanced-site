@@ -85,5 +85,10 @@ test("verified email link, purchase gate, password change and recovery link", as
   assert.equal(reset.status, 200);
   assert.equal(calls.at(-2).data.password, "reset-sandbox-password");
   assert.match(reset.headers.get("Set-Cookie"), /Max-Age=0/);
-  assert.equal((await account("signout", {}, cookie)).status, 200);
+  const logout = await account("signout", {}, cookie);
+  assert.equal(logout.status, 200);
+  assert.equal(calls.at(-1).action, "logout");
+  assert.equal(logout.headers.getSetCookie().length, 3);
+  assert.ok(logout.headers.getSetCookie().every(value => value.includes("Max-Age=0")));
+  assert.equal((await (await account("status")).json()).email, null);
 });

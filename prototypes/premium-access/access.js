@@ -18,6 +18,7 @@
   const status = document.getElementById('premium-status');
   const entry = document.getElementById('premium-entry');
   const signIn = document.getElementById('premium-sign-in');
+  const signOut = document.getElementById('premium-sign-out');
   const dialog = document.getElementById('premium-dialog');
   const title = document.getElementById('premium-title');
   const prices = document.getElementById('premium-prices');
@@ -88,7 +89,10 @@
       if (!response.ok) throw new Error('Membership unavailable');
       return response.json();
     }).then(data => {
-      if (data?.managed && signIn) signIn.textContent = 'My account';
+      if (data?.managed && signIn && signOut) {
+        signIn.textContent = 'My account';
+        signOut.hidden = false;
+      }
       setAccess({status: data?.membership.tier === 'premium' ? 'premium' : 'free'});
     }).catch(() => { status.textContent = 'Membership status unavailable'; });
   }

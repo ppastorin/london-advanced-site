@@ -55,7 +55,7 @@ function toolbar(current) {
   return `<aside id="premium-preview" aria-label="Premium access sandbox">
     <div><strong>Premium sandbox</strong></div>
     <div class="premium-preview-controls">
-      ${billingEnabled ? '<a class="button" href="/tools/">All tools</a><a class="button" id="premium-sign-in" href="/account/">Sign in / Create account</a>' : ''}
+      ${billingEnabled ? '<a class="button" href="/tools/">All tools</a><a class="button" id="premium-sign-in" href="/account/">Sign in / Create account</a><form id="premium-sign-out" data-sandbox-signout method="post" hidden><button class="button" type="submit">Sign out</button></form>' : ''}
       <label for="premium-scenario">Preview as</label>
       <select id="premium-scenario"><option value="free">Free</option><option value="premium">Premium</option><option value="expired">Expired</option></select>
       <span id="premium-status" role="status"></span>
@@ -65,7 +65,7 @@ function toolbar(current) {
       ${group(restricted, "Demo and Premium")}${group(free, "Always free")}
     </nav></details>
     ${Object.hasOwn(free, current) ? '<button class="premium-gate" type="button" data-premium-cross-sell aria-haspopup="dialog">Unlock the other tools with London Advanced Premium</button>' : ""}
-  </aside>${dialog}<script src="/premium-access/samples.js"></script><script src="/premium-access/access.js"></script>`;
+  </aside>${dialog}<script src="/premium-access/samples.js"></script><script src="/premium-access/access.js"></script>${billingEnabled ? '<script src="/premium-access/billing-signout.js" defer></script>' : ''}`;
 }
 
 function sandboxPage(html, route) {
@@ -152,7 +152,7 @@ ${toolbar("")}
   await cp(path.join(prototype, "billing/admin.html"), path.join(output, "membership/admin/index.html"));
   await mkdir(path.join(output, "account"), {recursive: true});
   await cp(path.join(prototype, "billing/account.html"), path.join(output, "account/index.html"));
-  for (const file of ["billing.css", "billing.js", "billing-admin.js", "billing-account.js"]) {
+  for (const file of ["billing.css", "billing.js", "billing-admin.js", "billing-account.js", "billing-signout.js"]) {
     await cp(path.join(prototype, "billing", file), path.join(output, "premium-access", file));
   }
 }

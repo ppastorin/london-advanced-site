@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/premium-access/billing.css">
 <script src="/premium-access/billing.js" defer></script>
+<script src="/premium-access/billing-signout.js" defer></script>
 </head>
 <body>
 <main class="billing">
@@ -17,6 +18,7 @@
   <section aria-labelledby="account-heading">
     <h2 id="account-heading">Your account</h2>
     <p id="billing-account-email"></p>
+    <form id="billing-sign-out" data-sandbox-signout method="post" hidden><button type="submit">Sign out</button></form>
     <p id="billing-sign-in-settings" hidden><a href="/account/">Manage password and sign-in</a></p>
     <form id="billing-profile" class="billing-actions">
       <label>Name <input type="text" name="name" autocomplete="name" maxlength="100" required disabled></label>

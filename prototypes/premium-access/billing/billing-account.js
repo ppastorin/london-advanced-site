@@ -51,11 +51,11 @@
       try {
         const result = await api(action, data);
         if (action === "signin") return location.assign(returnTo);
-        if (["password","reset","signout"].includes(action)) {
+        if (["password","reset"].includes(action)) {
           recovery.hidden = newPassword.hidden = settings.hidden = true;
           entry.hidden = false;
           if (credentials.dataset.action !== "signin") toggle.click();
-          inform(action === "signout" ? "Signed out." : "Password updated. Sign in again.", true);
+          inform("Password updated. Sign in again.", true);
         } else inform(result.message || "Account updated.", true);
       } catch (error) { inform(error.message, true); }
       finally { button.disabled = false; }

@@ -47,6 +47,7 @@
     profile.querySelector("button").disabled = !data.profile.email;
     adminLinks.hidden = !data.admin;
     document.querySelector("#billing-sign-in-settings").hidden = !data.managed;
+    document.querySelector("#billing-sign-out").hidden = !data.managed;
     document.querySelector("#billing-grants-section").hidden = data.managed;
     const tier = m.tier === "premium" ? "Premium" : "Free";
     const origin = m.source === "grant" ? "temporary grant" : names[m.plan];
