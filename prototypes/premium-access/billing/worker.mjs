@@ -1,6 +1,6 @@
 const membershipPlans = {
-  pass: {price: "STRIPE_SANDBOX_PASS_PRICE", amount: 999, mode: "payment", name: "Explorer Pass"},
-  annual: {price: "STRIPE_SANDBOX_ANNUAL_PRICE", amount: 3999, mode: "subscription", name: "Explorer Annual"}
+  pass: {price: "STRIPE_SANDBOX_PASS_PRICE", amount: 999, name: "Explorer Pass"},
+  annual: {price: "STRIPE_SANDBOX_ANNUAL_PRICE", amount: 3999, name: "Explorer Annual"}
 };
 const billingDay = 86400;
 const billingError = (message, status) => Object.assign(new Error(message), {status});
@@ -92,8 +92,8 @@ async function connectSandboxCredential(env, member, candidate) {
     throw billingError("Enter a restricted Stripe Sandbox key beginning with rk_test_.", 400);
   }
   // Verify the key against the exact configured catalogue before storing it.
-  await Promise.all(Object.entries(membershipPlans).map(([name, plan]) =>
-    verifiedSandboxPrice({...env, STRIPE_SANDBOX_KEY: candidate}, name, plan)));
+  await Promise.all(Object.values(membershipPlans).map(plan =>
+    verifiedSandboxPrice({...env, STRIPE_SANDBOX_KEY: candidate}, plan)));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ciphertext = await crypto.subtle.encrypt({
     name: "AES-GCM", iv, additionalData: sandboxCredentialData(member)
@@ -109,39 +109,50 @@ function stripeURL(url, host) {
   return value.href;
 }
 
-function subscriptionAccess(subscription, price, now) {
+function legacyAnnualAccess(subscription, price, now) {
   const item = subscription?.items?.data?.find(entry => entry.price?.id === price);
   const expiresAt = Number(item?.current_period_end) || 0;
-  const invoice = subscription?.latest_invoice;
-  return {
-    status: subscription?.status || "unknown",
-    active: subscription?.livemode === false && subscription.status === "active" && invoice?.status === "paid" && expiresAt > now,
-    expiresAt,
-    endsAtPeriodEnd: Boolean(subscription?.cancel_at_period_end || subscription?.cancel_at)
-  };
+  const paid = subscription?.livemode === false && subscription.latest_invoice?.status === "paid" && expiresAt > 0;
+  const active = paid && subscription.status === "active" && expiresAt > now;
+  return {status: active ? "paid" : paid && expiresAt <= now ? "expired" : "inactive", active, expiresAt};
+}
+
+function accessEnd(plan, paidAt) {
+  if (!Number.isSafeInteger(paidAt) || paidAt <= 0) return 0;
+  if (plan === "pass") return paidAt + 30 * billingDay;
+  const end = new Date(paidAt * 1000);
+  const month = end.getUTCMonth();
+  end.setUTCFullYear(end.getUTCFullYear() + 1);
+  if (end.getUTCMonth() !== month) end.setUTCDate(0);
+  return end.getTime() / 1000;
 }
 
 async function checkoutStatus(env, member, row, now) {
   if (!row.session_id) return {plan: row.plan, status: "initiated", active: false};
   const plan = membershipPlans[row.plan];
-  const query = new URLSearchParams({"expand[0]": row.plan === "pass" ? "payment_intent.latest_charge" : "subscription.latest_invoice"});
+  const legacyPrice = env.STRIPE_SANDBOX_LEGACY_ANNUAL_PRICE;
+  const query = new URLSearchParams({"expand[0]": "payment_intent.latest_charge"});
+  if (row.plan === "annual" && billingId("price", legacyPrice)) query.set("expand[1]", "subscription.latest_invoice");
   const session = await sandboxStripe(env, `checkout/sessions/${row.session_id}?${query}`);
+  const legacy = row.plan === "annual" && session.mode === "subscription" &&
+    billingId("price", legacyPrice) && session.metadata?.price === legacyPrice;
+  const oneTime = session.mode === "payment" && session.metadata?.price === env[plan.price];
   if (session.livemode !== false || session.client_reference_id !== member ||
-      session.metadata?.plan !== row.plan || session.metadata?.price !== env[plan.price] || session.mode !== plan.mode) {
+      session.metadata?.plan !== row.plan || !(oneTime || legacy)) {
     throw billingError("Checkout did not match this sandbox membership.", 502);
   }
   const info = {
-    plan: row.plan, status: session.status, active: false, customer: session.customer, url: session.url,
+    plan: row.plan, status: session.status, active: false, customer: session.customer, url: legacy ? null : session.url,
     customerName: session.customer_details?.individual_name || session.customer_details?.name || null,
     customerEmail: session.customer_details?.email || null,
     amount: session.amount_total, currency: session.currency, paymentStatus: session.payment_status,
     startedAt: row.started_at
   };
   if (session.status !== "complete" || session.payment_status !== "paid") return info;
-  if (row.plan === "annual") return {...info, ...subscriptionAccess(session.subscription, env[plan.price], now)};
+  if (legacy) return {...info, ...legacyAnnualAccess(session.subscription, legacyPrice, now)};
   const charge = session.payment_intent?.latest_charge;
-  const expiresAt = charge?.created ? charge.created + 30 * billingDay : 0;
-  const verified = charge?.livemode === false && charge.paid === true && charge.captured === true &&
+  const expiresAt = accessEnd(row.plan, charge?.created);
+  const verified = expiresAt > 0 && charge?.livemode === false && charge.paid === true && charge.captured === true &&
     charge.amount === plan.amount && charge.currency === "gbp" && !charge.refunded && !charge.disputed;
   return {...info, status: verified ? (expiresAt > now ? "paid" : "expired") : "inactive",
     active: verified && expiresAt > now, expiresAt, paidAt: charge?.created || null};
@@ -156,19 +167,17 @@ function effectiveMembership(override, payments, now) {
   return {tier: "premium", source: "stripe", plan: active.plan, expiresAt: active.expiresAt};
 }
 
-async function verifiedSandboxPrice(env, planName, plan) {
+async function verifiedSandboxPrice(env, plan) {
   const price = await sandboxStripe(env, `prices/${env[plan.price]}`);
   if (price.livemode !== false || !price.active || price.currency !== "gbp" ||
-      price.unit_amount !== plan.amount || price.type !== (planName === "annual" ? "recurring" : "one_time") ||
-      (planName === "annual" && (price.recurring?.interval !== "year" || price.recurring?.interval_count !== 1))) {
+      price.unit_amount !== plan.amount || price.type !== "one_time" || price.recurring) {
     throw billingError("This Stripe Sandbox price does not match the Explorer plan.", 409);
   }
   return price;
 }
 
 function blocksExplorerPurchase(payment) {
-  return payment.active || payment.status === "complete" ||
-    (payment.plan === "annual" && ["trialing", "active", "past_due", "unpaid", "incomplete", "paused"].includes(payment.status));
+  return payment.active || payment.status === "complete";
 }
 
 async function withExplorerCheckoutLock(env, member, action) {
@@ -196,8 +205,7 @@ async function createMembershipCheckout(env, member, planName, origin, now, emai
   if (blocked) {
     const name = membershipPlans[blocked.plan].name;
     const note = blocked.status === "complete" ? "A payment is still pending." :
-      blocked.plan === "annual" ? "Manage it in the billing portal and wait until it ends before buying another plan." :
-      "You can buy another plan once the pass expires.";
+      "You can buy another plan once your access ends.";
     throw billingError(`You already have Explorer access or billing in progress with ${name}. ${note}`, 409);
   }
   const open = existing.find(payment => payment.status === "open");
@@ -206,7 +214,7 @@ async function createMembershipCheckout(env, member, planName, origin, now, emai
   const pending = rows.find(row => !row.session_id && row.plan !== planName && now - row.started_at < 3600);
   if (pending) throw billingError(`Checkout for ${membershipPlans[pending.plan].name} may still be starting. Reopen that checkout to check before choosing another plan.`, 409);
 
-  const price = await verifiedSandboxPrice(env, planName, plan);
+  const price = await verifiedSandboxPrice(env, plan);
   const proposed = crypto.randomUUID();
   const query = "SELECT * FROM billing_checkout WHERE member_id = ? AND plan = ?";
   await env.DB.prepare("INSERT OR IGNORE INTO billing_checkout (member_id, plan, attempt_id, started_at) VALUES (?, ?, ?, ?)")
@@ -219,13 +227,13 @@ async function createMembershipCheckout(env, member, planName, origin, now, emai
     row = await env.DB.prepare(query).bind(member, planName).first();
   }
   const session = await sandboxStripe(env, "checkout/sessions", {
-    mode: plan.mode, integration_identifier: "london-advanced-sandbox-krwmxpga",
+    mode: "payment", integration_identifier: "london-advanced-sandbox-krwmxpga",
     "adaptive_pricing[enabled]": "false", "automatic_tax[enabled]": "false", "managed_payments[enabled]": "false",
     "line_items[0][price]": price.id, "line_items[0][quantity]": "1",
     ...(email ? {customer_email: email} : {}),
     client_reference_id: member, "metadata[plan]": planName, "metadata[price]": price.id,
     success_url: `${origin}/membership/?checkout={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/membership/?cancelled=1`
-  }, `la-sandbox-${row.attempt_id}`);
+  }, `la-sandbox-${row.attempt_id}${planName === "annual" ? "-" + price.id : ""}`);
   if (session.livemode !== false || !billingId("cs_test", session.id)) throw billingError("This was not a Stripe Sandbox Checkout session.", 502);
   const redirect = stripeURL(session.url, "checkout.stripe.com");
   const saved = await env.DB.prepare("UPDATE billing_checkout SET session_id = ? WHERE member_id = ? AND plan = ? AND attempt_id = ?")
@@ -372,18 +380,6 @@ async function handleMembership(request, env, url) {
           .bind(member, access, expiresAt, now)]);
         return billingJSON({ok: true});
       }
-      if (route === "/api/membership/portal") {
-        const annual = await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ? AND plan = 'annual'").bind(member).first();
-        const status = annual ? await checkoutStatus(env, member, annual, now) : null;
-        if (!billingId("cus", status?.customer) || status.status === "open") throw billingError("Complete an annual Sandbox checkout first.", 409);
-        const config = env.STRIPE_SANDBOX_PORTAL_CONFIG;
-        if (!billingId("bpc", config)) throw billingError("Stripe Sandbox Customer Portal is awaiting configuration.", 503);
-        const response = await sandboxStripe(env, "billing_portal/sessions", {
-          customer: status.customer, configuration: config, return_url: `${url.origin}/membership/`
-        });
-        if (response.livemode !== false) throw billingError("This was not a Stripe Sandbox portal session.", 502);
-        return billingJSON({url: stripeURL(response.url, "billing.stripe.com")});
-      }
     } else if (request.method === "GET" && route === "/api/membership") {
       const rows = (await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ?").bind(member).all()).results;
       const verifiedReturn = url.searchParams.get("checkout");
@@ -395,7 +391,7 @@ async function handleMembership(request, env, url) {
       const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
       const payments = states.filter(state => state.status === "fulfilled").map(state => state.value);
       return billingJSON({
-        configured, managed, canConnect: !managed && !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")), portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
+        configured, managed, canConnect: !managed && !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")),
         membership: effectiveMembership(override, payments, now),
         purchaseBlocked: payments.some(blocksExplorerPurchase),
         profile: {name: profile?.name || "", email},
@@ -403,7 +399,7 @@ async function handleMembership(request, env, url) {
         newsletter: {optedIn: newsletter?.opted_in === 1, updatedAt: newsletter?.updated_at ?? null},
         override: override?.expires_at > now ? {tier: override.access, expiresAt: override.expires_at} : null,
         syncUnavailable: states.some(state => state.status === "rejected"),
-        billing: payments.map(({plan, status, active, expiresAt, endsAtPeriodEnd}) => ({plan, status, active, expiresAt, endsAtPeriodEnd}))
+        billing: payments.map(({plan, status, active, expiresAt}) => ({plan, status, active, expiresAt}))
       });
     }
     return billingJSON({error: "Membership action unavailable."}, 405);

@@ -33,7 +33,7 @@ const dialog = `<dialog id="premium-dialog" aria-labelledby="premium-title">
     <p id="premium-reason"></p>
     <fieldset><legend>Both plans unlock all full tools</legend>
       <label class="premium-plan"><input type="radio" name="plan" value="pass" checked><span><strong>Explorer Pass</strong><b>£9.99</b><small>30 days · one-time payment</small></span></label>
-      <label class="premium-plan"><input type="radio" name="plan" value="annual"><span><strong>Explorer Annual</strong><b>£39.99/year</b><small>Renews annually</small></span></label>
+      <label class="premium-plan"><input type="radio" name="plan" value="annual"><span><strong>Explorer Annual</strong><b>£39.99</b><small>One year · one-time payment</small></span></label>
     </fieldset>
     <p class="premium-note">Prototype only. No payment or card details.</p>
     <button class="button primary" type="submit">Simulate upgrade</button>

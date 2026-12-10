@@ -57,10 +57,8 @@
       const until = new Date(access.until);
       const date = new Intl.DateTimeFormat('en-GB', {dateStyle: 'long', timeZone: 'Europe/London'}).format(until);
       account.querySelector('strong').textContent = product.name;
-      account.querySelector('[data-billing-date]').textContent = product.days ? `Access ends on ${date}` : `Next renewal on ${date}`;
-      account.querySelector('[data-billing-note]').textContent = product.days
-        ? 'One-time pass. Access ends automatically.'
-        : 'Annual subscription. In the billing sandbox, you’ll be able to manage renewal and payment details here.';
+      account.querySelector('[data-billing-date]').textContent = `Access ends on ${date}`;
+      account.querySelector('[data-billing-note]').textContent = 'One-time payment. Access ends automatically.';
     } else {
       title.textContent = access.status === 'expired' ? 'Renew Explorer access' : 'Unlock the full tools';
       reason.textContent = message || (access.status === 'expired'

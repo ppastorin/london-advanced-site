@@ -4,7 +4,6 @@
   const records = document.querySelector("#billing-plans-status");
   const checkout = [...document.querySelectorAll("[data-plan]")];
   const grant = document.querySelector("#billing-grant");
-  const portal = document.querySelector("#billing-portal");
   const clear = document.querySelector("#billing-clear");
   const connect = document.querySelector("#billing-connect");
   const setup = document.querySelector("#billing-setup");
@@ -54,7 +53,7 @@
     access.textContent = tier + (origin ? ` · ${origin} until ${date(m.expiresAt)} UK time` : "");
     records.replaceChildren(...data.billing.map(item => {
       const li = document.createElement("li");
-      const end = item.expiresAt ? ` · ${item.endsAtPeriodEnd ? "ends" : "period ends"} ${date(item.expiresAt)} UK time` : "";
+      const end = item.expiresAt ? ` · access ends ${date(item.expiresAt)} UK time` : "";
       li.textContent = `${names[item.plan]} · ${item.status.replaceAll("_", " ")}${end}`;
       return li;
     }));
@@ -69,7 +68,6 @@
     newsletter.querySelector("button").disabled = false;
     grant.querySelector('button[type="submit"]').disabled = false;
     clear.disabled = !data.override;
-    portal.hidden = !data.portalConfigured || !data.billing.some(item => item.plan === "annual" && !["open", "initiated", "expired"].includes(item.status));
     if (data.syncUnavailable) message.textContent = "Stripe status is temporarily unavailable. Refresh to check again.";
     else if (!data.configured) message.textContent = data.managed
       ? "Stripe Checkout is awaiting Sandbox setup."
@@ -137,7 +135,6 @@
       message.focus();
     });
   });
-  portal.addEventListener("click", () => run(portal, async () => { location.assign((await api("/portal", {})).url); }));
   const refreshButton = document.querySelector("#billing-refresh");
   refreshButton.addEventListener("click", () => run(refreshButton, refresh));
   run(refreshButton, refresh);

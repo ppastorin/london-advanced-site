@@ -7,7 +7,7 @@ const source = await readFile(new URL("./worker.mjs", import.meta.url), "utf8");
 const {handleMembership} = await import("data:text/javascript;base64," +
   Buffer.from(source + "\nexport {handleMembership};").toString("base64"));
 
-test("sandbox checkout, membership grants, and annual status reconciliation", async t => {
+test("sandbox checkout, membership grants, and fixed-term annual access and legacy reconciliation", async t => {
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
   db.exec(await readFile(new URL("./drizzle/0000_sandbox_membership.sql", import.meta.url), "utf8"));
@@ -29,13 +29,14 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
     STRIPE_SANDBOX_KEY: ["rk", "test", "fixture"].join("_"),
     STRIPE_SANDBOX_PASS_PRICE: "price_pass",
     STRIPE_SANDBOX_ANNUAL_PRICE: "price_annual",
-    STRIPE_SANDBOX_PORTAL_CONFIG: "bpc_test",
+    STRIPE_SANDBOX_LEGACY_ANNUAL_PRICE: "price_legacy_annual",
     BILLING_SANDBOX_ADMIN_EMAIL: "owner@example.test"
   };
   const now = Math.floor(Date.now() / 1000);
   const sessions = new Map();
   let processed = 0;
   let priceFailure;
+  let recurringPrice = false;
   t.mock.method(globalThis, "fetch", async (url, init) => {
     assert.equal(init.redirect, "manual");
     assert.equal(new URL(url).origin, "https://api.stripe.com");
@@ -46,9 +47,10 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
       const id = path.split("/").at(-1);
       const annual = id === "price_annual";
       return Response.json({id, livemode: false, active: true, currency: "gbp", unit_amount: annual ? 3999 : 999,
-        type: annual ? "recurring" : "one_time", recurring: annual ? {interval: "year", interval_count: 1} : null});
+        type: annual && recurringPrice ? "recurring" : "one_time", recurring: annual && recurringPrice ? {interval: "year", interval_count: 1} : null});
     }
     if (path === "/v1/checkout/sessions") {
+      assert.equal(init.body.get("mode"), "payment");
       assert.equal(init.body.get("automatic_tax[enabled]"), "false");
       assert.equal(init.body.has("payment_method_types[0]"), false);
       const id = `cs_test_fixture${++processed}`;
@@ -60,9 +62,7 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
       return Response.json(session);
     }
     if (path.startsWith("/v1/checkout/sessions/")) return Response.json(sessions.get(path.split("/").at(-1)));
-    assert.equal(path, "/v1/billing_portal/sessions");
-    assert.equal(init.body.get("customer"), "cus_test");
-    return Response.json({livemode: false, url: "https://billing.stripe.com/p/session/test"});
+    assert.fail("Unexpected Stripe call " + path);
   });
   const origin = "https://sandbox.example";
   const call = async (path = "", payload, identity = "owner", runtime = env, requestOrigin = origin) => {
@@ -103,24 +103,28 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   db.prepare("UPDATE billing_override SET expires_at = ?").run(now - 1);
   assert.equal((await call()).membership.tier, "free");
 
+  recurringPrice = true;
+  assert.match((await call("/checkout", {plan:"annual"})).error, /price does not match/);
+  recurringPrice = false;
   assert.equal((await call("/checkout", {plan: "annual"})).status, 200);
   const annual = sessions.get("cs_test_fixture2");
-  Object.assign(annual, {status: "complete", payment_status: "paid", customer: "cus_test", subscription: {
-    livemode: false, status: "active", latest_invoice: {status: "paid"},
-    items: {data:[{price:{id:"price_annual"},current_period_end:now+365*86400}]}
-  }});
+  const paidAt = Date.UTC(2024, 1, 29, 12) / 1000;
+  const charge = {created: paidAt, livemode: false, paid: true, captured: true, amount: 3999, currency: "gbp"};
+  Object.assign(annual, {status: "complete", payment_status: "paid", payment_intent: {latest_charge: charge}});
+  const expired = (await call()).billing.find(payment => payment.plan === "annual");
+  assert.equal(expired.status, "expired");
+  assert.equal(expired.expiresAt, Date.UTC(2025, 1, 28, 12) / 1000);
+  charge.created = now;
   assert.equal((await call()).membership.plan, "annual");
-  assert.equal((await call("/checkout", {plan: "annual"})).status, 409);
-  assert.match((await call("/portal", {})).url, /^https:\/\/billing.stripe.com/);
-  annual.subscription.cancel_at_period_end = true;
-  assert.ok((await call()).billing.find(payment => payment.plan === "annual").endsAtPeriodEnd);
-  annual.subscription.status = "past_due";
-  assert.equal((await call()).membership.tier, "free");
   assert.match((await call("/checkout", {plan:"pass"})).error, /already have.*Explorer Annual/);
-  annual.subscription.status = "active";
-  annual.subscription.items.data[0].current_period_end += 365*86400;
-  assert.equal((await call()).membership.expiresAt, now+730*86400);
-  annual.subscription.status = "canceled";
+  assert.equal((await call("/portal", {})).status, 405);
+
+  Object.assign(annual, {mode:"subscription", metadata: {plan:"annual", price:"price_legacy_annual"}, subscription: {
+    livemode: false, status: "active", cancel_at_period_end: true, latest_invoice: {status: "paid"},
+    items: {data:[{price:{id:"price_legacy_annual"},current_period_end:now+30*86400}]}
+  }});
+  assert.equal((await call()).membership.expiresAt, now+30*86400);
+  annual.subscription.items.data[0].current_period_end = now - 1;
   assert.equal((await call()).membership.tier, "free");
   assert.equal(db.prepare("SELECT count(*) AS total FROM billing_override_audit").get().total, 3);
 
