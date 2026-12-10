@@ -14,6 +14,7 @@ test("verified email link, purchase gate, password change and recovery link", as
   let emailConfirmed = false;
   let storedPassword;
   let rejectRecovery = false;
+  let failRecovery;
   let throttleSignIn = false;
   const env = {
     AUTH_SANDBOX_URL:"https://example.supabase.co",
@@ -28,6 +29,10 @@ test("verified email link, purchase gate, password change and recovery link", as
     const data = init.body ? JSON.parse(init.body) : null;
     calls.push({action, data});
     if (action === "signup") storedPassword = data.password;
+    if (action === "recover" && failRecovery === "timeout") throw new DOMException("Fixture timeout", "AbortError");
+    if (action === "recover" && failRecovery) {
+      return Response.json({error_code:"unexpected_failure", msg:"provider-specific private details"}, {status:failRecovery});
+    }
     if (action === "recover" && rejectRecovery) {
       return Response.json({error_code:"over_email_send_rate_limit"}, {status:429});
     }
@@ -95,6 +100,16 @@ test("verified email link, purchase gate, password change and recovery link", as
   assert.match((await throttled.json()).error, /up to an hour/);
   assert.equal(throttled.headers.has("Set-Cookie"), false);
   rejectRecovery = false;
+  for (const [failure, message] of [[500, /couldn’t send the email/], [504, /timed out/], ["timeout", /couldn’t be confirmed/]]) {
+    failRecovery = failure;
+    const rejected = await account("forgot", {email:user.email}, pendingReset);
+    assert.equal(rejected.status, 503);
+    assert.equal(rejected.headers.has("Set-Cookie"), false);
+    const error = (await rejected.json()).error;
+    assert.match(error, message);
+    assert.doesNotMatch(error, /private details/);
+  }
+  failRecovery = undefined;
   const recoveryLink = await account("email-link", linkCode, pendingReset);
   assert.equal((await recoveryLink.json()).recovery, true);
   const recoveryCookie = cookieOf(recoveryLink, "__Host-la_sandbox_recovery");

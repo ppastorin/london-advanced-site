@@ -62,8 +62,11 @@ async function accountProvider(env, resource, options = {}) {
   const headers = {apikey: env.AUTH_SANDBOX_PUBLISHABLE_KEY};
   if (options.token) headers.Authorization = "Bearer " + options.token;
   if (options.data) headers["Content-Type"] = "application/json";
+  const endpoint = resource.split("?")[0];
+  const sendsEmail = ["signup", "recover"].includes(endpoint);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
+  // Allow time for Supabase to report its own 10-second SMTP deadline.
+  const timer = setTimeout(() => controller.abort(), sendsEmail ? 15000 : 10000);
   try {
     const result = await fetch(new URL("/auth/v1/" + resource, env.AUTH_SANDBOX_URL).href, {
       method: options.method || (options.data ? "POST" : "GET"), headers,
@@ -74,17 +77,28 @@ async function accountProvider(env, resource, options = {}) {
       const data = await result.json().catch(() => null);
       const code = data?.error_code || data?.code;
       const recognised = Object.hasOwn(accountProviderMessages, code);
-      const endpoint = resource.split("?")[0];
       console.warn("Sandbox auth rejected", endpoint, result.status, recognised ? code : "unclassified");
       const message = recognised ? accountProviderMessages[code] : result.status === 429
-        ? (["signup", "recover"].includes(endpoint)
+        ? (sendsEmail
           ? "A new email couldn’t be sent yet. Check for the latest link in your inbox and wait before requesting another."
           : accountProviderMessages.over_request_rate_limit)
         : "The account request was rejected. Check your email, password or link and try again.";
       throw billingError(message, [401, 429].includes(result.status) ? result.status : 400);
     }
+    console.warn("Sandbox auth upstream error", endpoint, result.status);
+    if (sendsEmail && result.status >= 500) {
+      const message = result.status === 504
+        ? "Supabase timed out while sending the email. Check the SMTP connection in Supabase Auth logs."
+        : "Supabase couldn’t send the email. Check the latest error in Supabase Auth logs.";
+      throw billingError(message, 503);
+    }
   } catch (error) {
     if (error.status) throw error;
+    const timedOut = controller.signal.aborted || error.name === "AbortError";
+    console.warn("Sandbox auth request failed", endpoint, timedOut ? "timeout" : "network");
+    if (sendsEmail) {
+      throw billingError("The email request couldn’t be confirmed. Check your test inbox and Supabase Auth logs before retrying.", 503);
+    }
   } finally {
     clearTimeout(timer);
   }
