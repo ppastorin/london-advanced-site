@@ -42,3 +42,9 @@ The private preview now has a member profile and an owner-only member overview. 
 The owner-private preview includes an independent account route at `/account/`. With a connected sandbox identity project, the membership page requires a verified London Advanced sign-in before displaying plans or starting checkout. Email is the sign-in identifier. The account screen supports email-link signup, password changes and reset by email link. Sign-in uses a short-lived secure session cookie. The membership screen displays the active plan and access end in London time, and retains the display name and optional sandbox newsletter preference.
 
 Membership keys derive from the verified identity provider's user ID. Existing private-preview Stripe records remain in the owner overview under their original identities. New customer accounts begin on Free. This English-only increment uses the existing private host and Stripe Sandbox. When identity configuration is absent, the prior owner test flow remains available.
+
+## Customer portal and owner dashboard
+
+The private sandbox root and `/tools/` are the customer entry points. They present the tool catalogue, Explorer offers and London Advanced sign-in. `/membership/` presents access and expiry, checkout and payment history, account settings and newsletter preference. The portal and dashboard are English-only in this iteration.
+
+The owner dashboard is `/admin/` and the older `/membership/admin/` URL redirects there. The Worker requires the authenticated host owner for both admin pages and member records. Members and Payments show the records on the current page with refresh, search and status filters. Stripe remains the source for a complete payment history and refund operations. The two-minute expiry test is available under `/admin/test/` and uses the London Advanced test member signed in within the same browser. The preview retains its private hosting gate.

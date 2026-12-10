@@ -445,7 +445,12 @@ async function handleMembership(request, env, url) {
       const verifiedReturn = url.searchParams.get("checkout");
       if (verifiedReturn && !rows.some(row => row.session_id === verifiedReturn)) throw billingError("That checkout does not belong to this membership.", 404);
       const override = await env.DB.prepare("SELECT * FROM billing_override WHERE member_id = ?").bind(member).first();
-      const profile = await env.DB.prepare("SELECT name FROM billing_member_profile WHERE member_id = ?").bind(member).first();
+      const profile = await env.DB.prepare("SELECT name, email FROM billing_member_profile WHERE member_id = ?").bind(member).first();
+      if (customer && profile?.email !== customer.email) {
+        await env.DB.prepare(`INSERT INTO billing_member_profile VALUES (?, ?, ?, ?)
+          ON CONFLICT(member_id) DO UPDATE SET email = excluded.email, updated_at = excluded.updated_at`)
+          .bind(member, "", customer.email, now).run();
+      }
       const newsletter = await env.DB.prepare("SELECT opted_in, updated_at FROM billing_newsletter_preference WHERE member_id = ?").bind(member).first();
       const configured = sandboxStripeReady(env);
       const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now, expiryTest))) : [];

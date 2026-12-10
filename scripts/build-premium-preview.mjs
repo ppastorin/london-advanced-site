@@ -1,5 +1,6 @@
 import {cp, mkdir, readFile, readdir, writeFile} from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import {gzipSync} from "node:zlib";
 import {adaptMood, adaptNavigator, adaptNavigatorPage} from "../prototypes/premium-access/mood-integration.mjs";
 
@@ -49,21 +50,72 @@ const dialog = `<dialog id="premium-dialog" aria-labelledby="premium-title">
   </section>
 </dialog>`;
 
-function toolbar(current) {
+function customerNavigation() {
+  return `<header class="explorer-nav"><a class="explorer-brand" href="/tools/"><img src="/assets/london-advanced-logo.svg" alt="" width="32" height="32"> London Advanced</a>
+  <nav aria-label="Explorer navigation"><a href="/tools/">Explore tools</a><a href="/membership/">Membership</a><a href="/account/">Account</a></nav></header>`;
+}
+
+const toolDescriptions = {
+  bookshops: "Find independent and specialist bookshops near you.",
+  "charity-shops": "Plan a second-hand shopping trip.",
+  markets: "Find markets by date and neighbourhood.",
+  "day-trips": "Discover places to visit outside London by public transport.",
+  "home/smart-navigation": "Find interesting stops along a London walk.",
+  "home/london-by-mood": "Find places to suit how you feel.",
+  loo: "Find a public toilet nearby.",
+  "home/london-dashboard": "Check practical information for your day in London.",
+  "home/escape-the-crowds": "Find a quieter place to visit.",
+  "home/travel-fare-calculator": "Estimate the cost of a journey across London."
+};
+
+function portalPage() {
+  const cards = items => Object.entries(items).map(([route, name]) => `<li><a href="/${route}/">
+    <strong>${name}</strong><span>${toolDescriptions[route]}</span><span class="explorer-card-arrow" aria-hidden="true">↗</span>
+  </a></li>`).join("");
+  return `<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Explore London · London Advanced</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/premium-access/access.css"><link rel="stylesheet" href="/premium-access/billing.css"></head>
+<body class="explorer-page" data-premium-preview data-billing-enabled><main class="explorer-shell">
+${toolbar("", true)}
+<section class="explorer-hero">
+  <div class="explorer-hero-copy"><h1>Go further in London.</h1>
+  <p>Find independent bookshops, browse local markets and plan walks and day trips. Start with a free tool or use an Explorer pass to unlock the full collection.</p>
+  <a class="explorer-action" href="#explore-tools">Explore the tools</a></div>
+  <figure><img src="/premium-access/explorer-bookshop.webp" alt="Word on the Water book barge on Regent’s Canal" width="1200" height="801">
+  <figcaption>Word on the Water, Regent’s Canal</figcaption></figure>
+</section>
+<section id="explore-tools" class="explorer-catalogue" aria-labelledby="explorer-tools-heading">
+<h2 id="explorer-tools-heading">Explore with London Advanced</h2>
+<p>Try a free demo of each tool. Explorer Pass and Explorer Annual unlock all six.</p>
+<ul class="explorer-cards">${cards(restricted)}</ul>
+</section>
+<section class="explorer-catalogue" aria-labelledby="free-tools-heading">
+<h2 id="free-tools-heading">Always free</h2>
+<ul class="explorer-cards">${cards(free)}</ul>
+</section>
+</main></body></html>`;
+}
+
+function customerPage(html) {
+  return html.replace("<!-- customer navigation -->", customerNavigation());
+}
+
+function toolbar(current, portal = false) {
   const group = (items, label) => `<div class="premium-tool-group"><span>${label}</span>${Object.entries(items).map(([route, name]) =>
     `<a href="/${route}/"${route === current ? ' aria-current="page"' : ''}>${name}</a>`).join("")}</div>`;
   return `<aside id="premium-preview" aria-label="Premium access sandbox">
-    <div><strong>Premium sandbox</strong></div>
+    ${billingEnabled ? '<a href="/tools/" class="explorer-brand"><img src="/assets/london-advanced-logo.svg" alt="" width="32" height="32"> London Advanced</a>' : '<strong>Premium sandbox</strong>'}
     <div class="premium-preview-controls">
-      ${billingEnabled ? '<a class="button" href="/tools/">All tools</a><a class="button" id="premium-sign-in" href="/account/">Sign in / Create account</a><form id="premium-sign-out" data-sandbox-signout method="post" hidden><button class="button" type="submit">Sign out</button></form>' : ''}
+      ${billingEnabled ? (portal ? '' : '<a class="button" href="/tools/">All tools</a>') + '<a class="button" id="premium-sign-in" href="/account/">Sign in / Create account</a><form id="premium-sign-out" data-sandbox-signout method="post" hidden><button class="button" type="submit">Sign out</button></form>' : ''}
       <label for="premium-scenario">Preview as</label>
       <select id="premium-scenario"><option value="free">Free</option><option value="premium">Premium</option><option value="expired">Expired</option></select>
       <span id="premium-status" role="status"></span>
       <button class="button" id="premium-entry" type="button" aria-haspopup="dialog">See premium plans</button>
     </div>
-    <details class="premium-tool-picker"${current ? "" : " open"}><summary>Sandbox tools</summary><nav class="premium-preview-links" aria-label="Sandbox tools">
+    ${portal ? "" : `<details class="premium-tool-picker"${current ? "" : " open"}><summary>Sandbox tools</summary><nav class="premium-preview-links" aria-label="Sandbox tools">
       ${group(restricted, "Demo and Premium")}${group(free, "Always free")}
-    </nav></details>
+    </nav></details>`}
     ${Object.hasOwn(free, current) ? '<button class="premium-gate" type="button" data-premium-cross-sell aria-haspopup="dialog">Unlock the other tools with London Advanced Premium</button>' : ""}
   </aside>${dialog}<script src="/premium-access/samples.js"></script><script src="/premium-access/access.js"></script>${billingEnabled ? '<script src="/premium-access/billing-signout.js" defer></script>' : ''}`;
 }
@@ -80,6 +132,7 @@ function sandboxPage(html, route) {
     })
     .replace("<title>", '<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/premium-access/access.css"><title>Sandbox · ')
     .replace("<body", "<body data-premium-preview" + (billingEnabled ? " data-billing-enabled" : ""))
+    .replace(/<header\b[^>]*class="site-nav[^"]*"[^>]*>[\s\S]*?<\/header>/, header => billingEnabled ? "" : header)
     .replace(/<main\b[^>]*>/, main => main + toolbar(route))
     .replaceAll("All researched bookshops", "Matching bookshops")
     .replace(/<section data-markets-fallback>[\s\S]*?<\/section>/, '<section data-markets-fallback hidden></section>');
@@ -139,20 +192,20 @@ for (const route of Object.keys(routes)) {
 
 if (billingEnabled) {
   await mkdir(path.join(output, "tools"), {recursive: true});
-  await writeFile(path.join(output, "tools/index.html"), `<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Tools · London Advanced Sandbox</title>
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/premium-access/access.css"></head>
-<body data-premium-preview data-billing-enabled><main class="wrap">
-<h1>London Advanced tools</h1>
-${toolbar("")}
-</main></body></html>`);
-  await mkdir(path.join(output, "membership", "admin"), {recursive: true});
-  await cp(path.join(prototype, "billing/index.html"), path.join(output, "membership/index.html"));
-  await cp(path.join(prototype, "billing/admin.html"), path.join(output, "membership/admin/index.html"));
-  await mkdir(path.join(output, "account"), {recursive: true});
-  await cp(path.join(prototype, "billing/account.html"), path.join(output, "account/index.html"));
-  for (const file of ["billing.css", "billing.js", "billing-admin.js", "billing-account.js", "billing-signout.js"]) {
+  const portal = portalPage();
+  await writeFile(path.join(output, "tools/index.html"), portal);
+  await writeFile(path.join(output, "index.html"), portal);
+  await sharp(path.join(dist, "assets/journal/18-bookshops-03.webp")).resize({width:1200})
+    .webp({quality:82}).toFile(path.join(output, "premium-access/explorer-bookshop.webp"));
+  for (const [route, page] of [["membership", "index"], ["account", "account"]]) {
+    await mkdir(path.join(output, route), {recursive: true});
+    const html = await readFile(path.join(prototype, "billing", page + ".html"), "utf8");
+    await writeFile(path.join(output, route, "index.html"), customerPage(html));
+  }
+  await mkdir(path.join(output, "admin", "test"), {recursive: true});
+  await cp(path.join(prototype, "billing/admin.html"), path.join(output, "admin/index.html"));
+  await cp(path.join(prototype, "billing/test.html"), path.join(output, "admin/test/index.html"));
+  for (const file of ["billing.css", "billing.js", "billing-admin.js", "billing-test.js", "billing-account.js", "billing-signout.js"]) {
     await cp(path.join(prototype, "billing", file), path.join(output, "premium-access", file));
   }
 }
@@ -161,7 +214,7 @@ if (hostManifest) {
   const types = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
     ".mjs": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8",
-    ".json": "application/json", ".jpg": "image/jpeg", ".svg": "image/svg+xml"
+    ".json": "application/json", ".jpg": "image/jpeg", ".webp": "image/webp", ".svg": "image/svg+xml"
   };
   const packed = {};
   for (const file of await readdir(output, {recursive: true, withFileTypes: true})) {

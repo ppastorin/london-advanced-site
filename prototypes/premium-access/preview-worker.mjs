@@ -62,6 +62,13 @@ function previewFetch(request, env) {
   const api = lookups.get(url.pathname);
   if (api) return lookup(request, url, api);
   if (!["GET", "HEAD"].includes(request.method)) return new Response(null, {status: 405});
+  const ownerPage = /^\/(?:admin(?:\/|$)|membership\/admin(?:\/|$))/.test(url.pathname);
+  if (ownerPage && typeof handleMembership === "function") {
+    if (!request.headers.get("oai-authenticated-user-id") || !isSandboxBillingAdmin(env, sandboxMemberEmail(request))) {
+      return new Response("The owner dashboard is private.", {status: 403, headers: responseHeaders("text/plain")});
+    }
+    if (/^\/membership\/admin\/?$/.test(url.pathname)) return Response.redirect(new URL("/admin/", url.origin), 308);
+  }
   const canonical = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
   if (!Object.hasOwn(ASSETS, url.pathname) && Object.hasOwn(ASSETS, canonical)) {
     const target = new URL(canonical + url.search, url.origin);

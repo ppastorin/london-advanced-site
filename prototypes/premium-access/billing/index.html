@@ -4,17 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Membership Sandbox · London Advanced</title>
+<title>Membership · London Advanced</title>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/premium-access/access.css">
 <link rel="stylesheet" href="/premium-access/billing.css">
 <script src="/premium-access/billing.js" defer></script>
 <script src="/premium-access/billing-signout.js" defer></script>
 </head>
-<body>
+<body class="explorer-page">
+<!-- customer navigation -->
 <main class="billing">
-  <a href="/tools/">Back to the sandbox tools</a>
-  <header><h1>Membership Sandbox</h1><p>Stripe test payments only. Use test card details in Checkout.</p></header>
+  <header class="explorer-page-heading"><h1>Your membership</h1><p>Manage your Explorer access, account and billing.</p></header>
   <p id="billing-message" tabindex="-1" role="status" aria-live="polite">Loading membership…</p>
+  <section class="explorer-access-panel" aria-labelledby="membership-heading">
+    <h2 id="membership-heading">Your access</h2>
+    <p id="billing-access" class="explorer-access-state">Checking…</p>
+    <ul id="billing-plans-status" hidden></ul>
+    <div class="billing-actions">
+      <button type="button" id="billing-refresh">Refresh status</button>
+    </div>
+  </section>
+  <section aria-labelledby="checkout-heading">
+    <h2 id="checkout-heading">Explorer passes</h2>
+    <p>Both passes unlock all Premium tools and end automatically. Checkout uses Stripe test payments in this preview.</p>
+    <p id="billing-plan-warning" hidden>You already have an Explorer plan or a payment in progress. You can buy another plan once the current one ends.</p>
+    <div class="billing-plans">
+      <form data-plan="pass">
+        <h3>Explorer Pass</h3><p class="billing-price">£9.99</p><p>30 days of Premium access. One-time payment.</p>
+        <button type="submit" disabled>Choose Explorer Pass</button>
+      </form>
+      <form data-plan="annual">
+        <h3>Explorer Annual</h3><p class="billing-price">£39.99</p><p>One year of Premium access. One-time payment. Access ends automatically.</p>
+        <button type="submit" disabled>Choose Explorer Annual</button>
+      </form>
+    </div>
+  </section>
   <section aria-labelledby="account-heading">
     <h2 id="account-heading">Your account</h2>
     <p id="billing-account-email"></p>
@@ -25,72 +49,13 @@
       <button type="submit" disabled>Save profile</button>
     </form>
   </section>
-  <section aria-labelledby="membership-heading">
-    <h2 id="membership-heading">Your access</h2>
-    <p id="billing-access">Checking…</p>
-    <ul id="billing-plans-status" hidden></ul>
-    <div class="billing-actions">
-      <button type="button" id="billing-refresh">Refresh status</button>
-    </div>
-  </section>
-  <section id="billing-expiry-test" hidden aria-labelledby="expiry-test-heading">
-    <h2 id="expiry-test-heading">Two-minute expiry test</h2>
-    <p id="billing-expiry-test-status" role="status"></p>
-    <div class="billing-actions">
-      <button id="billing-expiry-start" type="button">Start two-minute expiry test</button>
-      <button id="billing-expiry-clear" type="button" hidden>End test and restore normal expiry</button>
-    </div>
-  </section>
-  <section id="billing-setup" aria-labelledby="setup-heading" hidden>
-    <h2 id="setup-heading">Connect the Stripe Sandbox key</h2>
-    <details id="billing-connect-panel">
-      <summary id="billing-connect-label">Enter test key</summary>
-      <form id="billing-connect" class="billing-actions">
-        <label>Restricted test key <input type="password" name="key" placeholder="rk_test_…" autocomplete="off" spellcheck="false" minlength="28" maxlength="248" required></label>
-        <button type="submit">Connect test key</button>
-      </form>
-    </details>
-  </section>
-  <section aria-labelledby="checkout-heading">
-    <h2 id="checkout-heading">Test an Explorer purchase</h2>
-    <p id="billing-plan-warning" hidden>You already have an Explorer plan or a payment in progress. You can buy another plan once the current one ends.</p>
-    <div class="billing-plans">
-      <form data-plan="pass">
-        <h3>Explorer Pass</h3><p class="billing-price">£9.99</p><p>30 days of Premium access. One test payment.</p>
-        <button type="submit" disabled>Test Pass checkout</button>
-      </form>
-      <form data-plan="annual">
-        <h3>Explorer Annual</h3><p class="billing-price">£39.99</p><p>One year of Premium access. One-time payment. Access ends automatically.</p>
-        <button type="submit" disabled>Test Annual checkout</button>
-      </form>
-    </div>
-  </section>
-  <section id="billing-grants-section" aria-labelledby="grant-heading">
-    <h2 id="grant-heading">Grant trial access</h2>
-    <p>Applies to your signed-in sandbox account without a payment. Clearing the grant restores access based on Stripe status.</p>
-    <form id="billing-grant">
-      <label>Access <select name="access"><option value="premium">Complimentary Premium</option><option value="free">Free tier</option></select></label>
-      <label>Days <input type="number" name="days" value="7" min="1" max="365" required></label>
-      <button type="submit" disabled>Save temporary grant</button>
-      <button type="button" id="billing-clear" disabled>Clear grant</button>
-    </form>
-  </section>
   <section aria-labelledby="newsletter-heading">
     <h2 id="newsletter-heading">Newsletter preference</h2>
-    <p>Sandbox preview. This saves your preference without adding your address to the live newsletter.</p>
+    <p>Choose whether you’d like to hear from London Advanced. This preview saves your preference.</p>
     <form id="billing-newsletter">
       <label class="billing-opt-in"><input type="checkbox" name="optedIn" disabled> I’d like to receive the London Advanced newsletter by email.</label>
       <button type="submit" disabled>Save newsletter preference</button>
     </form>
-  </section>
-  <section id="billing-admin-links" aria-labelledby="stripe-admin-heading" hidden>
-    <h2 id="stripe-admin-heading">Stripe Sandbox admin</h2>
-    <div class="billing-actions">
-      <a href="/membership/admin/">Member overview</a>
-      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/subscriptions">Subscriptions</a>
-      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/customers">Customers</a>
-      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/payments">Payments</a>
-    </div>
   </section>
 </main>
 </body>

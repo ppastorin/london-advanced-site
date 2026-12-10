@@ -102,3 +102,34 @@
   border: 2px solid #fff; border-radius: 50%; background: #214c43;
   box-shadow: 0 0 0 1px #214c43; pointer-events: none;
 }
+
+.explorer-brand { display: inline-flex; align-items: center; gap: .55rem; color: #212820; font: 700 1rem var(--sans, sans-serif); text-decoration: none; }
+.explorer-brand img { display: block; flex: none; }
+.explorer-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding: .9rem max(1rem, calc((100% - 72rem) / 2)); border-bottom: 1px solid #ded8ca; background: #fbf8ef; }
+.explorer-nav nav { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.explorer-nav nav a { padding: .4rem 0; text-decoration: underline; text-underline-offset: .25em; }
+.explorer-page { background: #f7f4eb; color: #202820; }
+.explorer-shell { width: min(100% - 2rem, 72rem); margin: 1rem auto 4rem; }
+.explorer-page #premium-preview { background: #fffaf0; }
+.explorer-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); overflow: hidden; min-height: 23rem; border-radius: 16px; background: #253a30; color: #fff9e9; }
+.explorer-hero-copy { align-self: center; padding: clamp(1.75rem, 5vw, 4rem); }
+.explorer-hero h1 { margin: 0; font: 400 clamp(2.75rem, 7vw, 5.35rem)/.97 var(--serif, Georgia, serif); }
+.explorer-hero p { max-width: 32rem; margin: 1rem 0 1.4rem; line-height: 1.55; }
+.explorer-hero figure { margin: 0; position: relative; min-height: 15rem; }
+.explorer-hero img { height: 100%; width: 100%; object-fit: cover; display: block; }
+.explorer-hero figcaption { position: absolute; bottom: .7rem; right: .75rem; padding: .25rem .5rem; background: #253a30; color: white; font-size: .75rem; }
+.explorer-action { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1rem; border-radius: 5px; background: #f0d795; color: #293126; font-weight: 700; text-decoration: none; }
+.explorer-catalogue { margin: 2.75rem 0 0; }
+.explorer-catalogue h2 { margin: 0; font: 400 clamp(1.9rem, 4vw, 2.75rem)/1.1 var(--serif, Georgia, serif); }
+.explorer-catalogue p { margin: .55rem 0; }
+.explorer-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.explorer-cards a { position: relative; display: flex; flex-direction: column; gap: .35rem; justify-content: center; height: 100%; min-height: 6.6rem; padding: 1rem 2.35rem 1rem 1rem; border: 1px solid #d7cebc; border-radius: 9px; color: #27392e; background: #fffaf0; text-decoration: none; }
+.explorer-cards a:hover { border-color: #37634d; background: #f0f3e6; }
+.explorer-cards strong { font-size: 1.08rem; }
+.explorer-cards span { font-size: .92rem; }
+.explorer-cards .explorer-card-arrow { position: absolute; top: .95rem; right: 1rem; font-size: 1.15rem; }
+@media (max-width: 680px) {
+  .explorer-hero { grid-template-columns: 1fr; }
+  .explorer-hero img { max-height: 17rem; }
+  .explorer-catalogue { margin-top: 2.1rem; }
+}

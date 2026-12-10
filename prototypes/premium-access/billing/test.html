@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sandbox test controls · London Advanced</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/premium-access/billing.css">
+<script src="/premium-access/billing-test.js" defer></script>
+</head>
+<body>
+<main class="billing">
+  <a href="/admin/">Back to owner dashboard</a>
+  <header><h1>Sandbox test controls</h1><p>Expiry tests use the London Advanced member signed in on this browser.</p></header>
+  <p id="billing-message" tabindex="-1" role="status" aria-live="polite">Loading membership…</p>
+  <section aria-labelledby="test-member-heading">
+    <h2 id="test-member-heading">Test member</h2>
+    <p id="billing-account-email"></p>
+    <p id="billing-access"></p>
+    <div class="billing-actions"><a href="/account/">Sign in to a test member account</a><a href="/membership/">Open customer membership</a></div>
+  </section>
+  <section id="billing-expiry-test" hidden aria-labelledby="expiry-test-heading">
+    <h2 id="expiry-test-heading">Two-minute expiry test</h2>
+    <p id="billing-expiry-test-status" role="status"></p>
+    <div class="billing-actions">
+      <button id="billing-expiry-start" type="button">Start two-minute expiry test</button>
+      <button id="billing-expiry-clear" type="button" hidden>End test and restore normal expiry</button>
+    </div>
+  </section>
+  <section id="billing-setup" aria-labelledby="setup-heading" hidden>
+    <h2 id="setup-heading">Connect the Stripe Sandbox key</h2>
+    <details id="billing-connect-panel">
+      <summary id="billing-connect-label">Enter test key</summary>
+      <form id="billing-connect" class="billing-actions">
+        <label>Restricted test key <input type="password" name="key" placeholder="rk_test_…" autocomplete="off" spellcheck="false" minlength="28" maxlength="248" required></label>
+        <button type="submit">Connect test key</button>
+      </form>
+    </details>
+  </section>
+  <section id="billing-grants-section" aria-labelledby="grant-heading">
+    <h2 id="grant-heading">Grant trial access</h2>
+    <p>Applies to your signed-in sandbox account without a payment. Clearing the grant restores access based on Stripe status.</p>
+    <form id="billing-grant">
+      <label>Access <select name="access"><option value="premium">Complimentary Premium</option><option value="free">Free tier</option></select></label>
+      <label>Days <input type="number" name="days" value="7" min="1" max="365" required></label>
+      <button type="submit" disabled>Save temporary grant</button>
+      <button type="button" id="billing-clear" disabled>Clear grant</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

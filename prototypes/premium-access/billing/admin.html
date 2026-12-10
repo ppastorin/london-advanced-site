@@ -4,27 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sandbox Members · London Advanced</title>
+<title>Owner dashboard · London Advanced</title>
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/premium-access/billing.css">
 <script src="/premium-access/billing-admin.js" defer></script>
 </head>
-<body>
-<main class="billing">
-  <a href="/membership/">Back to membership</a>
-  <h1>Sandbox members</h1>
-  <p id="member-admin-status" role="status">Loading members…</p>
-  <div id="member-admin-results"></div>
-  <div class="billing-actions" id="member-admin-pages" hidden>
-    <button type="button" id="member-admin-prev">Previous page</button>
-    <button type="button" id="member-admin-next">Next page</button>
-  </div>
-  <section>
-    <h2>Stripe Sandbox records</h2>
+<body class="explorer-page">
+<main class="billing billing-owner">
+  <nav class="owner-nav" aria-label="Owner navigation">
+    <a href="/tools/">Customer portal</a>
+    <a href="/admin/test/">Sandbox test controls</a>
+  </nav>
+  <header class="explorer-page-heading">
+    <h1>Owner dashboard</h1>
+    <p>Review member access and the Stripe Sandbox payments recorded by London Advanced.</p>
+  </header>
+  <section aria-labelledby="owner-records-heading">
+    <h2 id="owner-records-heading">Memberships and payments</h2>
+    <p id="member-admin-status" role="status">Loading records…</p>
+    <dl class="owner-summary" id="member-admin-summary" hidden>
+      <div><dt>Accounts on this page</dt><dd id="owner-member-count"></dd></div>
+      <div><dt>Premium on this page</dt><dd id="owner-premium-count"></dd></div>
+      <div><dt>Payments on this page</dt><dd id="owner-payment-count"></dd></div>
+    </dl>
+    <div class="owner-toolbar">
+      <button id="owner-show-members" type="button" aria-pressed="true">Members</button>
+      <button id="owner-show-payments" type="button" aria-pressed="false">Payments</button>
+      <label>Search this page <input id="owner-search" type="search" placeholder="Name or email"></label>
+      <label>Status <select id="owner-filter"><option value="">All statuses</option></select></label>
+      <button id="owner-refresh" type="button">Refresh</button>
+    </div>
+    <div id="member-admin-results"></div>
+    <div class="billing-actions" id="member-admin-pages" hidden>
+      <button type="button" id="member-admin-prev">Previous page</button>
+      <button type="button" id="member-admin-next">Next page</button>
+    </div>
+  </section>
+  <section aria-labelledby="owner-stripe-heading">
+    <h2 id="owner-stripe-heading">Stripe Sandbox</h2>
+    <p>Open Stripe for full transaction history and refund actions.</p>
     <div class="billing-actions">
-      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/subscriptions">Subscriptions</a>
-      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/customers">Customers</a>
-      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/payments">Payments</a>
+      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/payments">Stripe payments</a>
+      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/customers">Stripe customers</a>
     </div>
   </section>
 </main>
