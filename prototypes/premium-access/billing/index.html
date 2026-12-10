@@ -13,7 +13,7 @@
 <main class="billing">
   <a href="/home/smart-navigation/">Back to the sandbox tools</a>
   <header><h1>Membership Sandbox</h1><p>Stripe test payments only. Use test card details in Checkout.</p></header>
-  <p id="billing-message" role="status" aria-live="polite">Loading membership…</p>
+  <p id="billing-message" tabindex="-1" role="status" aria-live="polite">Loading membership…</p>
   <section aria-labelledby="membership-heading">
     <h2 id="membership-heading">Your access</h2>
     <p id="billing-access">Checking…</p>
@@ -35,6 +35,7 @@
   </section>
   <section aria-labelledby="checkout-heading">
     <h2 id="checkout-heading">Test an Explorer purchase</h2>
+    <p id="billing-plan-warning" hidden>You already have an Explorer plan or a payment in progress. You can buy another plan once the current one ends.</p>
     <div class="billing-plans">
       <form data-plan="pass">
         <h3>Explorer Pass</h3><p class="billing-price">£9.99</p><p>30 days of Premium access. One test payment.</p>
@@ -55,6 +56,22 @@
       <button type="submit" disabled>Save temporary grant</button>
       <button type="button" id="billing-clear" disabled>Clear grant</button>
     </form>
+  </section>
+  <section aria-labelledby="newsletter-heading">
+    <h2 id="newsletter-heading">Newsletter preference</h2>
+    <p>Sandbox preview. This saves your preference without adding your address to the live newsletter.</p>
+    <form id="billing-newsletter">
+      <label class="billing-opt-in"><input type="checkbox" name="optedIn" disabled> I’d like to receive the London Advanced newsletter by email.</label>
+      <button type="submit" disabled>Save newsletter preference</button>
+    </form>
+  </section>
+  <section aria-labelledby="stripe-admin-heading">
+    <h2 id="stripe-admin-heading">Stripe Sandbox admin</h2>
+    <div class="billing-actions">
+      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/subscriptions">Subscriptions</a>
+      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/customers">Customers</a>
+      <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/payments">Payments</a>
+    </div>
   </section>
 </main>
 </body>

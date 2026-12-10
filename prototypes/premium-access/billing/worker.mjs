@@ -160,23 +160,52 @@ async function verifiedSandboxPrice(env, planName, plan) {
   return price;
 }
 
+function blocksExplorerPurchase(payment) {
+  return payment.active || payment.status === "complete" ||
+    (payment.plan === "annual" && ["trialing", "active", "past_due", "unpaid", "incomplete", "paused"].includes(payment.status));
+}
+
+async function withExplorerCheckoutLock(env, member, action) {
+  const token = crypto.randomUUID();
+  const now = Math.floor(Date.now() / 1000);
+  const lock = await env.DB.prepare(`INSERT INTO billing_checkout_lock VALUES (?, ?, ?)
+    ON CONFLICT(member_id) DO UPDATE SET token = excluded.token, expires_at = excluded.expires_at
+    WHERE billing_checkout_lock.expires_at <= ?
+    RETURNING token`).bind(member, token, now + 120, now).first();
+  if (!lock) throw billingError("A checkout is already starting. Please try again in a moment.", 409);
+  try {
+    return await action(now);
+  } finally {
+    await env.DB.prepare("DELETE FROM billing_checkout_lock WHERE member_id = ? AND token = ?")
+      .bind(member, token).run().catch(() => console.warn("Could not release Explorer checkout lock"));
+  }
+}
+
 async function createMembershipCheckout(env, member, planName, origin, now) {
   const plan = membershipPlans[planName];
   if (typeof planName !== "string" || !Object.hasOwn(membershipPlans, planName)) throw billingError("Choose an Explorer plan.", 400);
+  const rows = (await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ?").bind(member).all()).results;
+  const existing = await Promise.all(rows.filter(row => row.session_id).map(row => checkoutStatus(env, member, row, now)));
+  const blocked = existing.find(blocksExplorerPurchase);
+  if (blocked) {
+    const name = membershipPlans[blocked.plan].name;
+    const note = blocked.status === "complete" ? "A payment is still pending." :
+      blocked.plan === "annual" ? "Manage it in the billing portal and wait until it ends before buying another plan." :
+      "You can buy another plan once the pass expires.";
+    throw billingError(`You already have Explorer access or billing in progress with ${name}. ${note}`, 409);
+  }
+  const open = existing.find(payment => payment.status === "open");
+  if (open && open.plan === planName && open.url) return stripeURL(open.url, "checkout.stripe.com");
+  if (open) throw billingError(`Checkout for ${membershipPlans[open.plan].name} is already open. Finish it or wait for it to expire before choosing another plan.`, 409);
+  const pending = rows.find(row => !row.session_id && row.plan !== planName && now - row.started_at < 3600);
+  if (pending) throw billingError(`Checkout for ${membershipPlans[pending.plan].name} may still be starting. Reopen that checkout to check before choosing another plan.`, 409);
+
   const price = await verifiedSandboxPrice(env, planName, plan);
   const proposed = crypto.randomUUID();
   const query = "SELECT * FROM billing_checkout WHERE member_id = ? AND plan = ?";
   await env.DB.prepare("INSERT OR IGNORE INTO billing_checkout (member_id, plan, attempt_id, started_at) VALUES (?, ?, ?, ?)")
     .bind(member, planName, proposed, now).run();
   let row = await env.DB.prepare(query).bind(member, planName).first();
-  if (row.session_id) {
-    const payment = await checkoutStatus(env, member, row, now);
-    if (payment.status === "open" && payment.url) return stripeURL(payment.url, "checkout.stripe.com");
-    const existingAnnual = planName === "annual" && ["trialing", "active", "past_due", "unpaid", "incomplete", "paused"].includes(payment.status);
-    if (payment.active || existingAnnual || payment.status === "complete") {
-      throw billingError("A checkout or membership already exists for this plan. Check its billing status.", 409);
-    }
-  }
   // Reuse the same Stripe idempotency key for concurrent clicks and interrupted requests.
   if (row.session_id || now - row.started_at >= 3600) {
     await env.DB.prepare("UPDATE billing_checkout SET attempt_id = ?, started_at = ?, session_id = NULL WHERE member_id = ? AND plan = ? AND attempt_id = ?")
@@ -229,7 +258,15 @@ async function handleMembership(request, env, url) {
       }
       const data = await request.json().catch(() => ({})) || {};
       if (route === "/api/membership/checkout") {
-        return billingJSON({url: await createMembershipCheckout(env, member, data.plan, url.origin, now)});
+        return billingJSON({url: await withExplorerCheckoutLock(env, member, started =>
+          createMembershipCheckout(env, member, data.plan, url.origin, started))});
+      }
+      if (route === "/api/membership/newsletter") {
+        if (typeof data.optedIn !== "boolean") throw billingError("Choose whether to receive the newsletter.", 400);
+        await env.DB.prepare(`INSERT INTO billing_newsletter_preference VALUES (?, ?, ?)
+          ON CONFLICT(member_id) DO UPDATE SET opted_in = excluded.opted_in, updated_at = excluded.updated_at`)
+          .bind(member, Number(data.optedIn), now).run();
+        return billingJSON({optedIn: data.optedIn});
       }
       if (route === "/api/membership/grant") {
         const access = data.access;
@@ -264,12 +301,15 @@ async function handleMembership(request, env, url) {
       const verifiedReturn = url.searchParams.get("checkout");
       if (verifiedReturn && !rows.some(row => row.session_id === verifiedReturn)) throw billingError("That checkout does not belong to this membership.", 404);
       const override = await env.DB.prepare("SELECT * FROM billing_override WHERE member_id = ?").bind(member).first();
+      const newsletter = await env.DB.prepare("SELECT opted_in, updated_at FROM billing_newsletter_preference WHERE member_id = ?").bind(member).first();
       const configured = sandboxStripeReady(env);
       const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
       const payments = states.filter(state => state.status === "fulfilled").map(state => state.value);
       return billingJSON({
         configured, canConnect: !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")), portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
         membership: effectiveMembership(override, payments, now),
+        purchaseBlocked: payments.some(blocksExplorerPurchase),
+        newsletter: {optedIn: newsletter?.opted_in === 1, updatedAt: newsletter?.updated_at ?? null},
         override: override?.expires_at > now ? {tier: override.access, expiresAt: override.expires_at} : null,
         syncUnavailable: states.some(state => state.status === "rejected"),
         billing: payments.map(({plan, status, active, expiresAt, endsAtPeriodEnd}) => ({plan, status, active, expiresAt, endsAtPeriodEnd}))

@@ -12,6 +12,7 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   t.after(() => db.close());
   db.exec(await readFile(new URL("./drizzle/0000_sandbox_membership.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0001_sandbox_credential.sql", import.meta.url), "utf8"));
+  db.exec(await readFile(new URL("./drizzle/0002_checkout_lock_and_newsletter.sql", import.meta.url), "utf8"));
   const prepare = sql => ({
     bind(...params) {
       const query = db.prepare(sql);
@@ -77,6 +78,8 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   assert.equal((await call("/checkout", {plan: "pass"})).status, 200);
   assert.equal((await call("/checkout", {plan: "pass"})).status, 200);
   assert.equal(processed, 1);
+  assert.match((await call("/checkout", {plan:"annual"})).error, /checkout for Explorer Pass is already open/i);
+  assert.equal(processed, 1);
   assert.equal((await call("?checkout=cs_test_fixture1", null, "someone-else")).status, 404);
   assert.equal((await call("?checkout=cs_test_fixture1")).membership.tier, "free");
   const pass = sessions.get("cs_test_fixture1");
@@ -85,6 +88,8 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   assert.deepEqual((await call()).membership, {tier:"premium", source:"stripe", plan:"pass", expiresAt:now+30*86400});
   assert.equal((await call("/grant", {access: "free", days: 1})).status, 200);
   assert.equal((await call()).membership.tier, "free");
+  assert.match((await call("/checkout", {plan:"annual"})).error, /already have.*Explorer Pass/);
+  assert.equal(processed, 1);
   await call("/grant", {access: "clear"});
   assert.equal((await call()).membership.plan, "pass");
   pass.payment_intent.latest_charge.refunded = true;
@@ -108,12 +113,27 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   assert.ok((await call()).billing.find(payment => payment.plan === "annual").endsAtPeriodEnd);
   annual.subscription.status = "past_due";
   assert.equal((await call()).membership.tier, "free");
+  assert.match((await call("/checkout", {plan:"pass"})).error, /already have.*Explorer Annual/);
   annual.subscription.status = "active";
   annual.subscription.items.data[0].current_period_end += 365*86400;
   assert.equal((await call()).membership.expiresAt, now+730*86400);
   annual.subscription.status = "canceled";
   assert.equal((await call()).membership.tier, "free");
   assert.equal(db.prepare("SELECT count(*) AS total FROM billing_override_audit").get().total, 3);
+
+  const competing = await Promise.all([
+    call("/checkout", {plan:"pass"}, "parallel-owner"),
+    call("/checkout", {plan:"annual"}, "parallel-owner")
+  ]);
+  assert.deepEqual(competing.map(result => result.status).sort(), [200, 409]);
+
+  assert.deepEqual((await call()).newsletter, {optedIn:false,updatedAt:null});
+  assert.equal((await call("/newsletter", {optedIn:"true"})).status, 400);
+  assert.equal((await call("/newsletter", {optedIn:true})).optedIn, true);
+  assert.ok((await call()).newsletter.updatedAt);
+  assert.equal((await call("", null, "another-member")).newsletter.optedIn, false);
+  assert.equal((await call("/newsletter", {optedIn:false})).status, 200);
+  assert.equal((await call()).newsletter.optedIn, false);
 
   const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32)};
   const candidate = ["rk", "test", "A".repeat(24)].join("_");

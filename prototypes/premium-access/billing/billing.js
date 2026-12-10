@@ -10,6 +10,8 @@
   const setup = document.querySelector("#billing-setup");
   const setupPanel = document.querySelector("#billing-connect-panel");
   const setupLabel = document.querySelector("#billing-connect-label");
+  const newsletter = document.querySelector("#billing-newsletter");
+  const planWarning = document.querySelector("#billing-plan-warning");
   const names = {pass: "Explorer Pass", annual: "Explorer Annual"};
   let returnParams = new URLSearchParams(location.search);
 
@@ -45,7 +47,11 @@
     setup.hidden = !data.canConnect;
     setupPanel.open = !data.configured;
     setupLabel.textContent = data.configured ? "Replace test key" : "Enter test key";
-    checkout.forEach(form => { form.querySelector("button").disabled = !data.configured; });
+    planWarning.hidden = !data.purchaseBlocked;
+    checkout.forEach(form => { form.querySelector("button").disabled = !data.configured || data.purchaseBlocked; });
+    newsletter.elements.optedIn.checked = data.newsletter.optedIn;
+    newsletter.elements.optedIn.disabled = false;
+    newsletter.querySelector("button").disabled = false;
     grant.querySelector('button[type="submit"]').disabled = false;
     clear.disabled = !data.override;
     portal.hidden = !data.portalConfigured || !data.billing.some(item => item.plan === "annual" && !["open", "initiated", "expired"].includes(item.status));
@@ -62,7 +68,10 @@
 
   async function run(button, action) {
     button.disabled = true;
-    try { await action(); } catch (error) { message.textContent = error.message; }
+    try { await action(); } catch (error) {
+      message.textContent = error.message;
+      message.focus();
+    }
     finally { button.disabled = false; }
   }
 
@@ -93,6 +102,14 @@
     clear.disabled = true;
     try { await api("/grant", {access: "clear"}); await refresh(); }
     catch (error) { clear.disabled = false; message.textContent = error.message; }
+  });
+  newsletter.addEventListener("submit", event => {
+    event.preventDefault();
+    run(event.submitter, async () => {
+      await api("/newsletter", {optedIn: newsletter.elements.optedIn.checked});
+      message.textContent = "Newsletter preference saved in the sandbox.";
+      message.focus();
+    });
   });
   portal.addEventListener("click", () => run(portal, async () => { location.assign((await api("/portal", {})).url); }));
   const refreshButton = document.querySelector("#billing-refresh");

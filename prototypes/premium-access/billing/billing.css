@@ -18,3 +18,7 @@
 #billing-connect input { width: min(100%, 22rem); }
 #billing-connect { margin-top: .75rem; }
 #billing-connect-label { cursor: pointer; }
+
+#billing-plan-warning { padding: .75rem; background: #fff1d6; border-left: 4px solid #9a672d; }
+.billing .billing-opt-in { display: flex; align-items: flex-start; gap: .65rem; margin: .5rem 0 1rem; }
+.billing .billing-opt-in input { width: 1.25rem; height: 1.25rem; min-height: 0; flex: none; margin: .15rem 0 0; }
