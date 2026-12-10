@@ -35,6 +35,7 @@
     const signIn = credentials.dataset.action === "signup";
     credentials.dataset.action = signIn ? "signin" : "signup";
     credentials.elements.password.autocomplete = signIn ? "current-password" : "new-password";
+    credentials.elements.password.minLength = signIn ? 1 : 12;
     submit.textContent = signIn ? "Sign in" : "Create account";
     toggle.textContent = signIn ? "I need an account" : "I already have an account";
   };
@@ -47,15 +48,25 @@
       button.disabled = true;
       const action = form.dataset.action;
       const data = Object.fromEntries(new FormData(form));
-      for (const field of form.querySelectorAll('input[type="password"]')) field.value = "";
       try {
+        if (action === "reset" && data.password !== data.confirmPassword) {
+          throw new Error("The two passwords don’t match.");
+        }
         const result = await api(action, data);
+        for (const field of form.querySelectorAll('input[type="password"]')) field.value = "";
         if (action === "signin") return location.assign(returnTo);
+        if (result.passwordReset) {
+          newPassword.hidden = recovery.hidden = entry.hidden = true;
+          settings.hidden = false;
+          document.querySelector("#account-identity").textContent = "Signed in as " + result.email;
+          return inform("Password updated. You’re signed in with your new password.", true);
+        }
         if (["password","reset"].includes(action)) {
           recovery.hidden = newPassword.hidden = settings.hidden = true;
           entry.hidden = false;
           if (credentials.dataset.action !== "signin") toggle.click();
-          inform("Password updated. Sign in again.", true);
+          if (result.email) credentials.elements.email.value = result.email;
+          inform(result.message || "Password updated. Sign in again.", true);
         } else inform(result.message || "Account updated.", true);
       } catch (error) { inform(error.message, true); }
       finally { button.disabled = false; }
@@ -71,6 +82,7 @@
       try {
         const result = await api("email-link", {code:linkCode});
         if (!result.recovery) return location.replace(returnTo);
+        if (result.recoveryEmail) document.querySelector("#account-recovery-email").textContent = "Resetting the password for " + result.recoveryEmail;
       } catch (error) { linkMessage = error.message; }
     }
     const {configured, email, recovery: resetting} = await api("status");

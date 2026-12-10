@@ -12,6 +12,9 @@ test("verified email link, purchase gate, password change and recovery link", as
   const token = "header.payload.signature";
   const calls = [];
   let emailConfirmed = false;
+  let storedPassword;
+  let rejectRecovery = false;
+  let throttleSignIn = false;
   const env = {
     AUTH_SANDBOX_URL:"https://example.supabase.co",
     AUTH_SANDBOX_PUBLISHABLE_KEY:"sb_publishable_fixture",
@@ -24,6 +27,10 @@ test("verified email link, purchase gate, password change and recovery link", as
     const action = url.pathname.split("/").at(-1);
     const data = init.body ? JSON.parse(init.body) : null;
     calls.push({action, data});
+    if (action === "signup") storedPassword = data.password;
+    if (action === "recover" && rejectRecovery) {
+      return Response.json({error_code:"over_email_send_rate_limit"}, {status:429});
+    }
     if (action === "signup" || action === "recover") {
       assert.equal(url.searchParams.get("redirect_to"), "https://preview.example/account/");
       assert.match(data.code_challenge, /^[A-Za-z0-9_-]{43}$/);
@@ -34,9 +41,18 @@ test("verified email link, purchase gate, password change and recovery link", as
       emailConfirmed = true;
     }
     if (action === "token") {
+      if (url.searchParams.get("grant_type") === "password" && throttleSignIn) {
+        return Response.json({error_code:"over_request_rate_limit"}, {status:429});
+      }
+      if (url.searchParams.get("grant_type") === "password" && data.password !== storedPassword) {
+        return Response.json({error_code:"invalid_credentials"}, {status:400});
+      }
       return Response.json({user:emailConfirmed ? user : {...user,email_confirmed_at:null},access_token:token,expires_in:3600});
     }
-    if (action === "user" && !data) return Response.json(user);
+    if (action === "user") {
+      if (init.method === "PUT") storedPassword = data.password;
+      return Response.json(user);
+    }
     return Response.json({});
   });
   const origin = "https://preview.example";
@@ -73,6 +89,12 @@ test("verified email link, purchase gate, password change and recovery link", as
   const forgot = await account("forgot", {email:user.email});
   const pendingReset = cookieOf(forgot, "__Host-la_sandbox_email_link");
   assert.match(pendingReset, /forgot\.[A-Za-z0-9_-]{43}$/);
+  rejectRecovery = true;
+  const throttled = await account("forgot", {email:user.email}, pendingReset);
+  assert.equal(throttled.status, 429);
+  assert.match((await throttled.json()).error, /up to an hour/);
+  assert.equal(throttled.headers.has("Set-Cookie"), false);
+  rejectRecovery = false;
   const recoveryLink = await account("email-link", linkCode, pendingReset);
   assert.equal((await recoveryLink.json()).recovery, true);
   const recoveryCookie = cookieOf(recoveryLink, "__Host-la_sandbox_recovery");
@@ -81,10 +103,23 @@ test("verified email link, purchase gate, password change and recovery link", as
   const accountOnlyCheckout = request("/api/membership/checkout",{plan:"pass"},recoveryCookie);
   assert.equal((await handleMembership(accountOnlyCheckout, env, new URL(accountOnlyCheckout.url))).status, 401);
   assert.equal((await account("reset", {password:"reset-sandbox-password"}, cookie)).status, 403);
-  const reset = await account("reset", {password:"reset-sandbox-password"}, recoveryCookie);
+  const newPassword = "reset-sandbox-password";
+  assert.equal((await account("reset", {password:newPassword,confirmPassword:"different-password"}, recoveryCookie)).status, 400);
+  const reset = await account("reset", {password:newPassword,confirmPassword:newPassword}, recoveryCookie);
   assert.equal(reset.status, 200);
-  assert.equal(calls.at(-2).data.password, "reset-sandbox-password");
-  assert.match(reset.headers.get("Set-Cookie"), /Max-Age=0/);
+  assert.equal(calls.at(-3).data.password, newPassword);
+  assert.equal(calls.at(-2).action, "logout");
+  assert.equal(calls.at(-1).data.password, newPassword);
+  assert.deepEqual(await reset.json(), {email:user.email,passwordReset:true});
+  assert.match(cookieOf(reset, "__Host-la_sandbox_account"), /header\.payload/);
+  assert.equal(cookieOf(reset, "__Host-la_sandbox_recovery"), "__Host-la_sandbox_recovery=");
+  assert.equal((await account("signin", {email:user.email,password:"new-sandbox-password"})).status, 400);
+  assert.equal((await account("signin", {email:user.email,password:newPassword})).status, 200);
+  throttleSignIn = true;
+  const fallback = await account("reset", {password:newPassword,confirmPassword:newPassword}, recoveryCookie);
+  assert.match((await fallback.json()).message, /Password saved/);
+  assert.equal(cookieOf(fallback, "__Host-la_sandbox_account"), "__Host-la_sandbox_account=");
+  throttleSignIn = false;
   const logout = await account("signout", {}, cookie);
   assert.equal(logout.status, 200);
   assert.equal(calls.at(-1).action, "logout");

@@ -43,8 +43,10 @@
 
   <section id="account-new-password" hidden>
     <h2>Choose a new password</h2>
+    <p id="account-recovery-email"></p>
     <form method="post" data-action="reset" class="account-form">
       <label>New password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <label>Confirm new password <input name="confirmPassword" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
       <button type="submit">Reset password</button>
     </form>
   </section>
