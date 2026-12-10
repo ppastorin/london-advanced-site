@@ -24,6 +24,8 @@ const free = {
 const routes = {...restricted, ...free};
 const production = "https://www.londonadvanced.com";
 const prototype = "prototypes/premium-access";
+const manifest = hostManifest ? JSON.parse(await readFile(hostManifest, "utf8")) : null;
+const billingEnabled = manifest?.d1 === "DB";
 
 const dialog = `<dialog id="premium-dialog" aria-labelledby="premium-title">
   <div class="premium-dialog-header"><h2 id="premium-title"></h2><button id="premium-close" class="button" type="button" autofocus>Close</button></div>
@@ -49,6 +51,7 @@ function toolbar(current) {
   return `<aside id="premium-preview" aria-label="Premium access sandbox">
     <div><strong>Premium sandbox</strong></div>
     <div class="premium-preview-controls">
+      ${billingEnabled ? '<a class="button" href="/membership/">Membership Sandbox</a>' : ''}
       <label for="premium-scenario">Preview as</label>
       <select id="premium-scenario"><option value="free">Free</option><option value="premium">Premium</option><option value="expired">Expired</option></select>
       <span id="premium-status" role="status"></span>
@@ -72,7 +75,7 @@ function sandboxPage(html, route) {
       return `${attr}="${production}/${asset}"`;
     })
     .replace("<title>", '<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/premium-access/access.css"><title>Sandbox · ')
-    .replace("<body", "<body data-premium-preview")
+    .replace("<body", "<body data-premium-preview" + (billingEnabled ? " data-billing-enabled" : ""))
     .replace(/<main\b[^>]*>/, main => main + toolbar(route))
     .replaceAll("All researched bookshops", "Matching bookshops")
     .replace(/<section data-markets-fallback>[\s\S]*?<\/section>/, '<section data-markets-fallback hidden></section>');
@@ -130,8 +133,14 @@ for (const route of Object.keys(routes)) {
   if (route === "bookshops") await writeFile(path.join(output, "index.html"), html);
 }
 
+if (billingEnabled) {
+  await mkdir(path.join(output, "membership"), {recursive: true});
+  await cp(path.join(prototype, "billing/index.html"), path.join(output, "membership/index.html"));
+  for (const file of ["billing.css", "billing.js"]) {
+    await cp(path.join(prototype, "billing", file), path.join(output, "premium-access", file));
+  }
+}
 if (hostManifest) {
-  const manifest = JSON.parse(await readFile(hostManifest, "utf8"));
   if (!manifest.project_id || manifest.static) throw new Error("Expected a Worker hosting manifest.");
   const types = {
     ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -150,9 +159,10 @@ if (hostManifest) {
     packed[route] = [type, gzipSync(await readFile(filePath)).toString("base64")];
   }
   const handler = await readFile(path.join(prototype, "preview-worker.mjs"), "utf8");
+  const billing = billingEnabled ? await readFile(path.join(prototype, "billing/worker.mjs"), "utf8") : "";
   await mkdir(path.join(output, ".openai"), {recursive: true});
   await mkdir(path.join(output, "server"), {recursive: true});
   await cp(hostManifest, path.join(output, ".openai", "hosting.json"));
-  await writeFile(path.join(output, "server", "index.js"), `const ASSETS = ${JSON.stringify(packed)};\n${handler}`);
+  await writeFile(path.join(output, "server", "index.js"), `const ASSETS = ${JSON.stringify(packed)};\n${billing}\n${handler}`);
 }
 console.log(`Built premium sandbox at ${output}`);

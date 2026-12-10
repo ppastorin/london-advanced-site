@@ -1,0 +1,16 @@
+.billing { width: min(100% - 2rem, 52rem); margin: 2rem auto; }
+.billing h1 { font-size: clamp(2rem, 6vw, 3rem); margin-bottom: .5rem; }
+.billing h2, .billing h3 { margin: 0 0 .75rem; }
+.billing section { margin-top: 1rem; padding: 1.25rem; background: #fffaf1; border: 1px solid #b99e6c; border-radius: .75rem; }
+.billing a { color: #214c43; text-decoration: underline; }
+.billing button { min-height: 44px; border: 1px solid #214c43; border-radius: .5rem; background: #214c43; color: #fff; padding: .55rem .9rem; font: inherit; cursor: pointer; }
+.billing button:disabled { opacity: .55; cursor: default; }
+.billing :focus-visible { outline: 2px solid #864411; outline-offset: 3px; }
+.billing-actions, #billing-grant { display: flex; align-items: end; flex-wrap: wrap; gap: .75rem; }
+.billing-plans { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 1rem; }
+.billing-plans form { padding: 1rem; border: 1px solid #d8c5a2; border-radius: .5rem; }
+.billing label { display: grid; gap: .25rem; }
+.billing input, .billing select { min-height: 44px; font: inherit; padding: .4rem; border: 1px solid #9a8263; border-radius: .4rem; }
+.billing input { width: 6rem; }
+.billing-price { font-weight: 700; font-size: 1.25rem; }
+#billing-message { padding: .75rem; border-left: 4px solid #214c43; background: #eef3ed; }

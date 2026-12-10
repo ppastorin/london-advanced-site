@@ -50,8 +50,11 @@ async function lookup(request, url, [method, origin]) {
   }
 }
 
-function previewFetch(request) {
+function previewFetch(request, env) {
   const url = new URL(request.url);
+  if (typeof handleMembership === "function" && /^\/api\/membership(?:\/|$)/.test(url.pathname)) {
+    return handleMembership(request, env, url);
+  }
   const api = lookups.get(url.pathname);
   if (api) return lookup(request, url, api);
   if (!["GET", "HEAD"].includes(request.method)) return new Response(null, {status: 405});

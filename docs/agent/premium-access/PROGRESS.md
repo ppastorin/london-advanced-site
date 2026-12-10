@@ -20,3 +20,13 @@ Smart Navigator shows route and category counts directly below its route control
 3. Run `node scripts/build-premium-preview.mjs /absolute/sandbox-output /absolute/mood-checkout /absolute/places-snapshot.json /absolute/private-host-manifest.json`. The Worker manifest contains the private sandbox project ID. Package the resulting `dist/server/index.js` with `dist/.openai/hosting.json` for the sandbox host.
 
 The private preview Worker forwards specific geocoding, route calculation and bike availability requests to the existing public services. It serves the build's public place, market and timetable snapshots. It sends no browser cookies or authorisation headers upstream. Dashboard and Escape the Crowds retain their existing embeds.
+
+## Stripe Sandbox membership
+
+The private preview serves `/membership/` when its hosting manifest declares `"d1": "DB"`. Apply the schema from `prototypes/premium-access/billing/drizzle` when packaging it. D1 records checkout attempts and temporary overrides; hosted identity determines which records can be read or edited. A temporary Premium or Free grant has priority until it expires or is cleared. The grant controls act on the signed-in owner's sandbox membership.
+
+The Sandbox catalogue has the £9.99 one-off pass and £39.99 annual price. The Checkout code sends test credentials only, verifies the returned mode and price, and derives entitlements from verified Stripe objects. Stripe Tax and Managed Payments are disabled per test session. Billing status reconciles with Stripe on read. The sandbox can use a Stripe Customer Portal configuration for period-end cancellation. UI preview status remains separate from production access enforcement.
+
+Required runtime configuration: `STRIPE_SANDBOX_KEY` (secret), `STRIPE_SANDBOX_PASS_PRICE`, `STRIPE_SANDBOX_ANNUAL_PRICE`, and `STRIPE_SANDBOX_PORTAL_CONFIG` for portal testing. No secret belongs in the source repository or build. Run `node --test prototypes/premium-access/billing/worker.test.mjs` on a Node version with built-in SQLite support.
+
+A signed webhook ingress reachable by Stripe and Test Clock verification are required for the annual lifecycle stage. The current owner-private preview remains authenticated. Status reads recheck Stripe directly, including when the buyer skips the return page.

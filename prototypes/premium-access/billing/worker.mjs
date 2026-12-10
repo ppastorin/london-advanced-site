@@ -1,0 +1,193 @@
+const membershipPlans = {
+  pass: {price: "STRIPE_SANDBOX_PASS_PRICE", amount: 999, mode: "payment", name: "Explorer Pass"},
+  annual: {price: "STRIPE_SANDBOX_ANNUAL_PRICE", amount: 3999, mode: "subscription", name: "Explorer Annual"}
+};
+const billingDay = 86400;
+const billingError = (message, status) => Object.assign(new Error(message), {status});
+const billingJSON = (value, status = 200) => Response.json(value, {status, headers: {"Cache-Control": "private, no-store"}});
+const billingId = (prefix, value) => typeof value === "string" && new RegExp(`^${prefix}_[a-zA-Z0-9_]+$`).test(value);
+
+function sandboxStripeReady(env) {
+  return /^(sk|rk)_test_[a-zA-Z0-9]+$/.test(env.STRIPE_SANDBOX_KEY || "") &&
+    Object.values(membershipPlans).every(plan => billingId("price", env[plan.price]));
+}
+
+async function sandboxStripe(env, path, data, idempotencyKey) {
+  if (!sandboxStripeReady(env)) throw billingError("Stripe Sandbox is awaiting configuration.", 503);
+  const headers = {Authorization: `Bearer ${env.STRIPE_SANDBOX_KEY}`, "Stripe-Version": "2026-11-18.endive"};
+  if (idempotencyKey) headers["Idempotency-Key"] = idempotencyKey;
+  if (data) headers["Content-Type"] = "application/x-www-form-urlencoded";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+      method: data ? "POST" : "GET", headers, body: data ? new URLSearchParams(data) : undefined,
+      signal: controller.signal, redirect: "error"
+    });
+    const result = await response.json();
+    if (!response.ok || result.livemode === true) throw new Error("Rejected Stripe response");
+    return result;
+  } catch {
+    throw billingError("Stripe Sandbox could not complete the request. Try again shortly.", 502);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+function stripeURL(url, host) {
+  const value = new URL(url);
+  if (value.protocol !== "https:" || value.host !== host) throw billingError("Unexpected Stripe Sandbox redirect.", 502);
+  return value.href;
+}
+
+function subscriptionAccess(subscription, price, now) {
+  const item = subscription?.items?.data?.find(entry => entry.price?.id === price);
+  const expiresAt = Number(item?.current_period_end) || 0;
+  const invoice = subscription?.latest_invoice;
+  return {
+    status: subscription?.status || "unknown",
+    active: subscription?.livemode === false && subscription.status === "active" && invoice?.status === "paid" && expiresAt > now,
+    expiresAt,
+    endsAtPeriodEnd: Boolean(subscription?.cancel_at_period_end || subscription?.cancel_at)
+  };
+}
+
+async function checkoutStatus(env, member, row, now) {
+  if (!row.session_id) return {plan: row.plan, status: "initiated", active: false};
+  const plan = membershipPlans[row.plan];
+  const query = new URLSearchParams({"expand[0]": row.plan === "pass" ? "payment_intent.latest_charge" : "subscription.latest_invoice"});
+  const session = await sandboxStripe(env, `checkout/sessions/${row.session_id}?${query}`);
+  if (session.livemode !== false || session.client_reference_id !== member ||
+      session.metadata?.plan !== row.plan || session.metadata?.price !== env[plan.price] || session.mode !== plan.mode) {
+    throw billingError("Checkout did not match this sandbox membership.", 502);
+  }
+  const info = {plan: row.plan, status: session.status, active: false, customer: session.customer, url: session.url};
+  if (session.status !== "complete" || session.payment_status !== "paid") return info;
+  if (row.plan === "annual") return {...info, ...subscriptionAccess(session.subscription, env[plan.price], now)};
+  const charge = session.payment_intent?.latest_charge;
+  const expiresAt = charge?.created ? charge.created + 30 * billingDay : 0;
+  const verified = charge?.livemode === false && charge.paid === true && charge.captured === true &&
+    charge.amount === plan.amount && charge.currency === "gbp" && !charge.refunded && !charge.disputed;
+  return {...info, status: verified ? (expiresAt > now ? "paid" : "expired") : "inactive",
+    active: verified && expiresAt > now, expiresAt};
+}
+
+function effectiveMembership(override, payments, now) {
+  if (override?.expires_at > now) {
+    return {tier: override.access, source: "grant", expiresAt: override.expires_at};
+  }
+  const active = payments.filter(payment => payment.active).sort((a, b) => b.expiresAt - a.expiresAt)[0];
+  if (!active) return {tier: "free", source: "default"};
+  return {tier: "premium", source: "stripe", plan: active.plan, expiresAt: active.expiresAt};
+}
+
+async function createMembershipCheckout(env, member, planName, origin, now) {
+  const plan = membershipPlans[planName];
+  if (typeof planName !== "string" || !Object.hasOwn(membershipPlans, planName)) throw billingError("Choose an Explorer plan.", 400);
+  const price = await sandboxStripe(env, `prices/${env[plan.price]}`);
+  if (price.livemode !== false || !price.active || price.currency !== "gbp" ||
+      price.unit_amount !== plan.amount || price.type !== (planName === "annual" ? "recurring" : "one_time") ||
+      (planName === "annual" && (price.recurring?.interval !== "year" || price.recurring?.interval_count !== 1))) {
+    throw billingError("This Stripe Sandbox price does not match the Explorer plan.", 409);
+  }
+  const proposed = crypto.randomUUID();
+  const query = "SELECT * FROM billing_checkout WHERE member_id = ? AND plan = ?";
+  await env.DB.prepare("INSERT OR IGNORE INTO billing_checkout (member_id, plan, attempt_id, started_at) VALUES (?, ?, ?, ?)")
+    .bind(member, planName, proposed, now).run();
+  let row = await env.DB.prepare(query).bind(member, planName).first();
+  if (row.session_id) {
+    const payment = await checkoutStatus(env, member, row, now);
+    if (payment.status === "open" && payment.url) return stripeURL(payment.url, "checkout.stripe.com");
+    const existingAnnual = planName === "annual" && ["trialing", "active", "past_due", "unpaid", "incomplete", "paused"].includes(payment.status);
+    if (payment.active || existingAnnual || payment.status === "complete") {
+      throw billingError("A checkout or membership already exists for this plan. Check its billing status.", 409);
+    }
+  }
+  // Reuse the same Stripe idempotency key for concurrent clicks and interrupted requests.
+  if (row.session_id || now - row.started_at >= 3600) {
+    await env.DB.prepare("UPDATE billing_checkout SET attempt_id = ?, started_at = ?, session_id = NULL WHERE member_id = ? AND plan = ? AND attempt_id = ?")
+      .bind(proposed, now, member, planName, row.attempt_id).run();
+    row = await env.DB.prepare(query).bind(member, planName).first();
+  }
+  const session = await sandboxStripe(env, "checkout/sessions", {
+    mode: plan.mode, integration_identifier: "london-advanced-sandbox-krwmxpga",
+    "adaptive_pricing[enabled]": "false", "automatic_tax[enabled]": "false", "managed_payments[enabled]": "false",
+    "line_items[0][price]": price.id, "line_items[0][quantity]": "1",
+    client_reference_id: member, "metadata[plan]": planName, "metadata[price]": price.id,
+    success_url: `${origin}/membership/?checkout={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/membership/?cancelled=1`
+  }, `la-sandbox-${row.attempt_id}`);
+  if (session.livemode !== false || !billingId("cs_test", session.id)) throw billingError("This was not a Stripe Sandbox Checkout session.", 502);
+  const redirect = stripeURL(session.url, "checkout.stripe.com");
+  const saved = await env.DB.prepare("UPDATE billing_checkout SET session_id = ? WHERE member_id = ? AND plan = ? AND attempt_id = ?")
+    .bind(session.id, member, planName, row.attempt_id).run();
+  if (saved.meta.changes !== 1) throw billingError("The checkout attempt changed. Try again.", 409);
+  return redirect;
+}
+
+async function handleMembership(request, env, url) {
+  try {
+    // The hosted owner-private sandbox supplies this identity. Demo grants only affect that identity.
+    const identity = request.headers.get("oai-authenticated-user-id");
+    if (!identity) throw billingError("Sign in to the private sandbox.", 401);
+    if (!env.DB) throw billingError("Membership storage is unavailable.", 503);
+    const hashed = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity)));
+    const member = Array.from(hashed, value => value.toString(16).padStart(2, "0")).join("");
+    const now = Math.floor(Date.now() / 1000);
+    const route = url.pathname;
+    if (request.method === "POST") {
+      if (request.headers.get("Origin") !== url.origin || !request.headers.get("Content-Type")?.startsWith("application/json")) {
+        throw billingError("Invalid membership request origin or format.", 403);
+      }
+      const data = await request.json().catch(() => ({})) || {};
+      if (route === "/api/membership/checkout") {
+        return billingJSON({url: await createMembershipCheckout(env, member, data.plan, url.origin, now)});
+      }
+      if (route === "/api/membership/grant") {
+        const access = data.access;
+        const days = data.days;
+        if (!["free", "premium", "clear"].includes(access) ||
+            (access !== "clear" && (!Number.isInteger(days) || days < 1 || days > 365))) {
+          throw billingError("Choose Free or Premium and a duration between 1 and 365 days.", 400);
+        }
+        const expiresAt = access === "clear" ? null : now + days * billingDay;
+        const write = access === "clear"
+          ? env.DB.prepare("DELETE FROM billing_override WHERE member_id = ?").bind(member)
+          : env.DB.prepare("INSERT INTO billing_override VALUES (?, ?, ?) ON CONFLICT(member_id) DO UPDATE SET access = excluded.access, expires_at = excluded.expires_at")
+            .bind(member, access, expiresAt);
+        await env.DB.batch([write, env.DB.prepare("INSERT INTO billing_override_audit (member_id, action, expires_at, changed_at) VALUES (?, ?, ?, ?)")
+          .bind(member, access, expiresAt, now)]);
+        return billingJSON({ok: true});
+      }
+      if (route === "/api/membership/portal") {
+        const annual = await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ? AND plan = 'annual'").bind(member).first();
+        const status = annual ? await checkoutStatus(env, member, annual, now) : null;
+        if (!billingId("cus", status?.customer) || status.status === "open") throw billingError("Complete an annual Sandbox checkout first.", 409);
+        const config = env.STRIPE_SANDBOX_PORTAL_CONFIG;
+        if (!billingId("bpc", config)) throw billingError("Stripe Sandbox Customer Portal is awaiting configuration.", 503);
+        const response = await sandboxStripe(env, "billing_portal/sessions", {
+          customer: status.customer, configuration: config, return_url: `${url.origin}/membership/`
+        });
+        if (response.livemode !== false) throw billingError("This was not a Stripe Sandbox portal session.", 502);
+        return billingJSON({url: stripeURL(response.url, "billing.stripe.com")});
+      }
+    } else if (request.method === "GET" && route === "/api/membership") {
+      const rows = (await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ?").bind(member).all()).results;
+      const verifiedReturn = url.searchParams.get("checkout");
+      if (verifiedReturn && !rows.some(row => row.session_id === verifiedReturn)) throw billingError("That checkout does not belong to this membership.", 404);
+      const override = await env.DB.prepare("SELECT * FROM billing_override WHERE member_id = ?").bind(member).first();
+      const configured = sandboxStripeReady(env);
+      const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
+      const payments = states.filter(state => state.status === "fulfilled").map(state => state.value);
+      return billingJSON({
+        configured, portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
+        membership: effectiveMembership(override, payments, now),
+        override: override?.expires_at > now ? {tier: override.access, expiresAt: override.expires_at} : null,
+        syncUnavailable: states.some(state => state.status === "rejected"),
+        billing: payments.map(({plan, status, active, expiresAt, endsAtPeriodEnd}) => ({plan, status, active, expiresAt, endsAtPeriodEnd}))
+      });
+    }
+    return billingJSON({error: "Membership action unavailable."}, 405);
+  } catch (error) {
+    return billingJSON({error: error.status ? error.message : "The sandbox could not load membership data."}, error.status || 500);
+  }
+}

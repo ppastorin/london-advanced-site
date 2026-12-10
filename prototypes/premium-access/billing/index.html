@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Membership Sandbox · London Advanced</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/premium-access/billing.css">
+<script src="/premium-access/billing.js" defer></script>
+</head>
+<body>
+<main class="billing">
+  <a href="/home/smart-navigation/">Back to the sandbox tools</a>
+  <header><h1>Membership Sandbox</h1><p>Stripe test payments only. Use test card details in Checkout.</p></header>
+  <p id="billing-message" role="status" aria-live="polite">Loading membership…</p>
+  <section aria-labelledby="membership-heading">
+    <h2 id="membership-heading">Your access</h2>
+    <p id="billing-access">Checking…</p>
+    <ul id="billing-plans-status" hidden></ul>
+    <div class="billing-actions">
+      <button type="button" id="billing-refresh">Refresh status</button>
+      <button type="button" id="billing-portal" hidden>Open Stripe test billing portal</button>
+    </div>
+  </section>
+  <section aria-labelledby="checkout-heading">
+    <h2 id="checkout-heading">Test an Explorer purchase</h2>
+    <div class="billing-plans">
+      <form data-plan="pass">
+        <h3>Explorer Pass</h3><p class="billing-price">£9.99</p><p>30 days of Premium access. One test payment.</p>
+        <button type="submit" disabled>Test Pass checkout</button>
+      </form>
+      <form data-plan="annual">
+        <h3>Explorer Annual</h3><p class="billing-price">£39.99 / year</p><p>Premium access with annual renewal in the Stripe Sandbox.</p>
+        <button type="submit" disabled>Test Annual checkout</button>
+      </form>
+    </div>
+  </section>
+  <section aria-labelledby="grant-heading">
+    <h2 id="grant-heading">Grant trial access</h2>
+    <p>Applies to your signed-in sandbox account without a payment. Clearing the grant restores access based on Stripe status.</p>
+    <form id="billing-grant">
+      <label>Access <select name="access"><option value="premium">Complimentary Premium</option><option value="free">Free tier</option></select></label>
+      <label>Days <input type="number" name="days" value="7" min="1" max="365" required></label>
+      <button type="submit" disabled>Save temporary grant</button>
+      <button type="button" id="billing-clear" disabled>Clear grant</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>

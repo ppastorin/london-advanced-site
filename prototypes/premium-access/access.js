@@ -4,10 +4,11 @@
     pass: {name: 'Explorer Pass', days: 30},
     annual: {name: 'Explorer Annual'}
   };
+  const billing = document.body.hasAttribute('data-billing-enabled');
   let access = {status: 'free'};
   try {
     const saved = JSON.parse(sessionStorage.getItem(key));
-    if (['free', 'premium', 'expired'].includes(saved?.status)) access = saved;
+    if (!billing && ['free', 'premium', 'expired'].includes(saved?.status)) access = saved;
   } catch {
     // The prototype can still be used when browser storage is unavailable.
   }
@@ -36,12 +37,16 @@
 
   function setAccess(next) {
     access = next;
-    try { sessionStorage.setItem(key, JSON.stringify(next)); } catch {}
+    try { if (!billing) sessionStorage.setItem(key, JSON.stringify(next)); } catch {}
     updateToolbar();
     toolbar.dispatchEvent(new Event('premiumchange'));
   }
 
   function open(message, unlock) {
+    if (billing) {
+      location.assign('/membership/');
+      return;
+    }
     opener = document.activeElement;
     onUnlock = unlock;
     prices.hidden = isPremium();
@@ -76,6 +81,17 @@
     setAccess({status: 'premium', product, until: until.toISOString()});
   }
 
+  if (billing) {
+    scenario.hidden = true;
+    toolbar.querySelector('label[for="premium-scenario"]').hidden = true;
+    entry.hidden = true;
+    fetch('/api/membership').then(response => {
+      if (!response.ok) throw new Error('Membership unavailable');
+      return response.json();
+    }).then(({membership}) => {
+      setAccess({status: membership.tier === 'premium' ? 'premium' : 'free'});
+    }).catch(() => { status.textContent = 'Membership status unavailable'; });
+  }
   scenario.addEventListener('change', () => {
     if (scenario.value === 'premium') activate('annual');
     else setAccess({status: scenario.value});
@@ -114,7 +130,7 @@
       const button = previous || document.createElement('button');
       button.type = 'button';
       button.className = 'premium-gate premium-result-gate';
-      button.setAttribute('aria-haspopup', 'dialog');
+      if (!billing) button.setAttribute('aria-haspopup', 'dialog');
       button.textContent = `Unlock ${count.toLocaleString('en-GB')} more with London Advanced Premium`;
       button.onclick = () => open(message, unlock);
       if (!previous) host.append(button);

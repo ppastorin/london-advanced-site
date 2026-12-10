@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {DatabaseSync} from "node:sqlite";
+import test from "node:test";
+
+const source = await readFile(new URL("./worker.mjs", import.meta.url), "utf8");
+const {handleMembership} = await import("data:text/javascript;base64," +
+  Buffer.from(source + "\nexport {handleMembership};").toString("base64"));
+
+test("sandbox checkout, membership grants, and annual status reconciliation", async t => {
+  const db = new DatabaseSync(":memory:");
+  t.after(() => db.close());
+  db.exec(await readFile(new URL("./drizzle/0000_sandbox_membership.sql", import.meta.url), "utf8"));
+  const prepare = sql => ({
+    bind(...params) {
+      const query = db.prepare(sql);
+      return {
+        run: async () => ({meta: query.run(...params)}),
+        all: async () => ({results: query.all(...params)}),
+        first: async () => query.get(...params) ?? null
+      };
+    }
+  });
+  const env = {
+    DB: {prepare, batch: list => Promise.all(list.map(query => query.run()))},
+    STRIPE_SANDBOX_KEY: ["rk", "test", "fixture"].join("_"),
+    STRIPE_SANDBOX_PASS_PRICE: "price_pass",
+    STRIPE_SANDBOX_ANNUAL_PRICE: "price_annual",
+    STRIPE_SANDBOX_PORTAL_CONFIG: "bpc_test"
+  };
+  const now = Math.floor(Date.now() / 1000);
+  const sessions = new Map();
+  let processed = 0;
+  t.mock.method(globalThis, "fetch", async (url, init) => {
+    const path = new URL(url).pathname;
+    if (path.startsWith("/v1/prices/")) {
+      const id = path.split("/").at(-1);
+      const annual = id === "price_annual";
+      return Response.json({id, livemode: false, active: true, currency: "gbp", unit_amount: annual ? 3999 : 999,
+        type: annual ? "recurring" : "one_time", recurring: annual ? {interval: "year", interval_count: 1} : null});
+    }
+    if (path === "/v1/checkout/sessions") {
+      assert.equal(init.body.get("automatic_tax[enabled]"), "false");
+      assert.equal(init.body.has("payment_method_types[0]"), false);
+      const id = `cs_test_fixture${++processed}`;
+      const session = {id, livemode: false, status: "open", payment_status: "unpaid", mode: init.body.get("mode"),
+        client_reference_id: init.body.get("client_reference_id"),
+        metadata: {plan: init.body.get("metadata[plan]"), price: init.body.get("metadata[price]")},
+        url: `https://checkout.stripe.com/${id}`};
+      sessions.set(id, session);
+      return Response.json(session);
+    }
+    if (path.startsWith("/v1/checkout/sessions/")) return Response.json(sessions.get(path.split("/").at(-1)));
+    assert.equal(path, "/v1/billing_portal/sessions");
+    assert.equal(init.body.get("customer"), "cus_test");
+    return Response.json({livemode: false, url: "https://billing.stripe.com/p/session/test"});
+  });
+  const origin = "https://sandbox.example";
+  const call = async (path = "", payload, identity = "owner", runtime = env, requestOrigin = origin) => {
+    const url = new URL("/api/membership" + path, origin);
+    const headers = {"oai-authenticated-user-id": identity, Origin: requestOrigin, "Content-Type": "application/json"};
+    const response = await handleMembership(new Request(url, {
+      headers, method: payload ? "POST" : "GET", body: payload ? JSON.stringify(payload) : undefined
+    }), runtime, url);
+    return {status: response.status, ...await response.json()};
+  };
+  assert.equal((await call("", null, "")).status, 401);
+  assert.equal((await call("/grant", {access: "premium", days: 7}, "owner", env, "https://other.example")).status, 403);
+  assert.equal((await call("/checkout", {plan: "pass"}, "owner", {...env, STRIPE_SANDBOX_KEY: ["sk", "live", "fixture"].join("_")})).status, 503);
+  assert.equal(processed, 0);
+  assert.equal((await call("/checkout", {plan: "pass"})).status, 200);
+  assert.equal((await call("/checkout", {plan: "pass"})).status, 200);
+  assert.equal(processed, 1);
+  assert.equal((await call("?checkout=cs_test_fixture1", null, "someone-else")).status, 404);
+  assert.equal((await call("?checkout=cs_test_fixture1")).membership.tier, "free");
+  const pass = sessions.get("cs_test_fixture1");
+  Object.assign(pass, {status: "complete", payment_status: "paid", payment_intent: {latest_charge:
+    {livemode: false, paid: true, captured: true, amount: 999, currency: "gbp", created: now}}});
+  assert.deepEqual((await call()).membership, {tier:"premium", source:"stripe", plan:"pass", expiresAt:now+30*86400});
+  assert.equal((await call("/grant", {access: "free", days: 1})).status, 200);
+  assert.equal((await call()).membership.tier, "free");
+  await call("/grant", {access: "clear"});
+  assert.equal((await call()).membership.plan, "pass");
+  pass.payment_intent.latest_charge.refunded = true;
+  assert.equal((await call()).membership.tier, "free");
+  await call("/grant", {access: "premium", days: 7});
+  assert.equal((await call()).membership.source, "grant");
+  assert.equal((await call("", null, "someone-else")).membership.tier, "free");
+  db.prepare("UPDATE billing_override SET expires_at = ?").run(now - 1);
+  assert.equal((await call()).membership.tier, "free");
+
+  assert.equal((await call("/checkout", {plan: "annual"})).status, 200);
+  const annual = sessions.get("cs_test_fixture2");
+  Object.assign(annual, {status: "complete", payment_status: "paid", customer: "cus_test", subscription: {
+    livemode: false, status: "active", latest_invoice: {status: "paid"},
+    items: {data:[{price:{id:"price_annual"},current_period_end:now+365*86400}]}
+  }});
+  assert.equal((await call()).membership.plan, "annual");
+  assert.equal((await call("/checkout", {plan: "annual"})).status, 409);
+  assert.match((await call("/portal", {})).url, /^https:\/\/billing.stripe.com/);
+  annual.subscription.cancel_at_period_end = true;
+  assert.ok((await call()).billing.find(payment => payment.plan === "annual").endsAtPeriodEnd);
+  annual.subscription.status = "past_due";
+  assert.equal((await call()).membership.tier, "free");
+  annual.subscription.status = "active";
+  annual.subscription.items.data[0].current_period_end += 365*86400;
+  assert.equal((await call()).membership.expiresAt, now+730*86400);
+  annual.subscription.status = "canceled";
+  assert.equal((await call()).membership.tier, "free");
+  assert.equal(db.prepare("SELECT count(*) AS total FROM billing_override_audit").get().total, 3);
+});

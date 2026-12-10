@@ -1,0 +1,83 @@
+(() => {
+  const access = document.querySelector("#billing-access");
+  const message = document.querySelector("#billing-message");
+  const records = document.querySelector("#billing-plans-status");
+  const checkout = [...document.querySelectorAll("[data-plan]")];
+  const grant = document.querySelector("#billing-grant");
+  const portal = document.querySelector("#billing-portal");
+  const clear = document.querySelector("#billing-clear");
+  const names = {pass: "Explorer Pass", annual: "Explorer Annual"};
+  let returnParams = new URLSearchParams(location.search);
+
+  async function api(path, data) {
+    const response = await fetch("/api/membership" + path, data ? {
+      method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)
+    } : undefined);
+    const body = await response.json();
+    if (!response.ok) throw new Error(body.error);
+    return body;
+  }
+
+  function date(secs) {
+    return new Intl.DateTimeFormat("en-GB", {
+      dateStyle: "medium", timeStyle: "short", timeZone: "Europe/London"
+    }).format(secs * 1000);
+  }
+
+  async function refresh() {
+    const session = returnParams.get("checkout");
+    const data = await api(session ? "?checkout=" + encodeURIComponent(session) : "");
+    const m = data.membership;
+    const tier = m.tier === "premium" ? "Premium" : "Free";
+    const origin = m.source === "grant" ? "temporary grant" : names[m.plan];
+    access.textContent = tier + (origin ? ` · ${origin} until ${date(m.expiresAt)} UK time` : "");
+    records.replaceChildren(...data.billing.map(item => {
+      const li = document.createElement("li");
+      const end = item.expiresAt ? ` · ${item.endsAtPeriodEnd ? "ends" : "period ends"} ${date(item.expiresAt)} UK time` : "";
+      li.textContent = `${names[item.plan]} · ${item.status.replaceAll("_", " ")}${end}`;
+      return li;
+    }));
+    records.hidden = !records.childElementCount;
+    checkout.forEach(form => { form.querySelector("button").disabled = !data.configured; });
+    grant.querySelector('button[type="submit"]').disabled = false;
+    clear.disabled = !data.override;
+    portal.hidden = !data.portalConfigured || !data.billing.some(item => item.plan === "annual" && !["open", "initiated", "expired"].includes(item.status));
+    if (data.syncUnavailable) message.textContent = "Stripe status is temporarily unavailable. Refresh to check again.";
+    else if (!data.configured) message.textContent = "Stripe Checkout is awaiting Sandbox setup. Temporary grants are available.";
+    else if (session) message.textContent = "Returned from Stripe Sandbox. Your current access appears below.";
+    else if (returnParams.has("cancelled")) message.textContent = "You left Stripe Checkout. Check the status below or reopen checkout when ready.";
+    else message.textContent = "Sandbox membership status is up to date.";
+    if (returnParams.size) {
+      returnParams = new URLSearchParams();
+      history.replaceState(null, "", location.pathname);
+    }
+  }
+
+  async function run(button, action) {
+    button.disabled = true;
+    try { await action(); } catch (error) { message.textContent = error.message; }
+    finally { button.disabled = false; }
+  }
+
+  checkout.forEach(form => form.addEventListener("submit", event => {
+    event.preventDefault();
+    run(event.submitter, async () => { location.assign((await api("/checkout", {plan: form.dataset.plan})).url); });
+  }));
+  grant.addEventListener("submit", event => {
+    event.preventDefault();
+    run(event.submitter, async () => {
+      const values = new FormData(grant);
+      await api("/grant", {access: values.get("access"), days: Number(values.get("days"))});
+      await refresh();
+    });
+  });
+  clear.addEventListener("click", async () => {
+    clear.disabled = true;
+    try { await api("/grant", {access: "clear"}); await refresh(); }
+    catch (error) { clear.disabled = false; message.textContent = error.message; }
+  });
+  portal.addEventListener("click", () => run(portal, async () => { location.assign((await api("/portal", {})).url); }));
+  const refreshButton = document.querySelector("#billing-refresh");
+  refreshButton.addEventListener("click", () => run(refreshButton, refresh));
+  run(refreshButton, refresh);
+})();
