@@ -30,3 +30,5 @@ The Sandbox catalogue has the £9.99 one-off pass and £39.99 annual price. The 
 Required runtime configuration: `STRIPE_SANDBOX_KEY` (secret), `STRIPE_SANDBOX_PASS_PRICE`, `STRIPE_SANDBOX_ANNUAL_PRICE`, and `STRIPE_SANDBOX_PORTAL_CONFIG` for portal testing. No secret belongs in the source repository or build. Run `node --test prototypes/premium-access/billing/worker.test.mjs` on a Node version with built-in SQLite support.
 
 A signed webhook ingress reachable by Stripe and Test Clock verification are required for the annual lifecycle stage. The current owner-private preview remains authenticated. Status reads recheck Stripe directly, including when the buyer skips the return page.
+
+The owner-private hosted demo can connect a restricted test key through `/membership/`. The runtime secret `BILLING_SANDBOX_WRAPPING_KEY` holds the AES-GCM wrapping key. D1 holds a random IV and ciphertext scoped to the signed-in membership. The key is verified against both Sandbox prices, never returned to the browser and never written to source or logs.

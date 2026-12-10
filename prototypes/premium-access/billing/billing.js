@@ -6,6 +6,10 @@
   const grant = document.querySelector("#billing-grant");
   const portal = document.querySelector("#billing-portal");
   const clear = document.querySelector("#billing-clear");
+  const connect = document.querySelector("#billing-connect");
+  const setup = document.querySelector("#billing-setup");
+  const setupPanel = document.querySelector("#billing-connect-panel");
+  const setupLabel = document.querySelector("#billing-connect-label");
   const names = {pass: "Explorer Pass", annual: "Explorer Annual"};
   let returnParams = new URLSearchParams(location.search);
 
@@ -38,6 +42,9 @@
       return li;
     }));
     records.hidden = !records.childElementCount;
+    setup.hidden = !data.canConnect;
+    setupPanel.open = !data.configured;
+    setupLabel.textContent = data.configured ? "Replace test key" : "Enter test key";
     checkout.forEach(form => { form.querySelector("button").disabled = !data.configured; });
     grant.querySelector('button[type="submit"]').disabled = false;
     clear.disabled = !data.override;
@@ -58,6 +65,17 @@
     try { await action(); } catch (error) { message.textContent = error.message; }
     finally { button.disabled = false; }
   }
+
+  connect.addEventListener("submit", event => {
+    event.preventDefault();
+    const field = connect.elements.key;
+    const key = field.value.trim();
+    field.value = "";
+    run(event.submitter, async () => {
+      await api("/connect", {key});
+      await refresh();
+    });
+  });
 
   checkout.forEach(form => form.addEventListener("submit", event => {
     event.preventDefault();

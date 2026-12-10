@@ -23,6 +23,16 @@
       <button type="button" id="billing-portal" hidden>Open Stripe test billing portal</button>
     </div>
   </section>
+  <section id="billing-setup" aria-labelledby="setup-heading" hidden>
+    <h2 id="setup-heading">Connect the Stripe Sandbox key</h2>
+    <details id="billing-connect-panel">
+      <summary id="billing-connect-label">Enter test key</summary>
+      <form id="billing-connect" class="billing-actions">
+        <label>Restricted test key <input type="password" name="key" placeholder="rk_test_…" autocomplete="off" spellcheck="false" minlength="28" maxlength="248" required></label>
+        <button type="submit">Connect test key</button>
+      </form>
+    </details>
+  </section>
   <section aria-labelledby="checkout-heading">
     <h2 id="checkout-heading">Test an Explorer purchase</h2>
     <div class="billing-plans">

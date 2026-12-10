@@ -14,3 +14,7 @@
 .billing input { width: 6rem; }
 .billing-price { font-weight: 700; font-size: 1.25rem; }
 #billing-message { padding: .75rem; border-left: 4px solid #214c43; background: #eef3ed; }
+
+#billing-connect input { width: min(100%, 22rem); }
+#billing-connect { margin-top: .75rem; }
+#billing-connect-label { cursor: pointer; }

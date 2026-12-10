@@ -34,6 +34,50 @@ async function sandboxStripe(env, path, data, idempotencyKey) {
   }
 }
 
+async function sandboxWrappingKey(env, usage) {
+  const secret = env.BILLING_SANDBOX_WRAPPING_KEY || "";
+  if (!/^[0-9a-f]{64}$/.test(secret)) return null;
+  const raw = Uint8Array.from(secret.match(/../g), byte => Number.parseInt(byte, 16));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, [usage]);
+}
+
+const sandboxCredentialData = member => new TextEncoder().encode("la-stripe-sandbox:" + member);
+const sandboxBase64 = bytes => btoa(String.fromCharCode(...bytes));
+const sandboxUnbase64 = encoded => Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+
+async function readSandboxCredential(env, member) {
+  const key = await sandboxWrappingKey(env, "decrypt");
+  if (!key) return null;
+  const row = await env.DB.prepare("SELECT iv, ciphertext FROM billing_sandbox_credential WHERE member_id = ?").bind(member).first();
+  if (!row) return null;
+  try {
+    const bytes = await crypto.subtle.decrypt({
+      name: "AES-GCM", iv: sandboxUnbase64(row.iv), additionalData: sandboxCredentialData(member)
+    }, key, sandboxUnbase64(row.ciphertext));
+    return new TextDecoder().decode(bytes);
+  } catch {
+    throw billingError("The saved Sandbox key could not be read. Connect it again.", 503);
+  }
+}
+
+async function connectSandboxCredential(env, member, candidate) {
+  const key = await sandboxWrappingKey(env, "encrypt");
+  if (!key || env.STRIPE_SANDBOX_KEY) throw billingError("Sandbox key setup is unavailable here.", 409);
+  if (typeof candidate !== "string" || !/^rk_test_[a-zA-Z0-9]{20,240}$/.test(candidate)) {
+    throw billingError("Enter a restricted Stripe Sandbox key beginning with rk_test_.", 400);
+  }
+  // Verify the key against the exact configured catalogue before storing it.
+  await Promise.all(Object.entries(membershipPlans).map(([name, plan]) =>
+    verifiedSandboxPrice({...env, STRIPE_SANDBOX_KEY: candidate}, name, plan)));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext = await crypto.subtle.encrypt({
+    name: "AES-GCM", iv, additionalData: sandboxCredentialData(member)
+  }, key, new TextEncoder().encode(candidate));
+  await env.DB.prepare("INSERT INTO billing_sandbox_credential (member_id, iv, ciphertext) VALUES (?, ?, ?) ON CONFLICT(member_id) DO UPDATE SET iv = excluded.iv, ciphertext = excluded.ciphertext")
+    .bind(member, sandboxBase64(iv), sandboxBase64(new Uint8Array(ciphertext))).run();
+  return billingJSON({connected: true});
+}
+
 function stripeURL(url, host) {
   const value = new URL(url);
   if (value.protocol !== "https:" || value.host !== host) throw billingError("Unexpected Stripe Sandbox redirect.", 502);
@@ -81,15 +125,20 @@ function effectiveMembership(override, payments, now) {
   return {tier: "premium", source: "stripe", plan: active.plan, expiresAt: active.expiresAt};
 }
 
-async function createMembershipCheckout(env, member, planName, origin, now) {
-  const plan = membershipPlans[planName];
-  if (typeof planName !== "string" || !Object.hasOwn(membershipPlans, planName)) throw billingError("Choose an Explorer plan.", 400);
+async function verifiedSandboxPrice(env, planName, plan) {
   const price = await sandboxStripe(env, `prices/${env[plan.price]}`);
   if (price.livemode !== false || !price.active || price.currency !== "gbp" ||
       price.unit_amount !== plan.amount || price.type !== (planName === "annual" ? "recurring" : "one_time") ||
       (planName === "annual" && (price.recurring?.interval !== "year" || price.recurring?.interval_count !== 1))) {
     throw billingError("This Stripe Sandbox price does not match the Explorer plan.", 409);
   }
+  return price;
+}
+
+async function createMembershipCheckout(env, member, planName, origin, now) {
+  const plan = membershipPlans[planName];
+  if (typeof planName !== "string" || !Object.hasOwn(membershipPlans, planName)) throw billingError("Choose an Explorer plan.", 400);
+  const price = await verifiedSandboxPrice(env, planName, plan);
   const proposed = crypto.randomUUID();
   const query = "SELECT * FROM billing_checkout WHERE member_id = ? AND plan = ?";
   await env.DB.prepare("INSERT OR IGNORE INTO billing_checkout (member_id, plan, attempt_id, started_at) VALUES (?, ?, ?, ?)")
@@ -124,6 +173,11 @@ async function createMembershipCheckout(env, member, planName, origin, now) {
   return redirect;
 }
 
+function sameSandboxOrigin(request, url) {
+  return request.headers.get("Origin") === url.origin &&
+    request.headers.get("Content-Type")?.split(";")[0].trim() === "application/json";
+}
+
 async function handleMembership(request, env, url) {
   try {
     // The hosted owner-private sandbox supplies this identity. Demo grants only affect that identity.
@@ -134,8 +188,18 @@ async function handleMembership(request, env, url) {
     const member = Array.from(hashed, value => value.toString(16).padStart(2, "0")).join("");
     const now = Math.floor(Date.now() / 1000);
     const route = url.pathname;
+    const secretFromEnvironment = Boolean(env.STRIPE_SANDBOX_KEY);
+    if (request.method === "POST" && route === "/api/membership/connect") {
+      if (!sameSandboxOrigin(request, url)) throw billingError("Invalid membership request origin or format.", 403);
+      const data = await request.json().catch(() => ({})) || {};
+      return await connectSandboxCredential(env, member, data.key);
+    }
+    if (!secretFromEnvironment && env.BILLING_SANDBOX_WRAPPING_KEY) {
+      const storedKey = await readSandboxCredential(env, member);
+      if (storedKey) env = {...env, STRIPE_SANDBOX_KEY: storedKey};
+    }
     if (request.method === "POST") {
-      if (request.headers.get("Origin") !== url.origin || !request.headers.get("Content-Type")?.startsWith("application/json")) {
+      if (!sameSandboxOrigin(request, url)) {
         throw billingError("Invalid membership request origin or format.", 403);
       }
       const data = await request.json().catch(() => ({})) || {};
@@ -179,7 +243,7 @@ async function handleMembership(request, env, url) {
       const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
       const payments = states.filter(state => state.status === "fulfilled").map(state => state.value);
       return billingJSON({
-        configured, portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
+        configured, canConnect: !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")), portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
         membership: effectiveMembership(override, payments, now),
         override: override?.expires_at > now ? {tier: override.access, expiresAt: override.expires_at} : null,
         syncUnavailable: states.some(state => state.status === "rejected"),

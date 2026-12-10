@@ -11,6 +11,7 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   const db = new DatabaseSync(":memory:");
   t.after(() => db.close());
   db.exec(await readFile(new URL("./drizzle/0000_sandbox_membership.sql", import.meta.url), "utf8"));
+  db.exec(await readFile(new URL("./drizzle/0001_sandbox_credential.sql", import.meta.url), "utf8"));
   const prepare = sql => ({
     bind(...params) {
       const query = db.prepare(sql);
@@ -108,4 +109,23 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   annual.subscription.status = "canceled";
   assert.equal((await call()).membership.tier, "free");
   assert.equal(db.prepare("SELECT count(*) AS total FROM billing_override_audit").get().total, 3);
+
+  const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32)};
+  const candidate = ["rk", "test", "A".repeat(24)].join("_");
+  const before = await call("", null, "setup-owner", setup);
+  assert.equal(before.configured, false);
+  assert.equal(before.canConnect, true);
+  assert.equal((await call("/connect", {key: candidate}, "setup-owner", setup, "https://other.example")).status, 403);
+  assert.equal((await call("/connect", {key: candidate.replace("test", "live")}, "setup-owner", setup)).status, 400);
+  assert.equal((await call("/connect", {key: candidate}, "setup-owner", setup)).connected, true);
+  const stored = db.prepare("SELECT iv, ciphertext FROM billing_sandbox_credential").get();
+  assert.ok(stored.iv && stored.ciphertext && !JSON.stringify(stored).includes(candidate));
+  const after = await call("", null, "setup-owner", setup);
+  assert.equal(after.configured, true);
+  assert.ok(!JSON.stringify(after).includes(candidate));
+  assert.equal((await call("", null, "another-member", setup)).configured, false);
+  assert.equal((await call("/checkout", {plan:"pass"}, "setup-owner", setup)).status, 200);
+  const rotated = ["rk", "test", "B".repeat(24)].join("_");
+  assert.equal((await call("/connect", {key: rotated}, "setup-owner", setup)).connected, true);
+  assert.notEqual(db.prepare("SELECT ciphertext FROM billing_sandbox_credential").get().ciphertext, stored.ciphertext);
 });
