@@ -187,7 +187,7 @@ async function withExplorerCheckoutLock(env, member, action) {
   }
 }
 
-async function createMembershipCheckout(env, member, planName, origin, now) {
+async function createMembershipCheckout(env, member, planName, origin, now, email) {
   const plan = membershipPlans[planName];
   if (typeof planName !== "string" || !Object.hasOwn(membershipPlans, planName)) throw billingError("Choose an Explorer plan.", 400);
   const rows = (await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ?").bind(member).all()).results;
@@ -222,6 +222,7 @@ async function createMembershipCheckout(env, member, planName, origin, now) {
     mode: plan.mode, integration_identifier: "london-advanced-sandbox-krwmxpga",
     "adaptive_pricing[enabled]": "false", "automatic_tax[enabled]": "false", "managed_payments[enabled]": "false",
     "line_items[0][price]": price.id, "line_items[0][quantity]": "1",
+    ...(email ? {customer_email: email} : {}),
     client_reference_id: member, "metadata[plan]": planName, "metadata[price]": price.id,
     success_url: `${origin}/membership/?checkout={CHECKOUT_SESSION_ID}`, cancel_url: `${origin}/membership/?cancelled=1`
   }, `la-sandbox-${row.attempt_id}`);
@@ -289,26 +290,37 @@ async function readSandboxMembers(env, cursor, now) {
   return {members, next: rows.length > visible.length ? visible.at(-1).member_id : null};
 }
 
+async function sandboxMemberId(identity) {
+  const hashed = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity)));
+  return Array.from(hashed, value => value.toString(16).padStart(2, "0")).join("");
+}
+
 async function handleMembership(request, env, url) {
   try {
     // The hosted owner-private sandbox supplies this identity. Demo grants only affect that identity.
     const identity = request.headers.get("oai-authenticated-user-id");
     if (!identity) throw billingError("Sign in to the private sandbox.", 401);
     if (!env.DB) throw billingError("Membership storage is unavailable.", 503);
-    const hashed = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(identity)));
-    const member = Array.from(hashed, value => value.toString(16).padStart(2, "0")).join("");
     const now = Math.floor(Date.now() / 1000);
-    const email = sandboxMemberEmail(request);
-    const admin = isSandboxBillingAdmin(env, email);
     const route = url.pathname;
+    const platformEmail = sandboxMemberEmail(request);
+    const admin = isSandboxBillingAdmin(env, platformEmail);
+    const managed = typeof sandboxAccountsReady === "function" && sandboxAccountsReady(env);
+    const operatorRoute = ["/api/membership/admin", "/api/membership/connect", "/api/membership/grant"].includes(route);
+    const customer = managed && !operatorRoute ? await currentSandboxAccount(request, env) : null;
+    if (managed && !operatorRoute && !customer) throw billingError("Sign in to your London Advanced account first.", 401);
+    if (managed && operatorRoute && !admin) throw billingError("This action is available to the sandbox administrator.", 403);
+    const member = await sandboxMemberId(customer ? "supabase:" + customer.id : identity);
+    const email = customer ? customer.email : platformEmail;
     const secretFromEnvironment = Boolean(env.STRIPE_SANDBOX_KEY);
     if (request.method === "POST" && route === "/api/membership/connect") {
       if (!sameSandboxOrigin(request, url)) throw billingError("Invalid membership request origin or format.", 403);
       const data = await request.json().catch(() => ({})) || {};
       return await connectSandboxCredential(env, member, data.key);
     }
-    if (!secretFromEnvironment && env.BILLING_SANDBOX_WRAPPING_KEY) {
-      const storedKey = await readSandboxCredential(env, member);
+    if (!secretFromEnvironment && env.BILLING_SANDBOX_WRAPPING_KEY && (!customer || admin)) {
+      // Only the owner-private preview can reuse the owner's test credential for a test account.
+      const storedKey = await readSandboxCredential(env, customer ? await sandboxMemberId(identity) : member);
       if (storedKey) env = {...env, STRIPE_SANDBOX_KEY: storedKey};
     }
     if (route === "/api/membership/admin" && request.method === "GET") {
@@ -324,7 +336,7 @@ async function handleMembership(request, env, url) {
       const data = await request.json().catch(() => ({})) || {};
       if (route === "/api/membership/checkout") {
         return billingJSON({url: await withExplorerCheckoutLock(env, member, started =>
-          createMembershipCheckout(env, member, data.plan, url.origin, started))});
+          createMembershipCheckout(env, member, data.plan, url.origin, started, customer?.email))});
       }
       if (route === "/api/membership/profile") {
         const name = typeof data.name === "string" ? data.name.trim() : "";
@@ -383,7 +395,7 @@ async function handleMembership(request, env, url) {
       const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
       const payments = states.filter(state => state.status === "fulfilled").map(state => state.value);
       return billingJSON({
-        configured, canConnect: !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")), portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
+        configured, managed, canConnect: !managed && !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")), portalConfigured: billingId("bpc", env.STRIPE_SANDBOX_PORTAL_CONFIG),
         membership: effectiveMembership(override, payments, now),
         purchaseBlocked: payments.some(blocksExplorerPurchase),
         profile: {name: profile?.name || "", email},

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Your London Advanced account · Sandbox</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/premium-access/billing.css">
+<script src="/premium-access/billing-account.js" defer></script>
+</head>
+<body>
+<main class="billing">
+  <a href="/membership/">Back to membership</a>
+  <h1>Your London Advanced account</h1>
+  <p id="account-message" role="status" tabindex="-1">Checking Sandbox sign-in…</p>
+
+  <section id="account-entry" hidden>
+    <h2>Sign in or create an account</h2>
+    <p>Verify your email to start an Explorer purchase. Your account keeps track of Premium access and its expiry date.</p>
+    <form method="post" data-action="signup" id="account-credentials" class="account-form">
+      <label>Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <div class="billing-actions">
+        <button type="submit" id="account-create">Create account</button>
+        <button type="button" id="account-toggle">I already have an account</button>
+      </div>
+    </form>
+    <div class="billing-actions account-links">
+      <button type="button" id="account-open-verify">Enter verification code</button>
+      <button type="button" id="account-open-reset">Forgot password</button>
+    </div>
+  </section>
+
+  <section id="account-verify-section" hidden>
+    <h2>Verify your email</h2>
+    <form method="post" data-action="verify" class="account-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Verification code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
+      <button type="submit">Verify and continue</button>
+    </form>
+  </section>
+
+  <section id="account-reset-section" hidden>
+    <h2>Reset your password</h2>
+    <form method="post" data-action="forgot" class="account-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <button type="submit">Send reset code</button>
+    </form>
+    <form method="post" data-action="reset" class="account-form">
+      <label>Email <input name="email" type="email" autocomplete="username" required></label>
+      <label>Reset code <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required></label>
+      <label>New password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <button type="submit">Reset password</button>
+    </form>
+  </section>
+
+  <section id="account-settings" hidden>
+    <h2>Account settings</h2>
+    <p id="account-identity"></p>
+    <p><a href="/membership/">View membership, expiry and billing</a></p>
+    <form method="post" data-action="password" class="account-form">
+      <label>Current password <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <label>New password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+      <button type="submit">Change password</button>
+    </form>
+    <form method="post" data-action="signout"><button type="submit">Sign out</button></form>
+  </section>
+</main>
+</body>
+</html>

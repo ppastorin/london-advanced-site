@@ -137,7 +137,9 @@ if (billingEnabled) {
   await mkdir(path.join(output, "membership", "admin"), {recursive: true});
   await cp(path.join(prototype, "billing/index.html"), path.join(output, "membership/index.html"));
   await cp(path.join(prototype, "billing/admin.html"), path.join(output, "membership/admin/index.html"));
-  for (const file of ["billing.css", "billing.js", "billing-admin.js"]) {
+  await mkdir(path.join(output, "account"), {recursive: true});
+  await cp(path.join(prototype, "billing/account.html"), path.join(output, "account/index.html"));
+  for (const file of ["billing.css", "billing.js", "billing-admin.js", "billing-account.js"]) {
     await cp(path.join(prototype, "billing", file), path.join(output, "premium-access", file));
   }
 }
@@ -160,7 +162,8 @@ if (hostManifest) {
     packed[route] = [type, gzipSync(await readFile(filePath)).toString("base64")];
   }
   const handler = await readFile(path.join(prototype, "preview-worker.mjs"), "utf8");
-  const billing = billingEnabled ? await readFile(path.join(prototype, "billing/worker.mjs"), "utf8") : "";
+  const billing = billingEnabled ? (await Promise.all(["worker.mjs", "account-worker.mjs"].map(file =>
+    readFile(path.join(prototype, "billing", file), "utf8")))).join("\n") : "";
   await mkdir(path.join(output, ".openai"), {recursive: true});
   await mkdir(path.join(output, "server"), {recursive: true});
   await cp(hostManifest, path.join(output, ".openai", "hosting.json"));

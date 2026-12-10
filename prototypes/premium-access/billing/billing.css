@@ -25,3 +25,8 @@
 #billing-profile input[type="text"] { width: min(100%, 22rem); }
 .billing-admin-member { overflow-wrap: anywhere; }
 #member-admin-pages { margin-top: 1rem; }
+.account-form { display: grid; gap: .75rem; margin: .75rem 0 1rem; }
+.account-form input { width: min(100%, 24rem); }
+.account-form button { justify-self: start; }
+.account-links { margin-top: .75rem; }
+#account-message { background: #eef3ed; border-left: 4px solid #214c43; padding: .75rem; }

@@ -52,6 +52,10 @@ async function lookup(request, url, [method, origin]) {
 
 function previewFetch(request, env) {
   const url = new URL(request.url);
+  if (typeof handleSandboxAccount === "function" && url.pathname.startsWith("/api/account/")) {
+    if (!request.headers.get("oai-authenticated-user-id")) return billingJSON({error:"Sign in to the private preview."}, 401);
+    return handleSandboxAccount(request, env, url);
+  }
   if (typeof handleMembership === "function" && /^\/api\/membership(?:\/|$)/.test(url.pathname)) {
     return handleMembership(request, env, url);
   }

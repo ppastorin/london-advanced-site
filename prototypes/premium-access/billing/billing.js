@@ -22,6 +22,11 @@
     const response = await fetch("/api/membership" + path, data ? {
       method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)
     } : undefined);
+    if (!data && response.status === 401) {
+      const returnPath = location.pathname + location.search;
+      location.replace("/account/?next=" + encodeURIComponent(returnPath));
+      throw new Error("Sign in to continue.");
+    }
     const body = await response.json();
     if (!response.ok) throw new Error(body.error);
     return body;
@@ -42,6 +47,8 @@
     profile.elements.name.disabled = !data.profile.email;
     profile.querySelector("button").disabled = !data.profile.email;
     adminLinks.hidden = !data.admin;
+    document.querySelector("#billing-sign-in-settings").hidden = !data.managed;
+    document.querySelector("#billing-grants-section").hidden = data.managed;
     const tier = m.tier === "premium" ? "Premium" : "Free";
     const origin = m.source === "grant" ? "temporary grant" : names[m.plan];
     access.textContent = tier + (origin ? ` · ${origin} until ${date(m.expiresAt)} UK time` : "");
@@ -64,7 +71,9 @@
     clear.disabled = !data.override;
     portal.hidden = !data.portalConfigured || !data.billing.some(item => item.plan === "annual" && !["open", "initiated", "expired"].includes(item.status));
     if (data.syncUnavailable) message.textContent = "Stripe status is temporarily unavailable. Refresh to check again.";
-    else if (!data.configured) message.textContent = "Stripe Checkout is awaiting Sandbox setup. Temporary grants are available.";
+    else if (!data.configured) message.textContent = data.managed
+      ? "Stripe Checkout is awaiting Sandbox setup."
+      : "Stripe Checkout is awaiting Sandbox setup. Temporary grants are available.";
     else if (session) message.textContent = "Returned from Stripe Sandbox. Your current access appears below.";
     else if (returnParams.has("cancelled")) message.textContent = "You left Stripe Checkout. Check the status below or reopen checkout when ready.";
     else message.textContent = "Sandbox membership status is up to date.";

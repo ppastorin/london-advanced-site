@@ -17,6 +17,7 @@
   <section aria-labelledby="account-heading">
     <h2 id="account-heading">Your account</h2>
     <p id="billing-account-email"></p>
+    <p id="billing-sign-in-settings" hidden><a href="/account/">Manage password and sign-in</a></p>
     <form id="billing-profile" class="billing-actions">
       <label>Name <input type="text" name="name" autocomplete="name" maxlength="100" required disabled></label>
       <button type="submit" disabled>Save profile</button>
@@ -55,7 +56,7 @@
       </form>
     </div>
   </section>
-  <section aria-labelledby="grant-heading">
+  <section id="billing-grants-section" aria-labelledby="grant-heading">
     <h2 id="grant-heading">Grant trial access</h2>
     <p>Applies to your signed-in sandbox account without a payment. Clearing the grant restores access based on Stripe status.</p>
     <form id="billing-grant">
