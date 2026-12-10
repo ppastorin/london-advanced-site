@@ -33,6 +33,14 @@
       <button type="button" id="billing-refresh">Refresh status</button>
     </div>
   </section>
+  <section id="billing-expiry-test" hidden aria-labelledby="expiry-test-heading">
+    <h2 id="expiry-test-heading">Two-minute expiry test</h2>
+    <p id="billing-expiry-test-status" role="status"></p>
+    <div class="billing-actions">
+      <button id="billing-expiry-start" type="button">Start two-minute expiry test</button>
+      <button id="billing-expiry-clear" type="button" hidden>End test and restore normal expiry</button>
+    </div>
+  </section>
   <section id="billing-setup" aria-labelledby="setup-heading" hidden>
     <h2 id="setup-heading">Connect the Stripe Sandbox key</h2>
     <details id="billing-connect-panel">

@@ -3,6 +3,9 @@ const membershipPlans = {
   annual: {price: "STRIPE_SANDBOX_ANNUAL_PRICE", amount: 3999, name: "Explorer Annual"}
 };
 const billingDay = 86400;
+const expiryTestCookie = "__Host-la_sandbox_expiry_test";
+const expiryTestDuration = 120;
+const expiryTestLifetime = 1800;
 const billingError = (message, status) => Object.assign(new Error(message), {status});
 const billingJSON = (value, status = 200) => Response.json(value, {status, headers: {"Cache-Control": "private, no-store"}});
 const billingId = (prefix, value) => typeof value === "string" && new RegExp(`^${prefix}_[a-zA-Z0-9_]+$`).test(value);
@@ -145,7 +148,7 @@ function accessEnd(plan, paidAt) {
   return end.getTime() / 1000;
 }
 
-async function checkoutStatus(env, member, row, now) {
+async function checkoutStatus(env, member, row, now, expiryTest = null) {
   if (!row.session_id) return {plan: row.plan, status: "initiated", active: false};
   const plan = membershipPlans[row.plan];
   const legacyPrice = env.STRIPE_SANDBOX_LEGACY_ANNUAL_PRICE;
@@ -169,14 +172,15 @@ async function checkoutStatus(env, member, row, now) {
   if (session.status !== "complete" || session.payment_status !== "paid") return info;
   if (legacy) return {...info, ...await legacyAnnualAccess(env, session.subscription, legacyPrice, now)};
   const charge = session.payment_intent?.latest_charge;
-  const expiresAt = accessEnd(row.plan, charge?.created);
-  const verified = expiresAt > 0 && charge?.livemode === false && charge.paid === true && charge.captured === true &&
+  const paidUntil = accessEnd(row.plan, charge?.created);
+  const expiresAt = expiryTest?.sessionId === row.session_id ? Math.min(paidUntil, expiryTest.expiresAt) : paidUntil;
+  const verified = paidUntil > 0 && charge?.livemode === false && charge.paid === true && charge.captured === true &&
     charge.amount === plan.amount && charge.currency === "gbp";
   if (!verified) return {...info, status: "inactive"};
   if (charge.refunded) return {...info, status: "refunded", paymentStatus: "refunded", paidAt: charge.created};
   if (charge.disputed) return {...info, status: "inactive"};
   const active = expiresAt > now;
-  return {...info, status: active ? "paid" : "expired", active, expiresAt, paidAt: charge.created};
+  return {...info, status: active ? "paid" : "expired", active, expiresAt, paidAt: charge.created, oneTime: true};
 }
 
 function effectiveMembership(override, payments, now) {
@@ -328,6 +332,22 @@ async function sandboxMemberId(identity) {
   return Array.from(hashed, value => value.toString(16).padStart(2, "0")).join("");
 }
 
+function readExpiryTest(request, member, now) {
+  const value = accountCookieValue(request, expiryTestCookie);
+  if (!value) return null;
+  const [owner, sessionId, deadline, extra] = value.split(".");
+  const expiresAt = Number(deadline);
+  if (extra !== undefined || owner !== member || !billingId("cs_test", sessionId) || !Number.isSafeInteger(expiresAt) ||
+      expiresAt > now + expiryTestDuration || expiresAt <= now - expiryTestLifetime) return null;
+  return {sessionId, expiresAt};
+}
+
+function expiryTestResponse(value) {
+  const response = billingJSON({ok: true});
+  response.headers.set("Set-Cookie", `${expiryTestCookie}=${value}; Max-Age=${value ? expiryTestLifetime : 0}; Path=/; HttpOnly; Secure; SameSite=Lax`);
+  return response;
+}
+
 async function handleMembership(request, env, url) {
   try {
     // The hosted owner-private sandbox supplies this identity. Demo grants only affect that identity.
@@ -345,6 +365,7 @@ async function handleMembership(request, env, url) {
     if (managed && operatorRoute && !admin) throw billingError("This action is available to the sandbox administrator.", 403);
     const member = await sandboxMemberId(customer ? "supabase:" + customer.id : identity);
     const email = customer ? customer.email : platformEmail;
+    const expiryTest = admin && customer ? readExpiryTest(request, member, now) : null;
     const secretFromEnvironment = Boolean(env.STRIPE_SANDBOX_KEY);
     if (request.method === "POST" && route === "/api/membership/connect") {
       if (!sameSandboxOrigin(request, url)) throw billingError("Invalid membership request origin or format.", 403);
@@ -367,7 +388,21 @@ async function handleMembership(request, env, url) {
         throw billingError("Invalid membership request origin or format.", 403);
       }
       const data = await request.json().catch(() => ({})) || {};
+      if (route === "/api/membership/expiry-test") {
+        if (!admin || !customer) throw billingError("Expiry testing requires the sandbox owner and a signed-in member.", 403);
+        if (data.action === "clear") return expiryTestResponse("");
+        if (data.action !== "start") throw billingError("Choose an expiry test action.", 400);
+        if (expiryTest) throw billingError("End the current expiry test before starting another.", 409);
+        const rows = (await env.DB.prepare("SELECT * FROM billing_checkout WHERE member_id = ?").bind(member).all()).results;
+        const payments = await Promise.all(rows.map(row => checkoutStatus(env, member, row, now)));
+        const override = await env.DB.prepare("SELECT * FROM billing_override WHERE member_id = ?").bind(member).first();
+        const membership = effectiveMembership(override, payments, now);
+        const index = payments.findIndex(payment => payment.oneTime && payment.active && payment.plan === membership.plan);
+        if (membership.source !== "stripe" || index < 0) throw billingError("Sign in with an active, paid sandbox pass to start the test.", 409);
+        return expiryTestResponse(`${member}.${rows[index].session_id}.${now + expiryTestDuration}`);
+      }
       if (route === "/api/membership/checkout") {
+        if (expiryTest) throw billingError("End the expiry test before opening Stripe Checkout.", 409);
         return billingJSON({url: await withExplorerCheckoutLock(env, member, started =>
           createMembershipCheckout(env, member, data.plan, url.origin, started, customer?.email))});
       }
@@ -413,11 +448,18 @@ async function handleMembership(request, env, url) {
       const profile = await env.DB.prepare("SELECT name FROM billing_member_profile WHERE member_id = ?").bind(member).first();
       const newsletter = await env.DB.prepare("SELECT opted_in, updated_at FROM billing_newsletter_preference WHERE member_id = ?").bind(member).first();
       const configured = sandboxStripeReady(env);
-      const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now))) : [];
+      const states = configured ? await Promise.allSettled(rows.map(row => checkoutStatus(env, member, row, now, expiryTest))) : [];
       const payments = states.filter(state => state.status === "fulfilled").map(state => state.value);
+      const membership = effectiveMembership(override, payments, now);
       return billingJSON({
         configured, managed, canConnect: !managed && !secretFromEnvironment && Boolean(await sandboxWrappingKey(env, "encrypt")),
-        membership: effectiveMembership(override, payments, now),
+        membership,
+        expiryTest: admin && customer ? {
+          canStart: membership.source === "stripe" && payments.some(payment => payment.oneTime && payment.active && payment.plan === membership.plan),
+          expiresAt: expiryTest?.expiresAt ?? null,
+          remainingSeconds: expiryTest ? Math.max(0, expiryTest.expiresAt - now) : 0,
+          elapsed: Boolean(expiryTest && now >= expiryTest.expiresAt)
+        } : null,
         purchaseBlocked: payments.some(blocksExplorerPurchase),
         profile: {name: profile?.name || "", email},
         admin,

@@ -40,6 +40,11 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   let recurringPrice = false;
   let legacyCharge;
   t.mock.method(globalThis, "fetch", async (url, init) => {
+    if (new URL(url).origin === "https://example.supabase.co") {
+      assert.equal(new URL(url).pathname, "/auth/v1/user");
+      assert.equal(init.headers.Authorization, "Bearer header.payload.fixture");
+      return Response.json({id:"expiry-member", email:"expiry@example.test", email_confirmed_at:"2026-12-10"});
+    }
     assert.equal(init.redirect, "manual");
     assert.equal(new URL(url).origin, "https://api.stripe.com");
     const path = new URL(url).pathname;
@@ -189,6 +194,44 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   const second = await call("/admin?after="+first.next);
   assert.equal(first.members.length, 10);
   assert.ok(second.members.length > 0 && second.members.every(m => !first.members.some(x => x.id === m.id)));
+
+  const managed = {...env, AUTH_SANDBOX_URL:"https://example.supabase.co",
+    AUTH_SANDBOX_PUBLISHABLE_KEY:"sb_publishable_fixture"};
+  const expiryMembership = Buffer.from(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("supabase:expiry-member"))).toString("hex");
+  const expirySession = "cs_test_expiry";
+  db.prepare("INSERT INTO billing_checkout (member_id, plan, attempt_id, started_at, session_id) VALUES (?, ?, ?, ?, ?)")
+    .run(expiryMembership, "pass", "expiry-attempt", now, expirySession);
+  sessions.set(expirySession, {...pass, client_reference_id:expiryMembership, payment_intent:{latest_charge:
+    {...pass.payment_intent.latest_charge, refunded:false}}});
+  let cookie = "__Host-la_sandbox_account=header.payload.fixture";
+  async function expiryCall(path, data, platformEmail = "owner@example.test") {
+    const url = new URL("/api/membership" + path, origin);
+    return handleMembership(new Request(url, {
+      method:data ? "POST" : "GET", body:data ? JSON.stringify(data) : undefined,
+      headers:{Cookie:cookie, Origin:origin, "Content-Type":"application/json",
+        "oai-authenticated-user-id":"owner", "oai-authenticated-user-email":platformEmail}
+    }), managed, url);
+  }
+  assert.equal((await expiryCall("/expiry-test", {action:"start"}, "other@example.test")).status, 403);
+  const start = await expiryCall("/expiry-test", {action:"start"});
+  assert.equal(start.status, 200);
+  cookie += "; " + start.headers.get("Set-Cookie").split(";")[0];
+  const beforeExpiry = await (await expiryCall("")).json();
+  assert.equal(beforeExpiry.membership.tier, "premium");
+  const clock = t.mock.method(Date, "now", () => beforeExpiry.expiryTest.expiresAt * 1000);
+  try {
+    const afterExpiry = await (await expiryCall("")).json();
+    assert.equal(afterExpiry.membership.tier, "free");
+    assert.equal(afterExpiry.billing[0].status, "expired");
+    assert.equal(afterExpiry.purchaseBlocked, false);
+    assert.equal((await expiryCall("/checkout", {plan:"pass"})).status, 409);
+    assert.match((await expiryCall("/expiry-test", {action:"clear"})).headers.get("Set-Cookie"), /Max-Age=0/);
+    cookie = cookie.split(";")[0];
+    const restored = await (await expiryCall("")).json();
+    assert.equal(restored.membership.expiresAt, now + 30 * 86400);
+  } finally {
+    clock.mock.restore();
+  }
 
   const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32)};
   const candidate = ["rk", "test", "A".repeat(24)].join("_");

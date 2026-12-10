@@ -14,6 +14,11 @@
   const adminLinks = document.querySelector("#billing-admin-links");
   const newsletter = document.querySelector("#billing-newsletter");
   const planWarning = document.querySelector("#billing-plan-warning");
+  const expiryPanel = document.querySelector("#billing-expiry-test");
+  const expiryStatus = document.querySelector("#billing-expiry-test-status");
+  const expiryStart = document.querySelector("#billing-expiry-start");
+  const expiryClear = document.querySelector("#billing-expiry-clear");
+  let expiryRefresh;
   const names = {pass: "Explorer Pass", annual: "Explorer Annual"};
   let returnParams = new URLSearchParams(location.search);
 
@@ -31,9 +36,9 @@
     return body;
   }
 
-  function date(secs) {
+  function date(secs, timeStyle = "short") {
     return new Intl.DateTimeFormat("en-GB", {
-      dateStyle: "medium", timeStyle: "short", timeZone: "Europe/London"
+      dateStyle: "medium", timeStyle, timeZone: "Europe/London"
     }).format(secs * 1000);
   }
 
@@ -65,7 +70,19 @@
     setupPanel.open = !data.configured;
     setupLabel.textContent = data.configured ? "Replace test key" : "Enter test key";
     planWarning.hidden = !data.purchaseBlocked;
-    checkout.forEach(form => { form.querySelector("button").disabled = !data.configured || data.purchaseBlocked; });
+    const test = data.expiryTest;
+    const testing = Boolean(test?.expiresAt);
+    expiryPanel.hidden = !test?.canStart && !testing;
+    expiryStart.hidden = testing;
+    expiryClear.hidden = !testing;
+    expiryStatus.textContent = testing
+      ? (test.elapsed ? "Test expired. Checkout is paused until you end the test." : "Test access ends " + date(test.expiresAt, "medium") + " UK time.")
+      : "Temporarily shorten access on this account in this browser. Your Stripe payment stays unchanged.";
+    clearTimeout(expiryRefresh);
+    if (testing && !test.elapsed) {
+      expiryRefresh = setTimeout(() => run(refreshButton, refresh), (test.remainingSeconds + 1) * 1000);
+    }
+    checkout.forEach(form => { form.querySelector("button").disabled = !data.configured || data.purchaseBlocked || testing; });
     newsletter.elements.optedIn.checked = data.newsletter.optedIn;
     newsletter.elements.optedIn.disabled = false;
     newsletter.querySelector("button").disabled = false;
@@ -138,6 +155,15 @@
       message.focus();
     });
   });
+  expiryStart.addEventListener("click", () => run(expiryStart, async () => {
+    await api("/expiry-test", {action: "start"});
+    await refresh();
+    expiryStatus.scrollIntoView({block: "nearest"});
+  }));
+  expiryClear.addEventListener("click", () => run(expiryClear, async () => {
+    await api("/expiry-test", {action: "clear"});
+    await refresh();
+  }));
   const refreshButton = document.querySelector("#billing-refresh");
   refreshButton.addEventListener("click", () => run(refreshButton, refresh));
   run(refreshButton, refresh);
