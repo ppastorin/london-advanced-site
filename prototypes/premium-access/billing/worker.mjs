@@ -114,7 +114,9 @@ function legacyAnnualAccess(subscription, price, now) {
   const expiresAt = Number(item?.current_period_end) || 0;
   const paid = subscription?.livemode === false && subscription.latest_invoice?.status === "paid" && expiresAt > 0;
   const active = paid && subscription.status === "active" && expiresAt > now;
-  return {status: active ? "paid" : paid && expiresAt <= now ? "expired" : "inactive", active, expiresAt};
+  if (paid && expiresAt <= now) return {status: "expired", active: false, expiresAt};
+  if (subscription?.status === "canceled") return {status: "cancelled", active: false};
+  return active ? {status: "paid", active, expiresAt} : {status: "inactive", active: false};
 }
 
 function accessEnd(plan, paidAt) {
@@ -153,9 +155,12 @@ async function checkoutStatus(env, member, row, now) {
   const charge = session.payment_intent?.latest_charge;
   const expiresAt = accessEnd(row.plan, charge?.created);
   const verified = expiresAt > 0 && charge?.livemode === false && charge.paid === true && charge.captured === true &&
-    charge.amount === plan.amount && charge.currency === "gbp" && !charge.refunded && !charge.disputed;
-  return {...info, status: verified ? (expiresAt > now ? "paid" : "expired") : "inactive",
-    active: verified && expiresAt > now, expiresAt, paidAt: charge?.created || null};
+    charge.amount === plan.amount && charge.currency === "gbp";
+  if (!verified) return {...info, status: "inactive"};
+  if (charge.refunded) return {...info, status: "refunded", paidAt: charge.created};
+  if (charge.disputed) return {...info, status: "inactive"};
+  const active = expiresAt > now;
+  return {...info, status: active ? "paid" : "expired", active, expiresAt, paidAt: charge.created};
 }
 
 function effectiveMembership(override, payments, now) {

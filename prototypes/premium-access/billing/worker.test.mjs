@@ -96,7 +96,10 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   await call("/grant", {access: "clear"});
   assert.equal((await call()).membership.plan, "pass");
   pass.payment_intent.latest_charge.refunded = true;
-  assert.equal((await call()).membership.tier, "free");
+  const refunded = await call();
+  assert.equal(refunded.membership.tier, "free");
+  assert.deepEqual(refunded.billing.find(payment => payment.plan === "pass"),
+    {plan: "pass", status: "refunded", active: false});
   await call("/grant", {access: "premium", days: 7});
   assert.equal((await call()).membership.source, "grant");
   assert.equal((await call("", null, "someone-else")).membership.tier, "free");
@@ -124,6 +127,9 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
     items: {data:[{price:{id:"price_legacy_annual"},current_period_end:now+30*86400}]}
   }});
   assert.equal((await call()).membership.expiresAt, now+30*86400);
+  annual.subscription.status = "canceled";
+  assert.deepEqual((await call()).billing.find(payment => payment.plan === "annual"),
+    {plan: "annual", status: "cancelled", active: false});
   annual.subscription.items.data[0].current_period_end = now - 1;
   assert.equal((await call()).membership.tier, "free");
   assert.equal(db.prepare("SELECT count(*) AS total FROM billing_override_audit").get().total, 3);

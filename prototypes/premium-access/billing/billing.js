@@ -53,8 +53,10 @@
     access.textContent = tier + (origin ? ` · ${origin} until ${date(m.expiresAt)} UK time` : "");
     records.replaceChildren(...data.billing.map(item => {
       const li = document.createElement("li");
-      const end = item.expiresAt ? ` · access ends ${date(item.expiresAt)} UK time` : "";
-      li.textContent = `${names[item.plan]} · ${item.status.replaceAll("_", " ")}${end}`;
+      const endLabel = item.active ? "access ends" : item.status === "expired" ? "access ended" : "";
+      const end = endLabel && item.expiresAt ? ` · ${endLabel} ${date(item.expiresAt)} UK time` : "";
+      const status = {refunded: "Refunded", cancelled: "Cancelled"}[item.status] ?? item.status.replaceAll("_", " ");
+      li.textContent = `${names[item.plan]} · ${status}${end}`;
       return li;
     }));
     records.hidden = !records.childElementCount;
