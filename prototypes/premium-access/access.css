@@ -34,6 +34,7 @@
 #premium-dialog p { margin: .65rem 0; line-height: 1.45; }
 #premium-prices fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: .65rem; padding: 0; border: 0; margin: .85rem 0; }
 #premium-prices legend { margin-bottom: .45rem; font-weight: 700; }
+.premium-plans-list { padding: 0; margin: 1rem 0; display: grid; gap: .55rem; list-style: none; }
 .premium-plan {
   display: grid; grid-template-columns: auto 1fr; gap: .5rem; align-items: start; cursor: pointer;
   padding: .75rem; border: 1px solid #a99a81; border-radius: 10px; background: #fffaf5;

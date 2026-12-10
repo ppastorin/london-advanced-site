@@ -31,12 +31,16 @@ const dialog = `<dialog id="premium-dialog" aria-labelledby="premium-title">
   <div class="premium-dialog-header"><h2 id="premium-title"></h2><button id="premium-close" class="button" type="button" autofocus>Close</button></div>
   <form id="premium-prices">
     <p id="premium-reason"></p>
-    <fieldset><legend>Both plans unlock all full tools</legend>
+    ${billingEnabled ? `<ul class="premium-plans-list">
+      <li class="premium-plan"><span><strong>Explorer Pass</strong><b>£9.99</b><small>30 days · one-time payment</small></span></li>
+      <li class="premium-plan"><span><strong>Explorer Annual</strong><b>£39.99</b><small>One year · one-time payment</small></span></li>
+    </ul>
+    <a class="button primary" href="/membership/">Continue to membership</a>` : `    <fieldset><legend>Both plans unlock all full tools</legend>
       <label class="premium-plan"><input type="radio" name="plan" value="pass" checked><span><strong>Explorer Pass</strong><b>£9.99</b><small>30 days · one-time payment</small></span></label>
       <label class="premium-plan"><input type="radio" name="plan" value="annual"><span><strong>Explorer Annual</strong><b>£39.99</b><small>One year · one-time payment</small></span></label>
     </fieldset>
     <p class="premium-note">Prototype only. No payment or card details.</p>
-    <button class="button primary" type="submit">Simulate upgrade</button>
+    <button class="button primary" type="submit">Simulate upgrade</button>`}
   </form>
   <section id="premium-account" hidden>
     <p><strong></strong> · Full tools active</p>
@@ -51,13 +55,13 @@ function toolbar(current) {
   return `<aside id="premium-preview" aria-label="Premium access sandbox">
     <div><strong>Premium sandbox</strong></div>
     <div class="premium-preview-controls">
-      ${billingEnabled ? '<a class="button" href="/membership/">Membership Sandbox</a>' : ''}
+      ${billingEnabled ? '<a class="button" href="/tools/">All tools</a><a class="button" id="premium-sign-in" href="/account/">Sign in / Create account</a>' : ''}
       <label for="premium-scenario">Preview as</label>
       <select id="premium-scenario"><option value="free">Free</option><option value="premium">Premium</option><option value="expired">Expired</option></select>
       <span id="premium-status" role="status"></span>
       <button class="button" id="premium-entry" type="button" aria-haspopup="dialog">See premium plans</button>
     </div>
-    <details class="premium-tool-picker"><summary>Sandbox tools</summary><nav class="premium-preview-links" aria-label="Sandbox tools">
+    <details class="premium-tool-picker"${current ? "" : " open"}><summary>Sandbox tools</summary><nav class="premium-preview-links" aria-label="Sandbox tools">
       ${group(restricted, "Demo and Premium")}${group(free, "Always free")}
     </nav></details>
     ${Object.hasOwn(free, current) ? '<button class="premium-gate" type="button" data-premium-cross-sell aria-haspopup="dialog">Unlock the other tools with London Advanced Premium</button>' : ""}
@@ -134,6 +138,15 @@ for (const route of Object.keys(routes)) {
 }
 
 if (billingEnabled) {
+  await mkdir(path.join(output, "tools"), {recursive: true});
+  await writeFile(path.join(output, "tools/index.html"), `<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Tools · London Advanced Sandbox</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/premium-access/access.css"></head>
+<body data-premium-preview data-billing-enabled><main class="wrap">
+<h1>London Advanced tools</h1>
+${toolbar("")}
+</main></body></html>`);
   await mkdir(path.join(output, "membership", "admin"), {recursive: true});
   await cp(path.join(prototype, "billing/index.html"), path.join(output, "membership/index.html"));
   await cp(path.join(prototype, "billing/admin.html"), path.join(output, "membership/admin/index.html"));

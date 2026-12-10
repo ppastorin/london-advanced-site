@@ -17,6 +17,7 @@
   const scenario = document.getElementById('premium-scenario');
   const status = document.getElementById('premium-status');
   const entry = document.getElementById('premium-entry');
+  const signIn = document.getElementById('premium-sign-in');
   const dialog = document.getElementById('premium-dialog');
   const title = document.getElementById('premium-title');
   const prices = document.getElementById('premium-prices');
@@ -43,7 +44,7 @@
   }
 
   function open(message, unlock) {
-    if (billing) {
+    if (billing && isPremium()) {
       location.assign('/membership/');
       return;
     }
@@ -82,12 +83,13 @@
   if (billing) {
     scenario.hidden = true;
     toolbar.querySelector('label[for="premium-scenario"]').hidden = true;
-    entry.hidden = true;
     fetch('/api/membership').then(response => {
+      if (response.status === 401) return null;
       if (!response.ok) throw new Error('Membership unavailable');
       return response.json();
-    }).then(({membership}) => {
-      setAccess({status: membership.tier === 'premium' ? 'premium' : 'free'});
+    }).then(data => {
+      if (data?.managed && signIn) signIn.textContent = 'My account';
+      setAccess({status: data?.membership.tier === 'premium' ? 'premium' : 'free'});
     }).catch(() => { status.textContent = 'Membership status unavailable'; });
   }
   scenario.addEventListener('change', () => {
@@ -128,7 +130,7 @@
       const button = previous || document.createElement('button');
       button.type = 'button';
       button.className = 'premium-gate premium-result-gate';
-      if (!billing) button.setAttribute('aria-haspopup', 'dialog');
+      button.setAttribute('aria-haspopup', 'dialog');
       button.textContent = `Unlock ${count.toLocaleString('en-GB')} more with London Advanced Premium`;
       button.onclick = () => open(message, unlock);
       if (!previous) host.append(button);

@@ -12,13 +12,13 @@
 </head>
 <body>
 <main class="billing">
-  <a href="/membership/">Back to membership</a>
+  <a href="/tools/">Back to the sandbox tools</a>
   <h1>Your London Advanced account</h1>
   <p id="account-message" role="status" tabindex="-1">Checking Sandbox sign-in…</p>
 
   <section id="account-entry" hidden>
     <h2>Sign in or create an account</h2>
-    <p>Verify your email to start an Explorer purchase. Your account keeps track of Premium access and its expiry date.</p>
+    <p>Verify your email to buy an Explorer Pass (£9.99 for 30 days) or Explorer Annual (£39.99 for one year). Both are one-time payments.</p>
     <form method="post" data-action="signup" id="account-credentials" class="account-form">
       <label>Email <input name="email" type="email" autocomplete="username" maxlength="254" required></label>
       <label>Password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
@@ -51,7 +51,7 @@
   <section id="account-settings" hidden>
     <h2>Account settings</h2>
     <p id="account-identity"></p>
-    <p><a href="/membership/">View membership, expiry and billing</a></p>
+    <p><a href="/membership/">View Explorer passes, membership and billing</a></p>
     <form method="post" data-action="password" class="account-form">
       <label>Current password <input name="currentPassword" type="password" autocomplete="current-password" maxlength="128" required></label>
       <label>New password <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
