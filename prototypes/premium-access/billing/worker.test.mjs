@@ -32,9 +32,14 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   const now = Math.floor(Date.now() / 1000);
   const sessions = new Map();
   let processed = 0;
+  let priceFailure;
   t.mock.method(globalThis, "fetch", async (url, init) => {
+    assert.equal(init.redirect, "manual");
+    assert.equal(new URL(url).origin, "https://api.stripe.com");
     const path = new URL(url).pathname;
     if (path.startsWith("/v1/prices/")) {
+      if (priceFailure === 302) return Response.redirect("https://example.org/", 302);
+      if (priceFailure) return Response.json({error:{message:"unsafe provider response"}}, {status:priceFailure});
       const id = path.split("/").at(-1);
       const annual = id === "price_annual";
       return Response.json({id, livemode: false, active: true, currency: "gbp", unit_amount: annual ? 3999 : 999,
@@ -117,6 +122,15 @@ test("sandbox checkout, membership grants, and annual status reconciliation", as
   assert.equal(before.canConnect, true);
   assert.equal((await call("/connect", {key: candidate}, "setup-owner", setup, "https://other.example")).status, 403);
   assert.equal((await call("/connect", {key: candidate.replace("test", "live")}, "setup-owner", setup)).status, 400);
+  for (const [status, expected] of [[302, /could not reach Stripe/], [401, /Stripe rejected this key/],
+    [403, /Prices read/], [404, /cannot find the Explorer prices/], [429, /rate-limiting/]]) {
+    priceFailure = status;
+    const denied = await call("/connect", {key: candidate}, "setup-owner", setup);
+    assert.match(denied.error, expected);
+    assert.doesNotMatch(denied.error, /unsafe provider response/);
+    assert.equal(db.prepare("SELECT count(*) AS total FROM billing_sandbox_credential").get().total, 0);
+  }
+  priceFailure = undefined;
   assert.equal((await call("/connect", {key: candidate}, "setup-owner", setup)).connected, true);
   const stored = db.prepare("SELECT iv, ciphertext FROM billing_sandbox_credential").get();
   assert.ok(stored.iv && stored.ciphertext && !JSON.stringify(stored).includes(candidate));

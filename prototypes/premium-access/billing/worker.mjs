@@ -19,19 +19,44 @@ async function sandboxStripe(env, path, data, idempotencyKey) {
   if (data) headers["Content-Type"] = "application/x-www-form-urlencoded";
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
+  let response;
+  let result;
   try {
-    const response = await fetch(`https://api.stripe.com/v1/${path}`, {
+    response = await fetch(`https://api.stripe.com/v1/${path}`, {
       method: data ? "POST" : "GET", headers, body: data ? new URLSearchParams(data) : undefined,
-      signal: controller.signal, redirect: "error"
+      signal: controller.signal, redirect: "manual"
     });
-    const result = await response.json();
-    if (!response.ok || result.livemode === true) throw new Error("Rejected Stripe response");
-    return result;
-  } catch {
-    throw billingError("Stripe Sandbox could not complete the request. Try again shortly.", 502);
+    // Older Workers runtimes reject redirect: "error". Reject redirects explicitly
+    // to keep the Stripe credential on the original HTTPS host.
+    if (response.status >= 300 && response.status < 400) {
+      console.warn("Stripe Sandbox rejected redirect", response.status);
+      throw new Error("Unexpected redirect");
+    }
+    result = await response.json();
+  } catch (error) {
+    console.warn("Stripe Sandbox transport failed", error instanceof Error ? error.name : "UnknownError");
+    throw billingError("The sandbox could not reach Stripe. Try again shortly.", 502);
   } finally {
     clearTimeout(timeout);
   }
+  if (response.ok && result?.livemode !== true) return result;
+
+  // Stripe error messages can contain credential fragments. Only report known status codes.
+  const resource = path.split("/")[0];
+  console.warn("Stripe Sandbox rejected request", resource, response.status);
+  if (response.status === 401) {
+    throw billingError("Stripe rejected this key. Copy the full restricted test key from the London Advanced Sandbox and try again.", 422);
+  }
+  if (response.status === 403) {
+    const detail = resource === "prices" ? "Enable Prices read access for this restricted test key in Stripe." :
+      "Check the restricted test key permissions for this operation in Stripe.";
+    throw billingError(`Stripe denied access. ${detail}`, 403);
+  }
+  if (response.status === 404 && resource === "prices") {
+    throw billingError("This key cannot find the Explorer prices. Use a key from the London Advanced Sandbox where those prices were created.", 422);
+  }
+  if (response.status === 429) throw billingError("Stripe is rate-limiting sandbox requests. Wait a moment and retry.", 503);
+  throw billingError("Stripe Sandbox could not complete the request. Try again shortly.", 502);
 }
 
 async function sandboxWrappingKey(env, usage) {
