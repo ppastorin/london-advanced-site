@@ -1,5 +1,5 @@
 const DATA = window.LONDON_ADVANCED;
-const KOFI_URL = window.LONDON_ADVANCED_CONFIG.kofiUrl;
+const KOFI_URL = (document.querySelector("#site")?.dataset?.kofiUrl || window.LONDON_ADVANCED_CONFIG?.kofiUrl);
 
 const icons = {
   calendar: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-9 7h3m4 0h3m-10 4h3"/></svg>',

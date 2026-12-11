@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {addDays,calendarDays,day,expandMarkets,filterMarkets,londonToday,monthEnd,rangeBounds,validateFeed,weekendRange} from '../markets/engine.mjs';
-import {marketCard} from '../markets/render.mjs';
+import {marketCard,weekendHighlights} from '../markets/render.mjs';
 const feed=JSON.parse(await readFile('content/markets.json','utf8'));
 const all=expandMarkets(feed);
 test('market data has valid bilingual records, sources, hours and unique stable occurrences',()=>{
@@ -144,4 +144,18 @@ test('both homepages, search indexes, menus, article pathways and sitemap includ
  }
  const article=await readFile('dist/journal/london-food-markets-beyond-borough/index.html','utf8');assert.match(article,/class="markets-article-link"/);
  const itHome=await readFile('dist/it/index.html','utf8');assert.doesNotMatch(itHome,/Ten focused tools|Independent London guide/);assert.match(itHome,/11 strumenti gratuiti/);
+});
+
+test('weekend highlights roll forward, honour holiday exclusions and show one pick per day', () => {
+ const saturday = weekendHighlights(all, 'en', '2026-12-12');
+ assert.equal(saturday.match(/<time datetime=/g)?.length, 2);
+ assert.match(saturday, /datetime="2026-12-12"/);
+ assert.match(saturday, /datetime="2026-12-13"/);
+ const sunday = weekendHighlights(all, 'it', '2026-12-13');
+ assert.doesNotMatch(sunday, /datetime="2026-12-12"/);
+ assert.match(sunday, /datetime="2026-12-13"/);
+ const holiday = weekendHighlights(all, 'en', '2026-12-26');
+ assert.doesNotMatch(holiday, /Regular schedule/);
+ assert.match(holiday, /weekend=1#wknd-market-results/);
+ assert.match(weekendHighlights([], 'en', '2026-12-26'), /There are no verified picks/);
 });

@@ -9,6 +9,8 @@ const copy = {
     description: "Estimate your total travel costs in Zones 1–2. Compare Oyster, contactless and 7-Day Travelcards for adults and children over 1–14 days.",
     singleFare: "Checking the fare between two stations?",
     singleFareLink: "Use TfL’s Single Fare Finder.",
+    guideLink: "Oyster or contactless for a family visit?",
+    guideUrl: "/journal/oyster-vs-contactless-london-family-guide/",
     exampleTitle: "Example: five days in London with two children",
     scenario: "Two adults and two children aged 10 and 13 travel in Zones 1–2 from Monday to Friday. They already have one Oyster card and make enough journeys to reach the daily cap.",
     breakdown: (effective, cash, unused) => `The estimated fare is <strong>${effective}</strong> when each adult pays contactless and the 13-year-old uses the existing Oyster card with the Young Visitor discount. The 10-year-old travels free with a fare-paying adult on eligible services. The group pays ${cash} in total, with ${unused} left on the Oyster card.`,
@@ -19,6 +21,8 @@ const copy = {
     description: "Stima quanto spenderai per i trasporti nelle zone 1–2. Confronta Oyster, contactless e Travelcard da 7 giorni per adulti e bambini, per soggiorni da 1 a 14 giorni.",
     singleFare: "Cerchi il prezzo di una corsa tra due stazioni?",
     singleFareLink: "Usa il calcolatore di TfL per le corse singole.",
+    guideLink: "Oyster o contactless per una visita in famiglia?",
+    guideUrl: "/it/journal/oyster-o-contactless-famiglie-londra/",
     exampleTitle: "Esempio: cinque giorni a Londra con due bambini",
     scenario: "Due adulti e due bambini di 10 e 13 anni si spostano nelle zone 1–2 da lunedì a venerdì. Hanno già una Oyster e fanno abbastanza viaggi da raggiungere il tetto giornaliero.",
     breakdown: (effective, cash, unused) => `Il costo stimato dei viaggi è di <strong>${effective}</strong> se ciascun adulto paga con una carta contactless e il tredicenne usa la Oyster già disponibile con lo sconto Young Visitor. Il bambino di 10 anni viaggia gratis sui servizi che prevedono l’agevolazione, accompagnato da un adulto pagante. La spesa complessiva è di ${cash}, di cui ${unused} restano come credito sulla Oyster.`,
@@ -49,6 +53,7 @@ export function renderFareLanding(html, locale) {
           <li><a href="${FARE_CONFIG.sources.fares}">${t.sources[0]}</a></li>
           <li><a href="${FARE_CONFIG.sources.children}">${t.sources[1]}</a></li>
         </ul>
+        <p><a href="${t.guideUrl}">${t.guideLink}</a></p>
       </section>
     </main>`);
 }

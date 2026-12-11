@@ -1,0 +1,56 @@
+{
+  "article_id": "oyster-contactless-family",
+  "editorial_status": "published",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-11T13:20:00Z"
+  },
+  "published_at": "2026-12-11T13:20:00Z",
+  "updated_at": "2026-12-11T13:20:00Z",
+  "locale": "it",
+  "slug": "oyster-o-contactless-famiglie-londra",
+  "title": "Oyster o contactless a Londra? La scelta per le famiglie",
+  "seo_title": "Oyster o contactless a Londra con bambini | London Advanced",
+  "description": "Come pagare i trasporti a Londra con bambini: contactless, Oyster, sconto Young Visitor e tetti di spesa per un soggiorno di più giorni.",
+  "dek": "L’età dei bambini, le date del soggiorno e le carte che hai già possono cambiare la scelta.",
+  "eyebrow": "Londra pratica · Trasporti",
+  "images": [
+    {
+      "src": "/assets/journal/22 - Musical London/22 - Musical London Astley 2.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Freston Road sotto il viadotto ferroviario vicino a Latimer Road oggi",
+      "caption": "Il viadotto vicino a Latimer Road visto da Freston Road, nella parte ovest di Londra.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1367
+    }
+  ],
+  "related_tools": [
+    "travel-fare-calculator"
+  ],
+  "tags": [
+    "Oyster",
+    "contactless",
+    "TfL"
+  ],
+  "sources": [
+    {
+      "label": "TfL · Visitors to London",
+      "url": "https://tfl.gov.uk/how-to-pay/visitors-to-london",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "TfL · Caps and Travelcard prices",
+      "url": "https://tfl.gov.uk/fares/find-fares/caps-and-travelcard-prices",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "TfL · Free and discounted travel",
+      "url": "https://tfl.gov.uk/fares/free-and-discounted-travel",
+      "checked_at": "2026-12-11"
+    }
+  ],
+  "body": "Per un soggiorno nelle zone 1–2, parti dall’età dei bambini. In una famiglia con due adulti, un bambino di 10 anni e uno di 13, gli adulti possono pagare con due carte contactless separate, il più piccolo può viaggiare gratis sui servizi previsti se accompagnato e il tredicenne può usare una Oyster con lo sconto Young Visitor. [Confronta i costi per le tue date](/it/strumenti/calcolatore-tariffe-trasporti/).\n\n## Adulti: usa sempre la stessa carta o lo stesso dispositivo\n\nIl contactless è comodo se la carta è accettata da TfL. Ogni adulto deve avere il proprio mezzo di pagamento e, nei viaggi in cui serve anche il tocco in uscita, deve usare lo stesso dispositivo o la stessa carta usati in entrata. La carta fisica e il telefono su cui l’hai memorizzata possono essere trattati come due mezzi di pagamento distinti. Con una carta estera, controlla anche eventuali commissioni della banca.\n\n## Meno di 11 anni: verifica su quali servizi si viaggia gratis\n\nSu Tube, DLR, London Overground ed Elizabeth line, i bambini sotto gli 11 anni possono viaggiare gratis se accompagnati da un adulto pagante, entro i limiti previsti da TfL. La regola può cambiare sui treni National Rail. Verifica le [condizioni per i bambini](https://tfl.gov.uk/fares/free-and-discounted-travel) se l’itinerario prevede treni fuori dalla rete TfL.\n\n## Da 11 a 15 anni: chiedi lo sconto Young Visitor\n\nUn addetto TfL può caricare lo sconto Young Visitor sulla Oyster del ragazzo. Per un massimo di 14 giorni, lo sconto dimezza le tariffe pay as you go e i relativi tetti rispetto a quelli per adulti. Una carta contactless normale non applica questo sconto. Se devi acquistare una Oyster, includi il costo della carta e considera quanto credito potrebbe rimanere a fine soggiorno.\n\n## Il tetto settimanale segue il calendario\n\nLa settimana tariffaria TfL va da lunedì a domenica. Un soggiorno da giovedì a martedì attraversa due settimane tariffarie. Per una visita di più giorni, confronta il totale previsto, la somma da caricare sulla Oyster e il credito residuo. Le stime del calcolatore coprono le zone 1–2 e presumono viaggi sufficienti a raggiungere il tetto giornaliero. Per una corsa precisa, anche da o verso un aeroporto, usa il [Single Fare Finder di TfL](https://tfl.gov.uk/fares/find-fares/single-fare-finder).\n\n[Apri il calcolatore Oyster e contactless per il tuo soggiorno](/it/strumenti/calcolatore-tariffe-trasporti/)."
+}

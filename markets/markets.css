@@ -93,3 +93,23 @@
  .market-filters {flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:6px;margin:10px 0;gap:6px;}.market-filters button {flex-shrink:0;min-height:40px;font-size:13px;}.market-layout{display:block;padding-top:12px;}.market-month-nav,.market-grid,.market-weekdays{display:none;}.market-week-nav{display:flex;margin:0 0 8px;}.market-week-nav h2{font:500 15px var(--sans);}.market-week-nav button{border:0;min-width:44px;}.market-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--line);}.market-week button {min-width:0;border:0;padding:5px 0;display:grid;justify-items:center;gap:4px;background:transparent!important;color:var(--ink)!important;font-size:12px;}.market-week b{display:grid;place-items:center;min-height:34px;min-width:34px;font-size:16px;}.market-week [aria-pressed=true] b{background:var(--ink);color:var(--paper);border-radius:50%;}.market-week small{font-size:11px;}.market-agenda-heading h2{font-size:29px;}.market-agenda-heading{padding-bottom:10px;}.market-card{grid-template-columns:104px minmax(0,1fr);gap:12px;padding:16px 0;}.market-card img{height:112px;}.market-card h3{font-size:24px;}.market-links{gap:12px;}.market-links a{min-height:44px;font-size:14px;}.market-summary,.market-venue{font-size:14px;}.market-checked{font-size:11px;}.market-meta{font-size:11px;}.market-card figcaption{font-size:10px;}.market-footer-note{font-size:12px;}.market-method{margin-top:24px;}.markets-related{gap:14px;}.markets-related strong{width:100%;} [data-view=list] #market-agenda{display:block;}
 }
 @media(prefers-reduced-motion:reduce) { .markets-page * { scroll-behavior:auto; } }
+
+.market-weekend-highlights {
+  margin: 1rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #d7c9b3;
+  border-radius: 1rem;
+  background: #fffaf3;
+}
+.market-weekend-highlights h2, .market-weekend-highlights p { margin: 0 0 .65rem; }
+.market-weekend-highlights ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .9rem;
+  padding: 0;
+  margin: 0 0 .9rem;
+  list-style: none;
+}
+.market-weekend-highlights li > * { display: block; }
+.market-weekend-highlights a { text-decoration: underline; text-underline-offset: .18em; }
+#wknd-market-results { scroll-margin-top: 6rem; }

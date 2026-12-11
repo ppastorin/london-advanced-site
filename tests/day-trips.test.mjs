@@ -69,6 +69,7 @@ test("production pages retain rail attribution and exclude the exact release URL
     const body = await readFile(`dist/${path}`, "utf8");
     assert.ok(!body.includes(timetable.source.url), path);
     if (path.endsWith(".html")) {
+      assert.match(body, /<meta name="robots" content="index,follow/);
       assert.match(body, /https:\/\/planarnetwork\.github\.io\/gb-transit\/feeds\/using-this-data\/#sources-and-licences/);
     }
   }
@@ -190,7 +191,9 @@ test("expanded bus corridors expose the actual stops for both directions on the 
 
 test("Day Trips is discoverable on both homepages and in the public site navigation", async () => {
   const routes = {en: "/day-trips/", it: "/it/strumenti/gite-da-londra/"};
+  const sitemap = await readFile("dist/sitemap.xml", "utf8");
   for (const locale of ["en", "it"]) {
+    assert.ok(sitemap.includes(`<loc>https://www.londonadvanced.com${routes[locale]}</loc>`), locale);
     const homepage = await readFile(locale === "en" ? "dist/index.html" : "dist/it/index.html", "utf8");
     assert.ok(homepage.match(/<div class="app-grid">[\s\S]*?<\/section>/)?.[0]
       .includes(`href="${routes[locale]}"`), locale);
