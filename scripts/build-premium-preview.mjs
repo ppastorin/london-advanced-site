@@ -88,12 +88,13 @@ ${toolbar("", true)}
   <figcaption>Word on the Water, Regent’s Canal</figcaption></figure>
 </section>
 <section id="explore-tools" class="explorer-catalogue" aria-labelledby="explorer-tools-heading">
-<h2 id="explorer-tools-heading">Explore with London Advanced</h2>
-<p>Try a free demo of each tool. Explorer Pass and Explorer Annual unlock all six.</p>
+<h2 id="explorer-tools-heading">Free to try · Full access with Premium</h2>
+<p>Try a limited preview. A Premium pass unlocks all features in these six tools.</p>
 <ul class="explorer-cards">${cards(restricted)}</ul>
 </section>
 <section class="explorer-catalogue" aria-labelledby="free-tools-heading">
 <h2 id="free-tools-heading">Always free</h2>
+<p>Use all features without an account or membership.</p>
 <ul class="explorer-cards">${cards(free)}</ul>
 </section>
 </main></body></html>`;

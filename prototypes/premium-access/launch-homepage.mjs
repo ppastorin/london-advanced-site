@@ -4,12 +4,11 @@ const feature = (image, category, title, path, call) => `<article class="la-feat
     <div><small>${category}</small><h3>${title}</h3><span>${call}</span></div></a></article>`;
 
 export function launchHomepage({restricted, free}) {
-  const names = {...restricted,...free, "home/london-dashboard":"London Dashboard", "day-trips":"Day Trips from London"};
-  const featured = ["home/travel-fare-calculator","markets","home/smart-navigation","day-trips"];
+  const names = {"home/london-dashboard":"London Dashboard", "day-trips":"Day Trips from London"};
+  const cards = (tools, label) => Object.entries(tools).map(([route,name]) =>
+    `<li><a href="/${route}/"><strong>${names[route] || name}</strong><small>${label}</small></a></li>`).join("");
   const publicNav = [["This Week","/events/"],["Journal","/journal/"],["Itineraries","/itineraries/"],["Guide","/the-other-london/"]];
   const navLinks = publicNav.map(([label,path]) => `<a href="${site}${path}">${label}</a>`).join("");
-  const tools = Object.keys(names).filter(key => !featured.includes(key));
-  const link = key => `<a href="/${key}/">${names[key]}</a>`;
   return `<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>London Advanced · Unusual places, tools and local guides</title>
@@ -33,11 +32,20 @@ export function launchHomepage({restricted, free}) {
   <figure><img src="/premium-access/explorer-bookshop.webp" alt="The Word on the Water book barge" width="1200" height="801">
     <figcaption>Word on the Water, Regent’s Canal · Paolo Pastorino</figcaption></figure>
 </section>
-<section id="explore" class="la-tools"><h2>What are you planning?</h2><p>Try any tool without an account.</p>
-  <ul class="la-cards">${featured.map(key => `<li><a href="/${key}/"><small>${free[key] ? "Free" : "Free preview · Full with Premium"}</small><strong>${names[key]}</strong></a></li>`).join("")}</ul>
-  <nav class="la-other" aria-label="More tools">${tools.map(link).join("")}</nav>
+<section id="explore" class="la-tools" aria-labelledby="la-tools-heading">
+  <h2 id="la-tools-heading">What are you planning?</h2>
+  <div class="la-tool-groups">
+    <section class="la-tool-group" aria-labelledby="la-free-heading">
+      <h3 id="la-free-heading">Always free</h3><p>Use all features without an account or membership.</p>
+      <ul class="la-cards">${cards(free,"Free")}</ul>
+    </section>
+    <section class="la-tool-group la-tool-group-premium" aria-labelledby="la-restricted-heading">
+      <h3 id="la-restricted-heading">Free to try · Full access with Premium</h3><p>Try a limited preview. A Premium pass unlocks all features in these six tools.</p>
+      <ul class="la-cards">${cards(restricted,"Free preview")}</ul>
+    </section>
+  </div>
 </section>
-<section class="la-premium"><div><small>London Advanced Premium</small><h2>Unlock all six tools</h2>
+<section class="la-premium"><div><small>London Advanced Premium</small><h2>Get full access to six tools</h2>
   <p>See full results and get access to the private members’ Facebook group.</p></div>
   <div><div class="la-prices"><span><strong>£9.99</strong>Explorer Pass · 30 days</span><span><strong>£39.99</strong>Explorer Annual · 12 months</span></div>
     <p>One payment. No automatic renewal.</p></div><a class="la-button" href="/membership/">Compare passes</a>

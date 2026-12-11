@@ -26,9 +26,17 @@
 .la-hero img,.la-feature img { width:100%; height:100%; object-fit:cover; }
 .la-hero figcaption { position:absolute; bottom:9px; left:9px; background:#f7efed; padding:5px 7px; font-size:.72rem; }
 .la-tools { border-top:1px solid var(--line); padding-top:20px; }
-.la-cards { margin:16px 0 13px; padding:0; list-style:none; display:grid; grid-template-columns:repeat(4,1fr); gap:9px; }
-.la-cards a { border:1px solid var(--line); background:#ffffff3b; display:grid; gap:5px; min-height:77px; padding:12px; align-content:center; }
-.la-cards a:hover,.la-feature a:hover { background:#eee5d4; }
+.la-tool-groups { display:grid; grid-template-columns:2fr 3fr; gap:14px; margin:14px 0 20px; }
+.la-tool-group { padding:14px; border:1px solid var(--line); border-top:3px solid #355c50; background:#edf2ee; }
+.la-tool-group-premium { border-top-color:#a17c3b; background:#f2e9d8; }
+.la-home .la-tool-group h3 { margin:0 0 6px; }
+.la-tool-group p { font-size:.92rem; }
+.la-cards { margin:13px 0 0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.la-tool-group-premium .la-cards { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.la-cards a { border:1px solid var(--line); background:#ffffffb0; display:grid; gap:4px; min-height:70px; height:100%; padding:9px; align-content:center; }
+.la-home .la-cards small { color:#27493e; font-weight:700; font-size:.81rem; }
+.la-home .la-tool-group-premium .la-cards small { color:#694d24; }
+.la-cards a:hover,.la-feature a:hover { background:#fff; border-color:#765b32; }
 .la-other { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.875rem; padding-bottom:20px; }
 .la-premium { display:grid; grid-template-columns:1fr 1fr auto; align-items:center; gap:16px; padding:21px 24px; background:#22231e; color:#f7efed; border-radius:5px; }
 .la-premium small { color:#ead3a4 !important; }
@@ -60,7 +68,8 @@
   .la-hero { padding-block:23px 19px; }
   .la-hero figure { height:190px; }
   .la-hero p { font-size:1rem; }
-  .la-cards { grid-template-columns:1fr 1fr; }
+  .la-tool-groups { grid-template-columns:1fr; }
+  .la-tool-group-premium .la-cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .la-cards a { padding:7px; font-size:.85rem; min-height:65px; }
   .la-premium { padding:16px; }
   .la-features { grid-template-columns:1fr; gap:6px; }
