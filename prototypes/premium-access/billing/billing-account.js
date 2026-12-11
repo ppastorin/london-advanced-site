@@ -8,7 +8,10 @@
   const submit = document.querySelector("#account-create");
   const toggle = document.querySelector("#account-toggle");
   const params = new URLSearchParams(location.search);
-  const next = params.get("next") || "/membership/";
+  const returnKey = "la-sandbox-signup-return";
+  let remembered = null;
+  try { remembered = params.has("code") ? sessionStorage.getItem(returnKey) : null; } catch {}
+  const next = params.get("next") || remembered || "/membership/";
   const returnTo = /^\/membership\/(?:\?[^#]*)?$/.test(next) ? next : "/membership/";
 
   function inform(text, focus = false) {
@@ -55,6 +58,7 @@
         const result = await api(action, data);
         for (const field of form.querySelectorAll('input[type="password"]')) field.value = "";
         if (action === "signin") return location.assign(returnTo);
+        if (action === "signup") try { sessionStorage.setItem(returnKey, returnTo); } catch {}
         if (result.passwordReset) {
           newPassword.hidden = recovery.hidden = entry.hidden = true;
           settings.hidden = false;
@@ -81,7 +85,10 @@
     if (linkCode) {
       try {
         const result = await api("email-link", {code:linkCode});
-        if (!result.recovery) return location.replace(returnTo);
+        if (!result.recovery) {
+          try { sessionStorage.removeItem(returnKey); } catch {}
+          return location.replace(returnTo);
+        }
         if (result.recoveryEmail) document.querySelector("#account-recovery-email").textContent = "Resetting the password for " + result.recoveryEmail;
       } catch (error) { linkMessage = error.message; }
     }

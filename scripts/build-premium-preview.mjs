@@ -1,6 +1,8 @@
 import {cp, mkdir, readFile, readdir, writeFile} from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import {writeDemoData} from "../prototypes/premium-access/demo-data.mjs";
+import {launchHomepage} from "../prototypes/premium-access/launch-homepage.mjs";
 import {gzipSync} from "node:zlib";
 import {adaptMood, adaptNavigator, adaptNavigatorPage} from "../prototypes/premium-access/mood-integration.mjs";
 
@@ -52,7 +54,7 @@ const dialog = `<dialog id="premium-dialog" aria-labelledby="premium-title">
 
 function customerNavigation() {
   return `<header class="explorer-nav"><a class="explorer-brand" href="/tools/"><img src="/assets/london-advanced-logo.svg" alt="" width="32" height="32"> London Advanced</a>
-  <nav aria-label="Explorer navigation"><a href="/tools/">Explore tools</a><a href="/membership/">Membership</a><a href="/account/">Account</a></nav></header>`;
+  <nav aria-label="Explorer navigation"><a href="/">Home</a><a href="/tools/">Explore tools</a><a href="/membership/">Premium</a><a href="/account/" data-la-account>Log in</a></nav></header>`;
 }
 
 const toolDescriptions = {
@@ -194,7 +196,19 @@ if (billingEnabled) {
   await mkdir(path.join(output, "tools"), {recursive: true});
   const portal = portalPage();
   await writeFile(path.join(output, "tools/index.html"), portal);
-  await writeFile(path.join(output, "index.html"), portal);
+  await writeFile(path.join(output, "index.html"), launchHomepage({restricted, free}));
+  await cp(path.join(prototype, "homepage.css"), path.join(output, "premium-access", "homepage.css"));
+  await sharp(path.join(dist, "assets/journal/crossness pump station/crossness pump station - 2.jpg")).resize({width:720}).webp({quality:76}).toFile(path.join(output, "premium-access/home-journal.webp"));
+  await sharp(path.join(dist, "assets/journal/hanwell lock/hanwell lock - 8.jpg")).resize({width:720}).webp({quality:76}).toFile(path.join(output, "premium-access/home-walk.webp"));
+  await sharp(path.join(dist, "assets/london-map.jpg")).resize({width:720}).webp({quality:76}).toFile(path.join(output, "premium-access/home-map.webp"));
+  await writeDemoData(output, prototype);
+  const calendarFile = path.join(output, "markets", "app.mjs");
+  const calendar = await readFile(calendarFile, "utf8");
+  await writeFile(calendarFile, calendar.replace(
+    "premium.sample(selected,'markets',1)",
+    "[...new Set(selected.map(item=>item.date))].flatMap(date=>premium.sample(selected.filter(item=>item.date===date),'markets',1))"));
+  await mkdir(path.join(output, "admin/support"), {recursive:true});
+  await cp(path.join(prototype, "billing/support.html"), path.join(output, "admin/support/index.html"));
   await sharp(path.join(dist, "assets/journal/18-bookshops-03.webp")).resize({width:1200})
     .webp({quality:82}).toFile(path.join(output, "premium-access/explorer-bookshop.webp"));
   for (const [route, page] of [["membership", "index"], ["account", "account"]]) {

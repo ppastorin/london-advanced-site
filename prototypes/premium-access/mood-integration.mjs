@@ -52,7 +52,7 @@ export function adaptNavigatorPage(html) {
 export function adaptNavigator(source) {
   let app = replace(source,
     'await api(`/api/pois?limit=2000&content=${encodeURIComponent(PLACES_CONTENT_VERSION)}`,{cache:"no-store"})',
-    'await api("/data/premium-places.json")');
+    'await api("/data/navigator-places.json")');
   app = replace(app, '    renderCategories();', `    renderCategories();
     document.getElementById("navigator-example").disabled = false;`);
   app = replace(app, '  el.route_button.addEventListener("click",()=>calculateBaseRoute({resetStops:true}));', `  el.route_button.addEventListener("click",()=>calculateBaseRoute({resetStops:true}));

@@ -29,3 +29,10 @@
     if (event.persisted) location.reload();
   });
 })();
+
+for (const link of document.querySelectorAll("[data-la-account]")) {
+  fetch("/api/account/status")
+    .then(response => response.ok ? response.json() : null)
+    .then(data => { if (data?.email) link.textContent = "My account"; })
+    .catch(() => {});
+}

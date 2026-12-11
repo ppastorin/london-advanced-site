@@ -5,8 +5,8 @@ import test from "node:test";
 
 const source = (await Promise.all(["worker.mjs", "account-worker.mjs"].map(file =>
   readFile(new URL(file, import.meta.url), "utf8")))).join("\n");
-const {handleMembership} = await import("data:text/javascript;base64," +
-  Buffer.from(source + "\nexport {handleMembership};").toString("base64"));
+const {handleMembership, accessForTool} = await import("data:text/javascript;base64," +
+  Buffer.from(source + "\nexport {handleMembership, accessForTool};").toString("base64"));
 
 test("sandbox checkout, membership grants, and fixed-term annual access and legacy reconciliation", async t => {
   const db = new DatabaseSync(":memory:");
@@ -15,6 +15,7 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   db.exec(await readFile(new URL("./drizzle/0001_sandbox_credential.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0002_checkout_lock_and_newsletter.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0003_sandbox_member_profile.sql", import.meta.url), "utf8"));
+  db.exec(await readFile(new URL("./drizzle/0005_pilot_operations.sql", import.meta.url), "utf8"));
   const prepare = sql => ({
     bind(...params) {
       const query = db.prepare(sql);
@@ -68,6 +69,11 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
       sessions.set(id, session);
       return Response.json(session);
     }
+    if (path.endsWith("/expire")) {
+      const session = sessions.get(path.split("/").at(-2));
+      session.status = "expired";
+      return Response.json(session);
+    }
     if (path.startsWith("/v1/checkout/sessions/")) return Response.json(sessions.get(path.split("/").at(-1)));
     if (path === "/v1/payment_intents/pi_annual") {
       assert.equal(new URL(url).searchParams.get("expand[0]"), "latest_charge");
@@ -110,7 +116,7 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   const refunded = await call();
   assert.equal(refunded.membership.tier, "free");
   assert.deepEqual(refunded.billing.find(payment => payment.plan === "pass"),
-    {plan: "pass", status: "refunded", active: false});
+    {plan: "pass", status: "refunded", active: false, paidAt:now});
   await call("/grant", {access: "premium", days: 7});
   assert.equal((await call()).membership.source, "grant");
   assert.equal((await call("", null, "someone-else")).membership.tier, "free");
@@ -145,7 +151,7 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   const adminRefund = (await call("/admin")).members.find(member => member.billing.some(payment => payment.plan === "annual"));
   assert.equal(adminRefund.membership.tier, "free");
   assert.deepEqual(adminRefund.billing.find(payment => payment.plan === "annual"), {
-    plan:"annual", status:"refunded", paymentStatus:"refunded", active:false, paidAt:now, customerEmail:null
+    plan:"annual", status:"refunded", paymentStatus:"refunded", active:false, paidAt:now, customerEmail:null, paymentIntent:null, startedAt:adminRefund.billing.find(payment => payment.plan === "annual").startedAt
   });
   legacyCharge.refunded = false;
   annual.subscription.status = "canceled";
@@ -229,11 +235,31 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
     cookie = cookie.split(";")[0];
     const restored = await (await expiryCall("")).json();
     assert.equal(restored.membership.expiresAt, now + 30 * 86400);
+    assert.equal((await expiryCall("/community", {profile:"https://facebook.com/example.fixture"}, "visitor@example.test")).status, 200);
+    assert.equal((await expiryCall("/community-review", {member:expiryMembership, status:"approved"}, "visitor@example.test")).status, 403);
+    assert.equal((await expiryCall("/community-review", {member:expiryMembership, status:"approved"})).status, 200);
+    assert.equal((await (await expiryCall("")).json()).community, "approved");
+    const toolRequest = new Request(origin + "/data/bookshops.json", {headers:{
+      Cookie:cookie,"oai-authenticated-user-id":"visitor", "oai-authenticated-user-email":"visitor@example.test"
+    }});
+    assert.equal((await accessForTool(toolRequest, managed)).tier, "premium");
+    assert.equal((await expiryCall("/grant", {member:expiryMembership,access:"free",minutes:2},"visitor@example.test")).status, 403);
+    assert.equal((await expiryCall("/grant", {member:expiryMembership,access:"free",minutes:2})).status, 200);
+    assert.equal((await accessForTool(toolRequest, managed)).tier, "free");
+    assert.equal((await expiryCall("/grant", {member:expiryMembership,access:"clear"})).status, 200);
+    const visitor = await (await expiryCall("","", "visitor@example.test")).json();
+    assert.equal(visitor.membership.tier,"premium"); // no Checkout return query needed
+    sessions.get(expirySession).payment_intent.latest_charge.refunded = true;
+    assert.equal((await expiryCall("/checkout",{plan:"pass"},"visitor@example.test")).status,200);
+    assert.equal((await expiryCall("/checkout",{plan:"annual"},"visitor@example.test")).status,409);
+    assert.equal((await expiryCall("/cancel-checkout",{},"visitor@example.test")).status,200);
+    assert.equal((await expiryCall("/checkout",{plan:"annual"},"visitor@example.test")).status,200);
+    assert.equal((await (await expiryCall("")).json()).billing.some(payment=>payment.status==="refunded"),true);
   } finally {
     clock.mock.restore();
   }
 
-  const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32)};
+  const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32), BILLING_SANDBOX_ADMIN_EMAIL:"setup-owner@example.test"};
   const candidate = ["rk", "test", "A".repeat(24)].join("_");
   const before = await call("", null, "setup-owner", setup);
   assert.equal(before.configured, false);
@@ -260,4 +286,10 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   const rotated = ["rk", "test", "B".repeat(24)].join("_");
   assert.equal((await call("/connect", {key: rotated}, "setup-owner", setup)).connected, true);
   assert.notEqual(db.prepare("SELECT ciphertext FROM billing_sandbox_credential").get().ciphertext, stored.ciphertext);
+  const shared = {...managed, STRIPE_SANDBOX_KEY:undefined, BILLING_SANDBOX_WRAPPING_KEY:setup.BILLING_SANDBOX_WRAPPING_KEY};
+  const sharedAdmin = await call("/admin", null, "owner", shared);
+  assert.equal(sharedAdmin.stripeConfigured, true, JSON.stringify({status:sharedAdmin.status,error:sharedAdmin.error}));
+  assert.equal((await call("/connect", {key: candidate}, "another-member", shared)).status, 403);
+  assert.equal((await call("/connect", {key: rotated}, "owner", shared)).connected, true);
+  assert.equal((await call("/admin", null, "owner", shared)).stripeConfigured, true);
 });

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en-GB">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Sandbox operations · London Advanced</title>
+<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/premium-access/billing.css"></head>
+<body><main class="billing billing-owner">
+<nav class="owner-nav" aria-label="Owner navigation"><a href="/admin/">Owner dashboard</a><a href="/admin/test/">Expiry test controls</a><a href="/">Customer portal</a></nav>
+<header class="explorer-page-heading"><h1>Sandbox support handbook</h1>
+<p>Use this checklist to rehearse customer support, checkout and access changes before the public launch. All transactions use Stripe Sandbox.</p></header>
+<section><h2>Invite and onboard</h2><ol>
+<li>Share the private sandbox with named external viewers. Use the email address each tester uses to open the invitation. Ask them to start on the homepage and complete a real planning task.</li>
+<li>Ask for the tool, time, screen or error message and test checkout reference if relevant. Use a test profile. Never collect passwords, card details, verification links or session cookies.</li>
+<li>Verify signup and password recovery email reaches one invited tester in their own inbox before sending the remaining invitations. If a link goes only to Mailtrap’s test inbox, use a sending SMTP service for external delivery. Keep Supabase email verification on and allow the sandbox account callback.</li>
+<li>Open a free tool and a Premium preview signed out. Verify the price, duration and one-off language, then test both plans on separate accounts. Try mobile and a fresh browser session.</li>
+</ol></section>
+<section><h2>Payments and access</h2><dl>
+<dt><strong>Card declined or authentication abandoned</strong></dt><dd>Use Stripe’s Sandbox test cards. The account stays Free. Resume the checkout, or choose Abandon open checkout in Membership and select a different pass. A processed checkout cannot be abandoned via London Advanced.</dd>
+<dt><strong>Two tabs or two plans</strong></dt><dd>Open Checkout from both tabs. The second tab must resume the same open checkout or be blocked when choosing the other plan. After payment, confirm a new pass cannot be bought while the paid period is active.</dd>
+<dt><strong>Customer paid and closed Stripe</strong></dt><dd>Check the test payment in Stripe by reference. On the same London Advanced account in a second browser, open Membership and refresh. The app checks the recorded checkout with Stripe and derives expiry from the original charge. Do not ask the customer to pay again.</dd>
+<dt><strong>Paid on Stripe but Free in the app</strong></dt><dd>Compare the verified account email and Stripe email in the owner view. Then check the Stripe payment reference, whether it was captured or refunded, and whether a temporary Free override is active. Clear an accidental override. If Stripe confirms payment but reconciliation remains unavailable, document the exception and grant short Premium access while you investigate. Never move a charge based only on an email match.</dd>
+<dt><strong>Full refund, partial refund or dispute</strong></dt><dd>Act in Stripe Sandbox. Refresh the account and owner view. A full refund revokes paid access. A partial refund retains access for the remaining term in this MVP. A disputed payment blocks that payment’s access. Inspect any active manual override separately. Use another test account to confirm account isolation.</dd>
+<dt><strong>Expired pass or complimentary trial</strong></dt><dd>For a paid pass, use the owner expiry controls on your own session. For another member, grant two minutes of Premium, then watch the tool return to Free. A temporary Free override suppresses Premium until it expires or is cleared. Clearing an override restores the access warranted by Stripe. An actually expired record allows repurchase. The browser-only paid expiry simulation pauses purchasing while it is active.</dd>
+<dt><strong>Someone returns from the wrong account</strong></dt><dd>The original checkout return belongs to the purchasing account. Ask them to sign in with that account, then reopen Membership. Never copy a checkout link between accounts.</dd>
+<dt><strong>Delayed provider or checkout outage</strong></dt><dd>Use Refresh in the owner view and look in Stripe for the current payment state. Check the restricted test key, matching prices, and API permissions if no one can check out. A failed status query is not evidence of an unpaid charge. Record affected accounts and use a short grant only when justified.</dd>
+</dl></section>
+<section><h2>Accounts, community and reports</h2><dl>
+<dt><strong>Unverified account or missing reset link</strong></dt><dd>Check Supabase Auth and Mailtrap delivery. Use the latest link in the browser that requested it. If rate limited, wait before requesting another. Test signing out in one tab and switching to a second account in another. The first account’s membership must not carry over.</dd>
+<dt><strong>Facebook join or removal</strong></dt><dd>Request through Membership. The owner links to the submitted profile and can mark approved or removed. Test expiry and refund as removal cases. Sandbox approval is a record only. At launch, independently approve or remove the person in the private Facebook group, then update the record here.</dd>
+<dt><strong>Newsletter preference</strong></dt><dd>Check opt-in and opt-out on a test account and confirm the timestamp in Members. This sandbox does not add anyone to a mailing campaign.</dd>
+<dt><strong>Exports and reconciliation</strong></dt><dd>Use Members for verified account, expiry, override and community status. Use Payments for the app’s recent records and Stripe references. Search by name, verified account email or member ID. A CSV contains the current page and filters. Use Stripe for the complete transaction ledger, failed card attempts and totals.</dd>
+<dt><strong>Test data cleanup</strong></dt><dd>Remove tester access through the site sharing settings when the pilot ends. Delete test identity or payment records only after deciding whether they are still needed for reconciliation. Treat exported contact details as private.</dd>
+</dl></section>
+<section><h2>Production release gates</h2>
+<p>After approval, attach a separate live payment catalogue and secrets, a production identity project and verified email delivery. Stripe payment notifications must reach a signed, idempotent webhook on the production origin. Use one server-side launch time and a separate pause for new checkout. Keep existing customer access and reconciliation available during a purchase pause. Verify policy and tax settings, rehearse rollback and verify public URLs and metadata in both languages.</p>
+</section>
+</main></body></html>

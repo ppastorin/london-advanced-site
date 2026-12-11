@@ -50,8 +50,18 @@ async function lookup(request, url, [method, origin]) {
   }
 }
 
-function previewFetch(request, env) {
+const premiumDataPaths = new Set([
+  "/data/bookshops.json", "/data/charity-shops.json", "/data/markets.json",
+  "/data/day-trips/catalogue.json", "/data/day-trips/timetable.json", "/data/premium-places.json", "/data/navigator-places.json"
+]);
+const premiumToolPaths = new Set([
+  "/bookshops/", "/charity-shops/", "/markets/", "/day-trips/", "/home/smart-navigation/", "/home/london-by-mood/"
+]);
+
+async function previewFetch(request, env) {
   const url = new URL(request.url);
+  // Internal demo assets are selected below and are never directly served.
+  if (url.pathname.startsWith("/internal-preview/")) return new Response(null, {status:404});
   if (typeof handleSandboxAccount === "function" && url.pathname.startsWith("/api/account/")) {
     if (!request.headers.get("oai-authenticated-user-id")) return billingJSON({error:"Sign in to the private preview."}, 401);
     return handleSandboxAccount(request, env, url);
@@ -74,7 +84,13 @@ function previewFetch(request, env) {
     const target = new URL(canonical + url.search, url.origin);
     return Response.redirect(target, 308);
   }
-  const assetPath = url.pathname === "/api/loos" ? "/data/loos.json" : url.pathname;
+  const hasBilling = typeof handleMembership === "function";
+  const premiumPage = hasBilling && premiumToolPaths.has(url.pathname);
+  const protectedData = hasBilling && premiumDataPaths.has(url.pathname);
+  const access = premiumPage || protectedData ? await accessForTool(request, env) : null;
+  let assetPath = url.pathname === "/api/loos" ? "/data/loos.json" : url.pathname;
+  if (protectedData && access?.tier !== "premium") assetPath = "/internal-preview" + assetPath;
+  else if (url.pathname === "/data/navigator-places.json") assetPath = "/data/premium-places.json";
   const asset = Object.hasOwn(ASSETS, assetPath) ? ASSETS[assetPath] : null;
   if (!asset) return new Response("Page not found", {status: 404, headers: responseHeaders("text/plain")});
   const [type, data] = asset;
@@ -82,6 +98,10 @@ function previewFetch(request, env) {
   if (request.method === "HEAD") return new Response(null, {headers});
   const bytes = Uint8Array.from(atob(data), char => char.charCodeAt(0));
   const body = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  if (protectedData) headers["X-LA-Access"] = access.tier;
+  if (premiumPage) return new HTMLRewriter().on("body", {
+    element(body) { body.setAttribute("data-tool-access", access.tier); }
+  }).transform(new Response(body, {headers}));
   return new Response(body, {headers});
 }
 

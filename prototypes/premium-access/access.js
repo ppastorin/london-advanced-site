@@ -5,7 +5,7 @@
     annual: {name: 'Explorer Annual'}
   };
   const billing = document.body.hasAttribute('data-billing-enabled');
-  let access = {status: 'free'};
+  let access = {status: document.body.dataset.toolAccess === 'premium' ? 'premium' : 'free'};
   try {
     const saved = JSON.parse(sessionStorage.getItem(key));
     if (!billing && ['free', 'premium', 'expired'].includes(saved?.status)) access = saved;
@@ -84,7 +84,9 @@
   if (billing) {
     scenario.hidden = true;
     toolbar.querySelector('label[for="premium-scenario"]').hidden = true;
-    fetch('/api/membership').then(response => {
+    let timer;
+    const toolTier = document.body.dataset.toolAccess;
+    const update = () => fetch('/api/membership').then(response => {
       if (response.status === 401) return null;
       if (!response.ok) throw new Error('Membership unavailable');
       return response.json();
@@ -93,8 +95,21 @@
         signIn.textContent = 'My account';
         signOut.hidden = false;
       }
-      setAccess({status: data?.membership.tier === 'premium' ? 'premium' : 'free'});
+      const tier = data?.membership.tier === 'premium' ? 'premium' : 'free';
+      if (toolTier && toolTier !== tier) { location.reload(); return; }
+      setAccess({status:tier});
+      clearTimeout(timer);
+      if (tier === 'premium') {
+        const remaining = (data.membership.expiresAt * 1000) - Date.now();
+        timer = setTimeout(update, Math.max(800, Math.min(remaining + 400, 60000)));
+      }
     }).catch(() => { status.textContent = 'Membership status unavailable'; });
+    update();
+    window.addEventListener('pageshow', event => { if (event.persisted) update(); });
+    if (toolTier) {
+      const link = prices.querySelector('a[href="/membership/"]');
+      if (link) link.href += '?from=' + encodeURIComponent(location.pathname);
+    }
   }
   scenario.addEventListener('change', () => {
     if (scenario.value === 'premium') activate('annual');

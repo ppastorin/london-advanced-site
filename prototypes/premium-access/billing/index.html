@@ -14,20 +14,27 @@
 <body class="explorer-page">
 <!-- customer navigation -->
 <main class="billing">
-  <header class="explorer-page-heading"><h1>Your membership</h1><p>Manage your Explorer access, account and billing.</p></header>
+  <header class="explorer-page-heading"><h1>London Advanced Premium</h1><p>Compare Explorer passes and manage your access.</p></header>
   <p id="billing-message" tabindex="-1" role="status" aria-live="polite">Loading membership…</p>
   <section class="explorer-access-panel" aria-labelledby="membership-heading">
     <h2 id="membership-heading">Your access</h2>
     <p id="billing-access" class="explorer-access-state">Checking…</p>
     <ul id="billing-plans-status" hidden></ul>
+    <p id="billing-return" hidden><a>Return to your tool</a></p>
     <div class="billing-actions">
       <button type="button" id="billing-refresh">Refresh status</button>
+      <button type="button" id="billing-cancel-checkout" hidden>Abandon open checkout</button>
     </div>
   </section>
   <section aria-labelledby="checkout-heading">
     <h2 id="checkout-heading">Explorer passes</h2>
-    <p>Both passes unlock all Premium tools and end automatically. Checkout uses Stripe test payments in this preview.</p>
+    <p>Both passes unlock Bookshops, Charity Shops, Markets Calendar, Day Trips, Smart Navigator and London by Mood. Both end automatically.
+    Members can request to join the private Facebook group.</p>
     <p id="billing-plan-warning" hidden>You already have an Explorer plan or a payment in progress. You can buy another plan once the current one ends.</p>
+    <details><summary>Test checkout instructions</summary>
+      <p>Use Stripe’s test card 4242 4242 4242 4242 with a future expiry and any three-digit CVC. No real card details.</p>
+      <p>Use 4000 0000 0000 0002 to simulate a decline. You can leave checkout and retry or abandon it here.</p>
+    </details>
     <div class="billing-plans">
       <form data-plan="pass">
         <h3>Explorer Pass</h3><p class="billing-price">£9.99</p><p>30 days of Premium access. One-time payment.</p>
@@ -39,7 +46,16 @@
       </form>
     </div>
   </section>
-  <section aria-labelledby="account-heading">
+  <section id="billing-community" aria-labelledby="community-heading" hidden>
+    <h2 id="community-heading">Members’ Facebook group</h2>
+    <p id="billing-community-status"></p>
+    <form class="billing-actions" id="billing-community-form">
+      <label>Facebook profile link <input type="url" name="profile" maxlength="250" placeholder="https://www.facebook.com/…" required></label>
+      <button type="submit">Request to join</button>
+    </form>
+    <p>This sandbox records and simulates the request. It does not send invitations to a Facebook group.</p>
+  </section>
+  <section id="billing-customer-account" aria-labelledby="account-heading" hidden>
     <h2 id="account-heading">Your account</h2>
     <p id="billing-account-email"></p>
     <form id="billing-sign-out" data-sandbox-signout method="post" hidden><button type="submit">Sign out</button></form>
@@ -49,7 +65,7 @@
       <button type="submit" disabled>Save profile</button>
     </form>
   </section>
-  <section aria-labelledby="newsletter-heading">
+  <section id="billing-newsletter-panel" aria-labelledby="newsletter-heading" hidden>
     <h2 id="newsletter-heading">Newsletter preference</h2>
     <p>Choose whether you’d like to hear from London Advanced. This preview saves your preference.</p>
     <form id="billing-newsletter">

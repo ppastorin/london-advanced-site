@@ -14,6 +14,7 @@
   <nav class="owner-nav" aria-label="Owner navigation">
     <a href="/tools/">Customer portal</a>
     <a href="/admin/test/">Sandbox test controls</a>
+    <a href="/admin/support/">Support and testing handbook</a>
   </nav>
   <header class="explorer-page-heading">
     <h1>Owner dashboard</h1>
@@ -30,9 +31,10 @@
     <div class="owner-toolbar">
       <button id="owner-show-members" type="button" aria-pressed="true">Members</button>
       <button id="owner-show-payments" type="button" aria-pressed="false">Payments</button>
-      <label>Search this page <input id="owner-search" type="search" placeholder="Name or email"></label>
+      <form id="owner-search-form" class="billing-actions"><label>Search accounts <input id="owner-search" type="search" placeholder="Name, account email or member ID"></label><button type="submit">Search</button></form>
       <label>Status <select id="owner-filter"><option value="">All statuses</option></select></label>
       <button id="owner-refresh" type="button">Refresh</button>
+      <button id="owner-export" type="button" disabled>Export displayed records as CSV</button>
     </div>
     <div id="member-admin-results"></div>
     <div class="billing-actions" id="member-admin-pages" hidden>
@@ -42,7 +44,12 @@
   </section>
   <section aria-labelledby="owner-stripe-heading">
     <h2 id="owner-stripe-heading">Stripe Sandbox</h2>
-    <p>Open Stripe for full transaction history and refund actions.</p>
+    <p>Open Stripe for the complete ledger, failed attempts and refunds. London Advanced reports the two current checkouts and up to three recent older checkouts per member page.</p>
+    <p id="owner-stripe-status" role="status"></p>
+    <details><summary>Connect or replace the shared test key</summary>
+      <form id="owner-key" class="billing-actions"><label>Restricted Stripe test key <input type="password" name="key" minlength="28" maxlength="248" autocomplete="off" required></label>
+      <button>Save test key</button></form>
+    </details>
     <div class="billing-actions">
       <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/payments">Stripe payments</a>
       <a href="https://dashboard.stripe.com/acct_1UitaxJnOCETYx6m/test/customers">Stripe customers</a>

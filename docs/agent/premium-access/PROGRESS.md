@@ -48,3 +48,10 @@ Membership keys derive from the verified identity provider's user ID. Existing p
 The private sandbox root and `/tools/` are the customer entry points. They present the tool catalogue, Explorer offers and London Advanced sign-in. `/membership/` presents access and expiry, checkout and payment history, account settings and newsletter preference. The portal and dashboard are English-only in this iteration.
 
 The owner dashboard is `/admin/` and the older `/membership/admin/` URL redirects there. The Worker requires the authenticated host owner for both admin pages and member records. Members and Payments show the records on the current page with refresh, search and status filters. Stripe remains the source for a complete payment history and refund operations. The two-minute expiry test is available under `/admin/test/` and uses the London Advanced test member signed in within the same browser. The preview retains its private hosting gate.
+
+### Invitation pilot MVP
+
+- Approved homepage layout on the pilot origin. Existing public editorial, guide and language links go to London Advanced production. Customer account, billing and all ten tools stay on the pilot.
+- The Worker serves redacted previews on protected dataset routes. Full data requires a verified account and active entitlement. Eligibility is reconciled directly with Stripe; repeat use and direct data requests are covered in QA.
+- The owner can manage complimentary and Free overrides, record Facebook join/removal, search members, inspect payment references and export displayed records. The owner dashboard links to the test and support handbook. Facebook approval is simulated.
+- The invite-only host policy is preserved. Stripe testing uses the existing encrypted test credential or a replacement entered in the owner dashboard. The sandbox only accepts test keys, validated one-off GBP prices and test Checkout sessions.
