@@ -850,7 +850,7 @@ ${safeJson(homeStructuredData())}
   <link rel="stylesheet" href="/styles.css?v=20261106-1">
 </head>
 <body>
-  <div id="site">${main}</div>
+  <div id="site" data-kofi-url="${KOFI_URL}">${main}</div>
   <script src="/content.js"></script>
   <script src="/app.js"></script>
 </body>

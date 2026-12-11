@@ -244,3 +244,14 @@
     font-size: .79rem;
   }
 }
+
+.dt-examples { margin: 0 0 1rem; padding: 1rem; border: 1px solid #d7c9b3; border-radius: .85rem; background: #fffaf3; }
+.dt-examples h2 { margin: 0 0 .35rem; }
+.dt-examples p { margin: 0 0 .6rem; }
+.dt-examples ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: .3rem 1rem;
+}

@@ -1,7 +1,7 @@
 import {copyFile, mkdir, readFile, writeFile} from "node:fs/promises";
-import {footer, navigation, pageHead} from "./build-journal.mjs";
+import {escapeHtml, footer, navigation, pageHead} from "./build-journal.mjs";
 import {COPY} from "../day-trips/copy.mjs";
-import {LIMITS} from "../day-trips/engine.mjs";
+import {catalogueIndex, LIMITS, londonToday, searchTrips} from "../day-trips/engine.mjs";
 import {iconMarkup} from "../day-trips/icons.mjs";
 import {prepareCatalogue} from "../day-trips/catalogue.mjs";
 
@@ -21,20 +21,38 @@ export async function buildDayTrips() {
     writeFile("dist/data/day-trips/catalogue.json", JSON.stringify(catalogue, null, 2) + "\n"),
     writeFile("dist/data/day-trips/timetable.json", JSON.stringify(timetable) + "\n")
   ]);
+  const today = londonToday();
+  const sampleDate = Object.keys(timetable.dates).sort()
+    .find(date => date >= today && new Date(date).getUTCDay() === 2);
+  const trips = searchTrips(catalogueIndex(catalogue), timetable, {date: sampleDate, minutes: 120, railOnly: true});
+  const examples = ["st-albans", "cambridge", "lewes", "rye"].map(id => trips.find(trip => trip.id === id)).filter(Boolean);
   for (const [locale, route] of Object.entries(routes)) {
     const t = COPY[locale];
     const alternateRoute = routes[locale === "en" ? "it" : "en"];
     const localDate = iso => new Intl.DateTimeFormat(locale === "en" ? "en-GB" : "it-IT",
       {dateStyle: "medium", timeZone: "UTC"}).format(new Date(iso));
+    const it = locale === "it";
+    const title = it ? "Gite da Londra in treno e autobus" : "Day Trips from London by Train and Bus";
+    const description = it
+      ? "Trova gite da Londra in treno e autobus entro una, due o tre ore. Filtra per stazione di partenza e controlla il rientro in giornata."
+      : "Find car-free day trips from London in one, two or three hours. Compare departure stations, travel times and same-day returns by train or bus.";
     const head = pageHead({
-      locale, route, alternateRoute, title: `${t.title} | London Advanced`,
-      description: t.description, stylesheets: ["/day-trips/day-trips.css"], noindex: true,
+      locale, route, alternateRoute, title: `${title} | London Advanced`,
+      description, stylesheets: ["/day-trips/day-trips.css"],
       schema: {"@context": "https://schema.org", "@type": "WebApplication", name: t.title}
     });
     const html = `${head}
 <body>${navigation(locale, "day-trips", alternateRoute)}
 <main class="dt-main">
-  <header class="dt-intro"><h1>${t.title}</h1><p>${t.description}</p></header>
+  <header class="dt-intro"><h1>${title}</h1><p>${description}</p></header>
+  ${examples.length ? `<section class="dt-examples" aria-labelledby="dt-examples-title">
+    <h2 id="dt-examples-title">${it ? "Quattro idee in treno entro due ore" : "Four train day trips in under two hours"}</h2>
+    <p>${it ? "Esempi di andata per" : "Sample outward journeys for"} ${localDate(sampleDate)}. ${it ? "Usa i filtri per verificare gli orari e il rientro nella data scelta." : "Use the filters to check times and returns for your date."}</p>
+    <ul>${examples.map(trip => {
+      const terminal = timetable.stops[trip.plan.outward[0][0]].name;
+      return `<li><strong>${escapeHtml(trip.visits[0].name)}</strong> <span>${it ? "da" : "from"} ${escapeHtml(terminal)} · ${trip.minutes} min</span></li>`;
+    }).join("")}</ul>
+  </section>` : ""}
   <noscript><p>${t.nojs}</p></noscript>
   <section data-day-trips hidden>
     <form class="dt-filters" id="day-trip-filters">

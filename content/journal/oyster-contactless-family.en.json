@@ -1,0 +1,56 @@
+{
+  "article_id": "oyster-contactless-family",
+  "editorial_status": "published",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-11T13:20:00Z"
+  },
+  "published_at": "2026-12-11T13:20:00Z",
+  "updated_at": "2026-12-11T13:20:00Z",
+  "locale": "en",
+  "slug": "oyster-vs-contactless-london-family-guide",
+  "title": "Oyster vs contactless in London for families",
+  "seo_title": "Oyster vs Contactless in London for Families | London Advanced",
+  "description": "Compare Oyster and contactless for a family trip to London. Check free travel for children, the Young Visitor discount and daily and weekly fare caps.",
+  "dek": "The children’s ages, the dates of your visit and the Oyster cards you already have can change the cheapest way to pay.",
+  "eyebrow": "Practical London · Transport",
+  "images": [
+    {
+      "src": "/assets/journal/22 - Musical London/22 - Musical London Astley 2.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Freston Road beneath the railway viaduct near Latimer Road today",
+      "caption": "The railway viaduct near Latimer Road, seen from Freston Road in west London.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1367
+    }
+  ],
+  "related_tools": [
+    "travel-fare-calculator"
+  ],
+  "tags": [
+    "Oyster",
+    "contactless",
+    "TfL"
+  ],
+  "sources": [
+    {
+      "label": "TfL · Visitors to London",
+      "url": "https://tfl.gov.uk/how-to-pay/visitors-to-london",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "TfL · Caps and Travelcard prices",
+      "url": "https://tfl.gov.uk/fares/find-fares/caps-and-travelcard-prices",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "TfL · Free and discounted travel",
+      "url": "https://tfl.gov.uk/fares/free-and-discounted-travel",
+      "checked_at": "2026-12-11"
+    }
+  ],
+  "body": "For a family staying in Zones 1–2, start with the children’s ages. With two adults and children aged 10 and 13, the adults can each use contactless, the younger child can travel free with an adult on eligible services, and the 13-year-old can use an Oyster card with the Young Visitor discount. [Compare costs for your dates](/home/travel-fare-calculator/).\n\n## Adults: stick to one card or device each\n\nContactless is convenient if TfL accepts your card. Each paying traveller needs their own card or device. Where a journey requires touching out, use the same device or card you touched in with. TfL can treat a physical card and the phone it’s stored on as separate payment methods. Check your bank’s fees if you’re using a card issued abroad.\n\n## Under 11: check where accompanied travel is free\n\nChildren under 11 can travel free on the Tube, DLR, London Overground and Elizabeth line when accompanied by a fare-paying adult, subject to TfL’s conditions. National Rail services can have different rules. Check [TfL’s children’s fare rules](https://tfl.gov.uk/fares/free-and-discounted-travel) if your plans include trains beyond the TfL network.\n\n## Ages 11–15: ask for the Young Visitor discount\n\nTfL staff can add the Young Visitor discount to the child’s Oyster card. It gives half adult-rate pay-as-you-go fares and caps for up to 14 days. A regular contactless bank card charges the adult rate. If you need to buy an Oyster card, factor in the card fee and any credit you might have left at the end.\n\n## The weekly cap runs Monday to Sunday\n\nA Thursday-to-Tuesday stay crosses two capping weeks. Compare the estimated fare, the amount you need to load onto Oyster and any leftover credit. The calculator estimates Zones 1–2 travel and assumes enough eligible journeys to reach the daily cap. For a single journey, including airport routes, use [TfL’s Single Fare Finder](https://tfl.gov.uk/fares/find-fares/single-fare-finder).\n\n[Open the Oyster and contactless cost calculator](/home/travel-fare-calculator/)."
+}

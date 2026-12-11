@@ -1,5 +1,5 @@
 import {COPY} from './copy.mjs';
-import {esc,marketCard} from './render.mjs';
+import {esc,marketCard,weekendHighlights} from './render.mjs';
 import {addDays,calendarDays,dateLabel,day,expandMarkets,filterMarkets,isStale,londonToday,monthEnd,monthStart,rangeBounds,shiftMonth,validDate,weekendRange,weekStart} from './engine.mjs';
 const root=document.querySelector('[data-market-app]');
 const locale=document.documentElement.lang.startsWith('it')?'it':'en',t=COPY[locale];
@@ -13,7 +13,7 @@ const mobile=()=>window.matchMedia('(max-width: 760px)').matches;
 function syncUrl() {
  const p=new URLSearchParams();
  for(const [key,val] of Object.entries({date:state.date,from:state.from,until:state.until,q:state.query,category:state.category==='all'?'':state.category,area:state.area==='all'?'':state.area,view:state.view==='list'?'list':'',weekend:state.weekend?'1':''})) if(val)p.set(key,val);
- history.replaceState(null,'',location.pathname+(p.size?'?'+p:''));
+ history.replaceState(null,'',location.pathname+(p.size?'?'+p:'')+location.hash);
  const language=document.querySelectorAll('.language-switch,.mobile-language-switch');
  for(const link of language)link.search=p.toString();
 }
@@ -88,7 +88,10 @@ $('market-date-until').addEventListener('change',event=>changeRange('until',even
 try {
  const response=await fetch('/data/markets.json');if(!response.ok)throw new Error('HTTP '+response.status);
  feed=await response.json();events=expandMarkets(feed).filter(m=>m.date>=today);
- if(!params.has('date')&&!initialRange)state.date=events[0]?.date||today;
+ if(state.weekend)state.date=weekendRange(today)[0];
+ else if(!params.has('date')&&!initialRange)state.date=events[0]?.date||today;
+ document.querySelector('[data-weekend-highlights]').innerHTML=weekendHighlights(events,locale,today);
  root.hidden=false;document.querySelector('[data-markets-fallback]').hidden=true;render();
+ if(location.hash==='#wknd-market-results')$('wknd-market-results').scrollIntoView();
  window.matchMedia('(max-width: 760px)').addEventListener('change',render);
 } catch { $('markets-status').textContent=t.error; }
