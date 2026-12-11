@@ -105,7 +105,7 @@ async function pilotStripeEnvironment(env, ownerId = null) {
 }
 
 async function accessForTool(request, env) {
-  if (!env.DB || !sandboxAccountsReady(env) || !request.headers.get("oai-authenticated-user-id")) return {tier:"free"};
+  if (!env.DB || !sandboxAccountsReady(env)) return {tier:"free"};
   try {
     const customer = await currentSandboxAccount(request, env);
     if (!customer) return {tier:"free"};
@@ -424,15 +424,14 @@ function expiryTestResponse(value) {
 
 async function handleMembership(request, env, url) {
   try {
-    // The hosted owner-private sandbox supplies this identity. Demo grants only affect that identity.
     const identity = request.headers.get("oai-authenticated-user-id");
-    if (!identity) throw billingError("Sign in to the private sandbox.", 401);
+    const managed = typeof sandboxAccountsReady === "function" && sandboxAccountsReady(env);
+    if (!identity && !managed) throw billingError("Sign in to the private sandbox.", 401);
     if (!env.DB) throw billingError("Membership storage is unavailable.", 503);
     const now = Math.floor(Date.now() / 1000);
     const route = url.pathname;
     const platformEmail = sandboxMemberEmail(request);
-    const admin = isSandboxBillingAdmin(env, platformEmail);
-    const managed = typeof sandboxAccountsReady === "function" && sandboxAccountsReady(env);
+    const admin = Boolean(identity && isSandboxBillingAdmin(env, platformEmail));
     const operatorRoute = ["/api/membership/admin", "/api/membership/connect", "/api/membership/grant", "/api/membership/community-review"].includes(route);
     const customer = managed && !operatorRoute ? await currentSandboxAccount(request, env) : null;
     if (managed && !operatorRoute && !customer) throw billingError("Sign in to your London Advanced account first.", 401);
