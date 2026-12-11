@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "itinerary_id": "roman-london",
+  "editorial_status": "draft",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Londra romana: mura, culti e la città sotterranea",
+  "slug": "londra-romana-itinerario-a-piedi",
+  "seo_title": "Londra romana a piedi: 8 tappe nella City",
+  "description": "Esplora la Londra romana a piedi, da St Bride’s a Vine Street, passando per l’anfiteatro di Guildhall, il Mithraeum, Billingsgate e Tower Hill.",
+  "eyebrow": "Itinerario di un giorno · City di Londra",
+  "dek": "Un pavimento romano sotto una chiesa di Fleet Street, un’arena sotto una galleria e un tempio sotto gli uffici. Otto tappe per scoprire cosa resta di Londinium, sopra e sotto la City.",
+  "theme": "layers-of-history",
+  "area": "city-of-london",
+  "best_day": "weekday",
+  "environment": "mixed",
+  "walking_level": "moderate",
+  "transit_level": "none",
+  "duration": "10:00–16:00 · circa 6 ore",
+  "distance_km": 4.6,
+  "pace_note": "Orari indicativi da martedì a venerdì, con una pausa pranzo. A Billingsgate è previsto il passaggio all’esterno. Se prenoti la visita guidata, parti dal suo orario e adatta le altre tappe.",
+  "season": "Tutto l’anno. Nelle giornate invernali più brevi raggiungi le mura di Tower Hill prima del tramonto. Controlla gli orari dei giorni festivi.",
+  "accessibility_notes": "Il percorso completo comprende scale per le cripte e tratti di pavimentazione irregolare. A Billingsgate si entra solo tramite scale. L’anfiteatro è servito da ascensore. Se penombra o suoni possono crearti difficoltà, informati presso il Mithraeum.",
+  "stops": [
+    {
+      "order": 1,
+      "location_id": "st-brides-church",
+      "name": "St Bride’s Church e il pavimento romano",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=St+Bride%27s+Church%2C+Fleet+Street%2C+London+EC4Y+8AU",
+      "arrival": "10:00",
+      "duration_minutes": 30,
+      "summary": "Comincia dalla chiesa di Wren, appena dietro Fleet Street. Nella cripta, cerca il pavimento romano a tessere dietro l’altare della cappella. Risalendo, osserva quanto sia più in basso rispetto alla strada.",
+      "opening_note": "La chiesa apre di norma alle 8 nei feriali e alle 10 nel fine settimana. Consulta il calendario per funzioni, chiusure e accesso alla cripta.",
+      "transport_to_next": "Prosegui verso est lungo Fleet Street e Ludgate Hill, poi attraversa la City fino a Guildhall Yard",
+      "travel_minutes": 20
+    },
+    {
+      "order": 2,
+      "location_id": "londons-roman-amphitheatre",
+      "name": "L’anfiteatro romano di Londra",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE",
+      "arrival": "10:50",
+      "duration_minutes": 40,
+      "summary": "Segui la curva scura sul selciato di Guildhall Yard prima di entrare nella galleria. La linea dà la misura dell’arena. Al piano inferiore, cerca l’ingresso orientale e i resti delle canalette in legno sotto il vetro.",
+      "opening_note": "Ingresso gratuito dalla Guildhall Art Gallery. Di norma tutti i giorni, 10:00–17:00, con ultimo ingresso alle 16:45. Prenotazione consigliata.",
+      "transport_to_next": "Raggiungi Noble Street per vedere i tratti di mura a vista, poi continua verso est fino a St Alphage Garden",
+      "travel_minutes": 15
+    },
+    {
+      "order": 3,
+      "location_id": "st-alphage-garden",
+      "name": "Le mura del Barbican e St Alphage Garden",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=St+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE",
+      "arrival": "11:45",
+      "duration_minutes": 30,
+      "summary": "Confronta i frammenti lungo Noble Street con il muro di St Alphage Garden. Qui il forte e le mura romane si conservano sotto terra. La muratura a vista è medievale, compresa la merlatura in mattoni attribuita ai lavori del 1477.",
+      "opening_note": "Tappa all’aperto. Usa i marciapiedi e i percorsi pedonali pubblici attorno a London Wall e al Barbican.",
+      "transport_to_next": "Scendi verso sud attraversando la City in direzione di Bank e Walbrook",
+      "travel_minutes": 15
+    },
+    {
+      "order": 4,
+      "location_id": "london-mithraeum",
+      "name": "London Mithraeum",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=London+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA",
+      "arrival": "12:30",
+      "duration_minutes": 45,
+      "summary": "Soffermati sui piccoli reperti degli scavi di Walbrook prima di scendere al tempio di Mitra, scoperto nel 1954. Luci e suoni danno il tono alla visita. Quando gli occhi si abituano, cerca il profilo dei muri bassi.",
+      "opening_note": "Ingresso gratuito. Se puoi, prenota una fascia oraria. Di norma apre da martedì a sabato dalle 10 alle 18 e la domenica dalle 12 alle 17. Controlla il calendario prima di partire.",
+      "transport_to_next": "Passa da Monument per raggiungere Lower Thames Street. Il programma lascia tempo per un pranzo veloce tra Bank e Monument",
+      "travel_minutes": 10
+    },
+    {
+      "order": 5,
+      "location_id": "st-magnus-the-martyr",
+      "name": "St Magnus the Martyr e l’accesso al vecchio ponte",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=St+Magnus+the+Martyr%2C+Lower+Thames+Street%2C+London+EC3R+6DN",
+      "arrival": "14:00",
+      "duration_minutes": 25,
+      "summary": "Cerca la targa che indica il vecchio accesso al London Bridge. Dentro la chiesa, il plastico mostra quanto fossero fitti gli edifici e le botteghe che occupavano il ponte.",
+      "opening_note": "La chiesa indica questi orari: da martedì a venerdì 10:00–16:00, con messa alle 12:30, e domenica 10:00–13:00, con messa solenne alle 11. Se vieni di sabato per la visita alle terme, conta di vedere l’esterno.",
+      "transport_to_next": "Prosegui verso est su Lower Thames Street fino al civico 101",
+      "travel_minutes": 5
+    },
+    {
+      "order": 6,
+      "location_id": "billingsgate-roman-house-and-baths",
+      "name": "Casa e terme romane di Billingsgate",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=Billingsgate+Roman+House+and+Baths%2C+101+Lower+Thames+Street%2C+London+EC3R+6DL",
+      "arrival": "14:30",
+      "duration_minutes": 10,
+      "summary": "Sotto un edificio per uffici si conservano una casa romana e le terme private aggiunte in seguito. Con il biglietto, calcola circa un’ora per vedere gli ambienti e ciò che resta del sistema di riscaldamento. Dalla strada i resti non sono visibili.",
+      "opening_note": "Le 14:30 indicano il passaggio all’esterno nel percorso feriale. Si entra solo con una visita guidata stagionale su prenotazione. Le visite regolari del sabato sono terminate a novembre 2026. Controlla le nuove date e le eventuali visite speciali.",
+      "transport_to_next": "Continua verso Tower Hill passando davanti ad All Hallows by the Tower",
+      "travel_minutes": 10
+    },
+    {
+      "order": 7,
+      "location_id": "tower-hill-london-wall",
+      "name": "Le mura di Tower Hill e All Hallows by the Tower",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=London+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ",
+      "arrival": "14:50",
+      "duration_minutes": 25,
+      "summary": "Le fasce di laterizi rossi nella parte bassa del muro aiutano a riconoscere il tratto romano sotto le aggiunte successive. Se la cripta di All Hallows è aperta, ritagliati un po’ di tempo in più per vedere il suo pavimento romano.",
+      "opening_note": "Il muro, gestito da English Heritage, è visibile gratuitamente nelle ore di luce. All Hallows è una chiesa attiva e ha orari di visita propri.",
+      "transport_to_next": "Cammina verso nord in direzione di Aldgate e usa l’ingresso in Jewry Street per la mostra di Vine Street",
+      "travel_minutes": 10
+    },
+    {
+      "order": 8,
+      "location_id": "city-wall-at-vine-street",
+      "name": "City Wall at Vine Street",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=City+Wall+at+Vine+Street%2C+12+Jewry+Street%2C+London+EC3N+2HT",
+      "arrival": "15:25",
+      "duration_minutes": 35,
+      "summary": "Cerca la base della torre sporgente oltre la linea delle mura romane. La mostra accosta un tratto delle fortificazioni agli oggetti recuperati durante gli scavi sul posto.",
+      "opening_note": "Ingresso gratuito. La sede indica 9:00–18:00 tutti i giorni, tranne i festivi nazionali. Controlla la pagina di prenotazione. L’ingresso è al 12 di Jewry Street."
+    }
+  ],
+  "body": "## Comincia guardando a terra\n\nA Guildhall Yard si attraversa spesso la curva scura del selciato senza accorgersene. Se la segui, comincia a delinearsi un ovale più grande di quanto la piazza lasci immaginare. Poi scendi sotto la galleria. L’ingresso orientale e i frammenti delle canalette in legno bastano a dare un senso a quel segno in superficie. Da qui dovevano entrare e uscire migliaia di persone. E anche l’acqua piovana doveva trovare una via d’uscita.\n\nLa passeggiata parte un po’ più a ovest, a St Bride’s, appena dietro Fleet Street. Il pavimento a tessere della cripta è il frammento più piccolo della giornata, e forse il più immediato. È dietro l’altare. Quando torni in strada, fai caso al dislivello. Il pavimento romano, la cripta e la chiesa di Wren occupano lo stesso pezzo di Londra a tre altezze diverse. È un’immagine da tenere a mente per il resto del percorso.\n\n## Dall’arena al confine della città\n\nDa Guildhall fai la breve deviazione per Noble Street, poi raggiungi St Alphage Garden. Qui si capisce quanto sia facile chiamare «romano» un muro che è stato rifatto più volte. Il lato settentrionale del forte di Cripplegate fu incorporato nelle successive difese romane della città. Secondo Historic England, quei resti si conservano sotto il livello del terreno. La muratura che hai davanti agli occhi è medievale. La merlatura in mattoni risalirebbe ai lavori ordinati nel 1477.\n\nVale la pena fermarsi qualche minuto nel giardino. Un tempo il muro divideva la città dal territorio circostante. Oggi si attraversa London Wall per spostarsi da una strada all’altra o per andare in ufficio. Da vicino si riesce ancora a seguire quella linea.\n\n## Le piccole cose di Walbrook\n\nAl London Mithraeum dedica un po’ di tempo alle vetrine prima di scendere nel tempio. I reperti di Walbrook raccontano la vita quotidiana, poi luci e suoni cambiano il tono della visita. Il tempio fu scoperto nel 1954. Dopo gli scavi le sue strutture furono spostate e infine ricostruite nei pressi della posizione originaria, sotto l’edificio di Bloomberg.\n\nL’accostamento con l’anfiteatro funziona soprattutto per il cambio di scala. A Guildhall ci si immagina una folla tutt’intorno all’arena. Qui si scende in un ambiente raccolto e ci si rende conto di quanto poche persone sarebbero bastate a riempirlo.\n\n## Cerca l’accesso al ponte scomparso\n\nDa Walbrook puoi fermarti per pranzo tra Bank e Monument prima di scendere verso St Magnus the Martyr. Davanti alla chiesa, prova a immaginare il traffico diretto al ponte. Il vecchio London Bridge raggiungeva la riva nord proprio qui. Quello attuale è più a ovest. Il plastico all’interno della chiesa mostra come case e botteghe occupassero il ponte, con una densità difficile da intuire su una pianta.\n\nPochi minuti più a est, a Billingsgate, la scala diventa domestica. Le terme furono aggiunte a una casa esistente e gli ambienti raccontano come l’edificio cambiò nel tempo. I resti emersero nel 1848, durante la costruzione della Borsa del carbone. Oggi l’ingresso è dentro un edificio per uffici. Dalla strada si capisce soprattutto quanto la City abbia continuato a costruire sopra quelle stanze.\n\n## Due modi di leggere le mura\n\nA Tower Hill cerca i filari di laterizi rossi in basso. English Heritage data il muro romano attorno al 200 d.C. Alzando lo sguardo, la muratura cambia dove cominciano le aggiunte successive. Se hai tempo, entra ad [All Hallows by the Tower](https://ahbtt.org.uk/visit/) per vedere un altro pavimento romano nella cripta di una chiesa tuttora in uso, come all’inizio della passeggiata.\n\nConcludi a Vine Street, dove la base di una torre difensiva sporge dalla linea delle mura. Ripensa a come sono venuti alla luce i tre siti sotterranei della giornata. Per l’anfiteatro furono i lavori per una galleria, per il tempio un cantiere del dopoguerra, per le terme la costruzione di una borsa. La continua ricostruzione della City ha sepolto questi luoghi e, in alcuni casi, li ha resi di nuovo visibili.\n\n## Organizza la giornata attorno agli orari\n\nDa martedì a venerdì è più semplice seguire il programma proposto ed entrare a St Magnus. Se hai poco margine, prenota per tempo [la Guildhall Art Gallery e l’anfiteatro](https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery) e [il Mithraeum](https://www.londonmithraeum.com/). Controlla anche [Vine Street](https://citywallvinestreet.org/) e gli orari delle chiese. Per la partenza sono comode Blackfriars e City Thameslink. All’arrivo hai vicino Aldgate e Tower Hill.\n\nSe trovi una [visita guidata a Billingsgate](https://onecitylondon.com/directory/billingsgate-roman-house-and-baths/), prenota quella per prima e organizza le altre tappe di conseguenza. L’ultima stagione pubblicata prevedeva visite di sabato. In quel caso, guarda St Magnus dall’esterno, sposta il pranzo in base alla visita e lascia Tower Hill e Vine Street per dopo. Puoi anche fare il percorso feriale e tornare un altro giorno per le terme.\n\nPer la versione breve, parti dal perimetro dell’arena a Guildhall Yard, passa dalle mura di St Alphage Garden e termina a Tower Hill. Tutte e tre le tappe si possono fare all’aperto.",
+  "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=St+Bride%27s+Church%2C+Fleet+Street%2C+London+EC4Y+8AU&destination=City+Wall+at+Vine+Street%2C+12+Jewry+Street%2C+London+EC3N+2HT&travelmode=walking&waypoints=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE%7CRoman+Wall%2C+Noble+Street%2C+City+of+London%7CSt+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE%7CLondon+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA%7CSt+Magnus+the+Martyr%2C+Lower+Thames+Street%2C+London+EC3R+6DN%7CBillingsgate+Roman+House+and+Baths%2C+101+Lower+Thames+Street%2C+London+EC3R+6DL%7CLondon+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ",
+  "additional_map_links": [
+    {
+      "label": "Percorso su cellulare · da St Bride’s al Mithraeum",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=St+Bride%27s+Church%2C+Fleet+Street%2C+London+EC4Y+8AU&destination=London+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA&travelmode=walking&waypoints=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE%7CRoman+Wall%2C+Noble+Street%2C+City+of+London%7CSt+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE"
+    },
+    {
+      "label": "Percorso su cellulare · dal Mithraeum a Vine Street",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=London+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA&destination=City+Wall+at+Vine+Street%2C+12+Jewry+Street%2C+London+EC3N+2HT&travelmode=walking&waypoints=St+Magnus+the+Martyr%2C+Lower+Thames+Street%2C+London+EC3R+6DN%7CBillingsgate+Roman+House+and+Baths%2C+101+Lower+Thames+Street%2C+London+EC3R+6DL%7CLondon+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ"
+    },
+    {
+      "label": "Passeggiata breve all’aperto · da Guildhall Yard a Tower Hill",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE&destination=London+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ&travelmode=walking&waypoints=Roman+Wall%2C+Noble+Street%2C+City+of+London%7CSt+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE"
+    }
+  ],
+  "map": {
+    "src": "/assets/itineraries/roman-london-route-map.webp",
+    "alt": "Mappa delle otto tappe da St Bride’s Church a Vine Street, passando per Guildhall, Barbican, Walbrook e Tower Hill.",
+    "caption": "Il percorso segue strade e passaggi pedonali pubblici. La mappa indica l’ingresso o il punto di osservazione all’aperto di ogni tappa.",
+    "credit": "London Advanced · OpenStreetMap contributors",
+    "width": 1400,
+    "height": 1582
+  },
+  "images": [
+    {
+      "src": "/assets/itineraries/roman-london-mithraeum.webp",
+      "role": "hero",
+      "stop_order": 4,
+      "alt": "Muri bassi in pietra illuminati ai due lati del tempio romano del London Mithraeum.",
+      "caption": "Il tempio di Mitra sotto Walbrook.",
+      "credit": "Paolo Pastorino",
+      "width": 1092,
+      "height": 1366,
+      "focal_x": 50,
+      "focal_y": 59
+    },
+    {
+      "src": "/assets/itineraries/roman-london-old-london-bridge.webp",
+      "role": "stop",
+      "stop_order": 5,
+      "alt": "Plastico del vecchio London Bridge con file di edifici sopra le arcate in pietra.",
+      "caption": "Il plastico di St Magnus mostra quanto fossero fitti gli edifici sul vecchio London Bridge.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536,
+      "preserve_ratio": true
+    }
+  ],
+  "related_articles": [
+    "city-dragon-walk",
+    "london-museum-smithfield"
+  ],
+  "related_itineraries": [],
+  "tags": [
+    "Londra romana",
+    "Londinium",
+    "City di Londra",
+    "archeologia",
+    "mura di Londra"
+  ],
+  "sources": [
+    {
+      "label": "St Bride’s Church, informazioni per la visita",
+      "url": "https://www.stbrides.com/visit-us/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "Guildhall Art Gallery e anfiteatro, orari e prenotazioni",
+      "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "London Museum, storia dell’anfiteatro romano",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/roman-amphitheatre-central-london/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "Historic England, scheda di St Alphage Garden",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1018886",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "London Mithraeum, informazioni per la visita",
+      "url": "https://www.visitlondon.com/things-to-do/place/45615751-london-mithraeum",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "London Museum, storia del tempio di Mitra",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/roman-londons-temple-mithras/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "St Magnus the Martyr, orari e storia",
+      "url": "https://www.stmagnusmartyr.org.uk/about-us/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "Billingsgate, informazioni e prenotazione delle visite",
+      "url": "https://onecitylondon.com/directory/billingsgate-roman-house-and-baths/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "English Heritage, le mura a Tower Hill",
+      "url": "https://www.english-heritage.org.uk/visit/places/london-wall/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "All Hallows by the Tower, museo della cripta",
+      "url": "https://ahbtt.org.uk/visit/crypt/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "City Wall at Vine Street, ingresso gratuito",
+      "url": "https://citywallvinestreet.org/",
+      "checked_at": "2026-12-11"
+    }
+  ],
+  "updated_at": "2026-12-11T21:45:00Z"
+}

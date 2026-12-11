@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "itinerary_id": "roman-london",
+  "editorial_status": "draft",
+  "approval": {
+    "status": "pending"
+  },
+  "title": "Roman London: Walls, Worship and the City Beneath",
+  "slug": "roman-london-walking-itinerary",
+  "seo_title": "Roman London walk: 8 stops through the City",
+  "description": "Walk through Roman London from St Bride’s to Vine Street, via Guildhall’s amphitheatre, the Mithraeum, Billingsgate and the wall at Tower Hill.",
+  "eyebrow": "One-day itinerary · City of London",
+  "dek": "There’s a Roman floor under a Fleet Street church, an arena beneath an art gallery and a temple below an office block. Follow eight stops through the City to see what survives at each level.",
+  "theme": "layers-of-history",
+  "area": "city-of-london",
+  "best_day": "weekday",
+  "environment": "mixed",
+  "walking_level": "moderate",
+  "transit_level": "none",
+  "duration": "10:00–16:00 · about 6 hours",
+  "distance_km": 4.6,
+  "pace_note": "Indicative Tuesday–Friday timetable with time for lunch. The Billingsgate slot is for the exterior. If you book a tour, put it in the diary first and shift the other stops around it.",
+  "season": "Year-round. On short winter days, reach the wall at Tower Hill before dusk. Check bank-holiday hours separately.",
+  "accessibility_notes": "The full walk includes stairs into crypts and uneven street surfaces. Billingsgate is stair access only. The amphitheatre is served by a lift. Check with the Mithraeum before visiting if low light or sound affects you.",
+  "stops": [
+    {
+      "order": 1,
+      "location_id": "st-brides-church",
+      "name": "St Bride’s Church and its Roman pavement",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=St+Bride%27s+Church%2C+Fleet+Street%2C+London+EC4Y+8AU",
+      "arrival": "10:00",
+      "duration_minutes": 30,
+      "summary": "Start behind Fleet Street at Wren’s church. In the crypt, look behind the chapel altar for the tessellated Roman pavement. On your way back up, notice how far below the street it sits.",
+      "opening_note": "The church normally opens at 08:00 on weekdays and 10:00 at weekends. Check the church calendar for services, closures and crypt access.",
+      "transport_to_next": "Walk east along Fleet Street and Ludgate Hill, then through the City to Guildhall Yard",
+      "travel_minutes": 20
+    },
+    {
+      "order": 2,
+      "location_id": "londons-roman-amphitheatre",
+      "name": "London’s Roman Amphitheatre",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE",
+      "arrival": "10:50",
+      "duration_minutes": 40,
+      "summary": "Trace the dark arc in Guildhall Yard before going into the gallery. The line gives you the scale of the arena. Downstairs, look for the eastern entrance and the surviving timber drains beneath the glass.",
+      "opening_note": "The amphitheatre is free and is normally open daily 10:00–17:00, with last admission at 16:45. Booking is recommended. Enter through Guildhall Art Gallery.",
+      "transport_to_next": "Head towards Noble Street to see the exposed wall fragments, then continue east to St Alphage Garden",
+      "travel_minutes": 15
+    },
+    {
+      "order": 3,
+      "location_id": "st-alphage-garden",
+      "name": "Barbican wall circuit and St Alphage Garden",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=St+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE",
+      "arrival": "11:45",
+      "duration_minutes": 30,
+      "summary": "Compare the fragments along Noble Street with the wall at St Alphage Garden. Here the Roman fort and wall survive below ground. The masonry you can see above ground is medieval, including brick battlements thought to date to the 1477 repairs.",
+      "opening_note": "Outdoor stop. Stick to public pavements and paths around London Wall and the Barbican estate.",
+      "transport_to_next": "Head south through the City towards Bank and Walbrook",
+      "travel_minutes": 15
+    },
+    {
+      "order": 4,
+      "location_id": "london-mithraeum",
+      "name": "London Mithraeum",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=London+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA",
+      "arrival": "12:30",
+      "duration_minutes": 45,
+      "summary": "Look at the small finds from the Walbrook excavations before descending to the Temple of Mithras. The temple was discovered in 1954. Light and sound set the atmosphere, then your eyes adjust enough to pick out the low walls.",
+      "opening_note": "Free. Reserve a time in advance if you can. The usual hours are 10:00–18:00 Tuesday to Saturday and 12:00–17:00 Sunday. Check the calendar before travelling.",
+      "transport_to_next": "Walk towards Lower Thames Street via Monument. The timetable leaves a short lunch break around Bank or Monument",
+      "travel_minutes": 10
+    },
+    {
+      "order": 5,
+      "location_id": "st-magnus-the-martyr",
+      "name": "St Magnus the Martyr and the old bridge approach",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=St+Magnus+the+Martyr%2C+Lower+Thames+Street%2C+London+EC3R+6DN",
+      "arrival": "14:00",
+      "duration_minutes": 25,
+      "summary": "Look for the plaque marking the former approach to London Bridge. Inside the church, the model shows how closely houses and shops once crowded the old crossing.",
+      "opening_note": "The church lists visitor hours Tuesday to Friday 10:00–16:00, with Mass at 12:30, and Sunday 10:00–13:00, with High Mass at 11:00. On a Saturday tour day, plan to see the exterior.",
+      "transport_to_next": "Continue east along Lower Thames Street to number 101",
+      "travel_minutes": 5
+    },
+    {
+      "order": 6,
+      "location_id": "billingsgate-roman-house-and-baths",
+      "name": "Billingsgate Roman House and Baths",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=Billingsgate+Roman+House+and+Baths%2C+101+Lower+Thames+Street%2C+London+EC3R+6DL",
+      "arrival": "14:30",
+      "duration_minutes": 10,
+      "summary": "A Roman house and its later private baths survive beneath an office building. With a ticket, allow about an hour to see the rooms and what remains of their heating system. From the street, the ruins themselves are hidden.",
+      "opening_note": "14:30 is an exterior waypoint in the weekday plan. The interior is available by pre-booked seasonal guided tour only. The regular 2026 Saturday season ended in November. Check new listings and occasional special tours before planning around it.",
+      "transport_to_next": "Continue towards Tower Hill, passing All Hallows by the Tower on the way",
+      "travel_minutes": 10
+    },
+    {
+      "order": 7,
+      "location_id": "tower-hill-london-wall",
+      "name": "Tower Hill wall and All Hallows by the Tower",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=London+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ",
+      "arrival": "14:50",
+      "duration_minutes": 25,
+      "summary": "The red tile courses low in the wall help you pick out Roman construction beneath the later masonry. If the crypt at All Hallows is open, add a short stop for its Roman pavement and allow extra time.",
+      "opening_note": "The English Heritage wall is free to see in daylight. All Hallows is a working church and has separate visitor arrangements.",
+      "transport_to_next": "Walk north towards Aldgate and use the Jewry Street entrance for the Vine Street exhibition",
+      "travel_minutes": 10
+    },
+    {
+      "order": 8,
+      "location_id": "city-wall-at-vine-street",
+      "name": "City Wall at Vine Street",
+      "place_url": "https://www.google.com/maps/search/?api=1&query=City+Wall+at+Vine+Street%2C+12+Jewry+Street%2C+London+EC3N+2HT",
+      "arrival": "15:25",
+      "duration_minutes": 35,
+      "summary": "Look for the base of the Roman bastion, which projected beyond the line of the wall. The exhibition brings together part of the defences and objects found during excavation on the site.",
+      "opening_note": "Free. The venue lists 09:00–18:00 daily except bank holidays. Check its booking page. Enter at 12 Jewry Street."
+    }
+  ],
+  "body": "## Start by looking down\n\nIn Guildhall Yard, people cross the black curve in the pavement without breaking stride. Follow it and you begin to make out an oval bigger than the square at first suggests. Then go downstairs. The eastern entrance and pieces of wooden drain are enough to give the line above ground a purpose. Thousands of people once needed to get in and out of the arena. Rainwater needed a way out, too.\n\nStart a little farther west, at St Bride’s off Fleet Street. The tessellated floor in the crypt is the smallest fragment on the walk and one of the easiest to understand. Look behind the chapel altar, then count the change in level on your way up. The Roman floor, the crypt and Wren’s church occupy the same patch of London at three different heights. Keep that image in mind as you walk east.\n\n## From the arena to the edge of town\n\nFrom Guildhall, make the short detour to Noble Street before reaching St Alphage Garden. The Barbican is a good place to see how easily the word “Roman” can flatten the history of a wall. At St Alphage, the northern side of the Cripplegate fort was incorporated into the later Roman city defences. Historic England places those Roman remains below the present surface. At eye level you are looking at medieval masonry, with brick battlements thought to belong to repairs ordered in 1477.\n\nGive the garden a few minutes. The wall once divided the city from the land beyond it. Today people cross London Wall on their way between streets and offices. The old line still makes sense when you stand beside it and see how far it continues.\n\n## The small things at Walbrook\n\nAt the London Mithraeum, give the cases upstairs as much attention as the temple. Objects found along the Walbrook give a sense of everyday life before the light-and-sound presentation leads you into the sanctuary. The temple was uncovered in 1954. Its foundations were moved after excavation and eventually reconstructed near their original position, below Bloomberg’s building.\n\nThe shift in scale makes this the strongest pairing of the morning. At Guildhall you have to imagine crowds around a large arena. At Walbrook you descend into a comparatively small room and can see how few people it would take to fill it.\n\n## Find the bridge that moved\n\nFrom Walbrook, stop for lunch around Bank or Monument before heading down to St Magnus the Martyr. Stand outside the church and try to picture traffic coming straight past it. The old London Bridge met the north bank here. The bridge people cross today is farther west. Inside, the church’s model gives the shops and houses on the old crossing a density that a street map cannot convey.\n\nA few minutes east, the Billingsgate house and baths tell a more private story. The baths were added to an existing house, meaning you can read the surviving rooms as a building that changed with the people who used it. The remains came to light in 1848 during work for the Coal Exchange. The current entrance is in an office building. Time spent outside mainly tells you how thoroughly the later City has covered the site.\n\n## Read the wall twice\n\nAt Tower Hill, pick out the horizontal bands of red tile low in the masonry. English Heritage dates the original wall here to around AD 200. Look up and the stonework changes as the later defences rise above it. If there is time, call in at [All Hallows by the Tower](https://ahbtt.org.uk/visit/) to see another Roman pavement in a working church, a counterpart to the one at St Bride’s.\n\nFinish at Vine Street, where you can see the base of a bastion jutting out from the line of the wall. By now the pattern of the day is visible. The arena was found while work was under way on an art gallery, the temple during post-war building and the baths during construction of an exchange. The City’s habit of building on the same ground is part of the reason these fragments are still here to be found.\n\n## Make the day fit the doors\n\nTuesday to Friday is the simplest choice for the suggested timetable and the St Magnus interior. Book [Guildhall Art Gallery and the amphitheatre](https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery) and [the Mithraeum](https://www.londonmithraeum.com/) first if your times are tight. Check [Vine Street](https://citywallvinestreet.org/) and the churches before leaving. The walk starts within reach of Blackfriars or City Thameslink and ends near Aldgate or Tower Hill.\n\nIf [a Billingsgate tour](https://onecitylondon.com/directory/billingsgate-roman-house-and-baths/) is available, book that first and move the other stops around it. The most recent advertised season was on Saturdays. For that version, see St Magnus from outside, take lunch around the tour time and leave Tower Hill and Vine Street for afterwards. You can also keep the weekday walk and return separately for the baths.\n\nFor a shorter walk, start with the arena outline in Guildhall Yard, pass the wall at St Alphage Garden and finish at Tower Hill. You can read all three outdoors.",
+  "google_maps_url": "https://www.google.com/maps/dir/?api=1&origin=St+Bride%27s+Church%2C+Fleet+Street%2C+London+EC4Y+8AU&destination=City+Wall+at+Vine+Street%2C+12+Jewry+Street%2C+London+EC3N+2HT&travelmode=walking&waypoints=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE%7CRoman+Wall%2C+Noble+Street%2C+City+of+London%7CSt+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE%7CLondon+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA%7CSt+Magnus+the+Martyr%2C+Lower+Thames+Street%2C+London+EC3R+6DN%7CBillingsgate+Roman+House+and+Baths%2C+101+Lower+Thames+Street%2C+London+EC3R+6DL%7CLondon+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ",
+  "additional_map_links": [
+    {
+      "label": "Mobile directions · St Bride’s to the Mithraeum",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=St+Bride%27s+Church%2C+Fleet+Street%2C+London+EC4Y+8AU&destination=London+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA&travelmode=walking&waypoints=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE%7CRoman+Wall%2C+Noble+Street%2C+City+of+London%7CSt+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE"
+    },
+    {
+      "label": "Mobile directions · Mithraeum to Vine Street",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=London+Mithraeum+Bloomberg+SPACE%2C+12+Walbrook%2C+London+EC4N+8AA&destination=City+Wall+at+Vine+Street%2C+12+Jewry+Street%2C+London+EC3N+2HT&travelmode=walking&waypoints=St+Magnus+the+Martyr%2C+Lower+Thames+Street%2C+London+EC3R+6DN%7CBillingsgate+Roman+House+and+Baths%2C+101+Lower+Thames+Street%2C+London+EC3R+6DL%7CLondon+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ"
+    },
+    {
+      "label": "Short outdoor walk · Guildhall Yard to Tower Hill",
+      "url": "https://www.google.com/maps/dir/?api=1&origin=Guildhall+Art+Gallery%2C+Guildhall+Yard%2C+London+EC2V+5AE&destination=London+Wall%2C+Tower+Hill%2C+London+EC3N+4DJ&travelmode=walking&waypoints=Roman+Wall%2C+Noble+Street%2C+City+of+London%7CSt+Alphage+Garden%2C+London+Wall%2C+City+of+London+EC2Y+5DE"
+    }
+  ],
+  "map": {
+    "src": "/assets/itineraries/roman-london-route-map.webp",
+    "alt": "Map of the eight-stop walk from St Bride’s Church via Guildhall, the Barbican and Walbrook to Tower Hill and Vine Street.",
+    "caption": "The walking route follows public streets and paths. The map shows the entrance or outdoor viewpoint for each stop.",
+    "credit": "London Advanced · OpenStreetMap contributors",
+    "width": 1400,
+    "height": 1582
+  },
+  "images": [
+    {
+      "src": "/assets/itineraries/roman-london-mithraeum.webp",
+      "role": "hero",
+      "stop_order": 4,
+      "alt": "Low illuminated stone walls on either side of the Roman temple at the London Mithraeum.",
+      "caption": "The Temple of Mithras beneath Walbrook.",
+      "credit": "Paolo Pastorino",
+      "width": 1092,
+      "height": 1366,
+      "focal_x": 50,
+      "focal_y": 59
+    },
+    {
+      "src": "/assets/itineraries/roman-london-old-london-bridge.webp",
+      "role": "stop",
+      "stop_order": 5,
+      "alt": "Model of old London Bridge showing rows of buildings above its stone arches.",
+      "caption": "The model at St Magnus shows how densely the old London Bridge was built up.",
+      "credit": "Paolo Pastorino",
+      "width": 1228,
+      "height": 1536,
+      "preserve_ratio": true
+    }
+  ],
+  "related_articles": [
+    "city-dragon-walk",
+    "london-museum-smithfield"
+  ],
+  "related_itineraries": [],
+  "tags": [
+    "Roman London",
+    "Londinium",
+    "City of London",
+    "archaeology",
+    "London Wall"
+  ],
+  "sources": [
+    {
+      "label": "St Bride’s Church visitor information",
+      "url": "https://www.stbrides.com/visit-us/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "Guildhall Art Gallery and amphitheatre admission",
+      "url": "https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "London Museum on the Roman amphitheatre",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/roman-amphitheatre-central-london/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "Historic England’s St Alphage Garden listing",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1018886",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "London Mithraeum visiting information",
+      "url": "https://www.visitlondon.com/things-to-do/place/45615751-london-mithraeum",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "London Museum on the Temple of Mithras",
+      "url": "https://www.londonmuseum.org.uk/collections/london-stories/roman-londons-temple-mithras/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "St Magnus the Martyr opening hours and history",
+      "url": "https://www.stmagnusmartyr.org.uk/about-us/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "Billingsgate visitor information and tour bookings",
+      "url": "https://onecitylondon.com/directory/billingsgate-roman-house-and-baths/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "English Heritage at Tower Hill",
+      "url": "https://www.english-heritage.org.uk/visit/places/london-wall/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "All Hallows by the Tower crypt museum",
+      "url": "https://ahbtt.org.uk/visit/crypt/",
+      "checked_at": "2026-12-11"
+    },
+    {
+      "label": "City Wall at Vine Street free admission",
+      "url": "https://citywallvinestreet.org/",
+      "checked_at": "2026-12-11"
+    }
+  ],
+  "updated_at": "2026-12-11T21:45:00Z"
+}
