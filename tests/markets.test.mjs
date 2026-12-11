@@ -55,6 +55,11 @@ test('confirmed Christmas and New Year openings replace the blanket holiday gap'
  assert.ok(holiday.some(m=>m.id==='camden-passage'&&m.date==='2027-01-02'));
  assert.ok(holiday.some(m=>m.id==='horniman'&&m.date==='2026-12-27'));
  assert.equal(holiday.filter(m=>m.id==='old-spitalfields-daily').length,7);
+ assert.equal(holiday.filter(m=>m.id==='borough-market-festive').length,6);
+ assert.equal(holiday.filter(m=>m.id==='southbank-centre-winter-market').length,6);
+ assert.equal(holiday.filter(m=>m.id==='winter-by-the-river-2026').length,9);
+ assert.ok(holiday.some(m=>m.id==='winter-by-the-river-2026'&&m.date==='2027-01-01'));
+ for(const id of ['borough-market-festive','southbank-centre-winter-market','winter-by-the-river-2026'])assert.ok(!holiday.some(m=>m.id===id&&m.date==='2026-12-25'));
  for(const id of ['capital','chiswick-food','growing','tottenham'])assert.ok(!holiday.some(m=>m.id===id));
 });
 test('announced hours and venue override the same recurring day',()=>{
