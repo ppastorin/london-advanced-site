@@ -33,6 +33,30 @@ USER_AGENT = "LondonAdvancedRouteMap/1.0 (https://www.londonadvanced.com/)"
 
 
 MAPS = {
+    "roman-london-route-map.webp": {
+        "title": "ROMAN LONDON · FLEET STREET TO VINE STREET",
+        "walks": [[
+            (-0.10547, 51.51384),  # St Bride's Church
+            (-0.09186, 51.51566),  # Guildhall Art Gallery
+            (-0.09510, 51.51769),  # Noble Street wall
+            (-0.09353, 51.51790),  # St Alphage Garden
+            (-0.09104, 51.51264),  # London Mithraeum
+            (-0.08769, 51.50972),  # St Magnus the Martyr
+            (-0.08386, 51.50938),  # Billingsgate Roman House and Baths
+            (-0.07631, 51.50989),  # Tower Hill wall
+            (-0.07654, 51.51267),  # Vine Street exhibition, Jewry Street entrance
+        ]],
+        "stops": [
+            (1, "ST BRIDE'S", -0.10547, 51.51384, 27, 25),
+            (2, "AMPHITHEATRE", -0.09186, 51.51566, 30, -52),
+            (3, "BARBICAN WALL", -0.09353, 51.51790, 30, -62),
+            (4, "MITHRAEUM", -0.09104, 51.51264, -182, 24),
+            (5, "ST MAGNUS", -0.08769, 51.50972, -165, 28),
+            (6, "BILLINGSGATE", -0.08386, 51.50938, -80, 34),
+            (7, "TOWER HILL", -0.07631, 51.50989, -154, 28),
+            (8, "VINE STREET", -0.07654, 51.51267, -165, -51),
+        ],
+    },
     "it02-highgate-route-map.webp": {
         "title": "HIGHGATE · LOST RAILWAY TO THE HEATH",
         "walks": [[
