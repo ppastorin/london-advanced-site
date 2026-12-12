@@ -40,6 +40,10 @@ export function isPublicItineraryPair(en, it) {
   return Boolean(en && it && en.itinerary_id === it.itinerary_id && publicRecord(en) && publicRecord(it));
 }
 
+function publicationTime({ en, it }) {
+  return Math.max(Date.parse(en.published_at) || 0, Date.parse(it.published_at) || 0);
+}
+
 function validatePair(en, it, id) {
   const errors = [];
   if (!en || !it) return [`${id} must have both English and Italian files.`];
@@ -275,7 +279,9 @@ async function syncAssets() {
 
 export async function buildItineraries({ includeDrafts = false } = {}) {
   const pairs = await loadPairs();
-  const publishedPairs = pairs.filter(pair => isPublicItineraryPair(pair.en, pair.it));
+  const publishedPairs = pairs
+    .filter(pair => isPublicItineraryPair(pair.en, pair.it))
+    .sort((a, b) => publicationTime(b) - publicationTime(a) || a.id.localeCompare(b.id));
   const [englishJournal, italianJournal] = await Promise.all([loadJournal("en"), loadJournal("it")]);
   const english = publishedPairs.map(pair => ({ ...pair.en, locale: "en" }));
   const italian = publishedPairs.map(pair => ({ ...pair.it, locale: "it" }));
