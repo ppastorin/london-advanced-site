@@ -84,7 +84,7 @@ export function resolveQuestion(question, locale, now = new Date()) {
     return { kind: "charity", nearby, place, url: options.size ? `${route}#${options}` : route };
   }
   const prefix = /^(?:(?:please\s+)?(?:find|show|open|look for)(?:\s+me)?\s+|(?:trova|cerca|mostrami|apri)\s+)/i;
-  const subject = value.replace(prefix, "");
+  const subject = value.replace(prefix, "").replace(/^l[’'](?=itinerario|articolo)/i, "");
   const editorial = subject.match(/^(?:the\s+)?(?:itinerary|article|itinerario|articolo)(?:\s+(?:for|about|di|su|per))?\s+(.+)|^(?:the\s+)?(.+?)\s+(?:itinerary|article)[?.!]*$/i);
   return { kind: "search", query: (editorial?.[1] || editorial?.[2] || subject).replace(/^the\s+/i, "") };
 }

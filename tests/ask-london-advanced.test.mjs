@@ -41,6 +41,7 @@ test("charity shop searches hand off an explicit place or request for location",
 
 test("general queries still search the catalogue", () => {
   assert.deepEqual(resolveQuestion("Find the Parkland Walk itinerary", "en"), { kind: "search", query: "Parkland Walk" });
+  assert.deepEqual(resolveQuestion("Trova l’itinerario di Parkland Walk", "it"), { kind: "search", query: "Parkland Walk" });
   assert.deepEqual(resolveQuestion("Camden Market", "en"), { kind: "search", query: "Camden Market" });
   assert.equal(resolveQuestion("Article about London’s food markets", "en").kind, "search");
 });
