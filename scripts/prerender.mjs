@@ -820,7 +820,7 @@ async function renderHomepage(feed) {
         '>See the complete edit <span aria-hidden="true">→</span></a>',
         `>See all ${activeCount} weekend pick${activeCount === 1 ? "" : "s"} <span aria-hidden="true">→</span></a>`
       )
-      .replaceAll(" data-events-nav hidden", " data-events-nav");
+      .replace(/(data-track="events:(?:menu|mobile)-highlights") hidden/g, "$1");
   }
 
   return `<!doctype html>

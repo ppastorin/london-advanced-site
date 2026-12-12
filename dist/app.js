@@ -107,10 +107,10 @@ function mobileMenuContent() {
       <span>The Other London</span>
         <strong>Guide</strong>
     </a>
-    <details class="mobile-week-menu" data-events-nav hidden>
+    <details class="mobile-week-menu" data-events-nav>
       <summary><span>Weekend selections</span><strong>This week</strong></summary>
       <div>
-        <a href="#events" data-track="events:mobile-highlights">
+        <a href="#events" data-track="events:mobile-highlights" hidden>
           <span>Three featured selections</span>
           <strong>Highlights</strong>
         </a>
@@ -255,6 +255,7 @@ async function loadEvents() {
   const section = document.querySelector("#events");
   const feed = section?.querySelector("[data-events-feed]");
   if (!section || !feed) return;
+  const highlightLinks = document.querySelectorAll('[data-events-nav] [data-track$="-highlights"]');
   try {
     const response = await fetch("/data/events.json", { cache: "no-store" });
     if (!response.ok) throw new Error(`Events feed returned ${response.status}`);
@@ -272,7 +273,7 @@ async function loadEvents() {
     if (!events.length) {
       feed.innerHTML = "";
       section.hidden = true;
-      document.querySelectorAll("[data-events-nav]").forEach(control => { control.hidden = true; });
+      highlightLinks.forEach(link => { link.hidden = true; });
       return;
     }
     feed.innerHTML = events.map(renderEventCard).join("");
@@ -289,7 +290,7 @@ async function loadEvents() {
     allLink.innerHTML = `See all ${activeCount} weekend pick${activeCount === 1 ? "" : "s"} <span aria-hidden="true">→</span>`;
     if (demoRequested && (localPreview || cloudflarePreview)) allLink.href = "/events/?events-demo=1";
     section.hidden = false;
-    document.querySelectorAll("[data-events-nav]").forEach(control => { control.hidden = false; });
+    highlightLinks.forEach(link => { link.hidden = false; });
     bindTracking(feed);
   } catch (error) {
     console.warn("London Advanced events feed is unavailable.", error);
@@ -315,10 +316,10 @@ function render() {
           <div class="nav-menu-panel tools-menu-panel">${toolMenuLinks()}</div>
         </details>
         <a href="${DATA.links.guideLanding}" data-track="guide:menu">Guide</a>
-        <details class="nav-dropdown week-menu" data-events-nav hidden>
+        <details class="nav-dropdown week-menu" data-events-nav>
           <summary>This week</summary>
           <div class="nav-menu-panel week-menu-panel">
-            <a href="#events" data-track="events:menu-highlights">
+            <a href="#events" data-track="events:menu-highlights" hidden>
               <span>Three featured selections</span>
               <strong>Highlights</strong>
             </a>
