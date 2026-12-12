@@ -1,35 +1,41 @@
-.bookshop-how {
-  max-width: 1180px; margin: 24px auto 0; padding: 0; display: grid;
-  grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none;
-}
 .bookshop-mobile-toolbar,
 .mobile-filter-header,
 .mobile-filter-apply,
 .mobile-filter-footer,
 .mobile-filter-backdrop { display: none; }
 .mobile-filter-scroll { display: contents; }
-.bookshop-how li { display: flex; gap: 13px; align-items: flex-start; padding: 15px 17px; border: 1px solid rgba(35,73,61,.14); border-radius: 14px; background: #fff; }
-.bookshop-how li > span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; border-radius: 50%; background: #31594c; color: #fff; font: 700 .78rem Manrope,sans-serif; }
-.bookshop-how strong { display: block; font: 700 .84rem Manrope,sans-serif; color: #18382f; }
-.bookshop-how p { margin: 3px 0 0; color: #61716b; font-size: .8rem; line-height: 1.45; }
-.bookshop-controls {
-  grid-template-columns: minmax(250px, .62fr) minmax(0, 1.38fr);
-  align-items: stretch;
-  gap: 12px;
+.bookshop-workspace { padding-top: 14px; }
+.bookshop-controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.bookshop-primary-filters {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: 14px 22px;
+  padding: 12px 14px;
 }
-.bookshop-controls > .range-card,
-.bookshop-controls > fieldset:first-of-type { min-height: 126px; }
-.bookshop-controls > fieldset:nth-of-type(2),
-.bookshop-controls > fieldset:nth-of-type(3),
-.bookshop-controls > .reset-filters { grid-column: 1 / -1; }
-.bookshop-controls > fieldset:nth-of-type(2),
-.bookshop-controls > fieldset:nth-of-type(3) { padding-block: 13px; }
-.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.filter-chip { border: 1px solid rgba(35,73,61,.2); border-radius: 999px; background: #fff; color: #34574b; padding: 9px 12px; font: 650 .76rem Manrope,sans-serif; cursor: pointer; transition: .18s ease; }
+.bookshop-primary-filters,
+.bookshop-refinement { background: #fff9; border: 1px solid var(--bookshop-line); border-radius: 12px; }
+.bookshop-primary-filters .control-card { margin: 0; padding: 0; border: 0; background: transparent; }
+.bookshop-primary-filters .control-card legend,
+.range-head label { margin: 0 0 6px; padding: 0; color: #18382f; font: 700 .82rem Manrope,sans-serif; letter-spacing: normal; text-transform: none; }
+.range-head { align-items: baseline; }
+.range-head label { margin: 0; }
+.range-head strong { font-size: .9rem; }
+.range-card input { display: block; height: 24px; margin: 3px 0 0; }
+.bookshop-refinements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto; gap: 8px; align-items: start; }
+.bookshop-refinement > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 7px 12px; list-style: none; cursor: pointer; color: #18382f; font: 700 .82rem Manrope,sans-serif; }
+.bookshop-refinement > summary::-webkit-details-marker { display: none; }
+.bookshop-refinement > summary::after { content: ""; width: 7px; height: 7px; flex-shrink: 0; margin-inline-start: auto; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.bookshop-refinement[open] > summary::after { transform: rotate(225deg); }
+.bookshop-refinement-options { min-width: 0; margin: 0; padding: 3px 12px 12px; border: 0; }
+.bookshop-filter-count { flex-shrink: 0; border-radius: 999px; padding: 3px 7px; background: var(--bookshop-sage); color: #24483d; font-size: .72rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.filter-chip { min-height: 36px; max-width: 100%; border: 1px solid rgba(35,73,61,.2); border-radius: 999px; background: #fff; color: #34574b; padding: 6px 10px; font: 650 .76rem Manrope,sans-serif; cursor: pointer; transition: .18s ease; }
 .filter-chip:hover { border-color: #a44732; color: #812f21; }
 .filter-chip.active { border-color: #31594c; background: #31594c; color: #fff; box-shadow: 0 4px 12px rgba(49,89,76,.18); }
-.filter-chips.compact .filter-chip { padding: 7px 10px; font-size: .72rem; }
-.reset-filters { justify-self: start; border: 0; border-bottom: 1px solid rgba(164,71,50,.35); background: transparent; color: #8d3c2a; padding: 7px 0; font: 700 .75rem Manrope,sans-serif; cursor: pointer; }
+.reset-filters { justify-self: start; min-height: 44px; padding: 6px 8px; border: 0; background: transparent; color: #8d3c2a; font: 700 .75rem Manrope,sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.bookshop-controls :is(button, input, summary):focus-visible { outline: 2px solid #8d3c2a; outline-offset: 2px; }
+.bookshop-refinement > summary:focus-visible { outline-offset: -3px; border-radius: 10px; }
 .bookshop-pin { font-size: 20px; line-height: 28px; }
 .shop-summary { min-width: 0; }
 .shop-branch { margin: 5px 0 0; color: #63736d; font-size: .76rem; line-height: 1.4; }
@@ -43,15 +49,8 @@
 .shop-links a:first-child:hover { background: #24483d; }
 .bookshop-results { scroll-margin-top: 95px; }
 @media (max-width: 900px) {
-  .bookshop-how { grid-template-columns: 1fr; margin: 16px 0 0; }
-  .bookshop-how li { padding: 12px 14px; }
-  .bookshop-controls { grid-template-columns: 1fr; position: static; }
-  .bookshop-controls > .range-card,
-  .bookshop-controls > fieldset:first-of-type { min-height: 0; }
-  .bookshop-controls > fieldset,
-  .bookshop-controls > .range-card,
-  .bookshop-controls > .reset-filters { grid-column: 1; }
-  .filter-chips { max-height: none; overflow: visible; padding-right: 0; }
+  .bookshop-primary-filters { grid-template-columns: minmax(0, 1fr); }
+  .bookshop-primary-filters .range-card { max-width: 290px; }
 }
 @media (max-width: 680px) {
   .bookshop-page { overflow-x: hidden; }
@@ -60,8 +59,7 @@
   .bookshop-hero { display: block; padding: 12px 2px 8px; }
   .bookshop-hero > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
   .bookshop-kicker,
-  .bookshop-intro,
-  .bookshop-how { display: none; }
+  .bookshop-intro { display: none; }
   .bookshop-hero h1 { margin: 0 0 10px; font: 400 34px/1 "Libre Caslon Display",serif; letter-spacing: -.025em; }
   .bookshop-hero h1 br { display: none; }
   .bookshop-search { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 46px 46px; gap: 6px; padding: 0; border: 0; background: transparent; }
@@ -90,6 +88,7 @@
   .mobile-result-total { font: inherit; }
   .bookshop-workspace { padding-top: 0; border-top: 0; }
   .bookshop-controls { position: fixed; z-index: 2500; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; max-height: min(82vh,720px); margin: 0; padding: 0; overflow: hidden; overscroll-behavior: contain; border-radius: 20px 20px 0 0; background: #f7f4ee; box-shadow: 0 -18px 60px rgba(9,25,20,.28); transform: translateY(105%); transition: transform .24s ease; }
+  .bookshop-controls:not(.mobile-open) { visibility: hidden; }
   .bookshop-controls.mobile-open { transform: translateY(0); }
   .mobile-filter-header { position: relative; z-index: 3; display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; min-height: 58px; margin: 0; padding: 0 14px; border-bottom: 1px solid rgba(35,73,61,.12); background: rgba(247,244,238,.97); backdrop-filter: blur(10px); }
   .mobile-filter-header strong { font: 750 16px Manrope,sans-serif; }
@@ -99,16 +98,10 @@
   .mobile-filter-scroll { display: block; flex: 1 1 auto; min-height: 0; padding: 10px 14px 2px; overflow-y: auto; overscroll-behavior: contain; }
   .mobile-filter-footer { position: relative; z-index: 4; display: block; flex: 0 0 auto; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid rgba(35,73,61,.12); background: rgba(247,244,238,.98); box-shadow: 0 -8px 22px rgba(35,73,61,.08); }
   .mobile-filter-apply { display: block; width: 100%; min-height: 50px; border: 0; border-radius: 13px; background: #31594c; color: #fff; box-shadow: 0 7px 24px rgba(35,73,61,.2); font: 800 13px Manrope,sans-serif; }
-  .control-card { margin-bottom: 9px; padding: 12px; border-radius: 13px; background: #fff; }
-  .control-card > span,
-  .control-card legend { margin-bottom: 8px; }
-  .range-head strong { font-size: 18px; }
-  .range-card input { min-height: 28px; margin: 5px 0 0; }
-  .filter-chips,
-  .filter-chips.compact { display: flex; max-height: none; gap: 7px; overflow: visible; }
-  .filter-chip,
-  .filter-chips.compact .filter-chip { min-height: 38px; padding: 8px 11px; font-size: 11px; }
-  .reset-filters { margin: 2px 2px 8px; }
+  .bookshop-primary-filters { margin-bottom: 8px; }
+  .bookshop-primary-filters .range-card { max-width: none; }
+  .bookshop-refinements { grid-template-columns: minmax(0, 1fr); }
+  .filter-chip { min-height: 40px; }
   .map-results { display: block; }
   .bookshop-map-wrap { position: relative; top: auto; margin: 0; border-radius: 15px; overflow: hidden; box-shadow: 0 3px 15px rgba(25,50,41,.11); }
   .bookshop-map { height: calc(100svh - 260px); min-height: 390px; max-height: 620px; touch-action: pan-x pan-y; }

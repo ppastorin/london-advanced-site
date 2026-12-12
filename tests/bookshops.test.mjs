@@ -46,9 +46,17 @@ test("bookshop tool provides EN/IT routes, combinable filters, map and direction
     assert.match(html, /data-filter-group="type"/);
     assert.match(html, /data-filter-group="specialism"/);
     assert.match(html, /data-filter-group="feature"/);
+    assert.match(html, /<label for="radius">/);
+    assert.doesNotMatch(html, /class="bookshop-how"/);
+    for (const group of ["specialism", "feature"]) {
+      const disclosure = [...html.matchAll(/<details class="bookshop-refinement">([\s\S]*?)<\/details>/g)]
+        .find(([, content]) => content.includes(`data-filter-count="${group}" hidden`));
+      assert.ok(disclosure, `${group} has a collapsed disclosure and a selection count`);
+      assert.ok(disclosure[1].includes(`data-filter-group="${group}"`));
+    }
     assert.match(html, /id="bookshop-map"/);
-    assert.match(html, /bookshops\.js\?v=20261105-filter-footer-v1/);
-    assert.match(html, /bookshops-extra\.css\?v=20261105-mobile-layout-v2/);
+    assert.match(html, /bookshops\.js\?v=20261212-multiselect-type/);
+    assert.match(html, /bookshops-extra\.css\?v=20261211-compact-filters/);
     assert.equal((html.match(/bookshops-extra\.css/g) || []).length, 1);
     assert.match(html, /class="about-panel bookshop-about-panel"/);
   }
@@ -63,7 +71,7 @@ test("bookshop tool provides EN/IT routes, combinable filters, map and direction
   assert.match(app, /google\.com\/maps\/dir/);
   assert.match(app, /state\.specialisms/);
   assert.match(app, /state\.features/);
-  assert.match(app, /typeValues\(shop\)\.includes\(state\.type\)/);
+  assert.match(app, /selectedMatch\(typeValues\(shop\),state\.types\)/);
 });
 
 test("Cloudflare routes bookshop API requests through the Worker", async () => {
@@ -87,10 +95,8 @@ test("bookshop filters use a compact responsive layout", async () => {
     readFile(new URL("dist/bookshops/bookshops-extra.css", root), "utf8"),
     readFile(new URL("dist/bookshops/bookshops.js", root), "utf8")
   ]);
-  assert.match(css, /grid-template-columns: minmax\(250px, \.62fr\) minmax\(0, 1\.38fr\)/);
-  assert.match(css, /fieldset:nth-of-type\(2\),[\s\S]*fieldset:nth-of-type\(3\),[\s\S]*reset-filters \{ grid-column: 1 \/ -1; \}/);
-  assert.match(css, /@media \(max-width: 900px\)[\s\S]*grid-template-columns: 1fr/);
-  assert.match(css, /max-height: none; overflow: visible/);
+  assert.match(css, /\.bookshop-refinements \{[^}]*align-items: start/);
+  assert.match(css, /\.bookshop-controls:not\(\.mobile-open\) \{ visibility: hidden/);
   assert.match(css, /@media \(max-width: 680px\)[\s\S]*bookshop-controls \{ position: fixed/);
   assert.match(css, /mobile-filter-scroll \{ display: block; flex: 1 1 auto; min-height: 0;[\s\S]*overflow-y: auto/);
   assert.match(css, /mobile-filter-footer \{ position: relative;[\s\S]*flex: 0 0 auto/);
