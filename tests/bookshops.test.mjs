@@ -55,7 +55,7 @@ test("bookshop tool provides EN/IT routes, combinable filters, map and direction
       assert.ok(disclosure[1].includes(`data-filter-group="${group}"`));
     }
     assert.match(html, /id="bookshop-map"/);
-    assert.match(html, /bookshops\.js\?v=20261211-compact-filters/);
+    assert.match(html, /bookshops\.js\?v=20261212-multiselect-type/);
     assert.match(html, /bookshops-extra\.css\?v=20261211-compact-filters/);
     assert.equal((html.match(/bookshops-extra\.css/g) || []).length, 1);
     assert.match(html, /class="about-panel bookshop-about-panel"/);
@@ -71,7 +71,7 @@ test("bookshop tool provides EN/IT routes, combinable filters, map and direction
   assert.match(app, /google\.com\/maps\/dir/);
   assert.match(app, /state\.specialisms/);
   assert.match(app, /state\.features/);
-  assert.match(app, /typeValues\(shop\)\.includes\(state\.type\)/);
+  assert.match(app, /selectedMatch\(typeValues\(shop\),state\.types\)/);
 });
 
 test("Cloudflare routes bookshop API requests through the Worker", async () => {

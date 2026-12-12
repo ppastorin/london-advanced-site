@@ -5,7 +5,7 @@ const copy = IT ? {
   loading:"Loading bookshops…", finding:"Finding your location…", locationError:"Location access was not available. Search for a station, street or landmark instead.", enter:"Enter a London station, street or landmark.", notFound:"Place not found.", near:"Near", nearYou:"your location", allTitle:"All researched bookshops", results:"results", result:"result", empty:"No bookshops match this combination. Increase the distance or remove a filter.", directions:"Directions", website:"Website", source:"Source", zone:"Zone", station:"Station", heritage:"Story & character", stock:"Stock", verified:"Verified", active:"active filters", map:"Map", list:"List", filters:"Filters", apply:"Show results", close:"Close filters", filterTitle:"Choose filters", selected:"selected"
 };
 const $ = (selector) => document.querySelector(selector);
-const state = { shops:[], origin:null, label:"", radius:2000, type:"all", specialisms:new Set(), features:new Set(), map:null, markers:null, originLayer:null, radiusLayer:null };
+const state = { shops:[], origin:null, label:"", radius:2000, types:new Set(), specialisms:new Set(), features:new Set(), map:null, markers:null, originLayer:null, radiusLayer:null };
 
 function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function distance(a,b){const r=6371e3,p1=a.lat*Math.PI/180,p2=b.lat*Math.PI/180,dp=(b.lat-a.lat)*Math.PI/180,dl=(b.lon-a.lon)*Math.PI/180;const h=Math.sin(dp/2)**2+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)**2;return 2*r*Math.atan2(Math.sqrt(h),Math.sqrt(1-h))}
@@ -15,7 +15,7 @@ function labelFor(group,value){return document.querySelector(`[data-filter-group
 function typeValues(shop){return Array.isArray(shop.type_tags)&&shop.type_tags.length?shop.type_tags:[shop.type]}
 function typeLabel(shop){return typeValues(shop).map(value=>labelFor("type",value)).join(" · ")}
 function selectedMatch(values,selected){return !selected.size||values.some(value=>selected.has(value))}
-function activeCount(){return (state.type==="all"?0:1)+state.specialisms.size+state.features.size}
+function activeCount(){return state.types.size+state.specialisms.size+state.features.size}
 function isMobile(){return window.matchMedia("(max-width: 680px)").matches}
 
 function setMobileView(view){
@@ -103,7 +103,7 @@ async function load(){
   const payload=await response.json();state.shops=payload.shops||[];$("#bookshop-status").textContent="";render(true);
 }
 function filtered(){
-  let shops=state.shops.filter(shop=>(state.type==="all"||typeValues(shop).includes(state.type))&&selectedMatch(shop.specialism_tags||[],state.specialisms)&&selectedMatch(shop.feature_tags||[],state.features));
+  let shops=state.shops.filter(shop=>selectedMatch(typeValues(shop),state.types)&&selectedMatch(shop.specialism_tags||[],state.specialisms)&&selectedMatch(shop.feature_tags||[],state.features));
   if(state.origin)shops=shops.map(shop=>({...shop,distance:distance(state.origin,shop)})).filter(shop=>shop.distance<=state.radius).sort((a,b)=>a.distance-b.distance||a.name.localeCompare(b.name));
   else shops.sort((a,b)=>a.name.localeCompare(b.name));
   return shops;
@@ -147,13 +147,32 @@ function render(fit=false){
 }
 function setOrigin(origin,label){state.origin=origin;state.label=label;render();if(!isMobile())$("#bookshop-results").scrollIntoView({behavior:"smooth",block:"start"})}
 function reset(){
-  state.type="all";state.specialisms.clear();state.features.clear();state.origin=null;state.label="";state.radius=2000;
+  state.types.clear();state.specialisms.clear();state.features.clear();state.origin=null;state.label="";state.radius=2000;
   $("#radius").value="2000";$("#radius-output").textContent="2 km";
   document.querySelectorAll(".filter-chip").forEach(button=>{const active=button.dataset.filterGroup==="type"&&button.dataset.value==="all";button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active))});
   render(true);
 }
 function bindFilters(){
-  document.querySelectorAll("[data-filter-group='type']").forEach(button=>button.addEventListener("click",()=>{state.type=button.dataset.value;document.querySelectorAll("[data-filter-group='type']").forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});render()}));
+  const typeButtons = document.querySelectorAll("[data-filter-group='type']");
+  for (const button of typeButtons) {
+    button.addEventListener("click", () => {
+      const type = button.dataset.value;
+      if (type === "all") {
+        state.types.clear();
+      } else if (state.types.has(type)) {
+        state.types.delete(type);
+      } else {
+        state.types.add(type);
+      }
+
+      for (const option of typeButtons) {
+        const active = option.dataset.value === "all" ? state.types.size === 0 : state.types.has(option.dataset.value);
+        option.classList.toggle("active", active);
+        option.setAttribute("aria-pressed", String(active));
+      }
+      render();
+    });
+  }
   for(const group of ["specialism","feature"]){document.querySelectorAll(`[data-filter-group='${group}']`).forEach(button=>button.addEventListener("click",()=>{const set=group==="specialism"?state.specialisms:state.features;set.has(button.dataset.value)?set.delete(button.dataset.value):set.add(button.dataset.value);const active=set.has(button.dataset.value);button.classList.toggle("active",active);button.setAttribute("aria-pressed",String(active));render()}))}
   $("#radius").addEventListener("input",event=>{state.radius=Number(event.target.value);$("#radius-output").textContent=state.radius<1000?`${state.radius} m`:`${(state.radius/1000).toFixed(state.radius%1000?1:0)} km`;if(state.origin)render()});
   $("#reset-filters").addEventListener("click",reset);
