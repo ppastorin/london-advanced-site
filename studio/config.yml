@@ -581,6 +581,7 @@ collections:
         name: area
         widget: select
         options:
+          - { label: City of London, value: city-of-london }
           - { label: South-west London, value: south-west }
           - { label: North London, value: north }
           - { label: East London, value: east }
