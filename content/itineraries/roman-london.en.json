@@ -2,13 +2,15 @@
   "best_day": "weekday",
   "body": "## Start by looking down\n\nIn Guildhall Yard, people cross the black curve in the pavement without breaking stride. Follow it and you begin to make out an oval bigger than the square at first suggests. Then go downstairs. The eastern entrance and pieces of wooden drain are enough to give the line above ground a purpose. Thousands of people once needed to get in and out of the arena. Rainwater needed a way out, too.\n\nStart a little farther west, at St Bride’s off Fleet Street. The tessellated floor in the crypt is the smallest fragment on the walk and one of the easiest to understand. Look behind the chapel altar, then count the change in level on your way up. The Roman floor, the crypt and Wren’s church occupy the same patch of London at three different heights. Keep that image in mind as you walk east.\n\n## From the arena to the edge of town\n\nFrom Guildhall, make the short detour to Noble Street before reaching St Alphage Garden. The Barbican is a good place to see how easily the word “Roman” can flatten the history of a wall. At St Alphage, the northern side of the Cripplegate fort was incorporated into the later Roman city defences. Historic England places those Roman remains below the present surface. At eye level you are looking at medieval masonry, with brick battlements thought to belong to repairs ordered in 1477.\n\nGive the garden a few minutes. The wall once divided the city from the land beyond it. Today people cross London Wall on their way between streets and offices. The old line still makes sense when you stand beside it and see how far it continues.\n\n## The small things at Walbrook\n\nAt the London Mithraeum, give the cases upstairs as much attention as the temple. Objects found along the Walbrook give a sense of everyday life before the light-and-sound presentation leads you into the sanctuary. The temple was uncovered in 1954. Its foundations were moved after excavation and eventually reconstructed near their original position, below Bloomberg’s building.\n\nThe shift in scale makes this the strongest pairing of the morning. At Guildhall you have to imagine crowds around a large arena. At Walbrook you descend into a comparatively small room and can see how few people it would take to fill it.\n\n## Find the bridge that moved\n\nFrom Walbrook, stop for lunch around Bank or Monument before heading down to St Magnus the Martyr. Stand outside the church and try to picture traffic coming straight past it. The old London Bridge met the north bank here. The bridge people cross today is farther west. Inside, the church’s model gives the shops and houses on the old crossing a density that a street map cannot convey.\n\nA few minutes east, the Billingsgate house and baths tell a more private story. The baths were added to an existing house, meaning you can read the surviving rooms as a building that changed with the people who used it. The remains came to light in 1848 during work for the Coal Exchange. The current entrance is in an office building. Time spent outside mainly tells you how thoroughly the later City has covered the site.\n\n## Read the wall twice\n\nAt Tower Hill, pick out the horizontal bands of red tile low in the masonry. English Heritage dates the original wall here to around AD 200. Look up and the stonework changes as the later defences rise above it. If there is time, call in at [All Hallows by the Tower](https://ahbtt.org.uk/visit/) to see another Roman pavement in a working church, a counterpart to the one at St Bride’s.\n\nFinish at Vine Street, where you can see the base of a bastion jutting out from the line of the wall. By now the pattern of the day is visible. The arena was found while work was under way on an art gallery, the temple during post-war building and the baths during construction of an exchange. The City’s habit of building on the same ground is part of the reason these fragments are still here to be found.\n\n## Make the day fit the doors\n\nTuesday to Friday is the simplest choice for the suggested timetable and the St Magnus interior. Book [Guildhall Art Gallery and the amphitheatre](https://www.cityoflondon.gov.uk/things-to-do/attractions-museums-entertainment/guildhall-art-gallery/visit-guildhall-art-gallery) and [the Mithraeum](https://www.londonmithraeum.com/) first if your times are tight. Check [Vine Street](https://citywallvinestreet.org/) and the churches before leaving. The walk starts within reach of Blackfriars or City Thameslink and ends near Aldgate or Tower Hill.\n\nIf [a Billingsgate tour](https://onecitylondon.com/directory/billingsgate-roman-house-and-baths/) is available, book that first and move the other stops around it. The most recent advertised season was on Saturdays. For that version, see St Magnus from outside, take lunch around the tour time and leave Tower Hill and Vine Street for afterwards. You can also keep the weekday walk and return separately for the baths.\n\nFor a shorter walk, start with the arena outline in Guildhall Yard, pass the wall at St Alphage Garden and finish at Tower Hill. You can read all three outdoors.",
   "approval": {
-    "status": "pending"
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-12T22:26:53Z"
   },
   "season": "Year-round. On short winter days, reach the wall at Tower Hill before dusk. Check bank-holiday hours separately.",
   "theme": "layers-of-history",
   "eyebrow": "One-day itinerary · City of London",
   "dek": "There’s a Roman floor under a Fleet Street church, an arena beneath an art gallery and a temple below an office block. Follow eight stops through the City to see what survives at each level.",
-  "editorial_status": "approved",
+  "editorial_status": "published",
   "slug": "roman-london-walking-itinerary",
   "distance_km": 4.6,
   "area": "city-of-london",
@@ -119,10 +121,52 @@
   "duration": "10:00–16:00 · about 6 hours",
   "related_itineraries": [],
   "seo_title": "Roman London walk: 8 stops through the City",
-  "updated_at": "2026-12-11T21:45:00Z",
+  "updated_at": "2026-12-12T22:26:53Z",
   "transit_level": "none",
   "title": "Roman London: Walls, Worship and the City Beneath",
   "images": [
+    {
+      "src": "/assets/itineraries/IT04 - Roman/st bride.jpg",
+      "role": "hero",
+      "stop_order": 1,
+      "alt": "St Bride’s tiered stone spire rising above the buildings off Fleet Street.",
+      "caption": "The spire of Wren’s St Bride’s marks the start of the walk.",
+      "width": 1365,
+      "height": 2048,
+      "credit": "Paolo Pastorino",
+      "focal_x": 51,
+      "focal_y": 22
+    },
+    {
+      "src": "/assets/itineraries/IT04 - Roman/st bride_pastorino.jpg",
+      "role": "stop",
+      "stop_order": 1,
+      "alt": "The vaulted nave of St Bride’s, with a chequered floor and carved woodwork around the altar.",
+      "caption": "Inside St Bride’s. The Roman pavement is in the crypt below.",
+      "width": 1291,
+      "height": 1938,
+      "credit": "Paolo Pastorino",
+      "preserve_ratio": true
+    },
+    {
+      "src": "/assets/itineraries/IT04 - Roman/amphitheatre.jpg",
+      "role": "stop",
+      "stop_order": 2,
+      "alt": "The paved expanse of Guildhall Yard with the Guildhall and modern City towers beyond.",
+      "caption": "Guildhall Yard, above London’s Roman amphitheatre.",
+      "width": 1536,
+      "height": 2048,
+      "preserve_ratio": true
+    },
+    {
+      "src": "/assets/itineraries/IT04 - Roman/barbican roman.JPG",
+      "role": "stop",
+      "stop_order": 3,
+      "alt": "Illuminated flowers in a garden below the old masonry and modern towers near the Barbican.",
+      "caption": "The old wall runs past a garden in the modern City.",
+      "width": 2048,
+      "height": 1536
+    },
     {
       "src": "/assets/itineraries/roman-london-mithraeum.webp",
       "width": 1092,
@@ -130,21 +174,32 @@
       "height": 1366,
       "alt": "Low illuminated stone walls on either side of the Roman temple at the London Mithraeum.",
       "stop_order": 4,
-      "role": "hero",
+      "role": "stop",
       "credit": "Paolo Pastorino",
       "focal_x": 50,
-      "focal_y": 59
+      "focal_y": 59,
+      "preserve_ratio": true
     },
     {
-      "src": "/assets/itineraries/roman-london-old-london-bridge.webp",
-      "width": 1228,
-      "caption": "The model at St Magnus shows how densely the old London Bridge was built up.",
-      "height": 1536,
-      "alt": "Model of old London Bridge showing rows of buildings above its stone arches.",
-      "stop_order": 5,
+      "src": "/assets/itineraries/IT04 - Roman/st magnus - 1.jpg",
       "role": "stop",
-      "preserve_ratio": true,
-      "credit": "Paolo Pastorino"
+      "stop_order": 5,
+      "alt": "A stone archway and a wall plaque at St Magnus the Martyr.",
+      "caption": "The passage by St Magnus marks the old approach to London Bridge.",
+      "width": 1367,
+      "height": 1708,
+      "credit": "Paolo Pastorino",
+      "preserve_ratio": true
+    },
+    {
+      "src": "/assets/itineraries/IT04 - Roman/tower hill2.jpg",
+      "role": "stop",
+      "stop_order": 7,
+      "alt": "A floodlit section of London Wall framed by modern buildings near Tower Hill.",
+      "caption": "A surviving stretch of London Wall near Tower Hill.",
+      "width": 1536,
+      "height": 2048,
+      "preserve_ratio": true
     }
   ],
   "sources": [
@@ -236,5 +291,6 @@
     }
   ],
   "walking_level": "moderate",
-  "pace_note": "Indicative Tuesday–Friday timetable with time for lunch. The Billingsgate slot is for the exterior. If you book a tour, put it in the diary first and shift the other stops around it."
+  "pace_note": "Indicative Tuesday–Friday timetable with time for lunch. The Billingsgate slot is for the exterior. If you book a tour, put it in the diary first and shift the other stops around it.",
+  "published_at": "2026-12-12T22:26:53Z"
 }
