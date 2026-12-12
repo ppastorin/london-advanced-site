@@ -212,3 +212,29 @@ test("itinerary indexes provide bilingual metadata and client-side discovery con
   assert.match(italian, /hreflang="en-GB"/);
   assert.match(script, /data-itinerary-card/);
 });
+
+test("both itinerary indexes list the newest publications first", async () => {
+  const directory = new URL("../content/itineraries/", import.meta.url);
+  const filenames = (await readdir(directory)).filter(filename => filename.endsWith(".en.json"));
+  const pairs = await Promise.all(filenames.map(async filename => {
+    const [en, it] = await Promise.all([
+      readFile(new URL(filename, directory), "utf8").then(JSON.parse),
+      readFile(new URL(filename.replace(/\.en\.json$/, ".it.json"), directory), "utf8").then(JSON.parse)
+    ]);
+    return { en, it };
+  }));
+  const published = pairs.filter(({ en, it }) => isPublicItineraryPair(en, it));
+  const publicationTime = ({ en, it }) => Math.max(Date.parse(en.published_at) || 0, Date.parse(it.published_at) || 0);
+  published.sort((a, b) => publicationTime(b) - publicationTime(a) || a.en.itinerary_id.localeCompare(b.en.itinerary_id));
+
+  for (const [locale, route] of [["en", "/itineraries/"], ["it", "/it/itinerari/"]]) {
+    const html = await readFile(new URL(`../dist${route}index.html`, import.meta.url), "utf8");
+    const expected = published.map(pair => `${route}${pair[locale].slug}/`);
+    const cards = [...html.matchAll(/class="itinerary-card-image" href="([^"]+)"/g)].map(([, href]) => href);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const list = schema["@graph"].find(item => item["@type"] === "ItemList").itemListElement;
+
+    assert.deepEqual(cards, expected);
+    assert.deepEqual(list.map(item => new URL(item.url).pathname), expected);
+  }
+});
