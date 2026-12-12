@@ -1,8 +1,8 @@
 const IT = document.documentElement.lang.startsWith("it");
 const copy = IT ? {
-  loading:"Caricamento delle librerie…", finding:"Cerco la tua posizione…", locationError:"La posizione non è disponibile. Cerca una stazione, una strada o un luogo.", enter:"Inserisci una stazione, una strada o un luogo di Londra.", notFound:"Luogo non trovato.", near:"Vicino a", nearYou:"la tua posizione", allTitle:"Tutte le librerie selezionate", results:"risultati", result:"risultato", empty:"Nessuna libreria corrisponde a questa combinazione. Aumenta la distanza o rimuovi un filtro.", directions:"Indicazioni", website:"Sito", source:"Fonte", zone:"Zona", station:"Stazione", heritage:"Storia e carattere", stock:"Stock", verified:"Verificata", active:"filtri attivi", map:"Mappa", list:"Elenco", filters:"Filtri", apply:"Mostra risultati", close:"Chiudi filtri", filterTitle:"Scegli i filtri"
+  loading:"Caricamento delle librerie…", finding:"Cerco la tua posizione…", locationError:"La posizione non è disponibile. Cerca una stazione, una strada o un luogo.", enter:"Inserisci una stazione, una strada o un luogo di Londra.", notFound:"Luogo non trovato.", near:"Vicino a", nearYou:"la tua posizione", allTitle:"Tutte le librerie selezionate", results:"risultati", result:"risultato", empty:"Nessuna libreria corrisponde a questa combinazione. Aumenta la distanza o rimuovi un filtro.", directions:"Indicazioni", website:"Sito", source:"Fonte", zone:"Zona", station:"Stazione", heritage:"Storia e carattere", stock:"Stock", verified:"Verificata", active:"filtri attivi", map:"Mappa", list:"Elenco", filters:"Filtri", apply:"Mostra risultati", close:"Chiudi filtri", filterTitle:"Scegli i filtri", selected:"attivi"
 } : {
-  loading:"Loading bookshops…", finding:"Finding your location…", locationError:"Location access was not available. Search for a station, street or landmark instead.", enter:"Enter a London station, street or landmark.", notFound:"Place not found.", near:"Near", nearYou:"your location", allTitle:"All researched bookshops", results:"results", result:"result", empty:"No bookshops match this combination. Increase the distance or remove a filter.", directions:"Directions", website:"Website", source:"Source", zone:"Zone", station:"Station", heritage:"Story & character", stock:"Stock", verified:"Verified", active:"active filters", map:"Map", list:"List", filters:"Filters", apply:"Show results", close:"Close filters", filterTitle:"Choose filters"
+  loading:"Loading bookshops…", finding:"Finding your location…", locationError:"Location access was not available. Search for a station, street or landmark instead.", enter:"Enter a London station, street or landmark.", notFound:"Place not found.", near:"Near", nearYou:"your location", allTitle:"All researched bookshops", results:"results", result:"result", empty:"No bookshops match this combination. Increase the distance or remove a filter.", directions:"Directions", website:"Website", source:"Source", zone:"Zone", station:"Station", heritage:"Story & character", stock:"Stock", verified:"Verified", active:"active filters", map:"Map", list:"List", filters:"Filters", apply:"Show results", close:"Close filters", filterTitle:"Choose filters", selected:"selected"
 };
 const $ = (selector) => document.querySelector(selector);
 const state = { shops:[], origin:null, label:"", radius:2000, type:"all", specialisms:new Set(), features:new Set(), map:null, markers:null, originLayer:null, radiusLayer:null };
@@ -112,6 +112,13 @@ function tagsFor(shop){
   const tags=[...(shop.specialism_tags||[]).slice(0,3).map(value=>labelFor("specialism",value)),...(shop.feature_tags||[]).filter(value=>["cafe-food","bar-wine","music-performance","heritage-story"].includes(value)).slice(0,2).map(value=>labelFor("feature",value))];
   return [...new Set(tags)].slice(0,5);
 }
+function updateRefinementCounts() {
+  for (const [group, selections] of [["specialism", state.specialisms], ["feature", state.features]]) {
+    const badge = $(`[data-filter-count="${group}"]`);
+    badge.hidden = selections.size === 0;
+    badge.textContent = selections.size ? `${selections.size} ${copy.selected}` : "";
+  }
+}
 function render(fit=false){
   const shops=filtered();state.markers.clearLayers();for(const shop of shops)state.markers.addLayer(marker(shop));
   if(state.originLayer){state.map.removeLayer(state.originLayer);state.originLayer=null}if(state.radiusLayer){state.map.removeLayer(state.radiusLayer);state.radiusLayer=null}
@@ -125,6 +132,7 @@ function render(fit=false){
   $("#result-title").textContent=state.origin?`${copy.near} ${state.label}`:copy.allTitle;
   const countSuffix=activeCount()?` · ${activeCount()} ${copy.active}`:"";
   $("#result-count").textContent=`${shops.length} ${shops.length===1?copy.result:copy.results}${countSuffix}`;
+  updateRefinementCounts();
   updateMobileControls(shops.length);
   const list=$("#shop-results");
   if(!shops.length){list.innerHTML=`<div class="empty-state">${esc(copy.empty)}</div>`;return}
