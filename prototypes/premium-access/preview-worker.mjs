@@ -140,7 +140,7 @@ async function pilotGuard(request, env, url) {
     return new Response(null,{status:303,headers:{...responseHeaders("text/plain"),
       Location:"/signin-with-chatgpt?return_to=%2Fadmin%2F"}});
   }
-  const ownerRoute = /^\/(?:admin(?:\/|$)|membership\/admin(?:\/|$)|api\/membership\/(?:admin|connect|grant|community-review|expiry-test)(?:\/|$))/.test(url.pathname);
+  const ownerRoute = /^\/(?:admin(?:\/|$)|membership\/admin(?:\/|$)|api\/membership\/(?:admin|connect|grant|complimentary|community-review|expiry-test)(?:\/|$))/.test(url.pathname);
   if (ownerRoute) return owner ? null : new Response("Owner access required.", {status:403,headers:responseHeaders("text/plain")});
   if (owner) return null;
   const secret = env.LA_PILOT_PASSWORD || "";

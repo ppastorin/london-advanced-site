@@ -16,6 +16,7 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   db.exec(await readFile(new URL("./drizzle/0002_checkout_lock_and_newsletter.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0003_sandbox_member_profile.sql", import.meta.url), "utf8"));
   db.exec(await readFile(new URL("./drizzle/0005_pilot_operations.sql", import.meta.url), "utf8"));
+  db.exec(await readFile(new URL("./drizzle/0006_complimentary_pass.sql", import.meta.url), "utf8"));
   const prepare = sql => ({
     bind(...params) {
       const query = db.prepare(sql);
@@ -258,6 +259,22 @@ test("sandbox checkout, membership grants, and fixed-term annual access and lega
   } finally {
     clock.mock.restore();
   }
+
+  const gift = {action:"grant", email:" EXPIRY@example.test ", minutes:30};
+  assert.equal((await expiryCall("/complimentary", gift, "visitor@example.test")).status, 403);
+  const awarded = await expiryCall("/complimentary", gift);
+  assert.equal(awarded.status, 200);
+  const {expiresAt} = await awarded.json();
+  const gifted = await (await expiryCall("")).json();
+  assert.deepEqual(gifted.membership, {tier:"premium",source:"complimentary",expiresAt});
+  assert.equal((await expiryCall("/checkout",{plan:"pass"})).status,409);
+  const toolRequest = new Request(origin + "/data/bookshops.json",{headers:{Cookie:cookie}});
+  assert.equal((await accessForTool(toolRequest,managed)).tier,"premium");
+  const clockAtEnd = t.mock.method(Date,"now",()=>expiresAt*1000);
+  assert.equal((await accessForTool(toolRequest,managed)).tier,"free");
+  clockAtEnd.mock.restore();
+  await expiryCall("/complimentary",{action:"revoke",email:gift.email});
+  assert.equal((await accessForTool(toolRequest,managed)).tier,"free");
 
   const setup = {...env, STRIPE_SANDBOX_KEY: undefined, BILLING_SANDBOX_WRAPPING_KEY: "a1".repeat(32), BILLING_SANDBOX_ADMIN_EMAIL:"setup-owner@example.test"};
   const candidate = ["rk", "test", "A".repeat(24)].join("_");

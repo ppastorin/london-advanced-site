@@ -64,7 +64,7 @@
     document.querySelector("#billing-sign-in-settings").hidden = !data.managed;
     document.querySelector("#billing-sign-out").hidden = !data.managed;
     const tier = m.tier === "premium" ? "Premium" : "Free";
-    const origin = m.source === "grant" ? "temporary grant" : names[m.plan];
+    const origin = m.source === "complimentary" ? "complimentary pass" : m.source === "grant" ? "temporary grant" : names[m.plan];
     access.textContent = tier + (origin ? ` · ${origin} until ${date(m.expiresAt)} UK time` : "");
     records.replaceChildren(...data.billing.map(item => {
       const li = document.createElement("li");

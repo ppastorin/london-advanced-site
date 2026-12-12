@@ -119,7 +119,7 @@
     if (member.historicalOwner) section.append(element("p", "Historical sandbox record"));
     else if (member.accountEmail && member.accountEmail !== title(member)) section.append(element("p", "Account email: " + member.accountEmail));
     const {tier, source, plan, expiresAt} = member.membership;
-    section.append(element("p", [label(tier), source === "grant" ? "Manual grant" : plans[plan],
+    section.append(element("p", [label(tier), source === "complimentary" ? "Complimentary pass" : source === "grant" ? "Manual grant" : plans[plan],
       expiresAt ? "Until " + time(expiresAt) : ""].filter(Boolean).join(" · ")));
     const preference = member.newsletter.updatedAt ? (member.newsletter.optedIn ? "Opted in" : "Opted out") + " on " +
       date(member.newsletter.updatedAt) : "No preference recorded";
@@ -266,5 +266,51 @@
   refresh.onclick = load;
   previous.onclick = () => { cursors.pop(); load(); };
   next.onclick = () => { cursors.push(nextCursor); load(); };
+  const passForm = document.querySelector("#owner-complimentary-form");
+  const passStatus = document.querySelector("#owner-complimentary-status");
+  const passList = document.querySelector("#owner-complimentary-list");
+
+  async function listPasses() {
+    const response = await fetch("/api/membership/complimentary");
+    if (!response.ok) throw new Error("Couldn’t load active complimentary passes.");
+    const {passes} = await response.json();
+    passList.replaceChildren(...passes.map(pass => {
+      const item = element("li");
+      item.append(element("span", pass.email + " · Ends " + time(pass.expires_at) + " UK time "));
+      const revoke = element("button", "Revoke");
+      revoke.type = "button";
+      revoke.onclick = async () => {
+        if (!confirm("Revoke complimentary access for " + pass.email + "?")) return;
+        revoke.disabled = true;
+        try {
+          await post("complimentary", {action:"revoke", email:pass.email});
+          await Promise.all([listPasses(), load()]);
+          passStatus.textContent = "Complimentary pass revoked.";
+        } catch (error) {
+          passStatus.textContent = error.message;
+          revoke.disabled = false;
+        }
+      };
+      item.append(revoke);
+      return item;
+    }));
+  }
+
+  passForm.onsubmit = async event => {
+    event.preventDefault();
+    const button = event.submitter;
+    button.disabled = true;
+    try {
+      const {expiresAt} = await post("complimentary", {action:"grant", email:passForm.elements.email.value,
+        minutes:Number(passForm.elements.duration.value) * Number(passForm.elements.unit.value)});
+      passStatus.textContent = "Saved. Access ends " + time(expiresAt) + " UK time.";
+      await Promise.all([listPasses(), load()]);
+    } catch (error) {
+      passStatus.textContent = error.message;
+    } finally {
+      button.disabled = false;
+    }
+  };
+  listPasses().catch(error => { passStatus.textContent = error.message; });
   load();
 })();

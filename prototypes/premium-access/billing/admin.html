@@ -20,6 +20,18 @@
     <h1>Owner dashboard</h1>
     <p>Review member access and the Stripe Sandbox payments recorded by London Advanced.</p>
   </header>
+  <section aria-labelledby="owner-complimentary-heading">
+    <h2 id="owner-complimentary-heading">Complimentary Premium passes</h2>
+    <p>Set a duration for a verified London Advanced email address. Access starts now, including for people who register with that address later. Saving again replaces the expiry. No invitation email is sent.</p>
+    <form id="owner-complimentary-form" class="billing-actions">
+      <label>Email address <input name="email" type="email" required maxlength="254"></label>
+      <label>Duration <input name="duration" type="number" value="7" min="1" max="525600" required></label>
+      <label>Unit <select name="unit"><option value="1440">Days</option><option value="60">Hours</option><option value="1">Minutes</option></select></label>
+      <button type="submit">Save complimentary pass</button>
+    </form>
+    <p id="owner-complimentary-status" role="status"></p>
+    <ul id="owner-complimentary-list"></ul>
+  </section>
   <section aria-labelledby="owner-records-heading">
     <h2 id="owner-records-heading">Memberships and payments</h2>
     <p id="member-admin-status" role="status">Loading records…</p>
