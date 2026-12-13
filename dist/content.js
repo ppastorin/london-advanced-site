@@ -103,6 +103,15 @@ window.LONDON_ADVANCED = {
       href: "/day-trips/",
       embedUrl: "/day-trips/",
       icon: "route"
+    },
+    {
+      id: "world-cuisines",
+      name: "World Cuisines",
+      short: "Explore neighbourhood restaurants",
+      description: "Find London neighbourhood restaurants by cuisine, area and meal price.",
+      href: "/world-cuisines/",
+      embedUrl: "/world-cuisines/",
+      icon: "spark"
     }
   ],
   stories: [

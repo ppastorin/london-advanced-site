@@ -1,6 +1,7 @@
 import { cp, mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { KOFI_URL } from "./site-config.mjs";
+import { copy as worldCuisines, routes as worldCuisinesRoutes } from "../world-cuisines/copy.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -23,6 +24,8 @@ const TOOL_PATHS = {
     en: ["Day trips from London", "/day-trips/", "Up to three hours from London"],
     it: ["Gite da Londra", "/it/strumenti/gite-da-londra/", "Fino a tre ore da Londra"]
   },
+  "world-cuisines": Object.fromEntries(["en", "it"].map(locale =>
+    [locale, [worldCuisines[locale].nav, worldCuisinesRoutes[locale], worldCuisines[locale].short]])),
   "london-dashboard": {
     en: ["London Dashboard", "/home/london-dashboard/", "Check weather, transport, air quality and events before leaving."],
     it: ["Dashboard di Londra", "/it/strumenti/dashboard-londra/", "Controlla meteo, trasporti, qualità dell’aria ed eventi prima di partire."]
@@ -199,7 +202,7 @@ function injectFigures(bodyHtml, images) {
 function toolLinks(locale, active) {
   return NAV_TOOLS.map(tool => {
     const [name, href, description] = tool[locale];
-    const current = active === "day-trips" && tool === TOOL_PATHS["day-trips"] ? ' aria-current="page"' : "";
+    const current = tool === TOOL_PATHS[active] ? ' aria-current="page"' : "";
     return `<a href="${href}"${current}><span>${escapeHtml(description)}</span><strong>${escapeHtml(name)}</strong></a>`;
   }).join("");
 }

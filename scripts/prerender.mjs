@@ -16,6 +16,7 @@ import { talksPages } from "./talks-content.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
+import { addWorldCuisinesNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
 import { KOFI_URL } from "./site-config.mjs";
 import { addSitewideSupport } from "./support-cta.mjs";
 
@@ -98,10 +99,10 @@ function addDayTripsNavigation(html, relativePath) {
         '$& <a href="/day-trips/">plan a day trip from London</a>,');
   }
   if (relativePath === "it/chi-sono/index.html" && !updated.includes("organizza una gita da Londra</a>")) {
-    updated = updated.replace("10 strumenti gratuiti", "11 strumenti gratuiti")
-      .replace("I suoi dieci strumenti gratuiti", "I suoi undici strumenti gratuiti")
+    updated = updated.replace("10 strumenti gratuiti", "12 strumenti gratuiti")
+      .replace("I suoi dieci strumenti gratuiti", "I suoi dodici strumenti gratuiti")
       .replace('data-market-about href="/it/strumenti/mercati/">scegli il prossimo mercato</a>,',
-        '$& <a href="/it/strumenti/gite-da-londra/">organizza una gita da Londra</a>,');
+        '$& <a href="/it/strumenti/gite-da-londra/">organizza una gita da Londra</a>, <a href="/it/cucine-del-mondo/">scopri i ristoranti di quartiere</a>,');
   }
   return updated;
 }
@@ -1001,6 +1002,7 @@ async function buildCalendarSalesPage() {
 }
 
 export async function prerender() {
+  const includeDrafts = process.argv.includes("--drafts");
   await buildFareCalculator();
   const feed = JSON.parse(await readFile(path.join(distRoot, "data/events.json"), "utf8"));
 
@@ -1036,8 +1038,8 @@ export async function prerender() {
   ]);
 
   await buildItalian();
-  await buildJournal({ includeDrafts: process.argv.includes("--drafts") });
-  await buildItineraries({ includeDrafts: process.argv.includes("--drafts") });
+  await buildJournal({ includeDrafts });
+  await buildItineraries({ includeDrafts });
   await buildNativeLooPages();
   await buildNativeCharityPages();
   await buildNativeBookshopPages();
@@ -1047,7 +1049,10 @@ export async function prerender() {
   await buildMarkets();
   await buildDayTrips();
   await buildTalks();
-  await buildSearch();
+  const workerPreview = process.env.WORKERS_CI === "1" && process.env.WORKERS_CI_BRANCH &&
+    process.env.WORKERS_CI_BRANCH !== "main";
+  const restaurants = await buildWorldCuisines({ indexable: !includeDrafts && !workerPreview });
+  await buildSearch({ restaurants });
   await buildLegalPages();
   await buildPressPages();
   await buildCalendarSalesPage();
@@ -1086,6 +1091,7 @@ export async function prerender() {
       updated = updated.replace("</head>", '<link rel="stylesheet" href="/analytics.css"></head>')
         .replace("</body>", '<script src="/analytics.js" defer></script></body>');
     }
+    updated = addWorldCuisinesNavigation(updated, relative);
     if (updated !== original) await writeFile(file, updated);
   }
 

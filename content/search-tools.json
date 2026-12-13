@@ -62,5 +62,12 @@
       "en": ["day trips", "days out", "out of London", "train trips", "car-free day trips", "seaside", "countryside walks"],
       "it": ["gite da Londra", "gite fuori Londra", "fuori porta", "gite in treno", "senza auto", "mare", "passeggiate in campagna"]
     }
+  },
+  {
+    "id": "world-cuisines",
+    "keywords": {
+      "en": ["world cuisines", "London restaurants", "neighbourhood restaurants", "international food", "restaurant map", "meal price", "Filipino", "Armenian", "Baltic", "Caribbean"],
+      "it": ["cucine del mondo", "ristoranti a Londra", "cucina internazionale", "mappa dei ristoranti", "prezzi", "filippina", "armena", "baltica", "caraibica"]
+    }
   }
 ]
