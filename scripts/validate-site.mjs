@@ -213,6 +213,7 @@ try {
 }
 
 const expectedTools = new Map([
+  ["world-cuisines", { href: "/world-cuisines/", embedUrl: "/world-cuisines/", indexable: false }],
   ["day-trips", { href: "/day-trips/", embedUrl: "/day-trips/", indexable: false }],
   ["markets", { href: "/markets/", embedUrl: "/markets/" }],
   ["london-dashboard", {
@@ -241,7 +242,7 @@ const expectedTools = new Map([
   ["bookshops", { href: "/bookshops/", embedUrl: "/bookshops/" }]
 ]);
 
-const nativeTools = new Set(["loo-finder", "charity-shops", "bookshops", "markets", "day-trips"]);
+const nativeTools = new Set(["loo-finder", "charity-shops", "bookshops", "markets", "day-trips", "world-cuisines"]);
 
 const homepageHtml = requireFile("dist/index.html");
 const italianHomepageHtml = requireFile("dist/it/index.html");
@@ -709,11 +710,11 @@ for (const { href } of expectedTools.values()) {
 }
 const aboutHtml = requireFile("dist/about/index.html");
 const italianAboutHtml = requireFile("dist/it/chi-sono/index.html");
-if (!aboutHtml.includes("website’s ten free tools") || !aboutHtml.includes("Ten practical ways to plan") || !aboutHtml.includes("10 free tools") || !aboutHtml.includes('href="/markets/"')) {
-  fail("The English About page must describe and link all ten tools.");
+if (!aboutHtml.includes("website’s eleven free tools") || !aboutHtml.includes("Eleven practical ways to plan") || !aboutHtml.includes("11 free tools") || !aboutHtml.includes('href="/markets/"')) {
+  fail("The English About page must describe and link all eleven tools.");
 }
-if (!italianAboutHtml.includes("undici strumenti gratuiti") || !italianAboutHtml.includes('href="/it/strumenti/mercati/"') || !italianAboutHtml.includes('href="/it/strumenti/trova-un-bagno/"') || !italianAboutHtml.includes('href="/it/strumenti/negozi-di-beneficenza/"') || !italianAboutHtml.includes('href="/it/strumenti/librerie/"') || !italianAboutHtml.includes('href="/meteo-dress/"')) {
-  fail("The Italian About page must describe and link all eleven tools.");
+if (!italianAboutHtml.includes("dodici strumenti gratuiti") || !italianAboutHtml.includes('href="/it/cucine-del-mondo/"') || !italianAboutHtml.includes('href="/it/strumenti/mercati/"') || !italianAboutHtml.includes('href="/it/strumenti/trova-un-bagno/"') || !italianAboutHtml.includes('href="/it/strumenti/negozi-di-beneficenza/"') || !italianAboutHtml.includes('href="/it/strumenti/librerie/"') || !italianAboutHtml.includes('href="/meteo-dress/"')) {
+  fail("The Italian About page must describe and link all twelve tools.");
 }
 if (/five free tools|Five practical ways|5 free tools/i.test(aboutHtml) || /I cinque strumenti gratuiti/i.test(italianAboutHtml)) {
   fail("The About pages still contain the retired five-tool wording.");

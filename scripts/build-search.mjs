@@ -2,6 +2,8 @@ import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises"
 import path from "node:path";
 import vm from "node:vm";
 import { talksPages, talksUpdated } from "./talks-content.mjs";
+import { geographicLabel, routes as cuisineRoutes } from "../world-cuisines/copy.mjs";
+import { venuePlaces } from "../world-cuisines/catalogue.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -168,6 +170,24 @@ function toolRecords(locale, portal, searchConfig) {
   return records;
 }
 
+function restaurantRecords(locale, restaurants) {
+  return restaurants.map(venue => {
+    const country = geographicLabel(venue.country, locale);
+    const area = geographicLabel(venue.area, locale);
+    return {
+      id: `restaurant:${venue.id}:${locale}`,
+      type: "restaurant",
+      locale,
+      title: venue.name,
+      summary: `${country} · ${venue.address}`,
+      url: `${cuisineRoutes[locale]}?venue=${encodeURIComponent(venue.id)}`,
+      tags: [country, area],
+      keywords: [...new Set([...venuePlaces(venue).flatMap(place => [place, geographicLabel(place, locale)]), ...venue.tags, venue.station].filter(Boolean))],
+      content: [venue.cuisineRegion, venue.venueType, venue.dishes].filter(Boolean).join(" "),
+    };
+  });
+}
+
 function talksRecord(locale) {
   const page = talksPages[locale];
   return {
@@ -291,7 +311,7 @@ async function integrateSearchLinks() {
   }
 }
 
-export async function buildSearch() {
+export async function buildSearch({ restaurants = [] } = {}) {
   const [englishPortal, italianPortal, searchConfig, articles, itineraryRecords, eventsFeed] = await Promise.all([
     loadPortalData("content.js"),
     loadPortalData("it/content.js"),
@@ -302,8 +322,8 @@ export async function buildSearch() {
   ]);
   const englishEvents = eventRecords("en", eventsFeed);
   const italianEvents = eventRecords("it", eventsFeed);
-  const english = [guideRecord("en"), talksRecord("en"), ...toolRecords("en", englishPortal, searchConfig), ...articles.filter(article => article.locale === "en"), ...itineraryRecords.filter(item => item.locale === "en"), ...englishEvents];
-  const italian = [guideRecord("it"), talksRecord("it"), ...toolRecords("it", italianPortal, searchConfig), ...articles.filter(article => article.locale === "it"), ...itineraryRecords.filter(item => item.locale === "it"), ...italianEvents];
+  const english = [guideRecord("en"), talksRecord("en"), ...toolRecords("en", englishPortal, searchConfig), ...restaurantRecords("en", restaurants), ...articles.filter(article => article.locale === "en"), ...itineraryRecords.filter(item => item.locale === "en"), ...englishEvents];
+  const italian = [guideRecord("it"), talksRecord("it"), ...toolRecords("it", italianPortal, searchConfig), ...restaurantRecords("it", restaurants), ...articles.filter(article => article.locale === "it"), ...itineraryRecords.filter(item => item.locale === "it"), ...italianEvents];
 
   await Promise.all([
     mkdir(path.join(dist, "search"), { recursive: true }),

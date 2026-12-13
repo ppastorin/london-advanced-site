@@ -3,6 +3,7 @@ import path from 'node:path';
 import {navigation,footer} from './build-journal.mjs';
 import {KOFI_URL} from './site-config.mjs';
 import {COPY} from '../markets/copy.mjs';
+import {copy as worldCuisines,routes as worldCuisinesRoutes} from '../world-cuisines/copy.mjs';
 import {esc,marketCard,weekendHighlights} from '../markets/render.mjs';
 import {expandMarkets,validateFeed,dateLabel,londonToday} from '../markets/engine.mjs';
 const origin='https://www.londonadvanced.com';
@@ -47,7 +48,7 @@ export async function buildMarkets() {
 <section class="market-agenda-panel" id="wknd-market-results" aria-label="${t.selected}"><div class="market-agenda-heading"><h2 id="market-agenda-title"></h2></div><div id="market-agenda"></div><button type="button" id="market-more" hidden>${t.more}</button></section></div><p id="market-coverage" class="market-footer-note"></p><p class="market-footer-note">${t.holiday}</p></section>
 <section data-markets-fallback><noscript><p>${t.nojs}</p></noscript>${initial.map(m=>marketCard(m,locale,feed.updated)).join('')}</section>
 <details id="market-method" class="market-method"><summary>${t.method}</summary><p>${t.methodText}</p><a href="${it?'/it/metodologia/':'/methodology/'}">${t.about}</a></details>
-<nav class="markets-related" aria-label="${t.related}"><strong>${t.related}</strong><a href="${it?'/it/journal/':'/journal/'}${esc(foodArticle.slug)}/">${t.journal}</a><a href="${it?'/it/strumenti/negozi-di-beneficenza/':'/charity-shops/'}">${t.charity}</a><a href="${it?'/it/strumenti/librerie/':'/bookshops/'}">${t.bookshops}</a></nav>
+<nav class="markets-related" aria-label="${t.related}"><strong>${t.related}</strong><a href="${it?'/it/journal/':'/journal/'}${esc(foodArticle.slug)}/">${t.journal}</a><a href="${worldCuisinesRoutes[locale]}">${worldCuisines[locale].nav}</a><a href="${it?'/it/strumenti/negozi-di-beneficenza/':'/charity-shops/'}">${t.charity}</a><a href="${it?'/it/strumenti/librerie/':'/bookshops/'}">${t.bookshops}</a></nav>
 </main>${footer(locale)}<script type="module" src="/markets/app.mjs"></script><script src="/journal.js"></script></body></html>`;
   const dir=path.join('dist',route);await mkdir(dir,{recursive:true});await writeFile(path.join(dir,'index.html'),html);
  }
