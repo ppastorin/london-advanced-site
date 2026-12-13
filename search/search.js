@@ -1,3 +1,5 @@
+import { marketDestination, resolveQuestion } from "./search/ask.mjs";
+
 const pageLocale = document.documentElement.lang.toLowerCase().startsWith("it") ? "it" : "en";
 const SEARCH_API_VERSION = "20261027.1";
 const copy = pageLocale === "it" ? {
@@ -36,6 +38,8 @@ const form = document.querySelector("[data-search-form]");
 const input = document.querySelector("[data-search-input]");
 const summary = document.querySelector("[data-search-summary]");
 const results = document.querySelector("[data-search-results]");
+const suggested = document.querySelector("[data-ask-results]");
+const italian = pageLocale === "it";
 let catalogue = [];
 let locationRecords = [];
 let locationTimer;
@@ -199,29 +203,115 @@ function scheduleLocations(value, immediate = false) {
   locationTimer = setTimeout(() => loadLocations(value), immediate ? 0 : 220);
 }
 
-function updateSearch(value, pushHistory = false) {
-  const query = normalize(value);
+function updateSearch(value) {
   locationRecords = [];
   visibleLimit = 20;
-  renderResults(query);
-  if (pushHistory) {
+  renderResults(normalize(value));
+}
+
+function showSuggestedTool(request) {
+  const card = document.createElement("article");
+  card.className = "search-result search-result-has-links";
+  const title = document.createElement("h2");
+  const detail = document.createElement("p");
+  const markets = request.kind === "markets";
+  title.textContent = markets
+    ? (italian ? "Calendario dei mercati" : "Markets calendar")
+    : (italian ? "Negozi solidali" : "Charity shops");
+  card.append(title, detail);
+
+  if (request.needsDate) {
+    const dateForm = document.createElement("form");
+    dateForm.className = "ask-date";
+    const date = document.createElement("input");
+    date.type = "date";
+    date.required = true;
+    date.setAttribute("aria-label", italian ? "Data dei mercati" : "Market date");
+    const open = document.createElement("button");
+    open.type = "submit";
+    open.textContent = italian ? "Mostra i mercati" : "Show markets";
+    detail.textContent = italian ? "Per quale data cerchi i mercati?" : "Which date should I look up?";
+    dateForm.append(date, open);
+    dateForm.addEventListener("submit", event => {
+      event.preventDefault();
+      window.location.assign(marketDestination(request, date.value));
+    });
+    card.append(dateForm);
+  } else {
+    const actions = document.createElement("div");
+    actions.className = "search-result-links";
+    const link = document.createElement("a");
+    link.href = markets ? marketDestination(request) : request.url;
+    if (markets) {
+      const areaLabels = { West: "Londra ovest", East: "Londra est", North: "Londra nord", South: "Londra sud", Central: "Londra centrale" };
+      const area = request.area
+        ? (italian ? areaLabels[request.area] : request.area === "Central" ? "Central London" : `${request.area} London`)
+        : request.marketQuery;
+      const date = request.date
+        ? new Intl.DateTimeFormat(italian ? "it-IT" : "en-GB", { dateStyle: "full", timeZone: "UTC" }).format(new Date(request.date))
+        : request.weekend ? (italian ? "Questo fine settimana" : "This weekend") : "";
+      detail.textContent = [area, date].filter(Boolean).join(" · ");
+      link.textContent = italian ? "Mostra i mercati" : "Show markets";
+    } else {
+      detail.textContent = request.nearby
+        ? (italian ? "Usa la tua posizione o cerca una stazione, una via o un codice postale." : "Use your location or search by station, street or postcode.")
+        : request.place;
+      link.textContent = italian ? "Mostra i negozi solidali" : "Show charity shops";
+    }
+    detail.hidden = !detail.textContent;
+    actions.append(link);
+    card.append(actions);
+  }
+  suggested.replaceChildren(card);
+}
+
+function runSearch({ commit = false, fromShortcut = false } = {}) {
+  const value = input.value.trim().slice(0, 240);
+  const request = resolveQuestion(value, pageLocale);
+  clearTimeout(locationTimer);
+  locationController?.abort();
+  locationRequest++;
+  suggested.replaceChildren();
+
+  if (request.kind !== "search") {
+    if (commit) showSuggestedTool(request);
+    summary.textContent = "";
+    results.replaceChildren();
+  } else {
+    updateSearch(request.query);
+    scheduleLocations(request.query, commit);
+  }
+  if (!fromShortcut) {
     const url = new URL(window.location.href);
-    if (value.trim()) url.searchParams.set("q", value.trim());
+    url.hash = "";
+    if (request.kind === "search" && value) url.searchParams.set("q", value);
     else url.searchParams.delete("q");
     window.history.replaceState({}, "", url);
   }
 }
 
+function shortcutQuestion() {
+  return new URLSearchParams(window.location.hash.slice(1)).get("ask")?.trim().slice(0, 240);
+}
+
+function loadShortcutQuestion() {
+  const question = shortcutQuestion();
+  if (!question) return false;
+  input.value = question;
+  const url = new URL(window.location.href);
+  url.hash = "";
+  url.searchParams.delete("q");
+  window.history.replaceState({}, "", url);
+  runSearch({ commit: true, fromShortcut: true });
+  return true;
+}
+
 form.addEventListener("submit", event => {
   event.preventDefault();
-  updateSearch(input.value, true);
-  scheduleLocations(input.value, true);
+  runSearch({ commit: true });
 });
-
-input.addEventListener("input", () => {
-  updateSearch(input.value, true);
-  scheduleLocations(input.value);
-});
+input.addEventListener("input", () => runSearch());
+window.addEventListener("hashchange", loadShortcutQuestion);
 
 async function initialise() {
   summary.textContent = copy.loading;
@@ -231,13 +321,13 @@ async function initialise() {
     const payload = await response.json();
     catalogue = Array.isArray(payload.records) ? payload.records : [];
     const query = new URL(window.location.href).searchParams.get("q") || "";
+    if (loadShortcutQuestion()) return;
     input.value = query;
-    updateSearch(query);
-    scheduleLocations(query, true);
-    input.focus();
+    runSearch({ commit: true, fromShortcut: true });
+    if (!query) input.focus();
   } catch (error) {
     console.warn("London Advanced search failed to load.", error);
-    summary.textContent = copy.error;
+    if (!loadShortcutQuestion()) summary.textContent = copy.error;
   }
 }
 

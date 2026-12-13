@@ -99,5 +99,21 @@ async function start(){
   $("#clear-charities").addEventListener("click",()=>{document.querySelectorAll("#charity-options input").forEach(input=>input.checked=false);syncOrganisations()});
   $("#use-location").addEventListener("click",()=>{if(!navigator.geolocation){$("#charity-status").textContent=copy.locationError;return}$("#charity-status").textContent=copy.finding;navigator.geolocation.getCurrentPosition(position=>{$("#charity-status").textContent="";setOrigin({lat:position.coords.latitude,lon:position.coords.longitude},copy.nearYou)},()=>{$("#charity-status").textContent=copy.locationError},{enableHighAccuracy:true,timeout:10000,maximumAge:60000})});
   $("#charity-search").addEventListener("submit",async event=>{event.preventDefault();const q=$("#charity-where").value.trim();if(q.length<2){$("#charity-status").textContent=copy.enter;return}$("#charity-status").textContent=`${IT?"Cerco":"Finding"} ${q}…`;try{const response=await fetch(`/api/charity-geocode?q=${encodeURIComponent(q)}`,{headers:{Accept:"application/json"}});const payload=await response.json();if(!response.ok||!payload.ok)throw new Error(payload.message||copy.notFound);$("#charity-status").textContent="";setOrigin({lat:payload.lat,lon:payload.lon},payload.label)}catch(error){$("#charity-status").textContent=error.message||copy.notFound}});
+  window.addEventListener("hashchange", applySearchHandoff);
+  applySearchHandoff();
+}
+
+function applySearchHandoff() {
+  const handoff = new URLSearchParams(window.location.hash.slice(1));
+  const place = handoff.get("place")?.trim().slice(0, 120);
+  const nearby = handoff.get("nearby") === "1";
+  if (!place && !nearby) return;
+  window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  if (place) {
+    $("#charity-where").value = place;
+    $("#charity-search").requestSubmit();
+  } else {
+    $("#use-location").click();
+  }
 }
 start();

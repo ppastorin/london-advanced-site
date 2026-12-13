@@ -79,3 +79,12 @@
   .site-nav .brand-name { display: none; }
   .site-nav .wordmark { min-width: 30px; }
 }
+
+.ask-help {
+  margin: 0 0 18px;
+  color: #5d5d5d;
+  font: 14px/1.5 "DM Sans", Arial, sans-serif;
+}
+[data-ask-results]:not(:empty) { margin-bottom: 24px; }
+.ask-date { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 14px; }
+.ask-date input, .ask-date button { min-height: 44px; font: inherit; }

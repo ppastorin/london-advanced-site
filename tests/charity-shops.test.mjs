@@ -41,7 +41,7 @@ test("charity shop tool exposes mobile filters, map, EN/IT routes and methodolog
     assert.match(html, /id="radius"[^>]*max="1000"/);
     assert.match(html, /id="charity-options"/);
     assert.match(html, /id="charity-map"/);
-    assert.match(html, /charity-shops\.js\?v=20261106-mobile-v1/);
+    assert.match(html, /charity-shops\.js\?v=20261212-ask-v1/);
     assert.match(html, /charity-shops-mobile\.css\?v=20261106-mobile-v1/);
     assert.equal((html.match(/charity-shops-mobile\.css/g) || []).length, 1);
     assert.match(html, /316 (?:shops|negozi)/);
