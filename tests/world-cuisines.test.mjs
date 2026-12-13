@@ -73,6 +73,14 @@ test("builds bilingual preview pages and assets and removes them with preview di
       assert.match(html, /content="noindex,nofollow"/);
       assert.match(html, /type="range"/);
       assert.match(html, /aria-describedby="wc-price-note"/);
+      const italian = locale === "it-IT";
+      assert.match(html, italian ? /altre fonti pubblicate/ : /desk research/);
+      const about = html.match(/<details class="wc-about" id="about">[\s\S]*?<\/details>/)?.[0];
+      assert.ok(about, `About section for ${locale}`);
+      assert.match(about, italian ? /Informazioni sulla guida/ : /About this guide/);
+      assert.match(about, italian ? /cucina uigura dello Xinjiang/ : /Uyghur cooking from Xinjiang/);
+      assert.match(about, italian ? /href="\/it\/account\/\?flow=signup"/ : /href="\/account\/\?flow=signup"/);
+      assert.ok(html.indexOf('id="about"') < html.indexOf('id="wc-filters"'));
       const menu = `<html lang="${locale}"><header class="site-nav"><a href="${dayTrips}">Day Trips</a></header></html>`;
       const injected = addWorldCuisinesPreviewNavigation(menu, `${route}/index.html`);
       assert.ok(injected.includes(`href="/${route}/" aria-current="page"`));

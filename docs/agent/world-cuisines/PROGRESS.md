@@ -52,3 +52,5 @@ Free accounts and reviews ship together. The catalogue can be browsed without a 
 ## Hosted branch preview
 
 - The existing GitHub integration creates a Cloudflare preview for the staging branch. The earlier preview built the ordinary package and omitted the catalogue pages. The staging branch now selects the unindexed staging assets using the Workers Builds branch environment. Account and Studio API access continue to require the dedicated staging configuration.
+
+- The bilingual guide introduction explains the research-based neighbourhood selection and invites first-hand reviews. The About section explains regional exceptions, rating and budget criteria, registration and moderation.

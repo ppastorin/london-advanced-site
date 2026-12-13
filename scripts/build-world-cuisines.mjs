@@ -17,6 +17,27 @@ const vendors = {
   "leaflet.markercluster.LICENSE": "leaflet.markercluster/MIT-LICENCE.txt",
 };
 
+function renderAbout(locale, indexable) {
+  const a = copy[locale].about;
+  return `<details class="wc-about" id="about">
+    <summary>${escapeHtml(a.label)}</summary>
+    <div class="wc-about-content">
+      <h2>${escapeHtml(a.selectionHeading)}</h2>
+      <p>${escapeHtml(a.selection)}</p>
+      <p>${escapeHtml(a.screening)}</p>
+      <h2>${escapeHtml(a.planningHeading)}</h2>
+      <p>${escapeHtml(a.planning)}</p>
+      <h2>${escapeHtml(a.reviewsHeading)}</h2>
+      ${indexable ? "" : `<p class="wc-note">${escapeHtml(a.preview)}</p>`}
+      <ol>
+        <li><a href="${memberRoutes[locale]}?flow=signup">${escapeHtml(a.signup)}</a>. ${escapeHtml(a.verify)}</li>
+        <li>${escapeHtml(a.write)}</li>
+      </ol>
+      <p>${escapeHtml(a.moderation)}</p>
+    </div>
+  </details>`;
+}
+
 function renderPage(locale, indexable) {
   const t = copy[locale];
   const route = routes[locale];
@@ -31,8 +52,13 @@ function renderPage(locale, indexable) {
 <body>
 ${navigation(locale, "world-cuisines", alternateRoute)}
 <main class="wc-main" id="wc-main">
-  <header class="wc-intro"><h1>${t.title}</h1><p>${t.description}</p><p id="wc-count" hidden></p></header>
+  <header class="wc-intro">
+    <h1>${t.title}</h1>
+    ${t.introduction.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("\n    ")}
+    <p id="wc-count" hidden></p>
+  </header>
   <p class="wc-account-links"><a href="${memberRoutes[locale]}">${memberCopy[locale].login}</a> · <a href="${memberRoutes[locale]}?flow=signup">${memberCopy[locale].signup}</a></p>
+  ${renderAbout(locale, indexable)}
   <noscript><p>${t.noScript}</p></noscript>
   <form id="wc-filters" class="wc-filters" hidden>
     <div class="wc-filter-grid">
@@ -69,7 +95,6 @@ ${navigation(locale, "world-cuisines", alternateRoute)}
     <section class="wc-list" aria-label="${t.list}"><div class="wc-cards" id="wc-cards"></div>
       <button type="button" id="wc-more" class="wc-button" hidden>${t.more}</button></section>
   </div>
-  <p class="wc-note wc-method">${t.screen}</p>
 </main>
 <dialog class="wc-dialog" id="wc-dialog" aria-labelledby="wc-dialog-title">
   <form class="wc-dialog-controls" method="dialog"><button class="wc-button" type="submit">${t.close}</button></form>
