@@ -40,3 +40,11 @@ Free accounts and reviews ship together. The catalogue can be browsed without a 
 - The draft build adds approved-only reviews, a bilingual member review form, My Reviews, reports and reconsideration requests. Published scores derive from the approved revision. Reports remain available when submission intake is paused.
 - Preview Studio has queues for pending and published reviews, reports, reconsideration, members, data requests and decision history. The Worker requires the expected Access application and the single configured owner's signed identity before forwarding an operation. Staging still has its owner binding unset and intake closed.
 - The moderation migration is applied on the separate staging database. Database and HTTP tests passed. Chromium checks with fixtures covered approved display and submission in both languages, plus mobile Studio approval and report queues.
+
+## Phase 5 verification
+
+- Staging Supabase has the closure and notification job migration. The confirmed Studio email is bound as the single database owner. Intake remains closed with no member records or reviews. The Worker environment still needs the corresponding Cloudflare Access policy and secrets.
+- Account processing covers a leased closure with retry and a Studio-visible failure state, and owner-audited export preparation and completion. Notifications are delivered through a dedicated test inbox in staging. Both job types default off.
+- A dedicated World Cuisines staging build excludes unrelated editorial drafts. The public catalogue build is an explicit later activation. Authentication, mail delivery, backup and restoration rehearsals, and a controlled pilot remain part of staging acceptance.
+- Published bylines come from the reviewed submission. A subsequent profile change cannot change a published byline before another approval. Studio also identifies matching recent review text for the moderator to assess.
+- The bilingual policy draft is available for owner review. Retention promises and processor details require approval and a restore rehearsal before activation.

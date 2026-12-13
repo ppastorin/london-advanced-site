@@ -17,13 +17,13 @@ const vendors = {
   "leaflet.markercluster.LICENSE": "leaflet.markercluster/MIT-LICENCE.txt",
 };
 
-function renderPage(locale) {
+function renderPage(locale, indexable) {
   const t = copy[locale];
   const route = routes[locale];
   const alternateRoute = routes[locale === "en" ? "it" : "en"];
   const head = pageHead({
     locale, route, alternateRoute, title: `${t.title} | London Advanced`,
-    description: t.description, noindex: true,
+    description: t.description, noindex: !indexable,
     schema: { "@context": "https://schema.org", "@type": "WebApplication", name: t.title },
     stylesheets: ["/journal.css", "/world-cuisines/leaflet.css", "/world-cuisines/MarkerCluster.css", "/world-cuisines/world-cuisines.css"],
   });
@@ -93,15 +93,19 @@ export function addWorldCuisinesPreviewNavigation(html, relative, preview = true
   const active = relative === `${route.slice(1)}index.html` ? ' aria-current="page"' : "";
   const title = escapeHtml(copy[locale].nav);
   const description = escapeHtml(copy[locale].description);
-  return clean.replace(/<header class="(?:site-nav(?: legal-nav)?|portal-nav)">[\s\S]*?<\/header>/, header =>
+  const withNavigation = clean.replace(/<header class="(?:site-nav(?: legal-nav)?|portal-nav)">[\s\S]*?<\/header>/, header =>
     header.replace(/<a\s+href="[^"]+"[^>]*>[\s\S]*?<\/a>/g, match => {
       if (!match.startsWith(`<a href="${dayTrips}"`)) return match;
       const label = match.includes("<strong>") ? `<span>${description}</span><strong>${title}</strong>` : title;
       return `${match}<a data-world-cuisines-preview href="${route}"${active}>${label}</a>`;
     }));
+  if (!["index.html", "it/index.html"].includes(relative)) return withNavigation;
+  const tool = `<a data-world-cuisines-preview class="app-card" href="${route}"><div class="app-copy"><h3>${title}</h3>
+    <p>${description}</p><span class="app-action">${locale === "it" ? "Apri lo strumento" : "Open tool"} <b aria-hidden="true">→</b></span></div></a>`;
+  return withNavigation.replace(/<a class="app-card app-10"[^>]*>[\s\S]*?<\/a>/, match => match + tool);
 }
 
-export async function buildWorldCuisines({ preview = false, output = "dist" } = {}) {
+export async function buildWorldCuisines({ preview = false, indexable = false, output = "dist" } = {}) {
   const en = path.join(output, folder);
   const it = path.join(output, routes.it.slice(1));
   const data = path.join(output, "data", folder);
@@ -113,8 +117,8 @@ export async function buildWorldCuisines({ preview = false, output = "dist" } = 
   const catalogue = publicCatalogue(source);
   await Promise.all([path.join(en, "images"), it, data].map(directory => mkdir(directory, { recursive: true })));
   await Promise.all([
-    writeFile(path.join(en, "index.html"), renderPage("en")),
-    writeFile(path.join(it, "index.html"), renderPage("it")),
+    writeFile(path.join(en, "index.html"), renderPage("en", indexable)),
+    writeFile(path.join(it, "index.html"), renderPage("it", indexable)),
     writeFile(path.join(data, "catalogue.json"), JSON.stringify(catalogue) + "\n"),
     copyFile("members/copy.mjs", path.join(en, "member-copy.mjs")),
     ...clientFiles.map(file => copyFile(path.join(folder, file), path.join(en, file))),

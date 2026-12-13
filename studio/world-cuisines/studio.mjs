@@ -77,6 +77,7 @@ function reviewItem(item, article) {
   article.append(element("p", Object.entries(scores).map(([key, title]) => `${title} ${item[key]}/5`).join(" · ")),
     element("p", `Visit month ${item.visit_month}`, "studio-meta"), element("p", item.body, "studio-text"));
   if (item.approved_revision_id) article.append(element("p", "This member has an approved version that is still public.", "studio-meta"));
+  if (item.duplicate_text) article.append(element("p", "Matching text appears in another review submitted in the last 30 days.", "studio-meta"));
   article.append(actionForm("Moderate review", [["approve", "Approve"], ["return", "Return for changes"], ["reject", "Decline"]],
     "decision", { target: item.id, revision: item.revision_id }));
 }
@@ -112,6 +113,30 @@ function memberItem(item, article) {
 function requestItem(item, article) {
   article.append(element("h2", item.kind === "closure" ? "Account closure" : "Personal data export"),
     element("p", `${item.status.replaceAll("_", " ")} · ${when(item.created_at)}`, "studio-meta"), element("p", `Request ${item.id}`));
+  if (item.kind === "export") {
+    const download = element("button", "Download export for review");
+    download.type = "button";
+    download.addEventListener("click", async () => {
+      download.disabled = true;
+      try {
+        const result = await api("account-export", { target: item.id });
+        const file = new Blob([JSON.stringify(result.export, null, 2)], { type: "application/json" });
+        const temporary = URL.createObjectURL(file);
+        const link = element("a");
+        link.href = temporary;
+        link.download = `london-advanced-export-${item.id}.json`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(temporary), 1000);
+        message("Export prepared for secure review and delivery.", true);
+      } catch { message("The export could not be prepared.", true); }
+      finally { download.disabled = false; }
+    });
+    article.append(download, actionForm("Complete data request", [["complete_export", "Mark the export as delivered"]],
+      "account-request", { target: item.id }));
+  } else if (item.status === "needs_attention") {
+    article.append(actionForm("Retry account closure", [["retry_closure", "Return the closure to its queue"]],
+      "account-request", { target: item.id }));
+  }
 }
 
 function publishedItem(item, article) {
