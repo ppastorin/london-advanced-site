@@ -17,6 +17,7 @@ import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
 import { addWorldCuisinesPreviewNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
+import { buildMemberAccounts } from "./build-member-accounts.mjs";
 import { KOFI_URL } from "./site-config.mjs";
 import { addSitewideSupport } from "./support-cta.mjs";
 
@@ -1050,6 +1051,7 @@ export async function prerender() {
   await buildDayTrips();
   await buildTalks();
   await buildWorldCuisines({ preview: includeDrafts });
+  await buildMemberAccounts({ preview: includeDrafts });
   await buildSearch();
   await buildLegalPages();
   await buildPressPages();

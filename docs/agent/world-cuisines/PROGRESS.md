@@ -28,3 +28,9 @@ Free accounts and reviews ship together. The catalogue can be browsed without a 
 - The separate Supabase staging project is in the London region. Applied both versioned migrations and seeded exactly 108 venue IDs from the reviewed catalogue. Member and review tables started empty. Intake, terms activation and owner binding are closed or unset.
 - Private tables have no direct grants or RLS policies for API callers. Explicitly granted API functions return the caller's profile or reviews, the approved public projection, or service-only operations. Signed-out member sessions fail database authorization even before the JWT expires.
 - Database acceptance covers verification, terms, retries, a second member seeing only their own records, owner-only decisions, stale decisions, pending edits retaining the approved review and withdrawal or account closure removing public scores. Tests use fictional users. SMTP, signed-in Worker journeys and the Studio interface require later increments.
+
+## Phase 3 verification
+
+- Bilingual account pages and Worker endpoints cover registration, deliberate email-code verification, sign-in, sign-out-all, recovery, editable profile, password and email changes, and export or closure requests. Sensitive writes require same-origin JSON and recent password confirmation. Auth tokens are kept in encrypted, host-scoped HTTP-only cookies. The default build and Worker configuration keep accounts closed.
+- Local API and browser tests used Auth fixtures. The browser flows passed at 1440 × 900 and 390 × 844 in both languages, including a return to the selected venue. Real SMTP and Auth tests still need the staged Worker, sender and Turnstile configuration. Account export delivery and the closure job runner follow with Studio.
+- Production remains on the Free plan. Choosing which existing project to pause belongs after staging acceptance.
