@@ -1,0 +1,18 @@
+.review-studio { width: min(100% - 2rem, 70rem); margin: 2.5rem auto; }
+.review-studio h1 { font: 400 clamp(2.5rem, 6vw, 4.25rem)/1 var(--serif, Georgia, serif); margin: .9rem 0; }
+.review-studio [hidden] { display: none !important; }
+.review-studio :is(a, summary) { text-decoration: underline; text-underline-offset: .2em; }
+.review-studio :is(input, select, textarea, button) { min-height: 44px; font: inherit; }
+.review-studio :is(select, textarea, button) { padding: .45rem; border: 1px solid #a39b8d; background: white; border-radius: .35rem; }
+.review-studio textarea { width: 100%; max-width: 42rem; display: block; }
+.review-studio button, .review-studio summary { cursor: pointer; }
+.review-studio article { padding: 1rem; margin: .85rem 0; border: 1px solid #d5cbbd; background: #fffcf6; border-radius: .55rem; overflow-wrap: anywhere; }
+.review-studio article h2 { margin: 0; font-size: 1.24rem; }
+.studio-bar { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: space-between; align-items: flex-end; margin: 1rem 0; }
+.studio-bar select { display: block; }
+.studio-meta { color: #514e46; font-size: .9rem; }
+.studio-text { white-space: pre-wrap; }
+.review-studio form { display: grid; margin: .6rem 0; gap: .5rem; justify-items: start; }
+.review-studio form label { width: 100%; }
+.review-studio details { margin: .6rem 0; }
+.review-studio :focus-visible { outline: 3px solid #305e80; outline-offset: 3px; }

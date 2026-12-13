@@ -12,6 +12,7 @@
     "validate:events": "node scripts/validate-events.mjs dist/data/events.json",
     "build:fare": "node scripts/build-fare-calculator.mjs",
     "prerender": "node scripts/prerender.mjs",
+    "prerender:world-cuisines-staging": "node scripts/prerender.mjs --world-cuisines-staging",
     "prerender:preview": "node scripts/prerender.mjs --drafts",
     "stage:events": "node scripts/stage-events.mjs",
     "preview": "npx wrangler dev",
@@ -20,10 +21,13 @@
     "health": "node scripts/check-endpoints.mjs"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.3",
     "sharp": "0.35.2",
     "wrangler": "4.129.0"
   },
   "dependencies": {
+    "@supabase/auth-js": "2.120.0",
+    "jose": "6.3.1",
     "leaflet": "1.9.4",
     "leaflet.markercluster": "1.5.3"
   }

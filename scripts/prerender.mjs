@@ -8,6 +8,8 @@ import { renderFareLanding } from "./fare-landing.mjs";
 import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
 import { buildSearch } from "./build-search.mjs";
+import { buildMemberAccounts } from "./build-member-accounts.mjs";
+import { buildWorldStudio } from "./build-world-studio.mjs";
 import { buildSitemap } from "./build-sitemap.mjs";
 import { buildGuidePages } from "./build-guide-pages.mjs";
 import { buildLegalPages } from "./build-legal.mjs";
@@ -1051,7 +1053,10 @@ export async function prerender() {
   await buildTalks();
   const workerPreview = process.env.WORKERS_CI === "1" && process.env.WORKERS_CI_BRANCH &&
     process.env.WORKERS_CI_BRANCH !== "main";
-  const restaurants = await buildWorldCuisines({ indexable: !includeDrafts && !workerPreview });
+  const memberStaging = process.argv.includes("--world-cuisines-staging");
+  const restaurants = await buildWorldCuisines({ indexable: !includeDrafts && !workerPreview && !memberStaging });
+  await buildMemberAccounts({ preview: true });
+  await buildWorldStudio({ preview: true });
   await buildSearch({ restaurants });
   await buildLegalPages();
   await buildPressPages();

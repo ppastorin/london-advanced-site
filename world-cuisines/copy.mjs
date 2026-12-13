@@ -7,7 +7,7 @@ export const copy = {
     description: "Discover London’s neighbourhood restaurants, from Filipino and Armenian to Caribbean and Baltic cooking. Filter the map by cuisine, area and meal price.",
     short: "Explore neighbourhood restaurants",
     introduction: [
-      "I chose these smaller London restaurants, often beyond the centre, using menus and published sources. I haven’t eaten at them myself. If you visit, make a note of what you tried for when member reviews open.",
+      "I chose these smaller London restaurants, often beyond the centre, using menus and published sources. I haven’t eaten at them myself. If you visit, please share what you tried and what stood out.",
     ],
     about: {
       label: "About",
@@ -18,10 +18,10 @@ export const copy = {
       planningHeading: "Plan a visit",
       planning: "Filter by cuisine, area or budget, then open a restaurant card from the list or the map. The budget slider uses the upper meal price shown on the card. Check the venue’s current menu and opening hours before you travel.",
       reviewsHeading: "Share your experience",
-      signup: "When registration opens, create a free account with your name and email. Verify your email and complete your profile.",
+      signup: "To contribute, create a free account with your name and email. Verify your email and complete your profile.",
       write: "After you visit, open the restaurant’s card and select Write a review. Write about your own visit and give scores for the overall experience, location, menu variety, food quality and value for money. Submit one review per branch.",
       moderation: "Paolo reads submissions before publication. Approved reviews show your first name and the initial of your surname. Use My reviews in your account to check a submission’s status.",
-      availability: "You can browse the guide now. Registration and review submissions will open in a later release.",
+      availability: "You can browse the guide now. New registrations are currently closed.",
     },
     search: "Search",
     searchHint: "Restaurant, dish or neighbourhood",
@@ -80,7 +80,7 @@ export const copy = {
     description: "Scopri i ristoranti di quartiere a Londra, dalla cucina filippina e armena a quella caraibica e baltica. Filtra la mappa per cucina, zona e prezzo.",
     short: "Scopri i ristoranti di quartiere",
     introduction: [
-      "Ho scelto piccoli ristoranti di Londra, spesso fuori dal centro, consultando menu e altre fonti pubblicate. Non li ho provati di persona. Se ci vai, prendi nota di quello che hai assaggiato per quando apriranno le recensioni.",
+      "Ho scelto piccoli ristoranti di Londra, spesso fuori dal centro, consultando menu e altre fonti pubblicate. Non li ho provati di persona. Se provi uno di questi locali, racconta che cosa hai assaggiato e che cosa ti ha colpito.",
     ],
     about: {
       label: "Info",
@@ -91,10 +91,10 @@ export const copy = {
       planningHeading: "Organizza la visita",
       planning: "Filtra per cucina, zona o budget, poi apri una scheda dall’elenco o dalla mappa. Il filtro di prezzo usa il valore più alto indicato nella scheda. Prima di partire, controlla il menu e gli orari aggiornati del locale.",
       reviewsHeading: "Racconta la tua esperienza",
-      signup: "Quando apriranno le iscrizioni, crea un account gratuito con nome, cognome e indirizzo email. Conferma l’indirizzo e completa il profilo.",
+      signup: "Per contribuire, crea un account gratuito con nome, cognome e indirizzo email. Conferma l’indirizzo e completa il profilo.",
       write: "Dopo la visita, apri la scheda del locale e seleziona Scrivi una recensione. Racconta la tua esperienza e assegna un voto complessivo e un voto per posizione, varietà del menu, qualità del cibo e rapporto qualità-prezzo. Invia una sola recensione per ogni sede.",
       moderation: "Paolo legge le recensioni prima di pubblicarle. Nelle recensioni approvate compaiono il tuo nome e l’iniziale del cognome. Nella sezione Le mie recensioni del tuo account puoi verificare a che punto è la tua recensione.",
-      availability: "La guida è già consultabile. Le iscrizioni e l’invio delle recensioni apriranno in seguito.",
+      availability: "Puoi consultare la guida. Al momento le nuove iscrizioni sono chiuse.",
     },
     search: "Cerca",
     searchHint: "Nome, piatto o quartiere",
