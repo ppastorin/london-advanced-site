@@ -1,0 +1,21 @@
+.account-main { width: min(100% - 2rem, 43rem); margin: 2rem auto 4rem; }
+.account-main h1 { font: 400 clamp(2.4rem, 6vw, 4rem)/1 var(--serif, Georgia, serif); margin: 1rem 0 .5rem; }
+.account-main h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+.account-main [hidden] { display: none !important; }
+.account-main a { text-decoration: underline; text-underline-offset: .2em; }
+.account-panel { margin: 1rem 0; padding: clamp(.9rem, 4vw, 1.5rem); background: #fffcf6; border: 1px solid #d5cbbd; border-radius: .75rem; }
+.account-main form { display: grid; gap: .7rem; }
+.account-main :is(input, button) { font: inherit; }
+.account-main input:not([type="checkbox"]) { display: block; width: 100%; min-height: 44px; border: 1px solid #9d9283; border-radius: .4rem; margin-top: .25rem; padding: .5rem; background: white; }
+.account-main form button { justify-self: start; min-height: 44px; }
+.account-main label { font-weight: 650; }
+.account-check { display: flex; align-items: baseline; gap: .5rem; min-height: 44px; font-size: .94rem; }
+.account-help { font-size: .9rem; margin: 0; }
+.account-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.account-actions button { min-height: 44px; padding: .45rem .65rem; border: 1px solid #9d9283; border-radius: .4rem; background: white; cursor: pointer; }
+.account-actions [aria-current="true"] { background: #eee9df; }
+.account-main summary { cursor: pointer; padding: .75rem 0; }
+.account-main details { margin: .5rem 0; }
+.account-main :focus-visible { outline: 3px solid #305e80; outline-offset: 3px; }
+#account-status[data-error="true"] { color: #842e22; }
+#account-verified-email { overflow-wrap: anywhere; }

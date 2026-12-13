@@ -1,0 +1,13 @@
+{{ if and .Data.registration_profile (eq .Data.registration_profile.preferred_locale "it") }}
+<h1>Conferma il tuo account London Advanced</h1>
+<p>Apri la pagina di verifica e inserisci questo codice.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p><a href="{{ .SiteURL }}/it/account/?flow=verify">Verifica il tuo indirizzo email</a></p>
+<p>Se non hai richiesto un account, puoi ignorare questa email.</p>
+{{ else }}
+<h1>Confirm your London Advanced account</h1>
+<p>Open the verification page and enter this code.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p><a href="{{ .SiteURL }}/account/?flow=verify">Verify your email address</a></p>
+<p>If you did not request an account, you can ignore this email.</p>
+{{ end }}

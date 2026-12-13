@@ -3,6 +3,7 @@ import path from "node:path";
 import { escapeHtml, footer, navigation, pageHead } from "./build-journal.mjs";
 import { publicCatalogue } from "../world-cuisines/catalogue.mjs";
 import { copy, routes } from "../world-cuisines/copy.mjs";
+import { copy as memberCopy, routes as memberRoutes } from "../members/copy.mjs";
 
 const folder = "world-cuisines";
 const leafletImages = ["layers.png", "layers-2x.png", "marker-icon.png"];
@@ -31,6 +32,7 @@ function renderPage(locale) {
 ${navigation(locale, "world-cuisines", alternateRoute)}
 <main class="wc-main" id="wc-main">
   <header class="wc-intro"><h1>${t.title}</h1><p>${t.description}</p><p id="wc-count" hidden></p></header>
+  <p class="wc-account-links"><a href="${memberRoutes[locale]}">${memberCopy[locale].login}</a> · <a href="${memberRoutes[locale]}?flow=signup">${memberCopy[locale].signup}</a></p>
   <noscript><p>${t.noScript}</p></noscript>
   <form id="wc-filters" class="wc-filters" hidden>
     <div class="wc-filter-grid">
