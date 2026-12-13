@@ -22,3 +22,9 @@ Free accounts and reviews ship together. The catalogue can be browsed without a 
 - Both the default and preview builds passed all 260 site tests. The default build removed the catalogue routes, map assets and menu links after a preview build.
 - Chromium checks passed in English and Italian at 1440 × 900 and 390 × 844. Covered filtered results, the 18 Philippine venues, slider and reset, map keyboard selection, dialog focus, direct venue links and the list when the map script failed. The tests supplied local tile fixtures.
 - The hosted review preview and the public release remain separate. This change is gated by the existing draft-preview build command.
+
+## Phase 2 verification
+
+- The separate Supabase staging project is in the London region. Applied both versioned migrations and seeded exactly 108 venue IDs from the reviewed catalogue. Member and review tables started empty. Intake, terms activation and owner binding are closed or unset.
+- Private tables have no direct grants or RLS policies for API callers. Explicitly granted API functions return the caller's profile or reviews, the approved public projection, or service-only operations. Signed-out member sessions fail database authorization even before the JWT expires.
+- Database acceptance covers verification, terms, retries, a second member seeing only their own records, owner-only decisions, stale decisions, pending edits retaining the approved review and withdrawal or account closure removing public scores. Tests use fictional users. SMTP, signed-in Worker journeys and the Studio interface require later increments.
