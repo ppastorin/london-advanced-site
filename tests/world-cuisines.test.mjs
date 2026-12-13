@@ -3,7 +3,7 @@ import { access, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { addWorldCuisinesPreviewNavigation, buildWorldCuisines } from "../scripts/build-world-cuisines.mjs";
+import { addWorldCuisinesPreviewNavigation, buildWorldCuisines, worldCuisinesBuildOptions } from "../scripts/build-world-cuisines.mjs";
 import { externalLink, matchesVenues, mealPrice, publicCatalogue, venuePlaces } from "../world-cuisines/catalogue.mjs";
 import { geographicLabel } from "../world-cuisines/copy.mjs";
 
@@ -73,6 +73,14 @@ test("builds bilingual preview pages and assets and removes them with preview di
       assert.match(html, /content="noindex,nofollow"/);
       assert.match(html, /type="range"/);
       assert.match(html, /aria-describedby="wc-price-note"/);
+      const italian = locale === "it-IT";
+      assert.match(html, italian ? /altre fonti pubblicate/ : /desk research/);
+      const about = html.match(/<details class="wc-about" id="about">[\s\S]*?<\/details>/)?.[0];
+      assert.ok(about, `About section for ${locale}`);
+      assert.match(about, italian ? /Informazioni sulla guida/ : /About this guide/);
+      assert.match(about, italian ? /cucina uigura dello Xinjiang/ : /Uyghur cooking from Xinjiang/);
+      assert.match(about, italian ? /href="\/it\/account\/\?flow=signup"/ : /href="\/account\/\?flow=signup"/);
+      assert.ok(html.indexOf('id="about"') < html.indexOf('id="wc-filters"'));
       const menu = `<html lang="${locale}"><header class="site-nav"><a href="${dayTrips}">Day Trips</a></header></html>`;
       const injected = addWorldCuisinesPreviewNavigation(menu, `${route}/index.html`);
       assert.ok(injected.includes(`href="/${route}/" aria-current="page"`));
@@ -89,4 +97,20 @@ test("builds bilingual preview pages and assets and removes them with preview di
   } finally {
     await rm(output, { recursive: true, force: true });
   }
+});
+
+test("enables unindexed assets only for the dedicated Workers Builds branch or an explicit preview flag", () => {
+  const branch = "codex/world-cuisines-staging";
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI: "1", WORKERS_CI_BRANCH: branch }),
+    { preview: true, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI_BRANCH: branch }),
+    { preview: false, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }),
+    { preview: false, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI: "1", WORKERS_CI_BRANCH: "codex/other-preview" }),
+    { preview: false, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions(["--world-cuisines-staging"], {}),
+    { preview: true, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions(["--world-cuisines-public"], {}),
+    { preview: true, indexable: true });
 });

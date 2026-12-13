@@ -37,9 +37,25 @@ export async function handleWorldStudio(request, env, ctx, fetchImpl = fetch) {
     const result = await rpc("la_world_studio_queue", { studio_subject, category, page_start: boundedOffset(url.searchParams.get("offset")) }, { admin: true });
     return result.error ?? success(result.data);
   }
-  if (request.method !== "POST" || !["decision", "action"].includes(action)) return failure("not_found", 404);
+  if (request.method !== "POST" || !["decision", "action", "account-export", "account-request"].includes(action)) return failure("not_found", 404);
   if (request.headers.get("Origin") !== url.origin) return failure("origin_required", 403);
   const input = await readData(request);
+  if (action === "account-export") {
+    if (!input || !uuid.test(input.target ?? "")) return failure("invalid_account_request");
+    const result = await rpc("la_open_account_export", { studio_subject, request_ref: input.target }, { admin: true });
+    if (result.error) return result.error;
+    const response = success({ export: result.data });
+    response.headers.set("Content-Disposition", `attachment; filename="london-advanced-export-${input.target}.json"`);
+    return response;
+  }
+  if (action === "account-request") {
+    if (!input || !uuid.test(input.target ?? "") || typeof input.reason !== "string" || !input.reason.trim() ||
+        input.reason.length > 1000 || !["complete_export", "retry_closure"].includes(input.change)) return failure("invalid_decision");
+    const result = await rpc("la_resolve_account_request", {
+      studio_subject, request_ref: input.target, new_action: input.change, explanation: input.reason,
+    }, { admin: true });
+    return result.error ?? success({ updated: result.data });
+  }
   if (!input || !uuid.test(input.operation ?? "") || typeof input.reason !== "string" ||
     input.reason.trim().length < 1 || input.reason.length > 1000 || (input.target != null && !uuid.test(input.target))) {
     return failure("invalid_decision");

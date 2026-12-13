@@ -12,6 +12,7 @@
     "validate:events": "node scripts/validate-events.mjs dist/data/events.json",
     "build:fare": "node scripts/build-fare-calculator.mjs",
     "prerender": "node scripts/prerender.mjs",
+    "prerender:world-cuisines-staging": "node scripts/prerender.mjs --world-cuisines-staging",
     "prerender:preview": "node scripts/prerender.mjs --drafts",
     "stage:events": "node scripts/stage-events.mjs",
     "preview": "npx wrangler dev",

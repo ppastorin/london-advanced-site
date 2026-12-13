@@ -16,7 +16,7 @@ import { talksPages } from "./talks-content.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
-import { addWorldCuisinesPreviewNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
+import { addWorldCuisinesPreviewNavigation, buildWorldCuisines, worldCuisinesBuildOptions } from "./build-world-cuisines.mjs";
 import { buildWorldStudio } from "./build-world-studio.mjs";
 import { buildMemberAccounts } from "./build-member-accounts.mjs";
 import { KOFI_URL } from "./site-config.mjs";
@@ -1005,6 +1005,8 @@ async function buildCalendarSalesPage() {
 
 export async function prerender() {
   const includeDrafts = process.argv.includes("--drafts");
+  const worldCuisines = worldCuisinesBuildOptions(process.argv, process.env);
+  const includeWorldCuisines = worldCuisines.preview;
   await buildFareCalculator();
   const feed = JSON.parse(await readFile(path.join(distRoot, "data/events.json"), "utf8"));
 
@@ -1051,9 +1053,9 @@ export async function prerender() {
   await buildMarkets();
   await buildDayTrips();
   await buildTalks();
-  await buildWorldCuisines({ preview: includeDrafts });
-  await buildMemberAccounts({ preview: includeDrafts });
-  await buildWorldStudio({ preview: includeDrafts });
+  await buildWorldCuisines(worldCuisines);
+  await buildMemberAccounts({ preview: includeWorldCuisines });
+  await buildWorldStudio({ preview: includeWorldCuisines });
   await buildSearch();
   await buildLegalPages();
   await buildPressPages();
@@ -1093,7 +1095,7 @@ export async function prerender() {
       updated = updated.replace("</head>", '<link rel="stylesheet" href="/analytics.css"></head>')
         .replace("</body>", '<script src="/analytics.js" defer></script></body>');
     }
-    updated = addWorldCuisinesPreviewNavigation(updated, relative, includeDrafts);
+    updated = addWorldCuisinesPreviewNavigation(updated, relative, includeWorldCuisines);
     if (updated !== original) await writeFile(file, updated);
   }
 

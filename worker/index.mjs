@@ -1,3 +1,4 @@
+import { runWorldAccountJobs } from "./members/account-jobs.mjs";
 import { handlePublicReviews } from "./members/world-reviews.mjs";
 import { handleWorldStudio } from "./members/world-studio.mjs";
 import { handleMemberAccount } from "./members/account.mjs";
@@ -1004,6 +1005,9 @@ export async function handleDayTripsImport(request, fetchImpl = fetch) {
 }
 
 export default {
+  scheduled(_event, env, ctx) {
+    ctx.waitUntil(runWorldAccountJobs(env));
+  },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname.startsWith("/api/world-cuisines/")) return handlePublicReviews(request, env);
