@@ -1,0 +1,24 @@
+# World Cuisines release status
+
+## Phase 1 acceptance
+
+- Generated preview routes `/world-cuisines/` and `/it/cucine-del-mondo/` share London Advanced navigation and have reciprocal language links. The ordinary build clears preview routes and assets. Public menus and the sitemap exclude the preview.
+- Preserve the 108 stable venue identifiers from the sandbox. The same filtering drives cards and map markers. Country or region, postal area, search aliases and inclusive maximum price compose. The price methodology and evidence are visible.
+- Check English and Italian at 1440 × 900 and 390 × 844, with populated and empty results, keyboard access, opening/closing details, venue links and a working list if map tiles or map code are unavailable.
+- Run narrow tests, full repository validation and the preview build. Push the complete change on a scoped branch.
+
+## Delivery sequence
+
+1. Bilingual catalogue and local/CI preview.
+2. Production account and database foundation, with isolated staging credentials.
+3. Member account screens and lifecycle, live transactional email in staging.
+4. Review revisions, approved-only projection and sole-administrator Studio controls.
+5. Staging acceptance, controlled pilot and production activation.
+
+Free accounts and reviews ship together. The catalogue can be browsed without a session. Explorer payments are a separate release. Real membership and moderation data belong in the configured database.
+
+## Phase 1 verification
+
+- Both the default and preview builds passed all 260 site tests. The default build removed the catalogue routes, map assets and menu links after a preview build.
+- Chromium checks passed in English and Italian at 1440 × 900 and 390 × 844. Covered filtered results, the 18 Philippine venues, slider and reset, map keyboard selection, dialog focus, direct venue links and the list when the map script failed. The tests supplied local tile fixtures.
+- The hosted review preview and the public release remain separate. This change is gated by the existing draft-preview build command.

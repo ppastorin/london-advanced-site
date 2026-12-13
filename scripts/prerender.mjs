@@ -16,6 +16,7 @@ import { talksPages } from "./talks-content.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
+import { addWorldCuisinesPreviewNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
 import { KOFI_URL } from "./site-config.mjs";
 import { addSitewideSupport } from "./support-cta.mjs";
 
@@ -1001,6 +1002,7 @@ async function buildCalendarSalesPage() {
 }
 
 export async function prerender() {
+  const includeDrafts = process.argv.includes("--drafts");
   await buildFareCalculator();
   const feed = JSON.parse(await readFile(path.join(distRoot, "data/events.json"), "utf8"));
 
@@ -1036,8 +1038,8 @@ export async function prerender() {
   ]);
 
   await buildItalian();
-  await buildJournal({ includeDrafts: process.argv.includes("--drafts") });
-  await buildItineraries({ includeDrafts: process.argv.includes("--drafts") });
+  await buildJournal({ includeDrafts });
+  await buildItineraries({ includeDrafts });
   await buildNativeLooPages();
   await buildNativeCharityPages();
   await buildNativeBookshopPages();
@@ -1047,6 +1049,7 @@ export async function prerender() {
   await buildMarkets();
   await buildDayTrips();
   await buildTalks();
+  await buildWorldCuisines({ preview: includeDrafts });
   await buildSearch();
   await buildLegalPages();
   await buildPressPages();
@@ -1086,6 +1089,7 @@ export async function prerender() {
       updated = updated.replace("</head>", '<link rel="stylesheet" href="/analytics.css"></head>')
         .replace("</body>", '<script src="/analytics.js" defer></script></body>');
     }
+    updated = addWorldCuisinesPreviewNavigation(updated, relative, includeDrafts);
     if (updated !== original) await writeFile(file, updated);
   }
 
