@@ -1,6 +1,7 @@
 import { copyFile, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { copy, routes } from "../members/copy.mjs";
+import { reviewCopy } from "../world-cuisines/review-copy.mjs";
 import { routes as directoryRoutes } from "../world-cuisines/copy.mjs";
 import { escapeHtml, footer, navigation, pageHead } from "./build-journal.mjs";
 
@@ -56,6 +57,7 @@ ${form("reset", address + otp + pass + `<p class="account-help">${escapeHtml(t.p
 <details id="account-email-confirmation"><summary>${escapeHtml(t.verifyEmail)}</summary>${form("verify-email", address + otp, t.verifyEmail)}</details>
 <div class="account-actions"><button type="button" data-logout="local">${escapeHtml(t.logout)}</button>
 <button type="button" data-logout="global">${escapeHtml(t.logoutAll)}</button></div></div>
+<div class="account-panel" id="account-review-history" hidden><h2>${escapeHtml(reviewCopy[locale].mine)}</h2><div id="account-review-items"></div></div>
 <div class="account-panel"><h2>${escapeHtml(t.data)}</h2>
 <details><summary>${escapeHtml(t.export)}</summary>${form("export", currentPassword, t.export, true)}</details>
 <details><summary>${escapeHtml(t.closure)}</summary><p>${escapeHtml(t.closureHelp)}</p>

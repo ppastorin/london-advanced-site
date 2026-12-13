@@ -34,3 +34,9 @@ Free accounts and reviews ship together. The catalogue can be browsed without a 
 - Bilingual account pages and Worker endpoints cover registration, deliberate email-code verification, sign-in, sign-out-all, recovery, editable profile, password and email changes, and export or closure requests. Sensitive writes require same-origin JSON and recent password confirmation. Auth tokens are kept in encrypted, host-scoped HTTP-only cookies. The default build and Worker configuration keep accounts closed.
 - Local API and browser tests used Auth fixtures. The browser flows passed at 1440 × 900 and 390 × 844 in both languages, including a return to the selected venue. Real SMTP and Auth tests still need the staged Worker, sender and Turnstile configuration. Account export delivery and the closure job runner follow with Studio.
 - Production remains on the Free plan. Choosing which existing project to pause belongs after staging acceptance.
+
+## Phase 4 verification
+
+- The draft build adds approved-only reviews, a bilingual member review form, My Reviews, reports and reconsideration requests. Published scores derive from the approved revision. Reports remain available when submission intake is paused.
+- Preview Studio has queues for pending and published reviews, reports, reconsideration, members, data requests and decision history. The Worker requires the expected Access application and the single configured owner's signed identity before forwarding an operation. Staging still has its owner binding unset and intake closed.
+- The moderation migration is applied on the separate staging database. Database and HTTP tests passed. Chromium checks with fixtures covered approved display and submission in both languages, plus mobile Studio approval and report queues.

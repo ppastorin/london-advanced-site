@@ -1,28 +1,16 @@
 import { AuthClient } from "@supabase/auth-js";
 import { clearSession, sessionCodec } from "./session.mjs";
+import { failure, readData, success, supabaseRpc, uuid } from "./http.mjs";
+import { handleMemberReviews } from "./world-reviews.mjs";
 
 const methods = {
   options: "GET", session: "GET", signup: "POST", resend: "POST", verify: "POST", login: "POST",
   recover: "POST", reset: "POST", logout: "POST", profile: "POST", password: "POST", email: "POST",
-  "verify-email": "POST", "data-request": "POST",
+  "verify-email": "POST", "data-request": "POST", reviews: "GET",
+  "submit-review": "POST", "withdraw-review": "POST", "appeal-review": "POST",
 };
-const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const otp = value => typeof value === "string" && /^[0-9]{6,10}$/.test(value);
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const noStore = { "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer" };
-const safeErrorCodes = {
-  terms_required: 409, verification_required: 401, invalid_profile: 400, account_closing: 403,
-  account_unavailable: 403, profile_required: 409, invalid_account_request: 400,
-};
-
-function json(status, body, cookie) {
-  const headers = new Headers(noStore);
-  if (cookie) headers.set("Set-Cookie", cookie);
-  return Response.json(body, { status, headers });
-}
-const failure = (code, status = 400, cookie) => json(status, { error: code }, cookie);
-const success = (body = {}, cookie) => json(200, { ok: true, ...body }, cookie);
-
 const passwordValid = value => typeof value === "string" && value.length >= 12 && new TextEncoder().encode(value).length <= 72;
 const oldPasswordValid = value => typeof value === "string" && value.length > 0 && value.length <= 256;
 const email = value => typeof value === "string" && value.length <= 254 && emailPattern.test(value.trim()) ? value.trim().toLowerCase() : "";
@@ -34,31 +22,6 @@ function providerFailure(error, fallback) {
   if (error?.code === "captcha_failed") return failure("captcha_required", 400);
   if (error?.code === "weak_password") return failure("weak_password");
   return failure(fallback, fallback === "sign_in_failed" ? 401 : 400);
-}
-
-async function readData(request) {
-  if (!/^application\/json(?:\s*;|\s*$)/i.test(request.headers.get("Content-Type") ?? "")) return null;
-  const reader = request.body?.getReader();
-  if (!reader) return null;
-  let size = 0;
-  const decoder = new TextDecoder();
-  let body = "";
-  try {
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      size += value.length;
-      if (size > 8192) {
-        await reader.cancel();
-        return null;
-      }
-      body += decoder.decode(value, { stream: true });
-    }
-    const fields = JSON.parse(body + decoder.decode());
-    return fields && typeof fields === "object" && !Array.isArray(fields) ? fields : null;
-  } catch {
-    return null;
-  }
 }
 
 function profileFields(body, termsVersion) {
@@ -91,19 +54,7 @@ export async function handleMemberAccount(request, env, fetchImpl = fetch) {
       url: `${env.LA_SUPABASE_URL}/auth/v1`, headers: { apikey: env.LA_SUPABASE_PUBLISHABLE_KEY },
       autoRefreshToken: false, persistSession: false, detectSessionInUrl: false, fetch: fetchImpl,
     });
-    const rpc = async (operation, parameters, bearer, admin = false) => {
-      const apiKey = admin ? env.LA_SUPABASE_SECRET_KEY : env.LA_SUPABASE_PUBLISHABLE_KEY;
-      if (!apiKey) return { error: failure("account_service_unavailable", 503) };
-      const headers = { apikey: apiKey, "Content-Type": "application/json" };
-      if (bearer) headers.Authorization = `Bearer ${bearer}`;
-      const response = await fetchImpl(`${env.LA_SUPABASE_URL}/rest/v1/rpc/${operation}`, {
-        method: "POST", headers, body: JSON.stringify(parameters),
-      });
-      const data = await response.json();
-      if (response.ok) return { data };
-      const code = data?.message;
-      return { error: Object.hasOwn(safeErrorCodes, code) ? failure(code, safeErrorCodes[code]) : failure("account_service_unavailable", 503) };
-    };
+    const rpc = supabaseRpc(env, fetchImpl);
     const body = request.method === "POST" ? await readData(request) : {};
     if (body === null) return failure("invalid_request");
     const address = email(body.email);
@@ -142,7 +93,7 @@ export async function handleMemberAccount(request, env, fetchImpl = fetch) {
         await auth.admin.signOut(data.session.access_token, updated.error ? "local" : "global");
         return updated.error ? providerFailure(updated.error, "password_update_failed") : success({}, clearSession);
       }
-      const profile = await rpc("la_member_profile", {}, data.session.access_token);
+      const profile = await rpc("la_member_profile", {}, { bearer: data.session.access_token });
       if (profile.error) return profile.error;
       if (!profile.data || profile.data.state === "closing") return failure("account_unavailable", 403, clearSession);
       let memberProfile = profile.data;
@@ -150,7 +101,7 @@ export async function handleMemberAccount(request, env, fetchImpl = fetch) {
       if (action === "verify" && memberProfile.state === null && pending?.accepted_version === termsVersion) {
         const fields = profileFields({ firstName: pending.given_name, lastName: pending.family_name, locale: pending.preferred_locale, acceptedTerms: pending.accepted_version }, termsVersion);
         if (fields) {
-          const saved = await rpc("la_save_member_profile", fields, data.session.access_token);
+          const saved = await rpc("la_save_member_profile", fields, { bearer: data.session.access_token });
           if (saved.error) return saved.error;
           memberProfile = saved.data;
         }
@@ -176,14 +127,17 @@ export async function handleMemberAccount(request, env, fetchImpl = fetch) {
     const user = await auth.getUser(token);
     if (user.error?.status >= 500) return providerFailure(user.error, "sign_in_failed");
     if (!user.data.user?.email_confirmed_at) return failure("sign_in_required", 401, clearSession);
-    const profile = await rpc("la_member_profile", {}, token);
+    const profile = await rpc("la_member_profile", {}, { bearer: token });
     if (profile.error) return profile.error;
     if (!profile.data || profile.data.state === "closing") return failure("account_unavailable", 403, clearSession);
     if (action === "session") return success({ member: { email: user.data.user.email, profile: profile.data } }, cookie);
+    if (["reviews", "submit-review", "withdraw-review", "appeal-review"].includes(action)) {
+      return handleMemberReviews(action, url, body, rpc, token, cookie, env.LA_WORLD_REVIEWS_ENABLED === "true");
+    }
     if (action === "profile") {
       const validated = profileFields(body, termsVersion);
       if (!validated) return failure("invalid_profile");
-      const saved = await rpc("la_save_member_profile", validated, token);
+      const saved = await rpc("la_save_member_profile", validated, { bearer: token });
       return saved.error ?? success({ profile: saved.data }, cookie);
     }
     if (action === "verify-email") {
@@ -207,7 +161,7 @@ export async function handleMemberAccount(request, env, fetchImpl = fetch) {
     if (recent.error || !recent.data.session || recent.data.user?.id !== user.data.user.id) return providerFailure(recent.error, "sign_in_failed");
     const freshToken = recent.data.session.access_token;
     if (action === "data-request") {
-      const queued = await rpc("la_request_member_data", { subject: user.data.user.id, operation: body.operation, request_kind: body.kind }, null, true);
+      const queued = await rpc("la_request_member_data", { subject: user.data.user.id, operation: body.operation, request_kind: body.kind }, { admin: true });
       await auth.admin.signOut(freshToken, !queued.error && body.kind === "closure" ? "global" : "local");
       if (queued.error) return queued.error;
       return success({ requestId: queued.data }, body.kind === "closure" ? clearSession : cookie);

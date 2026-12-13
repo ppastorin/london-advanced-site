@@ -1,4 +1,5 @@
 import { copy, routes } from "./copy.mjs";
+import { reviewCopy } from "/world-cuisines/review-copy.mjs";
 
 const locale = document.documentElement.lang.startsWith("it") ? "it" : "en";
 const t = copy[locale];
@@ -66,6 +67,35 @@ function showMember(current) {
   form.querySelector("[data-terms]").hidden = !requiresTerms;
   form.elements.accept.required = requiresTerms;
   form.elements.accept.checked = false;
+  void loadReviewHistory();
+}
+
+async function loadReviewHistory() {
+  const panel = document.querySelector("#account-review-history");
+  const list = document.querySelector("#account-review-items");
+  const reviewText = reviewCopy[locale];
+  try {
+    const { reviews } = await api("reviews");
+    let venues = new Map();
+    if (reviews.length) {
+      const response = await fetch("/data/world-cuisines/catalogue.json");
+      if (response.ok) venues = new Map((await response.json()).map(venue => [venue.id, venue.name]));
+    }
+    if (member.hidden) return;
+    list.replaceChildren();
+    for (const review of reviews) {
+      const row = document.createElement("p");
+      const link = document.createElement("a");
+      link.href = `${directory}?venue=${encodeURIComponent(review.venueId)}`;
+      link.textContent = venues.get(review.venueId) ?? review.venueId;
+      row.append(link, ` · ${reviewText[review.state] ?? ""}`);
+      list.append(row);
+    }
+    if (!reviews.length) list.textContent = reviewText.mineEmpty;
+    panel.hidden = false;
+  } catch {
+    panel.hidden = true;
+  }
 }
 
 function renderCaptcha() {

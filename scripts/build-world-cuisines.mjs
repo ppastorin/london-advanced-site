@@ -7,7 +7,7 @@ import { copy as memberCopy, routes as memberRoutes } from "../members/copy.mjs"
 
 const folder = "world-cuisines";
 const leafletImages = ["layers.png", "layers-2x.png", "marker-icon.png"];
-const clientFiles = ["app.mjs", "catalogue.mjs", "copy.mjs", "map.mjs", "world-cuisines.css"];
+const clientFiles = ["app.mjs", "catalogue.mjs", "copy.mjs", "map.mjs", "reviews.mjs", "review-copy.mjs", "world-cuisines.css"];
 const vendors = {
   "leaflet.js": "leaflet/dist/leaflet.js",
   "leaflet.css": "leaflet/dist/leaflet.css",
@@ -116,6 +116,7 @@ export async function buildWorldCuisines({ preview = false, output = "dist" } = 
     writeFile(path.join(en, "index.html"), renderPage("en")),
     writeFile(path.join(it, "index.html"), renderPage("it")),
     writeFile(path.join(data, "catalogue.json"), JSON.stringify(catalogue) + "\n"),
+    copyFile("members/copy.mjs", path.join(en, "member-copy.mjs")),
     ...clientFiles.map(file => copyFile(path.join(folder, file), path.join(en, file))),
     ...leafletImages.map(file => copyFile(path.join("node_modules/leaflet/dist/images", file), path.join(en, "images", file))),
     ...Object.entries(vendors).map(([name, sourceFile]) =>

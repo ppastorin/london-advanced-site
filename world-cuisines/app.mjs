@@ -1,3 +1,4 @@
+import { loadRestaurantReviews } from "./reviews.mjs";
 import { copy, geographicLabel } from "./copy.mjs";
 import { externalLink, matchesVenues, mealPrice, venuePlaces } from "./catalogue.mjs";
 
@@ -18,6 +19,7 @@ const slider = byId("price");
 let catalogue = [];
 let restaurantMap;
 let limit = pageSize;
+let reviewLoad;
 
 function options(select, values) {
   const previous = select.value;
@@ -92,6 +94,8 @@ function updateVenueLink(id) {
 }
 
 function openVenue(venue) {
+  reviewLoad?.abort();
+  reviewLoad = new AbortController();
   const venueLinks = [link(venue.website, t.website), link(venue.map, t.directions)].filter(Boolean);
   const sources = venue.priceSources.map((source, i) =>
     link(source, venue.priceSources.length === 1 ? t.priceSource : `${t.priceSource} ${i + 1}`)).filter(Boolean);
@@ -101,11 +105,13 @@ function openVenue(venue) {
     ${venueLinks.length ? `<div class="wc-links">${venueLinks.join("")}</div>` : ""}
     ${venue.dishes ? `<section><h3>${t.dishes}</h3><p>${escape(venue.dishes)}</p></section>` : ""}
     <section><h3>${t.meal}</h3>${priceDetails(venue)}
-      ${sources.length ? `<div class="wc-links">${sources.join("")}</div>` : ""}</section>`;
+      ${sources.length ? `<div class="wc-links">${sources.join("")}</div>` : ""}</section>
+    <section id="wc-review-panel" hidden></section>`;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
   byId("dialog-title").focus({ preventScroll: true });
   updateVenueLink(venue.id);
+  void loadRestaurantReviews(venue, byId("review-panel"), locale, reviewLoad.signal);
 }
 
 function filterChanged() {
@@ -131,7 +137,10 @@ byId("cards").addEventListener("click", event => {
   const venue = button && catalogue.find(item => item.id === button.dataset.venue);
   if (venue) openVenue(venue);
 });
-dialog.addEventListener("close", () => updateVenueLink(""));
+dialog.addEventListener("close", () => {
+  reviewLoad?.abort();
+  updateVenueLink("");
+});
 
 try {
   const response = await fetch("/data/world-cuisines/catalogue.json");
