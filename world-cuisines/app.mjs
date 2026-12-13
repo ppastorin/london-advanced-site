@@ -1,0 +1,171 @@
+import { copy, geographicLabel } from "./copy.mjs";
+import { externalLink, matchesVenues, mealPrice, venuePlaces } from "./catalogue.mjs";
+
+const byId = id => document.getElementById("wc-" + id);
+const locale = document.documentElement.lang.startsWith("it") ? "it" : "en";
+const t = copy[locale];
+const language = locale === "it" ? "it-IT" : "en-GB";
+const label = value => geographicLabel(value, locale);
+const currency = new Intl.NumberFormat(language, { style: "currency", currency: "GBP", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const dates = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "Europe/London" });
+const escape = value => String(value ?? "").replace(/[&<>"']/g, character =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
+
+const pageSize = 12;
+const dialog = byId("dialog");
+const details = byId("details");
+const slider = byId("price");
+let catalogue = [];
+let restaurantMap;
+let limit = pageSize;
+
+function options(select, values) {
+  const previous = select.value;
+  select.replaceChildren(new Option(t.all, ""), ...[...new Set(values)]
+    .sort((a, b) => label(a).localeCompare(label(b), language)).map(value => new Option(label(value), value)));
+  select.value = values.includes(previous) ? previous : "";
+}
+
+function planningPrice(venue) {
+  const price = mealPrice(venue);
+  if (price === null) return t.unknown;
+  if (venue.total) return `${currency.format(price)} · ${t.example}`;
+  const low = Number(venue.legacyLow);
+  const range = low > 0 && low < price ? `${currency.format(low)}–${currency.format(price)}` : `${t.upTo} ${currency.format(price)}`;
+  return range + " · " + t.estimate;
+}
+
+function card(venue) {
+  const dish = venue.main || venue.dishes.split(/[;|]/)[0].trim();
+  return `<article class="wc-card">
+    <p class="wc-category">${escape(label(venue.country))}</p>
+    <h3>${escape(venue.name)}</h3>
+    <p class="wc-note">${escape(label(venue.area))}${venue.station ? " · " + escape(venue.station) : ""}</p>
+    ${dish ? '<p class="wc-dish">' + escape(dish) + '</p>' : ""}
+    <p class="wc-price">${escape(planningPrice(venue))}</p>
+    <button type="button" class="wc-text-button" data-venue="${venue.id}" aria-label="${escape(t.viewLabel(venue.name))}">${t.view}</button>
+  </article>`;
+}
+
+function renderDirectory() {
+  const continent = byId("continent").value;
+  const byContinent = continent ? catalogue.filter(venue => venue.continent === continent) : catalogue;
+  options(byId("place"), byContinent.flatMap(venuePlaces));
+  const budget = slider.value === slider.max ? null : slider.valueAsNumber;
+  const displayedBudget = budget === null ? t.anyPrice : `${t.upTo} ${currency.format(budget)}`;
+  byId("price-value").value = displayedBudget;
+  slider.setAttribute("aria-valuetext", displayedBudget);
+  const results = matchesVenues(byContinent, {
+    place: byId("place").value, area: byId("area").value, budget,
+    menuOnly: byId("menu-only").checked, order: byId("sort").value,
+    search: byId("search").value, locale: language,
+  }, label);
+  byId("result-count").textContent = t.results(results.length);
+  byId("cards").innerHTML = results.length ? results.slice(0, limit).map(card).join("") : `<p>${t.noResults}</p>`;
+  byId("more").hidden = results.length <= limit;
+  restaurantMap?.setRestaurants(results);
+}
+
+function link(value, text) {
+  const href = externalLink(value);
+  return href ? `<a href="${escape(href)}" target="_blank" rel="noopener noreferrer">${escape(text)}</a>` : "";
+}
+
+function priceDetails(venue) {
+  if (mealPrice(venue) === null) return `<p>${t.noMeal}</p>`;
+  const items = [[venue.main, venue.mainPrice], [venue.starter, venue.starterPrice]]
+    .filter(([name, amount]) => name && Number(amount) > 0)
+    .map(([name, amount]) => `${escape(name)} · ${currency.format(Number(amount))}`);
+  const evidence = venue.priceEvidence ? t[venue.priceEvidence] : "";
+  const checked = /^\d{4}-\d{2}-\d{2}$/.test(venue.priceDate) ? dates.format(new Date(venue.priceDate + "T12:00:00Z")) : "";
+  return `<p><strong>${escape(planningPrice(venue))}</strong></p>
+    ${items.length ? `<p>${items.join(" / ")}</p>` : ""}
+    <p class="wc-note">${venue.total ? t.pricedMeal : t.estimatedMeal} ${evidence}</p>
+    ${checked ? `<p class="wc-note">${t.priceDate} ${checked}</p>` : ""}`;
+}
+
+function updateVenueLink(id) {
+  const url = new URL(window.location.href);
+  if (id) url.searchParams.set("venue", id);
+  else url.searchParams.delete("venue");
+  window.history.replaceState(window.history.state, "", url);
+}
+
+function openVenue(venue) {
+  const venueLinks = [link(venue.website, t.website), link(venue.map, t.directions)].filter(Boolean);
+  const sources = venue.priceSources.map((source, i) =>
+    link(source, venue.priceSources.length === 1 ? t.priceSource : `${t.priceSource} ${i + 1}`)).filter(Boolean);
+  details.innerHTML = `<p class="wc-category">${escape(label(venue.country))}</p>
+    <h2 id="wc-dialog-title" tabindex="-1">${escape(venue.name)}</h2><p>${escape(venue.address)}</p>
+    <p class="wc-note">${escape(t.check)}</p>
+    ${venueLinks.length ? `<div class="wc-links">${venueLinks.join("")}</div>` : ""}
+    ${venue.dishes ? `<section><h3>${t.dishes}</h3><p>${escape(venue.dishes)}</p></section>` : ""}
+    <section><h3>${t.meal}</h3>${priceDetails(venue)}
+      ${sources.length ? `<div class="wc-links">${sources.join("")}</div>` : ""}</section>`;
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+  byId("dialog-title").focus({ preventScroll: true });
+  updateVenueLink(venue.id);
+}
+
+function filterChanged() {
+  limit = pageSize;
+  renderDirectory();
+}
+
+byId("filters").addEventListener("input", filterChanged);
+byId("filters").addEventListener("submit", event => event.preventDefault());
+byId("filters").addEventListener("reset", () => setTimeout(() => {
+  for (const id of ["continent", "place", "area", "sort"]) byId(id).selectedIndex = 0;
+  filterChanged();
+}));
+byId("sort").addEventListener("change", filterChanged);
+byId("more").addEventListener("click", () => {
+  limit += pageSize;
+  renderDirectory();
+  const buttons = byId("cards").querySelectorAll("[data-venue]");
+  buttons[limit - pageSize]?.focus();
+});
+byId("cards").addEventListener("click", event => {
+  const button = event.target.closest("[data-venue]");
+  const venue = button && catalogue.find(item => item.id === button.dataset.venue);
+  if (venue) openVenue(venue);
+});
+dialog.addEventListener("close", () => updateVenueLink(""));
+
+try {
+  const response = await fetch("/data/world-cuisines/catalogue.json");
+  if (!response.ok) throw new Error("Catalogue request failed");
+  catalogue = await response.json();
+  if (!Array.isArray(catalogue) || catalogue.length === 0) throw new Error("Invalid catalogue");
+  const places = new Set(catalogue.flatMap(venuePlaces));
+  const count = byId("count");
+  count.textContent = t.count(catalogue.length, places.size);
+  count.hidden = false;
+  options(byId("continent"), catalogue.map(venue => venue.continent));
+  options(byId("area"), catalogue.map(venue => venue.area));
+  slider.max = Math.ceil(Math.max(0, ...catalogue.map(venue => mealPrice(venue) ?? 0))) + 1;
+  slider.defaultValue = slider.max;
+  slider.value = slider.max;
+
+  for (const id of ["filters", "sort-control", "layout"]) byId(id).hidden = false;
+  renderDirectory();
+
+  const direct = new URLSearchParams(window.location.search).get("venue");
+  const venue = direct && catalogue.find(item => item.id === direct);
+  if (venue) openVenue(venue);
+
+  try {
+    const { createRestaurantMap } = await import("./map.mjs");
+    restaurantMap = createRestaurantMap(byId("map"), byId("map-status"), byId("fit"), openVenue, t);
+    renderDirectory();
+  } catch {
+    byId("map").hidden = true;
+    byId("fit").hidden = true;
+    byId("map-status").textContent = t.mapUnavailable;
+    byId("map-status").hidden = false;
+  }
+} catch {
+  byId("result-count").textContent = "";
+  byId("error").hidden = false;
+}
