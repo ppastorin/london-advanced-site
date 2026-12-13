@@ -84,6 +84,14 @@ ${footer(locale)}
 `;
 }
 
+export function worldCuisinesBuildOptions(args, env) {
+  const isWorkersPreview = env.WORKERS_CI === "1" &&
+    env.WORKERS_CI_BRANCH === "codex/world-cuisines-staging";
+  const isPreview = isWorkersPreview || args.includes("--drafts") || args.includes("--world-cuisines-staging");
+  const isPublic = args.includes("--world-cuisines-public");
+  return { preview: isPreview || isPublic, indexable: isPublic && !isPreview };
+}
+
 export function addWorldCuisinesPreviewNavigation(html, relative, preview = true) {
   const clean = html.replace(/<a data-world-cuisines-preview[^>]*>[\s\S]*?<\/a>/g, "");
   if (!preview || relative.startsWith("studio/")) return clean;

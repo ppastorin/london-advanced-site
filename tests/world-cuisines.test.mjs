@@ -3,7 +3,7 @@ import { access, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { addWorldCuisinesPreviewNavigation, buildWorldCuisines } from "../scripts/build-world-cuisines.mjs";
+import { addWorldCuisinesPreviewNavigation, buildWorldCuisines, worldCuisinesBuildOptions } from "../scripts/build-world-cuisines.mjs";
 import { externalLink, matchesVenues, mealPrice, publicCatalogue, venuePlaces } from "../world-cuisines/catalogue.mjs";
 import { geographicLabel } from "../world-cuisines/copy.mjs";
 
@@ -89,4 +89,20 @@ test("builds bilingual preview pages and assets and removes them with preview di
   } finally {
     await rm(output, { recursive: true, force: true });
   }
+});
+
+test("enables unindexed assets only for the dedicated Workers Builds branch or an explicit preview flag", () => {
+  const branch = "codex/world-cuisines-staging";
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI: "1", WORKERS_CI_BRANCH: branch }),
+    { preview: true, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI_BRANCH: branch }),
+    { preview: false, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI: "1", WORKERS_CI_BRANCH: "main" }),
+    { preview: false, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions([], { WORKERS_CI: "1", WORKERS_CI_BRANCH: "codex/other-preview" }),
+    { preview: false, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions(["--world-cuisines-staging"], {}),
+    { preview: true, indexable: false });
+  assert.deepEqual(worldCuisinesBuildOptions(["--world-cuisines-public"], {}),
+    { preview: true, indexable: true });
 });

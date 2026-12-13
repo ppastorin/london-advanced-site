@@ -31,6 +31,8 @@ Protect both `/studio/world-cuisines/*` and `/api/studio/world-cuisines/*` with 
 
 ## Jobs and release switches
 
+The GitHub-connected Worker also builds a branch preview when `codex/world-cuisines-staging` changes. The build automatically renders the unindexed World Cuisines and account assets for that branch. Other Workers Builds branches follow the ordinary build. Use the branch preview to review the directory and account layout. End-to-end Auth, mail and Studio acceptance use the separately configured staging Worker and Supabase project.
+
 Use a separate Cloudflare Worker connected to the release branch through Workers Builds. Its build command is `npm run prerender:world-cuisines-staging`. This renders the directory and account flows for staging while leaving unrelated editorial drafts out. The shared production Worker continues using its default build until public launch is approved. That build excludes the directory, account and moderation pages. A public activation build explicitly supplies `--world-cuisines-public` and adds the directory to the sitemap. The account pages and Studio stay out of the index.
 
 Set `LA_ACCOUNT_CLOSURE_JOBS` only after staged closure testing is ready, and add a scheduled trigger to the isolated Worker. A queued closure already hides reviews and refuses contributions. The job leases the request, asks Auth to delete the account and marks the request completed only after the member reference has cleared. Jobs that require attention remain visible in Studio. Export requests are reviewed and delivered securely by the owner. The Studio records export access and completion.

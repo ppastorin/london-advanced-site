@@ -48,3 +48,7 @@ Free accounts and reviews ship together. The catalogue can be browsed without a 
 - A dedicated World Cuisines staging build excludes unrelated editorial drafts. The public catalogue build is an explicit later activation. Authentication, mail delivery, backup and restoration rehearsals, and a controlled pilot remain part of staging acceptance.
 - Published bylines come from the reviewed submission. A subsequent profile change cannot change a published byline before another approval. Studio also identifies matching recent review text for the moderator to assess.
 - The bilingual policy draft is available for owner review. Retention promises and processor details require approval and a restore rehearsal before activation.
+
+## Hosted branch preview
+
+- The existing GitHub integration creates a Cloudflare preview for the staging branch. The earlier preview built the ordinary package and omitted the catalogue pages. The staging branch now selects the unindexed staging assets using the Workers Builds branch environment. Account and Studio API access continue to require the dedicated staging configuration.

@@ -16,7 +16,7 @@ import { talksPages } from "./talks-content.mjs";
 import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
-import { addWorldCuisinesPreviewNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
+import { addWorldCuisinesPreviewNavigation, buildWorldCuisines, worldCuisinesBuildOptions } from "./build-world-cuisines.mjs";
 import { buildWorldStudio } from "./build-world-studio.mjs";
 import { buildMemberAccounts } from "./build-member-accounts.mjs";
 import { KOFI_URL } from "./site-config.mjs";
@@ -1005,9 +1005,8 @@ async function buildCalendarSalesPage() {
 
 export async function prerender() {
   const includeDrafts = process.argv.includes("--drafts");
-  const worldCuisinesPublic = process.argv.includes("--world-cuisines-public");
-  const worldCuisinesPreview = includeDrafts || process.argv.includes("--world-cuisines-staging");
-  const includeWorldCuisines = worldCuisinesPreview || worldCuisinesPublic;
+  const worldCuisines = worldCuisinesBuildOptions(process.argv, process.env);
+  const includeWorldCuisines = worldCuisines.preview;
   await buildFareCalculator();
   const feed = JSON.parse(await readFile(path.join(distRoot, "data/events.json"), "utf8"));
 
@@ -1054,7 +1053,7 @@ export async function prerender() {
   await buildMarkets();
   await buildDayTrips();
   await buildTalks();
-  await buildWorldCuisines({ preview: includeWorldCuisines, indexable: worldCuisinesPublic && !worldCuisinesPreview });
+  await buildWorldCuisines(worldCuisines);
   await buildMemberAccounts({ preview: includeWorldCuisines });
   await buildWorldStudio({ preview: includeWorldCuisines });
   await buildSearch();
