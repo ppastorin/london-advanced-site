@@ -17,7 +17,7 @@ const pages = {
     description: "How London Advanced handles tool inputs, analytics, contact messages, newsletter subscriptions, cookies and privacy rights.",
     eyebrow: "Privacy · clear by design",
     heading: "Privacy without the fog.",
-    intro: "The public tools do not require an account, and London Advanced does not retain the locations, preferences or answers you enter into them. A small amount of personal data is processed only when you subscribe, contact Paolo, consent to analytics, or when technical providers deliver and secure the site.",
+    intro: "You can browse the public tools without an account. London Advanced does not retain the locations, preferences or answers you enter into them. A separate <a href=\"/account/#member-privacy\">account and review privacy notice</a> explains how World Cuisines handles registration, reviews and reports.",
     updated: "Last updated 7 November 2026",
     sections: [
       ["01", "Who is responsible", "Paolo Pastorino is the controller for personal data handled through London Advanced. For a privacy request, use the <a href=\"/#contact\">contact form</a> and write “Privacy request” at the start of the message."],
@@ -46,7 +46,7 @@ const pages = {
     description: "Come London Advanced gestisce dati inseriti negli strumenti, analisi, messaggi, newsletter, cookie e diritti sulla privacy.",
     eyebrow: "Privacy · chiarezza prima di tutto",
     heading: "Privacy, senza nebbia.",
-    intro: "Gli strumenti pubblici non richiedono un account e London Advanced non conserva luoghi, preferenze o risposte inseriti al loro interno. Una quantità limitata di dati personali viene trattata solo quando ti iscrivi, contatti Paolo, acconsenti alle statistiche oppure quando i fornitori tecnici erogano e proteggono il sito.",
+    intro: "Puoi consultare gli strumenti pubblici senza un account. London Advanced non conserva luoghi, preferenze o risposte che inserisci negli strumenti. L’<a href=\"/it/account/#member-privacy\">informativa per iscritti e recensioni</a> spiega come Cucine del mondo gestisce iscrizioni, contributi e segnalazioni.",
     updated: "Ultimo aggiornamento: 25 ottobre 2026",
     sections: [
       ["01", "Chi è responsabile", "Paolo Pastorino è il titolare del trattamento dei dati personali gestiti attraverso London Advanced. Per una richiesta sulla privacy usa il <a href=\"/it/#contatti\">modulo di contatto</a> e scrivi “Richiesta privacy” all’inizio del messaggio."],

@@ -1,0 +1,13 @@
+{{ if and .Data.registration_profile (eq .Data.registration_profile.preferred_locale "it") }}
+<h1>Reimposta la password di London Advanced</h1>
+<p>Apri la pagina di reimpostazione e inserisci questo codice.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p><a href="{{ .SiteURL }}/it/account/?flow=reset">Reimposta la password</a></p>
+<p>Se non hai richiesto una nuova password, puoi ignorare questa email.</p>
+{{ else }}
+<h1>Reset your London Advanced password</h1>
+<p>Open the reset page and enter this code.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p><a href="{{ .SiteURL }}/account/?flow=reset">Reset your password</a></p>
+<p>If you did not request a password reset, you can ignore this email.</p>
+{{ end }}

@@ -1,3 +1,7 @@
+import { runWorldAccountJobs } from "./members/account-jobs.mjs";
+import { handlePublicReviews } from "./members/world-reviews.mjs";
+import { handleWorldStudio } from "./members/world-studio.mjs";
+import { handleMemberAccount } from "./members/account.mjs";
 import { handleMeteoDressProducts } from "./meteo-dress-products.mjs";
 import { handleMeteoDressWeather } from "./meteo-dress-weather.mjs";
 import { mergeImport } from "../studio/day-trips/import.mjs";
@@ -1001,8 +1005,16 @@ export async function handleDayTripsImport(request, fetchImpl = fetch) {
 }
 
 export default {
+  scheduled(_event, env, ctx) {
+    ctx.waitUntil(runWorldAccountJobs(env));
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/world-cuisines/")) return handlePublicReviews(request, env);
+    if (url.pathname === "/studio/world-cuisines" || url.pathname.startsWith("/studio/world-cuisines/")) {
+      return handleWorldStudio(request, env);
+    }
+    if (url.pathname.startsWith("/api/account/")) return handleMemberAccount(request, env);
     if (url.pathname === '/api/studio/day-trips/import') return handleDayTripsImport(request);
     if (url.pathname === "/api/meteo-dress-products") return handleMeteoDressProducts(request, env);
     if (url.pathname === "/api/meteo-dress-weather") return handleMeteoDressWeather(request, env);

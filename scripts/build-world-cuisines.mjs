@@ -3,10 +3,11 @@ import path from "node:path";
 import { escapeHtml, footer, navigation, pageHead } from "./build-journal.mjs";
 import { publicCatalogue } from "../world-cuisines/catalogue.mjs";
 import { copy, routes } from "../world-cuisines/copy.mjs";
+import { copy as memberCopy, routes as memberRoutes } from "../members/copy.mjs";
 
 const folder = "world-cuisines";
 const leafletImages = ["layers.png", "layers-2x.png", "marker-icon.png"];
-const clientFiles = ["app.mjs", "catalogue.mjs", "copy.mjs", "map.mjs", "world-cuisines.css"];
+const clientFiles = ["app.mjs", "catalogue.mjs", "copy.mjs", "map.mjs", "reviews.mjs", "review-copy.mjs", "world-cuisines.css"];
 const vendors = {
   "leaflet.js": "leaflet/dist/leaflet.js",
   "leaflet.css": "leaflet/dist/leaflet.css",
@@ -16,7 +17,8 @@ const vendors = {
   "leaflet.markercluster.LICENSE": "leaflet.markercluster/MIT-LICENCE.txt",
 };
 
-function renderAbout(t) {
+function renderAbout(locale) {
+  const t = copy[locale];
   const a = t.about;
   return `<dialog class="wc-dialog" id="wc-about" aria-labelledby="wc-about-title">
   <form class="wc-dialog-controls" method="dialog"><button class="wc-button" type="submit">${t.close}</button></form>
@@ -28,8 +30,8 @@ function renderAbout(t) {
     <h3>${escapeHtml(a.planningHeading)}</h3>
     <p>${escapeHtml(a.planning)}</p>
     <h3>${escapeHtml(a.reviewsHeading)}</h3>
-    <p>${escapeHtml(a.availability)}</p>
-    <ol><li>${escapeHtml(a.signup)}</li><li>${escapeHtml(a.write)}</li></ol>
+    <p id="wc-registration-status">${escapeHtml(a.availability)}</p>
+    <ol><li>${escapeHtml(a.signup)} <a id="wc-signup" href="${memberRoutes[locale]}?flow=signup" hidden>${escapeHtml(memberCopy[locale].signup)}</a></li><li>${escapeHtml(a.write)}</li></ol>
     <p>${escapeHtml(a.moderation)}</p>
   </div>
 </dialog>`;
@@ -57,7 +59,7 @@ function renderPage(locale, indexable, foodArticle) {
 ${navigation(locale, "world-cuisines", alternateRoute)}
 <main class="wc-main" id="wc-main">
   <header class="wc-intro">
-    <div class="wc-title-row"><h1>${t.title}</h1><button class="wc-text-button" id="wc-about-open" type="button" aria-haspopup="dialog" aria-controls="wc-about">${t.about.label}</button></div>
+    <div class="wc-title-row"><h1>${t.title}</h1><button class="wc-text-button" id="wc-about-open" type="button" aria-haspopup="dialog" aria-controls="wc-about">${t.about.label}</button><a id="wc-account" href="${memberRoutes[locale]}" hidden>${escapeHtml(memberCopy[locale].title)}</a></div>
     ${t.introduction.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}
   </header>
   <noscript><p>${t.noScript}</p></noscript>
@@ -104,7 +106,7 @@ ${navigation(locale, "world-cuisines", alternateRoute)}
     <a href="${it ? "/it/journal/" : "/journal/"}${escapeHtml(foodArticle.slug)}/">${t.foodMarkets}</a>
   </nav>
 </main>
-${renderAbout(t)}
+${renderAbout(locale)}
 <dialog class="wc-dialog" id="wc-dialog" aria-labelledby="wc-dialog-title">
   <form class="wc-dialog-controls" method="dialog"><button class="wc-button" type="submit">${t.close}</button></form>
   <div class="wc-dialog-body" id="wc-details"></div>
@@ -150,6 +152,7 @@ export async function buildWorldCuisines({ indexable = true, output = "dist" } =
     writeFile(path.join(en, "index.html"), renderPage("en", indexable, englishArticle)),
     writeFile(path.join(it, "index.html"), renderPage("it", indexable, italianArticle)),
     writeFile(path.join(data, "catalogue.json"), JSON.stringify(catalogue) + "\n"),
+    copyFile("members/copy.mjs", path.join(en, "member-copy.mjs")),
     ...clientFiles.map(file => copyFile(path.join(folder, file), path.join(en, file))),
     ...leafletImages.map(file => copyFile(path.join("node_modules/leaflet/dist/images", file), path.join(en, "images", file))),
     ...Object.entries(vendors).map(([name, sourceFile]) =>
