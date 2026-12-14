@@ -1,29 +1,129 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-10T11:01:55+00:00",
-  "valid_from": "2026-12-10",
-  "valid_until": "2026-12-13",
+  "generated_at": "2026-12-14T10:40:53+00:00",
+  "valid_from": "2026-12-14",
+  "valid_until": "2026-12-20",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
-    "poster-for-peace-va-east-2026",
-    "aldgate-in-winter-festival-2026",
-    "ghosts-in-the-archives-2026"
+    "ashes-and-architecture-crypt-2026",
+    "future-festival-migration-2026",
+    "olympic-park-lantern-walk-2026"
   ],
   "events": [
     {
-      "id": "aldgate-in-winter-festival-2026",
-      "title_en": "Aldgate in Winter Festival",
-      "title_it": "Festival invernale di Aldgate",
-      "summary_en": "Aldgate's free community festival marks ten years with a lantern parade, live performances, a tree switch-on, workshops and a community feast across the neighbourhood.",
-      "summary_it": "Il festival di quartiere gratuito di Aldgate celebra dieci anni con parata di lanterne, spettacoli, accensione dell'albero, laboratori e una cena comunitaria.",
-      "start": "2026-12-11T12:30:00+00:00",
-      "end": "2026-12-11T20:00:00+00:00",
+      "id": "upminster-windmill-open-day-2026",
+      "title_en": "Upminster Windmill Christmas Market and Open Day",
+      "title_it": "Mercatino e apertura del mulino di Upminster",
+      "summary_en": "Upminster's restored smock mill opens for a local Christmas market, seasonal music and garden access; a £6 ticket adds a self-guided climb past its working machinery.",
+      "summary_it": "Il mulino restaurato di Upminster apre per un mercatino locale, musica stagionale e accesso al giardino; con £6 si sale in autonomia tra i suoi ingranaggi.",
+      "start": "2026-12-19T10:00:00+00:00",
+      "end": "2026-12-19T15:00:00+00:00",
       "venue": {
-        "name": "Devonshire Square (main festival hub)",
-        "address": "Devonshire Square, London",
-        "postcode": "EC2M 4YE",
-        "borough": "City of London"
+        "name": "Upminster Windmill",
+        "address": "88 St Mary's Lane, Upminster, London",
+        "postcode": "RM14 2QL",
+        "borough": "Havering"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free entry; mill tour £6",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "heritage-history",
+      "advanced": {
+        "score": 9,
+        "reason": "A free local market doubles as a rare open day at a restored east London windmill, with low-cost access to the working upper floors.",
+        "breakdown": {
+          "non_obvious": 2,
+          "place_story": 2,
+          "unusual_access": 2,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "Londonist"
+      ],
+      "official_url": "https://www.upminsterwindmill.org/whatson/christmas-fair-2025-sgyt6",
+      "verification": {
+        "verified_at": "2026-12-14T10:40:53+00:00",
+        "confidence": "high",
+        "source_url": "https://www.upminsterwindmill.org/whatson/christmas-fair-2025-sgyt6"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-14T10:40:53+00:00",
+      "expire_at": "2026-12-19T15:15:00+00:00",
+      "duplicate_key": "upminster-windmill-open-day-2026-12-19"
+    },
+    {
+      "id": "ashes-and-architecture-crypt-2026",
+      "title_en": "Ashes & Architecture in the Crypt Gallery",
+      "title_it": "Ashes & Architecture nella cripta",
+      "summary_en": "A one-day installation brings music, poetry, film, garments and artefacts into the brick vaults beneath St Pancras Church; daytime viewing is free and unticketed.",
+      "summary_it": "Un'installazione di un solo giorno porta musica, poesia, film, abiti e manufatti nelle volte in mattoni sotto St Pancras Church; la visita diurna è gratuita e senza prenotazione.",
+      "start": "2026-12-19T10:00:00+00:00",
+      "end": "2026-12-19T17:00:00+00:00",
+      "venue": {
+        "name": "The Crypt Gallery at St Pancras Church",
+        "address": "165 Euston Road, London",
+        "postcode": "NW1 2BA",
+        "borough": "Camden"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free daytime entry",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "art-design",
+      "advanced": {
+        "score": 9,
+        "reason": "A one-day multidisciplinary installation uses the subterranean architecture of a central London church, with free drop-in access.",
+        "breakdown": {
+          "non_obvious": 3,
+          "place_story": 2,
+          "unusual_access": 2,
+          "local_character": 0,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "Cheapskate London"
+      ],
+      "official_url": "https://www.eventbrite.com/e/ashes-architecture-inder-paul-sandhu-tickets-2005598621466",
+      "verification": {
+        "verified_at": "2026-12-14T10:40:53+00:00",
+        "confidence": "high",
+        "source_url": "https://www.eventbrite.com/e/ashes-architecture-inder-paul-sandhu-tickets-2005598621466"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-14T10:40:53+00:00",
+      "expire_at": "2026-12-19T17:15:00+00:00",
+      "duplicate_key": "ashes-and-architecture-crypt-2026-12-19"
+    },
+    {
+      "id": "winter-solstice-family-festival-2026",
+      "title_en": "Winter Solstice Family Festival",
+      "title_it": "Festival familiare del solstizio d'inverno",
+      "summary_en": "Greenwich mixes ceilidhs, folktales, lantern and shadow-puppet making with telescope views of the Sun and Moon in a full day of free drop-in activities.",
+      "summary_it": "A Greenwich, danze ceilidh, racconti, lanterne e marionette d'ombra si uniscono alle osservazioni del Sole e della Luna in un'intera giornata gratuita e senza prenotazione.",
+      "start": "2026-12-19T10:30:00+00:00",
+      "end": "2026-12-19T17:00:00+00:00",
+      "venue": {
+        "name": "National Maritime Museum",
+        "address": "Romney Road, Greenwich, London",
+        "postcode": "SE10 9NF",
+        "borough": "Greenwich"
       },
       "price": {
         "amount_gbp": 0,
@@ -37,8 +137,59 @@
       },
       "category": "local-culture",
       "advanced": {
+        "score": 8,
+        "reason": "A one-day free programme connects Greenwich astronomy with global solstice folklore through live dance, making and observing.",
+        "breakdown": {
+          "non_obvious": 2,
+          "place_story": 2,
+          "unusual_access": 1,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "Londonist",
+        "Cheapskate London"
+      ],
+      "official_url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival",
+      "verification": {
+        "verified_at": "2026-12-14T10:40:53+00:00",
+        "confidence": "high",
+        "source_url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-14T10:40:53+00:00",
+      "expire_at": "2026-12-19T17:15:00+00:00",
+      "duplicate_key": "winter-solstice-family-festival-2026-12-19"
+    },
+    {
+      "id": "future-festival-migration-2026",
+      "title_en": "The Future Festival",
+      "title_it": "The Future Festival",
+      "summary_en": "The Migration Museum's youth panel fills The Albany with Palestinian embroidery, Ghanaian and Latin American dance, live music, identity workshops and free Sri Lankan food.",
+      "summary_it": "Il gruppo giovani del Migration Museum porta all'Albany ricamo palestinese, danze ghanesi e latinoamericane, musica dal vivo, laboratori sull'identità e cibo srilankese gratuito.",
+      "start": "2026-12-19T15:00:00+00:00",
+      "end": "2026-12-19T18:00:00+00:00",
+      "venue": {
+        "name": "The Albany",
+        "address": "Douglas Way, Deptford, London",
+        "postcode": "SE8 4AG",
+        "borough": "Lewisham"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": true,
+        "status": "required",
+        "url": "https://www.eventbrite.co.uk/e/the-future-festival-tickets-2004657223720"
+      },
+      "category": "local-culture",
+      "advanced": {
         "score": 9,
-        "reason": "A free tenth-anniversary festival turns Aldgate's squares and streets into a local lantern parade, stage and shared feast for one day.",
+        "reason": "A youth-made one-off festival puts migration stories into hands-on cultural practice at a major Deptford community venue, entirely free.",
         "breakdown": {
           "non_obvious": 2,
           "place_story": 2,
@@ -48,83 +199,32 @@
         }
       },
       "newsletter_sources": [
-        "Londonist",
         "Cheapskate London"
       ],
-      "official_url": "https://aldgateconnect.london/aldgateinwinterfestival/",
+      "official_url": "https://www.migrationmuseum.org/events/the-future-festival-an-event-by-young-people-for-young-people/",
       "verification": {
-        "verified_at": "2026-12-10T11:01:55+00:00",
+        "verified_at": "2026-12-14T10:40:53+00:00",
         "confidence": "high",
-        "source_url": "https://aldgateconnect.london/aldgateinwinterfestival/"
+        "source_url": "https://www.migrationmuseum.org/events/the-future-festival-an-event-by-young-people-for-young-people/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-10T11:01:55+00:00",
-      "expire_at": "2026-12-11T20:15:00+00:00",
-      "duplicate_key": "aldgate-in-winter-festival-2026-12-11"
+      "publish_at": "2026-12-14T10:40:53+00:00",
+      "expire_at": "2026-12-19T18:15:00+00:00",
+      "duplicate_key": "future-festival-migration-2026-12-19"
     },
     {
-      "id": "ghosts-in-the-archives-2026",
-      "title_en": "Ghosts in the Archives: Gothic Tales from Early Cinema",
-      "title_it": "Fantasmi negli archivi: racconti gotici del primo cinema",
-      "summary_en": "The London Archives pairs fragments of early gothic ghost films with live commentary and an illustrated talk on the spectral gaps left by lost silent cinema.",
-      "summary_it": "The London Archives unisce frammenti di film gotici delle origini, commento dal vivo e un incontro illustrato sui vuoti spettrali lasciati dal cinema muto perduto.",
-      "start": "2026-12-12T15:00:00+00:00",
-      "end": "2026-12-12T16:30:00+00:00",
+      "id": "olympic-park-lantern-walk-2026",
+      "title_en": "Light Up the Season: Lantern Walk",
+      "title_it": "Light Up the Season: passeggiata con le lanterne",
+      "summary_en": "Make a paper lantern at Timber Lodge, then join neighbours for a free twilight procession through the north of Queen Elizabeth Olympic Park, with no ticket required.",
+      "summary_it": "Si costruisce una lanterna di carta al Timber Lodge, poi si cammina al crepuscolo con il quartiere nel nord del Queen Elizabeth Olympic Park: tutto gratuito e senza biglietto.",
+      "start": "2026-12-19T17:00:00+00:00",
+      "end": "2026-12-19T19:00:00+00:00",
       "venue": {
-        "name": "The London Archives",
-        "address": "40 Northampton Road, London",
-        "postcode": "EC1R 0HB",
-        "borough": "Islington"
-      },
-      "price": {
-        "amount_gbp": 10,
-        "display": "£10",
-        "classification": "cheap"
-      },
-      "booking": {
-        "required": true,
-        "status": "required",
-        "url": "https://www.eventbrite.co.uk/e/saturday-talk-ghosts-in-the-archives-gothic-tales-from-early-cinema-tickets-1998416114394"
-      },
-      "category": "talk",
-      "advanced": {
-        "score": 9,
-        "reason": "A one-off archive talk uses rare surviving film fragments and live commentary to explore London's early-cinema history for £10.",
-        "breakdown": {
-          "non_obvious": 3,
-          "place_story": 2,
-          "unusual_access": 2,
-          "local_character": 0,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "ianVisits"
-      ],
-      "official_url": "https://www.thelondonarchives.org/whats-on/ghosts-in-the-archives-gothic-tales-from-early-cinema",
-      "verification": {
-        "verified_at": "2026-12-10T11:01:55+00:00",
-        "confidence": "high",
-        "source_url": "https://www.thelondonarchives.org/whats-on/ghosts-in-the-archives-gothic-tales-from-early-cinema"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-10T11:01:55+00:00",
-      "expire_at": "2026-12-12T16:45:00+00:00",
-      "duplicate_key": "ghosts-in-the-archives-2026-12-12"
-    },
-    {
-      "id": "poster-for-peace-va-east-2026",
-      "title_en": "Poster for Peace at V&A East",
-      "title_it": "Poster for Peace al V&A East",
-      "summary_en": "A real parachute fills V&A East Storehouse for a free three-hour work of dance, sound and collective reflection by Hackney-based Van Huynh Company; visitors may come and go.",
-      "summary_it": "Un vero paracadute riempie il V&A East Storehouse per tre ore gratuite di danza, suono e riflessione collettiva con la compagnia di Hackney Van Huynh; si entra e si esce liberamente.",
-      "start": "2026-12-12T15:00:00+00:00",
-      "end": "2026-12-12T18:00:00+00:00",
-      "venue": {
-        "name": "V&A East Storehouse",
-        "address": "2 Parkes Street, Queen Elizabeth Olympic Park, London",
-        "postcode": "E20 3AX",
-        "borough": "Hackney"
+        "name": "Timber Lodge Café",
+        "address": "1A Honour Lea Avenue, Queen Elizabeth Olympic Park, London",
+        "postcode": "E20 1DY",
+        "borough": "Newham"
       },
       "price": {
         "amount_gbp": 0,
@@ -136,12 +236,12 @@
         "status": "drop-in",
         "url": null
       },
-      "category": "art-design",
+      "category": "community",
       "advanced": {
-        "score": 10,
-        "reason": "A free one-off durational performance brings rare participatory access, a refugee artist's story and a Hackney company's work into the museum storehouse.",
+        "score": 9,
+        "reason": "A free one-evening workshop and neighbourhood procession turns the Olympic Park landscape into a locally made lantern route.",
         "breakdown": {
-          "non_obvious": 3,
+          "non_obvious": 2,
           "place_story": 2,
           "unusual_access": 2,
           "local_character": 1,
@@ -149,69 +249,18 @@
         }
       },
       "newsletter_sources": [
-        "Londonist",
-        "London x London"
+        "Londonist"
       ],
-      "official_url": "https://www.vam.ac.uk/event/LPpg2WzoY7/poster-for-peace-dec-2026",
+      "official_url": "https://www.queenelizabetholympicpark.co.uk/festival/winter-adventure-2026/light-season-lantern-walk",
       "verification": {
-        "verified_at": "2026-12-10T11:01:55+00:00",
+        "verified_at": "2026-12-14T10:40:53+00:00",
         "confidence": "high",
-        "source_url": "https://www.vam.ac.uk/event/LPpg2WzoY7/poster-for-peace-dec-2026"
+        "source_url": "https://www.queenelizabetholympicpark.co.uk/festival/winter-adventure-2026/light-season-lantern-walk"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-10T11:01:55+00:00",
-      "expire_at": "2026-12-12T18:15:00+00:00",
-      "duplicate_key": "poster-for-peace-va-east-2026-12-12"
-    },
-    {
-      "id": "haunted-christmas-walk-2026",
-      "title_en": "Haunted Christmas Walk",
-      "title_it": "Passeggiata natalizia tra fantasmi e luci",
-      "summary_en": "A small-group route from Marble Arch threads festive Mayfair, Piccadilly and the royal parks together with Belgravia ghost stories, raising funds for Streets Kitchen.",
-      "summary_it": "Un percorso in piccolo gruppo da Marble Arch unisce le luci di Mayfair e Piccadilly, i parchi reali e le storie di fantasmi di Belgravia, raccogliendo fondi per Streets Kitchen.",
-      "start": "2026-12-13T11:00:00+00:00",
-      "end": "2026-12-13T13:00:00+00:00",
-      "venue": {
-        "name": "Marble Arch meeting point",
-        "address": "23 North Row, London",
-        "postcode": "W1K 7JA",
-        "borough": "Westminster"
-      },
-      "price": {
-        "amount_gbp": 1,
-        "display": "£1 minimum donation",
-        "classification": "cheap"
-      },
-      "booking": {
-        "required": true,
-        "status": "required",
-        "url": "https://www.eventbrite.co.uk/e/haunted-christmas-walk-tickets-2005206971029"
-      },
-      "category": "urban-exploration",
-      "advanced": {
-        "score": 8,
-        "reason": "A low-cost independent walk pairs central London's festive streets with local ghost lore in a one-off charity route.",
-        "breakdown": {
-          "non_obvious": 2,
-          "place_story": 2,
-          "unusual_access": 1,
-          "local_character": 1,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "Cheapskate London"
-      ],
-      "official_url": "https://www.eventbrite.co.uk/e/haunted-christmas-walk-tickets-2005206971029",
-      "verification": {
-        "verified_at": "2026-12-10T11:01:55+00:00",
-        "confidence": "high",
-        "source_url": "https://www.eventbrite.co.uk/e/haunted-christmas-walk-tickets-2005206971029"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-10T11:01:55+00:00",
-      "expire_at": "2026-12-13T13:15:00+00:00",
-      "duplicate_key": "haunted-christmas-walk-2026-12-13"
+      "publish_at": "2026-12-14T10:40:53+00:00",
+      "expire_at": "2026-12-19T19:15:00+00:00",
+      "duplicate_key": "olympic-park-lantern-walk-2026-12-19"
     }
   ]
 }
