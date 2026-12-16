@@ -47,6 +47,7 @@
 
 .tool-shell[data-has-sitewide-support="true"] { grid-template-rows: auto auto minmax(0, 1fr) auto; }
 .sitewide-support--tool-shell {
+  box-sizing: border-box;
   width: 100%;
   margin: 0;
   padding: 9px clamp(16px, 3vw, 44px);
@@ -70,4 +71,9 @@
   .sitewide-support--tool-shell .sitewide-support__action { width: auto; min-height: 36px; padding: 6px 12px; white-space: nowrap; }
 }
 
-/* Shared by the public tool and main-page support placements. */
+/* Let in-page tools retain breathing room around the same compact banner. */
+body:not(.tool-shell) .sitewide-support--tool-shell { margin: 12px auto 16px; }
+#top > .sitewide-support--tool-shell { width: min(1180px, calc(100% - 40px)); }
+@media (max-width: 720px) {
+  #top > .sitewide-support--tool-shell { width: calc(100% - 24px); }
+}
