@@ -1,7 +1,6 @@
 import {copyFile,mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {navigation,footer} from './build-journal.mjs';
-import {KOFI_URL} from './site-config.mjs';
 import {COPY} from '../markets/copy.mjs';
 import {copy as worldCuisines,routes as worldCuisinesRoutes} from '../world-cuisines/copy.mjs';
 import {esc,marketCard,weekendHighlights} from '../markets/render.mjs';
@@ -38,7 +37,6 @@ export async function buildMarkets() {
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head>
 <body class="markets-page">${navigation(locale,'markets',alternate)}<main class="markets-main">
 <header class="markets-intro"><div><a class="eyebrow" href="${it?'/it/#tools':'/#tools'}">${t.back} / London Advanced</a><h1>${t.title}</h1><p>${t.intro}</p></div><div class="markets-status-block"><span id="market-updated">${t.updated} ${dateLabel(feed.updated,locale,{year:'numeric'})}</span><a href="#market-method">${t.about}</a></div></header>
-<aside class="markets-support" aria-label="${t.supportTitle}"><div><strong>${t.supportTitle}</strong><p>${t.supportMessage}</p></div><a href="${KOFI_URL}" target="_blank" rel="noopener noreferrer">${t.support}</a></aside>
 <section class="market-weekend-highlights" data-weekend-highlights aria-labelledby="market-weekend-heading">${weekendHighlights(events,locale,londonToday())}</section>
 <p id="markets-status" role="status" aria-live="polite">${t.loading}</p>
 <section data-market-app hidden aria-label="${t.title}">

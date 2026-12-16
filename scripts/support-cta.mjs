@@ -41,10 +41,13 @@ const shellTools = new Set([
 ]);
 
 const homepages = new Set(["index.html", "it/index.html"]);
-const markets = new Set(["markets/index.html", "it/strumenti/mercati/index.html"]);
-const dayTrips = new Set([
-  "day-trips/index.html",
-  "it/strumenti/gite-da-londra/index.html"
+const headerTools = new Map([
+  ["markets/index.html", "markets-intro"],
+  ["it/strumenti/mercati/index.html", "markets-intro"],
+  ["day-trips/index.html", "dt-intro"],
+  ["it/strumenti/gite-da-londra/index.html", "dt-intro"],
+  ["world-cuisines/index.html", "wc-intro"],
+  ["it/cucine-del-mondo/index.html", "wc-intro"]
 ]);
 
 export const sitewideSupportRoutes = new Set([
@@ -52,8 +55,7 @@ export const sitewideSupportRoutes = new Set([
   ...mainAnchors.keys(),
   ...toolAnchors.keys(),
   ...shellTools,
-  ...markets,
-  ...dayTrips
+  ...headerTools.keys()
 ]);
 
 function isItalian(relativePath) {
@@ -74,35 +76,37 @@ function markExisting(html, className) {
   return html.replace(`class="${className}`, `data-sitewide-support="true" class="${className}`);
 }
 
-function insertAfterSection(html, className, cta, relativePath) {
-  const pattern = new RegExp(`(<section\\s+class="[^"]*\\b${className}\\b[^"]*"[\\s\\S]*?<\\/section>)`);
+function insertAfterSection(html, className, cta, relativePath, tag = "section") {
+  const pattern = new RegExp(`(<${tag}\\s+class="[^"]*\\b${className}\\b[^"]*"[\\s\\S]*?<\\/${tag}>)`);
   if (!pattern.test(html)) throw new Error(`Could not place the support CTA after ${className} in ${relativePath}.`);
   return html.replace(pattern, `$1${cta}`);
 }
 
 export function addSitewideSupport(html, relativePath) {
   if (!sitewideSupportRoutes.has(relativePath)) return html;
+  const locale = isItalian(relativePath) ? "it" : "en";
+  const isTool = shellTools.has(relativePath) || toolAnchors.has(relativePath) || headerTools.has(relativePath);
   if (html.includes('data-sitewide-support="true"')) {
-    const normalized = html.replace(
+    let normalized = html.replace(
       'class="tool-shell enriched-tool-page has-sitewide-support"',
       'class="tool-shell enriched-tool-page" data-has-sitewide-support="true"'
     );
+    if (isTool) {
+      // Some legacy tool pages are their own build inputs in dist/.
+      const existing = /<aside class="sitewide-support [^"]*" data-sitewide-support="true"[^>]*>[\s\S]*?<\/aside>/;
+      if (!existing.test(normalized)) throw new Error(`Unexpected support CTA in ${relativePath}.`);
+      normalized = normalized.replace(existing, () => renderSitewideSupport(locale, "tool-shell"));
+    }
     return addStylesheet(normalized);
   }
 
-  const locale = isItalian(relativePath) ? "it" : "en";
   let updated = html;
 
   if (homepages.has(relativePath)) {
     if (!updated.includes('class="home-support')) throw new Error(`Homepage support block missing in ${relativePath}.`);
     updated = markExisting(updated, "home-support");
-  } else if (markets.has(relativePath)) {
-    if (!updated.includes('class="markets-support')) throw new Error(`Markets support block missing in ${relativePath}.`);
-    updated = markExisting(updated, "markets-support");
-  } else if (dayTrips.has(relativePath)) {
-    const intro = /(<header\s+class="[^"]*\bdt-intro\b[^"]*"[\s\S]*?<\/header>)/;
-    if (!intro.test(updated)) throw new Error(`Day Trips intro missing in ${relativePath}.`);
-    updated = updated.replace(intro, `$1${renderSitewideSupport(locale, "tool")}`);
+  } else if (headerTools.has(relativePath)) {
+    updated = insertAfterSection(updated, headerTools.get(relativePath), renderSitewideSupport(locale, "tool-shell"), relativePath, "header");
   } else if (shellTools.has(relativePath)) {
     const cta = renderSitewideSupport(locale, "tool-shell");
     const shellAnchor = /<\/header>\s*<main class="tool-stage">/;
@@ -112,7 +116,7 @@ export function addSitewideSupport(html, relativePath) {
       .replace(shellAnchor, `</header>${cta}<main class="tool-stage">`);
   } else {
     const anchor = mainAnchors.get(relativePath) || toolAnchors.get(relativePath);
-    const variant = toolAnchors.has(relativePath) ? "tool" : "main";
+    const variant = toolAnchors.has(relativePath) ? "tool-shell" : "main";
     updated = insertAfterSection(updated, anchor, renderSitewideSupport(locale, variant), relativePath);
   }
 

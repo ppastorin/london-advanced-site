@@ -15,7 +15,8 @@ const englishTools = [
   "charity-shops/index.html",
   "bookshops/index.html",
   "markets/index.html",
-  "day-trips/index.html"
+  "day-trips/index.html",
+  "world-cuisines/index.html"
 ];
 
 const italianTools = [
@@ -29,6 +30,7 @@ const italianTools = [
   "it/strumenti/librerie/index.html",
   "it/strumenti/mercati/index.html",
   "it/strumenti/gite-da-londra/index.html",
+  "it/cucine-del-mondo/index.html",
   "meteo-dress/index.html"
 ];
 
@@ -55,9 +57,19 @@ async function assertProminent(path, action) {
   assert.ok(html.includes('<link rel="stylesheet" href="/support-cta.css">'), `${path} is missing support CTA styling`);
 }
 
-test("every public tool has one prominent bilingual support CTA", async () => {
-  for (const path of englishTools) await assertProminent(path, "Buy me a flat white");
-  for (const path of italianTools) await assertProminent(path, "Offrimi un flat white");
+test("every public tool has the same prominent bilingual support CTA as London by Mood", async () => {
+  for (const [paths, reference, action] of [
+    [englishTools, "home/london-by-mood/index.html", "Buy me a flat white"],
+    [italianTools, "it/strumenti/londra-per-umore/index.html", "Offrimi un flat white"]
+  ]) {
+    const extract = html => html.match(/<aside class="sitewide-support sitewide-support--tool-shell"[^>]*>[\s\S]*?<\/aside>/)?.[0];
+    const expected = extract(await read(reference));
+    assert.ok(expected);
+    for (const path of paths) {
+      await assertProminent(path, action);
+      assert.equal(extract(await read(path)), expected, `${path} differs from London by Mood`);
+    }
+  }
 });
 
 test("main English and Italian pages have one prominent support CTA", async () => {
@@ -81,5 +93,13 @@ test("Day Trips places the support CTA between the introduction and filters", as
     const cta = html.indexOf('data-sitewide-support="true"');
     const filters = html.indexOf('class="dt-filters"');
     assert.ok(intro >= 0 && intro < cta && cta < filters, `${path} has the wrong CTA placement`);
+  }
+});
+
+test("World Cuisines places support between its introduction and filters", async () => {
+  for (const path of ["world-cuisines/index.html", "it/cucine-del-mondo/index.html"]) {
+    const html = await read(path);
+    assert.ok(html.indexOf('class="wc-intro"') < html.indexOf('data-sitewide-support="true"'));
+    assert.ok(html.indexOf('data-sitewide-support="true"') < html.indexOf('id="wc-filters"'));
   }
 });
