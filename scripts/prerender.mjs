@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { buildItalian, meteoDressToolLinks, routes as italianRoutes } from "./build-italian.mjs";
 import { buildFareCalculator } from "./build-fare-calculator.mjs";
 import { renderFareLanding } from "./fare-landing.mjs";
+import { renderSmartNavigationLanding } from "./smart-navigation-landing.mjs";
 import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
 import { buildSearch } from "./build-search.mjs";
@@ -210,10 +211,11 @@ async function buildFullToolNavigation() {
 
       const it = locale === "it";
       const about = `type="button" aria-haspopup="dialog" aria-controls="${dialogId}"`;
+      const smartNavigation = englishRoute === "/home/smart-navigation/";
       let nav = siteNavigation(homepage, locale, { alternateRoute })
         .replaceAll('href="#', `href="${homeRoute}#`)
         .replaceAll(`href="${route}"`, `href="${route}" aria-current="page"`)
-        .replace('</nav>', `<button class="about-trigger" ${about}>${it ? "Info" : "About"}</button></nav>`)
+        .replace('</nav>', smartNavigation ? '</nav>' : `<button class="about-trigger" ${about}>${it ? "Info" : "About"}</button></nav>`)
         .replace('<div class="nav-menu-panel mobile-menu-panel">', `$&<button class="mobile-section-link" data-tool-about ${about}><strong>${it ? "Informazioni sullo strumento" : "About this tool"}</strong></button>`)
         .replace(/[ \t]+$/gm, "");
 
@@ -229,6 +231,8 @@ async function buildFullToolNavigation() {
       }
       if (englishRoute === "/home/travel-fare-calculator/") {
         html = renderFareLanding(html, locale);
+      } else if (smartNavigation) {
+        html = renderSmartNavigationLanding(html, locale, dialogId);
       } else if (!html.includes('<h1 class="visually-hidden">')) {
         html = html.replace('<main class="tool-stage">', `$&<h1 class="visually-hidden">${heading}</h1>`);
       }
