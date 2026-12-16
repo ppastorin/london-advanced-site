@@ -630,3 +630,36 @@ a { color: inherit; }
 .fare-landing-example a { text-decoration: underline; }
 .fare-landing-frame { position: relative; }
 .fare-landing-frame .tool-frame { height: 70vh; }
+
+/* Smart Navigation's iframe intentionally omits its masthead. The portal owns it. */
+.enriched-tool-page[data-tool-id="smart-navigation"] .tool-stage {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.smart-navigation-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px clamp(14px, 3vw, 44px);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+.smart-navigation-title { min-width: 0; }
+.smart-navigation-title span {
+  display: block;
+  color: #686868;
+  font: 500 10px var(--mono);
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.smart-navigation-title h1 {
+  margin: 2px 0 0;
+  font: 400 clamp(25px, 3vw, 37px)/1.08 var(--serif);
+}
+.smart-navigation-title p {
+  margin: 4px 0 0;
+  font: 400 13px/1.35 var(--sans);
+}
+.smart-navigation-intro .about-trigger { flex: 0 0 auto; min-height: 44px; }
+.smart-navigation-frame { position: relative; min-height: 0; }
