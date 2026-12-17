@@ -125,3 +125,39 @@ test("publishes the guide and every stable venue in both site search indexes", a
     assert.deepEqual(resultUrls, catalogue.map(venue => `${route}?venue=${venue.id}`));
   }
 });
+
+test("review ratings have five required, labelled choices per category in both languages and restore saved scores", async () => {
+  const { createRatingFields } = await import("../dist/world-cuisines/reviews.mjs");
+  const { reviewCopy } = await import("../world-cuisines/review-copy.mjs");
+  const make = (tag, text, className) => ({
+    tag, text, className, children: [],
+    append(...children) { this.children.push(...children); },
+  });
+  const draft = { overall: 5, location: 2, variety: 4, quality: 3, value: 1 };
+  for (const t of Object.values(reviewCopy)) {
+    for (const saved of [undefined, draft]) {
+      const fields = createRatingFields(t, saved, make);
+      assert.equal(fields.children[0].text, t.choose);
+      const groups = fields.children.slice(1);
+      assert.equal(groups.length, 5);
+      Object.entries(t.scores).forEach(([name, title], index) => {
+        const field = groups[index];
+        assert.equal(field.tag, "fieldset");
+        assert.deepEqual([field.children[0].tag, field.children[0].text], ["legend", title]);
+        const choices = field.children[1].children;
+        assert.equal(choices.length, 5);
+        choices.forEach((choice, i) => {
+          assert.equal(choice.tag, "label");
+          const [input, visible] = choice.children;
+          assert.equal(input.tag, "input");
+          assert.equal(input.type, "radio");
+          assert.equal(input.name, name);
+          assert.equal(input.required, true);
+          assert.equal(input.value, String(i + 1));
+          assert.equal(visible.text, input.value);
+          assert.equal(input.checked, saved?.[name] === i + 1);
+        });
+      });
+    }
+  }
+});
