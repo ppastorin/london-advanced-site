@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-14T10:40:53+00:00",
-  "valid_from": "2026-12-14",
+  "generated_at": "2026-12-17T10:56:24+00:00",
+  "valid_from": "2026-12-17",
   "valid_until": "2026-12-20",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
@@ -52,12 +52,12 @@
       ],
       "official_url": "https://www.upminsterwindmill.org/whatson/christmas-fair-2025-sgyt6",
       "verification": {
-        "verified_at": "2026-12-14T10:40:53+00:00",
+        "verified_at": "2026-12-17T10:56:24+00:00",
         "confidence": "high",
         "source_url": "https://www.upminsterwindmill.org/whatson/christmas-fair-2025-sgyt6"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-14T10:40:53+00:00",
+      "publish_at": "2026-12-17T10:56:24+00:00",
       "expire_at": "2026-12-19T15:15:00+00:00",
       "duplicate_key": "upminster-windmill-open-day-2026-12-19"
     },
@@ -102,12 +102,12 @@
       ],
       "official_url": "https://www.eventbrite.com/e/ashes-architecture-inder-paul-sandhu-tickets-2005598621466",
       "verification": {
-        "verified_at": "2026-12-14T10:40:53+00:00",
+        "verified_at": "2026-12-17T10:56:24+00:00",
         "confidence": "high",
         "source_url": "https://www.eventbrite.com/e/ashes-architecture-inder-paul-sandhu-tickets-2005598621466"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-14T10:40:53+00:00",
+      "publish_at": "2026-12-17T10:56:24+00:00",
       "expire_at": "2026-12-19T17:15:00+00:00",
       "duplicate_key": "ashes-and-architecture-crypt-2026-12-19"
     },
@@ -149,16 +149,17 @@
       },
       "newsletter_sources": [
         "Londonist",
-        "Cheapskate London"
+        "Cheapskate London",
+        "London x London"
       ],
       "official_url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival",
       "verification": {
-        "verified_at": "2026-12-14T10:40:53+00:00",
+        "verified_at": "2026-12-17T10:56:24+00:00",
         "confidence": "high",
         "source_url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-14T10:40:53+00:00",
+      "publish_at": "2026-12-17T10:56:24+00:00",
       "expire_at": "2026-12-19T17:15:00+00:00",
       "duplicate_key": "winter-solstice-family-festival-2026-12-19"
     },
@@ -203,12 +204,12 @@
       ],
       "official_url": "https://www.migrationmuseum.org/events/the-future-festival-an-event-by-young-people-for-young-people/",
       "verification": {
-        "verified_at": "2026-12-14T10:40:53+00:00",
+        "verified_at": "2026-12-17T10:56:24+00:00",
         "confidence": "high",
         "source_url": "https://www.migrationmuseum.org/events/the-future-festival-an-event-by-young-people-for-young-people/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-14T10:40:53+00:00",
+      "publish_at": "2026-12-17T10:56:24+00:00",
       "expire_at": "2026-12-19T18:15:00+00:00",
       "duplicate_key": "future-festival-migration-2026-12-19"
     },
@@ -253,14 +254,64 @@
       ],
       "official_url": "https://www.queenelizabetholympicpark.co.uk/festival/winter-adventure-2026/light-season-lantern-walk",
       "verification": {
-        "verified_at": "2026-12-14T10:40:53+00:00",
+        "verified_at": "2026-12-17T10:56:24+00:00",
         "confidence": "high",
         "source_url": "https://www.queenelizabetholympicpark.co.uk/festival/winter-adventure-2026/light-season-lantern-walk"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-14T10:40:53+00:00",
+      "publish_at": "2026-12-17T10:56:24+00:00",
       "expire_at": "2026-12-19T19:15:00+00:00",
       "duplicate_key": "olympic-park-lantern-walk-2026-12-19"
+    },
+    {
+      "id": "banqueting-house-open-day-2026",
+      "title_en": "Banqueting House Winter Open Day",
+      "title_it": "Apertura invernale della Banqueting House",
+      "summary_en": "The last winter open day unlocks Inigo Jones's surviving fragment of Whitehall Palace, from the Rubens ceiling to the vaulted royal drinking den below; adult admission is £10.",
+      "summary_it": "L'ultima apertura invernale svela l'edificio di Inigo Jones sopravvissuto al palazzo di Whitehall, dal soffitto di Rubens alla sala da bere reale nelle volte; l'ingresso adulto costa £10.",
+      "start": "2026-12-20T10:00:00+00:00",
+      "end": "2026-12-20T16:00:00+00:00",
+      "venue": {
+        "name": "Banqueting House",
+        "address": "Whitehall, London",
+        "postcode": "SW1A 2ER",
+        "borough": "Westminster"
+      },
+      "price": {
+        "amount_gbp": 10,
+        "display": "£10 adults; £8 concessions; kids free",
+        "classification": "cheap"
+      },
+      "booking": {
+        "required": true,
+        "status": "required",
+        "url": "https://booking.hrp.org.uk/BH/tickets/select?market=HRP&is-return=false&product=BHADM&date=2026-12-20"
+      },
+      "category": "heritage-history",
+      "advanced": {
+        "score": 9,
+        "reason": "A rare final winter opening gives low-cost access to the sole surviving ceremonial fragment of Whitehall Palace, including its Rubens ceiling and undercroft.",
+        "breakdown": {
+          "non_obvious": 2,
+          "place_story": 2,
+          "unusual_access": 2,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "ianVisits"
+      ],
+      "official_url": "https://www.hrp.org.uk/banqueting-house/whats-on/open-days/",
+      "verification": {
+        "verified_at": "2026-12-17T10:56:24+00:00",
+        "confidence": "high",
+        "source_url": "https://www.hrp.org.uk/banqueting-house/whats-on/open-days/"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-17T10:56:24+00:00",
+      "expire_at": "2026-12-20T16:15:00+00:00",
+      "duplicate_key": "banqueting-house-open-day-2026-12-20"
     }
   ]
 }
