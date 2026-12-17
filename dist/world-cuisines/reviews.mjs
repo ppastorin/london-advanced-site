@@ -129,17 +129,32 @@ function reviewCard(review, key, t, locale, signal) {
   return card;
 }
 
+export function createRatingFields(t, draft, make = h) {
+  const scores = make("div", "", "wc-review-fields");
+  scores.append(make("p", t.choose, "wc-note"));
+  for (const [name, title] of Object.entries(t.scores)) {
+    const field = make("fieldset", "", "wc-review-rating");
+    field.append(make("legend", title));
+    const choices = make("div", "", "wc-review-rating-options");
+    for (const i of [1, 2, 3, 4, 5]) {
+      const option = make("label", "", "wc-review-rating-option");
+      const control = Object.assign(make("input"), {
+        type: "radio", name, value: String(i), required: true,
+        checked: String(draft?.[name] ?? "") === String(i),
+      });
+      option.append(control, make("span", String(i)));
+      choices.append(option);
+    }
+    field.append(choices);
+    scores.append(field);
+  }
+  return scores;
+}
+
 async function makeReviewForm(venue, review, container, t, signal) {
   const draft = review?.latest;
   const form = Object.assign(h("form", "", "wc-review-form"), { method: "post" });
-  const scores = h("div", "", "wc-review-fields");
-  for (const [name, title] of Object.entries(t.scores)) {
-    const control = Object.assign(h("select"), { name, required: true });
-    control.add(new Option(t.choose, ""));
-    for (const i of [1, 2, 3, 4, 5]) control.add(new Option(String(i), String(i)));
-    control.value = draft?.[name] ?? "";
-    scores.append(label(title, control));
-  }
+  const scores = createRatingFields(t, draft);
   const month = Object.assign(h("input"), { type: "month", name: "visitMonth", required: true,
     max: new Date().toISOString().slice(0, 7), value: draft?.visitMonth?.slice(0, 7) ?? "" });
   const note = h("p", t.length, "wc-note");
