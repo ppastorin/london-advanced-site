@@ -110,12 +110,27 @@
 
 #wc-review-panel { border-top: 1px solid #d5cbbd; margin-top: 1.3rem; padding-top: .3rem; }
 .wc-review-item { padding: .7rem 0; border-bottom: 1px solid #d5cbbd; margin-bottom: .7rem; }
-.wc-review-scores, .wc-review-fields { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
+.wc-review-scores { display: grid; gap: .45rem; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); }
 .wc-review-scores > div { font-size: .85rem; }
 .wc-review-scores dd { margin: .15rem 0; font-weight: 700; }
 .wc-review-text { white-space: pre-wrap; margin: .65rem 0; }
 .wc-review-form { display: grid; gap: .6rem; margin: .5rem 0; }
-.wc-review-form :is(select, textarea, input:not([type="checkbox"])) { display: block; width: 100%; min-height: 44px; padding: .45rem; border: 1px solid #9d9283; border-radius: .4rem; font: inherit; }
+.wc-review-form :is(select, textarea, input:not([type="checkbox"]):not([type="radio"])) { display: block; width: 100%; min-height: 44px; padding: .45rem; border: 1px solid #9d9283; border-radius: .4rem; font: inherit; }
 .wc-review-form button { justify-self: start; }
 .wc-review-check { display: flex; gap: .55rem; align-items: start; }
 #wc-review-panel summary { cursor: pointer; min-height: 44px; padding: .65rem 0; }
+
+/* Direct 1–5 choices keep every review criterion readable at dialog widths. */
+.wc-review-fields { display: grid; gap: .55rem; min-width: 0; }
+.wc-review-rating { min-width: 0; margin: 0; padding: 0 0 .55rem; border: 0; border-bottom: 1px solid #d5cbbd; }
+.wc-review-rating legend { float: left; width: 38%; padding: 0 .8rem 0 0; min-height: 44px; align-content: center; font-size: .9rem; font-weight: 700; }
+.wc-review-rating-options { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .35rem; min-width: 0; }
+.wc-review-rating-option { position: relative; display: block; min-width: 0; cursor: pointer; }
+.wc-review-rating-option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.wc-review-rating-option span { display: grid; place-items: center; min-height: 44px; border: 1px solid #9d9283; border-radius: .4rem; background: #fff; color: #25231f; font-weight: 700; }
+.wc-review-rating-option:hover span { border-color: #7d3928; }
+.wc-review-rating-option input:checked + span { background: #7d3928; border-color: #7d3928; color: white; }
+.wc-review-rating-option input:focus-visible + span { outline: 3px solid #305e80; outline-offset: 2px; }
+@media (max-width: 40rem) {
+  .wc-review-rating legend { float: none; width: 100%; min-height: 0; padding: 0 0 .3rem; }
+}
