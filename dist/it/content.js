@@ -102,6 +102,15 @@ window.LONDON_ADVANCED={
       "href": "/it/strumenti/gite-da-londra/",
       "embedUrl": "/it/strumenti/gite-da-londra/",
       "icon": "route"
+    },
+    {
+      "id": "world-cuisines",
+      "name": "Cucine del mondo",
+      "short": "Scopri i ristoranti di quartiere",
+      "description": "Trova i ristoranti di quartiere a Londra per cucina, zona e prezzo.",
+      "href": "/it/cucine-del-mondo/",
+      "embedUrl": "/it/cucine-del-mondo/",
+      "icon": "spark"
     }
   ],
   "stories": [
