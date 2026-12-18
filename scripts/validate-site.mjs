@@ -130,6 +130,9 @@ const requiredAssets = [
   "dist/data/bookshops.json",
   "dist/calendars/index.html",
   "dist/calendars/calendars.css",
+  "dist/photos/index.html",
+  "dist/it/fotografie/index.html",
+  "dist/photos/photos.css",
   "dist/assets/calendars/calendar-overview.jpg",
   "dist/assets/calendars/calendar-january.jpg",
   "dist/assets/calendars/calendar-february-square.jpg"
