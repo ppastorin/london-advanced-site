@@ -1007,6 +1007,21 @@ async function buildCalendarSalesPage() {
   ]);
 }
 
+async function buildPhotoSalesPages() {
+  const sourceDirectory = path.join(projectRoot, "photos");
+  const englishDirectory = path.join(distRoot, "photos");
+  const italianDirectory = path.join(distRoot, "it/fotografie");
+  await Promise.all([
+    mkdir(englishDirectory, { recursive: true }),
+    mkdir(italianDirectory, { recursive: true })
+  ]);
+  await Promise.all([
+    copyFile(path.join(sourceDirectory, "index.html"), path.join(englishDirectory, "index.html")),
+    copyFile(path.join(sourceDirectory, "index-it.html"), path.join(italianDirectory, "index.html")),
+    copyFile(path.join(sourceDirectory, "photos.css"), path.join(englishDirectory, "photos.css"))
+  ]);
+}
+
 export async function prerender() {
   const includeDrafts = process.argv.includes("--drafts");
   await buildFareCalculator();
@@ -1044,6 +1059,7 @@ export async function prerender() {
   ]);
 
   await buildItalian();
+  await buildPhotoSalesPages();
   await buildJournal({ includeDrafts });
   await buildItineraries({ includeDrafts });
   await buildNativeLooPages();

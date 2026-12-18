@@ -360,6 +360,16 @@ function render() {
       <figure class="map-window"><img src="/assets/london-map.jpg" alt="Mappa di Londra con i luoghi inclusi in London Advanced"><figcaption><b>1,100+</b> luoghi oltre le solite liste</figcaption></figure>
     </section>
 
+    <section class="photo-promo" aria-labelledby="photo-promo-title">
+      <div class="photo-promo-copy">
+        <span class="eyebrow">Novità · le fotografie oltre il calendario</span>
+        <h2 id="photo-promo-title">Dodici fotografie di Londra, da stampare come vuoi.</h2>
+        <p>Acquista la tua immagine preferita a £4,99 oppure l’intera collezione ad alta risoluzione a £24,99. Ogni fotografia è inclusa in versione pulita e firmata dall’autore, per la stampa e l’esposizione a uso personale.</p>
+        <div class="photo-promo-actions"><a class="button photo-promo-button" href="/it/fotografie/" data-track="photos:homepage">Scopri la collezione fotografica <span aria-hidden="true">→</span></a><a href="https://payhip.com/b/RLU0q" target="_blank" rel="noopener noreferrer" data-track="photos:homepage-bundle">Acquista tutte le 12 fotografie <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="photo-promo-image"><img src="/assets/calendars/calendar-january.jpg" alt="Fotografia del Barbican dalla collezione London Advanced" width="1075" height="796" loading="lazy"></div>
+    </section>
+
     <section class="meteo-dress-banner section-wrap" aria-labelledby="meteo-dress-title">
       <div class="meteo-dress-copy">
         <span class="eyebrow">Nuovo strumento · Meteo in tempo reale</span>

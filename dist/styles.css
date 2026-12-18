@@ -245,6 +245,18 @@ section[id] { scroll-margin-top: 76px; }
 .calendar-promo-button { color: #fff; background: var(--red); border-color: var(--red); }
 .calendar-promo-button:hover { background: #c9362d; border-color: #c9362d; }
 
+.photo-promo { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(300px, .82fr); color: #171717; background: #e8dfd1; border-bottom: 1px solid rgba(23,23,23,.18); }
+.photo-promo-copy { padding: clamp(44px, 6vw, 94px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.photo-promo-copy .eyebrow { color: #8d211b; }
+.photo-promo-copy h2 { max-width: 860px; margin: 16px 0 22px; font: 400 clamp(44px, 6vw, 78px)/.98 var(--serif); }
+.photo-promo-copy p { max-width: 720px; margin: 0 0 28px; color: #4c4843; font-size: 18px; line-height: 1.6; }
+.photo-promo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.photo-promo-actions > a:last-child { color: inherit; font-weight: 700; text-underline-offset: 5px; }
+.photo-promo-button { color: #fff; background: var(--ink); border-color: var(--ink); }
+.photo-promo-button:hover { background: var(--red); border-color: var(--red); }
+.photo-promo-image { min-height: 390px; padding: clamp(22px, 4vw, 58px); display: grid; place-items: center; background: #d3b77b; }
+.photo-promo-image img { width: 100%; max-height: 470px; object-fit: contain; box-shadow: 0 18px 44px rgba(58,40,17,.28); }
+
 .tools { border-top: 1px solid var(--line); }
 .section-heading { max-width: 600px; margin-bottom: 34px; }
 .section-heading > span, .section-heading.horizontal span { font: 500 12px var(--mono); letter-spacing: .08em; }
@@ -689,6 +701,7 @@ footer span, footer small { font-size: 12px; }
   .home-support { grid-template-columns: 1fr; align-items: start; }
   .home-support > a { width: fit-content; }
   .calendar-promo { grid-template-columns: minmax(240px, .72fr) minmax(0, 1.28fr); }
+  .photo-promo { grid-template-columns: minmax(0, 1.22fr) minmax(260px, .78fr); }
   .hero-intro { padding-top: 56px; padding-bottom: 56px; }
   .map-window { min-height: 390px; }
   .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -726,6 +739,13 @@ footer span, footer small { font-size: 12px; }
   .calendar-promo-copy h2 { font-size: 46px; }
   .calendar-promo-copy p { font-size: 16px; }
   .calendar-promo-button { width: 100%; }
+  .photo-promo { grid-template-columns: 1fr; }
+  .photo-promo-copy { padding: 42px 18px 48px; }
+  .photo-promo-copy h2 { font-size: 46px; }
+  .photo-promo-copy p { font-size: 16px; }
+  .photo-promo-actions { width: 100%; align-items: stretch; flex-direction: column; }
+  .photo-promo-button, .photo-promo-actions > a:last-child { width: 100%; text-align: center; }
+  .photo-promo-image { min-height: 0; padding: 18px; }
   .section-heading { margin-bottom: 26px; }
   .section-heading h2 { font-size: 42px; }
   .app-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
