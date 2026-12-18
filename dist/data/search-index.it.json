@@ -282,6 +282,2012 @@
       "content": "Fino a tre ore da Londra Scopri coste, campagne e città storiche in treno o autobus. Filtra per durata del viaggio, data e interessi."
     },
     {
+      "id": "tool:world-cuisines:it",
+      "type": "tool",
+      "locale": "it",
+      "title": "Cucine del mondo",
+      "summary": "Trova i ristoranti di quartiere a Londra per cucina, zona e prezzo.",
+      "url": "/it/cucine-del-mondo/",
+      "tags": [
+        "Scopri i ristoranti di quartiere"
+      ],
+      "keywords": [
+        "cucine del mondo",
+        "ristoranti a Londra",
+        "cucina internazionale",
+        "mappa dei ristoranti",
+        "prezzi",
+        "filippina",
+        "armena",
+        "baltica",
+        "caraibica"
+      ],
+      "content": "Scopri i ristoranti di quartiere Trova i ristoranti di quartiere a Londra per cucina, zona e prezzo."
+    },
+    {
+      "id": "restaurant:jenecheru:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Jenecheru",
+      "summary": "Bolivia · 206 Old Kent Road, London SE1 5TY, UK",
+      "url": "/it/cucine-del-mondo/?venue=jenecheru",
+      "tags": [
+        "Bolivia",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Bolivia",
+        "Elephant & Castle / Bermondsey (bus)"
+      ],
+      "content": "South America Neighbourhood restaurant Salteñas; sopa de maní; picante mixto | Sopa de maní (substantial peanut soup); Salteña"
+    },
+    {
+      "id": "restaurant:restaurant-acasa:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Restaurant Acasă",
+      "summary": "Romania · 270 High Road Leytonstone, London E11 3HS, UK",
+      "url": "/it/cucine-del-mondo/?venue=restaurant-acasa",
+      "tags": [
+        "Romania",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Romania",
+        "Leytonstone High Road"
+      ],
+      "content": "Europe Neighbourhood restaurant Sarmale with polenta; Zacuscă"
+    },
+    {
+      "id": "restaurant:tawa-roti:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Tawa Roti",
+      "summary": "Trinidad e Tobago · 12 Clapham High Street, London SW4 7UT, UK",
+      "url": "/it/cucine-del-mondo/?venue=tawa-roti",
+      "tags": [
+        "Trinidad e Tobago",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Trinidad and Tobago",
+        "Trinidad e Tobago",
+        "Caribbean",
+        "Caraibi",
+        "Clapham North / Clapham High Street"
+      ],
+      "content": "Caribbean Casual roti shop Doubles; dhal puri; buss up shot; curry goat | Meat roti; Doubles"
+    },
+    {
+      "id": "restaurant:dilara-uyghur-restaurant:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Dilara Uyghur Restaurant",
+      "summary": "Xinjiang, Cina · 27 Blackstock Road, London N4 2JF, UK",
+      "url": "/it/cucine-del-mondo/?venue=dilara-uyghur-restaurant",
+      "tags": [
+        "Xinjiang, Cina",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Finsbury Park"
+      ],
+      "content": "Central Asia and Caucasus Neighbourhood restaurant Lagman; manti; polo; samsa | Uyghur lagman; Uyghur samsa"
+    },
+    {
+      "id": "restaurant:rodina-2:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Rodina 2",
+      "summary": "Bulgaria · 30 Broadway, Stratford, London E15 4QS, UK",
+      "url": "/it/cucine-del-mondo/?venue=rodina-2",
+      "tags": [
+        "Bulgaria",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Bulgaria",
+        "Stratford"
+      ],
+      "content": "Europe Neighbourhood restaurant Small mixed grill; Shopska salad for two (half share)"
+    },
+    {
+      "id": "restaurant:triobite:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Triobite",
+      "summary": "Ungheria / Romania · 625 High Road Leyton, London E10 6RF, UK",
+      "url": "/it/cucine-del-mondo/?venue=triobite",
+      "tags": [
+        "Ungheria / Romania",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Hungary",
+        "Ungheria",
+        "Romania",
+        "Leyton Midland Road"
+      ],
+      "content": "Europe Neighbourhood restaurant Chicken paprikás; Garlic lángos"
+    },
+    {
+      "id": "restaurant:a-toca:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "A Toca",
+      "summary": "Portogallo · 343 Wandsworth Road, London SW8 2JH, UK",
+      "url": "/it/cucine-del-mondo/?venue=a-toca",
+      "tags": [
+        "Portogallo",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Portugal",
+        "Portogallo",
+        "Wandsworth Road"
+      ],
+      "content": "Europe Neighbourhood restaurant Bacalhau com natas; Caldo verde with chouriço"
+    },
+    {
+      "id": "restaurant:caravela:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Caravela",
+      "summary": "Portogallo · 145–149 Battersea High Street, London SW11 3JS, UK",
+      "url": "/it/cucine-del-mondo/?venue=caravela",
+      "tags": [
+        "Portogallo",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Portugal",
+        "Portogallo",
+        "Clapham Junction"
+      ],
+      "content": "Europe Neighbourhood restaurant Carne de porco à Alentejana; Caldo verde"
+    },
+    {
+      "id": "restaurant:the-three-lions:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "The Three Lions",
+      "summary": "Portogallo · 125 South Lambeth Road, London SW8 1XA, UK",
+      "url": "/it/cucine-del-mondo/?venue=the-three-lions",
+      "tags": [
+        "Portogallo",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Portugal",
+        "Portogallo",
+        "Vauxhall"
+      ],
+      "content": "Europe Portuguese pub / restaurant Picado de porco; Garlic bread"
+    },
+    {
+      "id": "restaurant:fulham-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Fulham Kitchen",
+      "summary": "Serbia · 228 Munster Road, London SW6 6AZ, UK",
+      "url": "/it/cucine-del-mondo/?venue=fulham-kitchen",
+      "tags": [
+        "Serbia",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Serbia",
+        "Fulham Broadway"
+      ],
+      "content": "Europe Neighbourhood restaurant Ćevapi in somun with chips and salad; Ajvar (red pepper relish; side)"
+    },
+    {
+      "id": "restaurant:tunisian-street-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Tunisian Street Kitchen",
+      "summary": "Tunisia · 12 Lower Marsh, London SE1 7RJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=tunisian-street-kitchen",
+      "tags": [
+        "Tunisia",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Tunisia",
+        "Waterloo"
+      ],
+      "content": "Africa Informal market-street restaurant Brika; chicken mosli; couscous | Chicken mosli; Cigar brika"
+    },
+    {
+      "id": "restaurant:atush-uyghur-cuisine:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Atush Uyghur Cuisine",
+      "summary": "Xinjiang, Cina · 20–22 Rosebery Avenue, London EC1R 4SX, UK",
+      "url": "/it/cucine-del-mondo/?venue=atush-uyghur-cuisine",
+      "tags": [
+        "Xinjiang, Cina",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Farringdon"
+      ],
+      "content": "Central Asia and Caucasus Neighbourhood restaurant Leghman; marjon chop; big plate chicken | Marjon chop (diced noodles); Samsa (two)"
+    },
+    {
+      "id": "restaurant:karamay-uyghur-cuisine:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Karamay Uyghur Cuisine",
+      "summary": "Xinjiang, Cina · 12 Great Castle Street, London W1W 8LR, UK",
+      "url": "/it/cucine-del-mondo/?venue=karamay-uyghur-cuisine",
+      "tags": [
+        "Xinjiang, Cina",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Oxford Circus"
+      ],
+      "content": "Central Asia and Caucasus Neighbourhood restaurant Laghman; polo; lamb skewers; big plate chicken | Big plate chicken noodles (chicken); Samsa"
+    },
+    {
+      "id": "restaurant:turpan-uyghur-restaurant:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Turpan Uyghur Restaurant",
+      "summary": "Xinjiang, Cina · 108 Great Russell Street, London WC1B 3NA, UK",
+      "url": "/it/cucine-del-mondo/?venue=turpan-uyghur-restaurant",
+      "tags": [
+        "Xinjiang, Cina",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Tottenham Court Road"
+      ],
+      "content": "Central Asia and Caucasus Neighbourhood restaurant Lamb shish plate; Uyghur salad"
+    },
+    {
+      "id": "restaurant:bohemia-house:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Bohemia House",
+      "summary": "Cechia / Slovacchia · 74 West End Lane, London NW6 2LX, UK",
+      "url": "/it/cucine-del-mondo/?venue=bohemia-house",
+      "tags": [
+        "Cechia / Slovacchia",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Czechia",
+        "Cechia",
+        "Slovakia",
+        "Slovacchia",
+        "West Hampstead"
+      ],
+      "content": "Europe Czech and Slovak community restaurant Beef goulash; Utopenec (pickled sausage)"
+    },
+    {
+      "id": "restaurant:zeret-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Zeret Kitchen",
+      "summary": "Etiopia · 216–218 Camberwell Road, London SE5 0ED, UK",
+      "url": "/it/cucine-del-mondo/?venue=zeret-kitchen",
+      "tags": [
+        "Etiopia",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Ethiopia",
+        "Etiopia",
+        "Kennington"
+      ],
+      "content": "Africa Neighbourhood restaurant Dulet; kitfo; misir wot; injera | Dulet; Kategna"
+    },
+    {
+      "id": "restaurant:walfathou-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Walfathou Kitchen",
+      "summary": "Gambia / Senegal · 332 Essex Road, London N1 3PB, UK",
+      "url": "/it/cucine-del-mondo/?venue=walfathou-kitchen",
+      "tags": [
+        "Gambia / Senegal",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Gambia",
+        "Senegal",
+        "Essex Road"
+      ],
+      "content": "Africa Neighbourhood restaurant SeneGambian cooking | Domoda (mutton peanut stew with rice); Okra fries"
+    },
+    {
+      "id": "restaurant:aloo-tama-nepalese-restaurant:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Aloo Tama Nepalese Restaurant",
+      "summary": "Nepal · 18 Greencoat Row, London SW1P 1PQ, UK",
+      "url": "/it/cucine-del-mondo/?venue=aloo-tama-nepalese-restaurant",
+      "tags": [
+        "Nepal",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Nepal",
+        "Victoria"
+      ],
+      "content": "South Asia Neighbourhood restaurant Aloo tama; jhol momo; choila; chatpate | Set for one: rice, lentils and curry; Chatpatey"
+    },
+    {
+      "id": "restaurant:lowiczanka:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Łowiczanka",
+      "summary": "Polonia · 238–246 King Street, London W6 0RF, UK",
+      "url": "/it/cucine-del-mondo/?venue=lowiczanka",
+      "tags": [
+        "Polonia",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Poland",
+        "Polonia",
+        "Ravenscourt Park"
+      ],
+      "content": "Europe Polish community centre restaurant Meat pierogi; Chicken soup with noodles"
+    },
+    {
+      "id": "restaurant:bab-al-yemen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Bab al Yemen",
+      "summary": "Yemen · 236 North End Road, London W14 9NU, UK",
+      "url": "/it/cucine-del-mondo/?venue=bab-al-yemen",
+      "tags": [
+        "Yemen",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Yemen",
+        "West Kensington"
+      ],
+      "content": "Middle East Neighbourhood restaurant Saltah; fahsa; mandi; masoob | Fahsa (lamb stew); Mixed cheese motabaq"
+    },
+    {
+      "id": "restaurant:khuttar:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Khuttar",
+      "summary": "Iraq · 17 Bouverie Place, London W2 1RD, UK",
+      "url": "/it/cucine-del-mondo/?venue=khuttar",
+      "tags": [
+        "Iraq",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Iraq",
+        "Edgware Road / Paddington"
+      ],
+      "content": "Middle East Neighbourhood restaurant Iraqi dolma; slow-cooked stews; Iraqi breads | Tashrib; Special salad"
+    },
+    {
+      "id": "restaurant:lahpet-shoreditch:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Lahpet (Shoreditch)",
+      "summary": "Myanmar · 58 Bethnal Green Road, London E1 6JW, UK",
+      "url": "/it/cucine-del-mondo/?venue=lahpet-shoreditch",
+      "tags": [
+        "Myanmar",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Myanmar"
+      ],
+      "content": "East and Southeast Asia Contemporary Burmese restaurant Lahpet thoke; mohinga"
+    },
+    {
+      "id": "restaurant:lahpet-west-end:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Lahpet (West End)",
+      "summary": "Myanmar · 21 Slingsby Place, London WC2E 9AB, UK",
+      "url": "/it/cucine-del-mondo/?venue=lahpet-west-end",
+      "tags": [
+        "Myanmar",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Myanmar",
+        "Covent Garden"
+      ],
+      "content": "East and Southeast Asia Contemporary Burmese restaurant Mohinga; coconut noodles; tea leaf salad"
+    },
+    {
+      "id": "restaurant:lahpet-larder:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Lahpet Larder",
+      "summary": "Myanmar · 39–45 Bermondsey Street, London SE1 3XF, UK",
+      "url": "/it/cucine-del-mondo/?venue=lahpet-larder",
+      "tags": [
+        "Myanmar",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Myanmar",
+        "London Bridge"
+      ],
+      "content": "East and Southeast Asia Contemporary Burmese restaurant Dawei mohinga; coconut noodles; pumpkin curry"
+    },
+    {
+      "id": "restaurant:mingles:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Mingles",
+      "summary": "Sierra Leone · 1 Peckham Park Road, London SE15 6TR, UK",
+      "url": "/it/cucine-del-mondo/?venue=mingles",
+      "tags": [
+        "Sierra Leone",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Sierra Leone",
+        "Queens Road Peckham"
+      ],
+      "content": "Africa Neighbourhood restaurant Cassava leaf stew; fufu; plasas | Cassava leaves; Chicken wings"
+    },
+    {
+      "id": "restaurant:masa:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Masa",
+      "summary": "Afghanistan · 24–26 Headstone Drive, Harrow HA3 5QH, UK",
+      "url": "/it/cucine-del-mondo/?venue=masa",
+      "tags": [
+        "Afghanistan",
+        "Harrow (HA)"
+      ],
+      "keywords": [
+        "Afghanistan"
+      ],
+      "content": "Central Asia and Caucasus Qabili palow; mantoo; aashak"
+    },
+    {
+      "id": "restaurant:timmy-green:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Timmy Green",
+      "summary": "Australia · 11 Sir Simon Milton Square, London SW1E 5DJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=timmy-green",
+      "tags": [
+        "Australia",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Australia",
+        "Victoria"
+      ],
+      "content": "Oceania and Pacific Australian chicken parmigiana; Aussie prawns; lamington"
+    },
+    {
+      "id": "restaurant:land-of-fire:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Land of Fire",
+      "summary": "Azerbaigian · 95 Caledonian Road, London N1 9BT, UK",
+      "url": "/it/cucine-del-mondo/?venue=land-of-fire",
+      "tags": [
+        "Azerbaigian",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Azerbaijan",
+        "Azerbaigian"
+      ],
+      "content": "Central Asia and Caucasus Dushbara; qutab; plov"
+    },
+    {
+      "id": "restaurant:harrisons-coffee:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Harrison’s Coffee",
+      "summary": "Cile · 3 Spring Street, London W2 3RA, UK",
+      "url": "/it/cucine-del-mondo/?venue=harrisons-coffee",
+      "tags": [
+        "Cile",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Chile",
+        "Cile",
+        "Paddington"
+      ],
+      "content": "South America Chilean empanadas; mechada sandwiches; completos"
+    },
+    {
+      "id": "restaurant:deluxe-manna:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Deluxe Manna",
+      "summary": "Repubblica Democratica del Congo · 135–137 High Cross Road, London N17 9NU, UK",
+      "url": "/it/cucine-del-mondo/?venue=deluxe-manna",
+      "tags": [
+        "Repubblica Democratica del Congo",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "DR Congo",
+        "Repubblica Democratica del Congo"
+      ],
+      "content": "Africa Pondu; fumbwa; kwanga"
+    },
+    {
+      "id": "restaurant:mikos-ecuadorian-spanish-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Miko’s Ecuadorian & Spanish Kitchen",
+      "summary": "Ecuador · Unit 4, 17 Sayer Street, London SE17 1FY, UK",
+      "url": "/it/cucine-del-mondo/?venue=mikos-ecuadorian-spanish-kitchen",
+      "tags": [
+        "Ecuador",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Ecuador"
+      ],
+      "content": "South America Guatita; encebollado; llapingacho"
+    },
+    {
+      "id": "restaurant:koshari-street:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Koshari Street",
+      "summary": "Egitto · 60B Cannon Street, London EC4N 6LY, UK",
+      "url": "/it/cucine-del-mondo/?venue=koshari-street",
+      "tags": [
+        "Egitto",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Egypt",
+        "Egitto",
+        "Cannon Street"
+      ],
+      "content": "Africa Classic koshari; Egyptian falafel"
+    },
+    {
+      "id": "restaurant:addis-ethiopian-restaurant:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Addis Ethiopian Restaurant",
+      "summary": "Etiopia · 40–42 Caledonian Road, London N1 9DT, UK",
+      "url": "/it/cucine-del-mondo/?venue=addis-ethiopian-restaurant",
+      "tags": [
+        "Etiopia",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Ethiopia",
+        "Etiopia",
+        "King’s Cross St Pancras"
+      ],
+      "content": "Africa Doro wat; tibs; injera; vegetarian combination"
+    },
+    {
+      "id": "restaurant:andu-ethiopian-vegan-cafe:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Andu Ethiopian Vegan Cafe",
+      "summary": "Etiopia · 528 Kingsland Road, London E8 4AH, UK",
+      "url": "/it/cucine-del-mondo/?venue=andu-ethiopian-vegan-cafe",
+      "tags": [
+        "Etiopia",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Ethiopia",
+        "Etiopia",
+        "Dalston Junction"
+      ],
+      "content": "Africa Vegan neighbourhood café Misir wot; shiro; greens; injera | Vegan injera platter; No conventional starter needed"
+    },
+    {
+      "id": "restaurant:beza-ethiopian-food:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Beza Ethiopian Food",
+      "summary": "Etiopia · 8A Sayer Street, London SE17 1FH, UK",
+      "url": "/it/cucine-del-mondo/?venue=beza-ethiopian-food",
+      "tags": [
+        "Etiopia",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Ethiopia",
+        "Etiopia",
+        "Elephant & Castle"
+      ],
+      "content": "Africa Vegan injera platter; lentil and vegetable stews"
+    },
+    {
+      "id": "restaurant:gebeta-ethiopian-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Gebeta Ethiopian Kitchen",
+      "summary": "Etiopia · 51 Leather Lane, London EC1N 7TJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=gebeta-ethiopian-kitchen",
+      "tags": [
+        "Etiopia",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Ethiopia",
+        "Etiopia",
+        "Chancery Lane"
+      ],
+      "content": "Africa Doro wat; lamb tibs; vegan injera platter"
+    },
+    {
+      "id": "restaurant:marathon-restaurant-and-bar:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Marathon Restaurant and Bar",
+      "summary": "Etiopia · 193A Caledonian Road, London N1 0SL, UK",
+      "url": "/it/cucine-del-mondo/?venue=marathon-restaurant-and-bar",
+      "tags": [
+        "Etiopia",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Ethiopia",
+        "Etiopia",
+        "Caledonian Road & Barnsbury"
+      ],
+      "content": "Africa Lega tibs; injera; mixed stews"
+    },
+    {
+      "id": "restaurant:aba-ra-brick-lane:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Aba-Ra! (Brick Lane)",
+      "summary": "Georgia · 108 Brick Lane, London E1 6RL, UK",
+      "url": "/it/cucine-del-mondo/?venue=aba-ra-brick-lane",
+      "tags": [
+        "Georgia",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Georgia"
+      ],
+      "content": "Central Asia and Caucasus Khinkali; khachapuri; lobio"
+    },
+    {
+      "id": "restaurant:agrobeso:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Agrobeso",
+      "summary": "Ghana · 139 Peckham High Street, London SE15 5SL, UK",
+      "url": "/it/cucine-del-mondo/?venue=agrobeso",
+      "tags": [
+        "Ghana",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Ghana",
+        "Peckham Rye"
+      ],
+      "content": "Africa Waakye; banku; kenkey; groundnut soup"
+    },
+    {
+      "id": "restaurant:pinos-warung:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Pino’s Warung",
+      "summary": "Indonesia · Unit 4, Italian Alley, Camden Stables Market, London NW1 8AH, UK",
+      "url": "/it/cucine-del-mondo/?venue=pinos-warung",
+      "tags": [
+        "Indonesia",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Indonesia",
+        "Camden Town / Chalk Farm"
+      ],
+      "content": "East and Southeast Asia Beef rendang; nasi Padang (when offered)"
+    },
+    {
+      "id": "restaurant:turkistan:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Turkistan",
+      "summary": "Kazakhstan · 36 Upper Wickham Lane, Welling DA16 3HF, UK",
+      "url": "/it/cucine-del-mondo/?venue=turkistan",
+      "tags": [
+        "Kazakhstan",
+        "Welling (DA)"
+      ],
+      "keywords": [
+        "Kazakhstan"
+      ],
+      "content": "Central Asia and Caucasus Beshbarmak; baursak"
+    },
+    {
+      "id": "restaurant:nandine:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Nandine",
+      "summary": "Kurdistan · 45 Camberwell Church Street, London SE5 8TR, UK",
+      "url": "/it/cucine-del-mondo/?venue=nandine",
+      "tags": [
+        "Kurdistan",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Kurdistan",
+        "Kurdistan (cultural region)",
+        "Denmark Hill"
+      ],
+      "content": "Middle East Kurdish mezze; dumplings; baklava"
+    },
+    {
+      "id": "restaurant:lao-cafe:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Lao Café",
+      "summary": "Laos · 60 Chandos Place, London WC2N 4HG, UK",
+      "url": "/it/cucine-del-mondo/?venue=lao-cafe",
+      "tags": [
+        "Laos",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Laos"
+      ],
+      "content": "East and Southeast Asia Lao sausage; laab; papaya salad"
+    },
+    {
+      "id": "restaurant:normahs:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Normah’s",
+      "summary": "Malesia · 23–25 Queensway Market, London W2 4QJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=normahs",
+      "tags": [
+        "Malesia",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Malaysia",
+        "Malesia",
+        "Queensway / Bayswater"
+      ],
+      "content": "East and Southeast Asia Market café Asam pedas; rendang; roti; laksa | Roti beef rendang; Ask for a small starter"
+    },
+    {
+      "id": "restaurant:le-chamarel:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Le Chamarel",
+      "summary": "Mauritius · 27 Turnpike Lane, London N8 0EP, UK",
+      "url": "/it/cucine-del-mondo/?venue=le-chamarel",
+      "tags": [
+        "Mauritius",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Mauritius"
+      ],
+      "content": "Africa Dholl puri; bol renversé; octopus rougaille"
+    },
+    {
+      "id": "restaurant:uniq:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "UNIQ",
+      "summary": "Mongolia · 819 Fulham Road, London SW6 5HG, UK",
+      "url": "/it/cucine-del-mondo/?venue=uniq",
+      "tags": [
+        "Mongolia",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Mongolia"
+      ],
+      "content": "East and Southeast Asia Buuz; huitsaa"
+    },
+    {
+      "id": "restaurant:cafe-mandalay:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Café Mandalay",
+      "summary": "Myanmar · 91 Murray Grove, London N1 7QJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=cafe-mandalay",
+      "tags": [
+        "Myanmar",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Myanmar",
+        "Old Street / Hoxton"
+      ],
+      "content": "East and Southeast Asia Neighbourhood daytime café Typical main (local report: most mains £8); Tea-leaf salad or other small dish (price not verified)"
+    },
+    {
+      "id": "restaurant:house-of-momo-dalston:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "House of MoMo (Dalston)",
+      "summary": "Nepal · 52 Boleyn Road, London N16 8JP, UK",
+      "url": "/it/cucine-del-mondo/?venue=house-of-momo-dalston",
+      "tags": [
+        "Nepal",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Nepal",
+        "Dalston Kingsland"
+      ],
+      "content": "South Asia Neighbourhood restaurant Dal bhat tarkari thali; momo; chow mein | Dal bhat thali; Momos (price not confirmed)"
+    },
+    {
+      "id": "restaurant:the-laughing-yak-dalston:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "The Laughing Yak (Dalston)",
+      "summary": "Nepal · 499 Kingsland Road, London E8 4AU, UK",
+      "url": "/it/cucine-del-mondo/?venue=the-laughing-yak-dalston",
+      "tags": [
+        "Nepal",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Nepal",
+        "Dalston Junction / Dalston Kingsland"
+      ],
+      "content": "South Asia Thali; momos; channa chatpate"
+    },
+    {
+      "id": "restaurant:pacific-tavern:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Pacific Tavern",
+      "summary": "Nuova Zelanda / Area del Pacifico · 100 Redriff Road, London SE16 7LH, UK",
+      "url": "/it/cucine-del-mondo/?venue=pacific-tavern",
+      "tags": [
+        "Nuova Zelanda / Area del Pacifico",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "New Zealand",
+        "Nuova Zelanda",
+        "Pacific Rim",
+        "Area del Pacifico",
+        "New Zealand / Pacific Rim (fusion)",
+        "Canada Water"
+      ],
+      "content": "Oceania and Pacific South Pacific mince and cheese pie; rawena bread; mussels"
+    },
+    {
+      "id": "restaurant:hiba-express:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Hiba Express",
+      "summary": "Palestina / Libano · 113 High Holborn, London WC1V 6JQ, UK",
+      "url": "/it/cucine-del-mondo/?venue=hiba-express",
+      "tags": [
+        "Palestina / Libano",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Palestine",
+        "Palestina",
+        "Lebanon",
+        "Libano",
+        "Holborn"
+      ],
+      "content": "Middle East Neighbourhood restaurant Palestinian safflower rice; mezze; grilled meat | Today’s platter for one; Includes mezze"
+    },
+    {
+      "id": "restaurant:tierra-peru:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Tierra Peru",
+      "summary": "Perù · 164 Essex Road, London N1 8LY, UK",
+      "url": "/it/cucine-del-mondo/?venue=tierra-peru",
+      "tags": [
+        "Perù",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Peru",
+        "Perù",
+        "Essex Road"
+      ],
+      "content": "South America Carapulcra; ceviche; tamalito"
+    },
+    {
+      "id": "restaurant:bintang:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Bintang",
+      "summary": "Filippine · 93 Kentish Town Road, London NW1 8NY, UK",
+      "url": "/it/cucine-del-mondo/?venue=bintang",
+      "tags": [
+        "Filippine",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Camden Road / Camden Town"
+      ],
+      "content": "East and Southeast Asia Oxtail kare-kare; chicken adobo; sisig"
+    },
+    {
+      "id": "restaurant:lusitanos-bar-grill:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Lusitanos Bar & Grill",
+      "summary": "Portogallo · 12A Victoria Mansions, London SW8 1QX, UK",
+      "url": "/it/cucine-del-mondo/?venue=lusitanos-bar-grill",
+      "tags": [
+        "Portogallo",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Portugal",
+        "Portogallo",
+        "Vauxhall"
+      ],
+      "content": "Europe Portuguese football community bar and grill Advertised lunch menu (contents unconfirmed)"
+    },
+    {
+      "id": "restaurant:dauns:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Dauns",
+      "summary": "Paesi nordici · 77 Wentworth Street, London E1 7TD, UK",
+      "url": "/it/cucine-del-mondo/?venue=dauns",
+      "tags": [
+        "Paesi nordici",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Nordic countries",
+        "Paesi nordici",
+        "Scandinavia (plant-based adaptation)",
+        "Scandinavia",
+        "Aldgate East"
+      ],
+      "content": "Europe Vegan Scandinavian café Scandinavian vegan lunch / open sandwiches; Small Nordic-style plates"
+    },
+    {
+      "id": "restaurant:al-kahf:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Al Kahf",
+      "summary": "Somalia · 112–116 Vine Court, London E1 1JE, UK",
+      "url": "/it/cucine-del-mondo/?venue=al-kahf",
+      "tags": [
+        "Somalia",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Somalia"
+      ],
+      "content": "Africa Xaniid; spiced rice; sabaayad"
+    },
+    {
+      "id": "restaurant:jaffna-house:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Jaffna House",
+      "summary": "Sri Lanka · 90 Tooting High Street, London SW17 0RN, UK",
+      "url": "/it/cucine-del-mondo/?venue=jaffna-house",
+      "tags": [
+        "Sri Lanka",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Sri Lanka"
+      ],
+      "content": "South Asia Egg hoppers; kothu roti; Jaffna crab curry"
+    },
+    {
+      "id": "restaurant:toteil:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Toteil",
+      "summary": "Sudan · 76 High Street, Acton, London W3 6LE, UK",
+      "url": "/it/cucine-del-mondo/?venue=toteil",
+      "tags": [
+        "Sudan",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Sudan"
+      ],
+      "content": "Africa Agashe; mulukhiya"
+    },
+    {
+      "id": "restaurant:scandikitchen-fitzrovia:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "ScandiKitchen Fitzrovia",
+      "summary": "Paesi nordici · 61 Great Titchfield Street, London W1W 7PP, UK",
+      "url": "/it/cucine-del-mondo/?venue=scandikitchen-fitzrovia",
+      "tags": [
+        "Paesi nordici",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Nordic countries",
+        "Paesi nordici",
+        "Sweden / Denmark / Norway / Finland",
+        "Scandinavia",
+        "Oxford Circus"
+      ],
+      "content": "Europe Scandinavian café and grocery Swedish meatball open sandwich; Choose another open sandwich or a hot meal (not priced here)"
+    },
+    {
+      "id": "restaurant:tibet-kitchen-london:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Tibet Kitchen London",
+      "summary": "Tibet · 7 Dray Walk, London E1 6QR, UK",
+      "url": "/it/cucine-del-mondo/?venue=tibet-kitchen-london",
+      "tags": [
+        "Tibet",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Tibet",
+        "Tibet (cultural region)",
+        "Liverpool Street / Aldgate East"
+      ],
+      "content": "East and Southeast Asia Tibetan momos; noodle dishes"
+    },
+    {
+      "id": "restaurant:jambo-zamsareh:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Jambo Zamsareh",
+      "summary": "Uganda · 126 West Green Road, London N15 5AA, UK",
+      "url": "/it/cucine-del-mondo/?venue=jambo-zamsareh",
+      "tags": [
+        "Uganda",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Uganda"
+      ],
+      "content": "Africa Luwombo; matooke; groundnut sauce"
+    },
+    {
+      "id": "restaurant:albina:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Albina",
+      "summary": "Ucraina · 239 Barking Road, London E13 8EQ, UK",
+      "url": "/it/cucine-del-mondo/?venue=albina",
+      "tags": [
+        "Ucraina",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Ukraine",
+        "Ucraina",
+        "Canning Town"
+      ],
+      "content": "Europe Borscht; varenyky; holubtsi"
+    },
+    {
+      "id": "restaurant:stag-city:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Stag City",
+      "summary": "Xinjiang, Cina · 291 Finchley Road, London NW3 6ND, UK",
+      "url": "/it/cucine-del-mondo/?venue=stag-city",
+      "tags": [
+        "Xinjiang, Cina",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Finchley Road & Frognal"
+      ],
+      "content": "Central Asia and Caucasus Big plate chicken; belt noodles; lamb skewers"
+    },
+    {
+      "id": "restaurant:tarim-uyghur-southampton-row:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Tarim Uyghur (Southampton Row)",
+      "summary": "Xinjiang, Cina · 150 Southampton Row, London WC1B 5AN, UK",
+      "url": "/it/cucine-del-mondo/?venue=tarim-uyghur-southampton-row",
+      "tags": [
+        "Xinjiang, Cina",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Russell Square"
+      ],
+      "content": "Central Asia and Caucasus Spicy fried flat noodles; laghman; kebabs"
+    },
+    {
+      "id": "restaurant:tarim-uyghur-theobalds-road:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Tarim Uyghur (Theobalds Road)",
+      "summary": "Xinjiang, Cina · 35 Theobalds Road, London WC1X 8SP, UK",
+      "url": "/it/cucine-del-mondo/?venue=tarim-uyghur-theobalds-road",
+      "tags": [
+        "Xinjiang, Cina",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Holborn"
+      ],
+      "content": "Central Asia and Caucasus Hand-pulled noodles; lamb kebabs; fried flat noodles"
+    },
+    {
+      "id": "restaurant:urumchi-uyghur-restaurant:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Urumchi Uyghur Restaurant",
+      "summary": "Xinjiang, Cina · 9 Cosmo Place, London WC1N 3AP, UK",
+      "url": "/it/cucine-del-mondo/?venue=urumchi-uyghur-restaurant",
+      "tags": [
+        "Xinjiang, Cina",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Xinjiang, China",
+        "Xinjiang, Cina",
+        "Uyghur (Xinjiang, China)",
+        "Russell Square"
+      ],
+      "content": "Central Asia and Caucasus Uyghur polo; Urumchi noodles; spicy chicken"
+    },
+    {
+      "id": "restaurant:oshpaz-regent-street:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "OshPaz (Regent Street)",
+      "summary": "Uzbekistan · 7 Regent Street, London SW1Y 4LR, UK",
+      "url": "/it/cucine-del-mondo/?venue=oshpaz-regent-street",
+      "tags": [
+        "Uzbekistan",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Uzbekistan",
+        "Piccadilly Circus"
+      ],
+      "content": "Central Asia and Caucasus Neighbourhood restaurant Lamb plov; manti; samsa | Lamb plov; Samsa (confirm price)"
+    },
+    {
+      "id": "restaurant:oshpaz-seven-dials-market:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "OshPaz (Seven Dials Market)",
+      "summary": "Uzbekistan · 35 Earlham Street, London WC2H 9LX, UK",
+      "url": "/it/cucine-del-mondo/?venue=oshpaz-seven-dials-market",
+      "tags": [
+        "Uzbekistan",
+        "Centro (EC/WC)"
+      ],
+      "keywords": [
+        "Uzbekistan",
+        "Covent Garden"
+      ],
+      "content": "Central Asia and Caucasus Plov; lagman; manti"
+    },
+    {
+      "id": "restaurant:samarkand-dalston:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Samarkand (Dalston)",
+      "summary": "Uzbekistan · 30 Stoke Newington Road, London N16 7XJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=samarkand-dalston",
+      "tags": [
+        "Uzbekistan",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Uzbekistan",
+        "Dalston Kingsland"
+      ],
+      "content": "Central Asia and Caucasus Mastava; manti; tandir somsa; palov"
+    },
+    {
+      "id": "restaurant:uzbek-corner:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Uzbek Corner",
+      "summary": "Uzbekistan · 2 Central Parade, Streatham High Road, London SW16 1HT, UK",
+      "url": "/it/cucine-del-mondo/?venue=uzbek-corner",
+      "tags": [
+        "Uzbekistan",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Uzbekistan",
+        "Streatham Hill"
+      ],
+      "content": "Central Asia and Caucasus Neighbourhood restaurant Plov; Samsa (price not verified)"
+    },
+    {
+      "id": "restaurant:conuco:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Conuco",
+      "summary": "Venezuela · 14 Brixton Road, London SW9 6BU, UK",
+      "url": "/it/cucine-del-mondo/?venue=conuco",
+      "tags": [
+        "Venezuela",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Venezuela",
+        "Oval"
+      ],
+      "content": "South America Cachapa pabellón; arepa reina pepiada; pabellón criollo"
+    },
+    {
+      "id": "restaurant:fish-wings-tings:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Fish, Wings & Tings",
+      "summary": "Trinidad e Tobago · Unit 3, Granville Arcade, Brixton Village, London SW9 8PR, UK",
+      "url": "/it/cucine-del-mondo/?venue=fish-wings-tings",
+      "tags": [
+        "Trinidad e Tobago",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Trinidad and Tobago",
+        "Trinidad e Tobago",
+        "Caribbean",
+        "Caraibi",
+        "Brixton"
+      ],
+      "content": "Caribbean Brixton Village restaurant Jerk chicken with rice and peas; Fried plantain"
+    },
+    {
+      "id": "restaurant:umana-yana:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Umana Yana",
+      "summary": "Guyana · 294 Croxted Road, London SE24 9DA, UK",
+      "url": "/it/cucine-del-mondo/?venue=umana-yana",
+      "tags": [
+        "Guyana",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Guyana",
+        "Caribbean",
+        "Caraibi",
+        "Herne Hill"
+      ],
+      "content": "Caribbean Roti shop Guyanese chicken curry; Roti"
+    },
+    {
+      "id": "restaurant:roti-joupa-finsbury-park:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Roti Joupa (Finsbury Park)",
+      "summary": "Trinidad e Tobago · Unit 5, The Junction Market, 95 Seven Sisters Road, London N7 7QP, UK",
+      "url": "/it/cucine-del-mondo/?venue=roti-joupa-finsbury-park",
+      "tags": [
+        "Trinidad e Tobago",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Trinidad and Tobago",
+        "Trinidad e Tobago",
+        "Caribbean",
+        "Caraibi",
+        "Finsbury Park"
+      ],
+      "content": "Caribbean Market counter Meat roti; Hot doubles"
+    },
+    {
+      "id": "restaurant:zaggas-good-food:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Zagga’s Good Food",
+      "summary": "Giamaica · Unit 9, Pitt House, 11 Loxford Gardens, London N5 1GG, UK",
+      "url": "/it/cucine-del-mondo/?venue=zaggas-good-food",
+      "tags": [
+        "Giamaica",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Jamaica",
+        "Giamaica",
+        "Caribbean",
+        "Caraibi",
+        "Arsenal"
+      ],
+      "content": "Caribbean Takeaway counter Jerk chicken with two sides; Jamaican chicken patty"
+    },
+    {
+      "id": "restaurant:kofteci-metin:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Köfteci Metin",
+      "summary": "Turchia · 553 Green Lanes, London N8 0RL, UK",
+      "url": "/it/cucine-del-mondo/?venue=kofteci-metin",
+      "tags": [
+        "Turchia",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Turkey",
+        "Turchia",
+        "Turkish",
+        "Turnpike Lane"
+      ],
+      "content": "Middle East Köfte restaurant Metin köfte; Piyaz white-bean salad"
+    },
+    {
+      "id": "restaurant:hala-restaurant:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Hala Restaurant",
+      "summary": "Turchia · 29–31 Grand Parade, Green Lanes, London N4 1LG, UK",
+      "url": "/it/cucine-del-mondo/?venue=hala-restaurant",
+      "tags": [
+        "Turchia",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Turkey",
+        "Turchia",
+        "Turkish",
+        "Harringay Green Lanes"
+      ],
+      "content": "Middle East Neighbourhood restaurant Mantı lamb dumplings; Lahmacun"
+    },
+    {
+      "id": "restaurant:adana-ocakbas:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Adana Ocakbaşı",
+      "summary": "Turchia · 17 Stoke Newington Road, London N16 8BH, UK",
+      "url": "/it/cucine-del-mondo/?venue=adana-ocakbas",
+      "tags": [
+        "Turchia",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Turkey",
+        "Turchia",
+        "Turkish",
+        "Dalston Kingsland"
+      ],
+      "content": "Middle East Ocakbaşı charcoal grill Chicken shish kebab; Cacık"
+    },
+    {
+      "id": "restaurant:sufi:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Sufi",
+      "summary": "Iran · 70 Askew Road, London W12 9BJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=sufi",
+      "tags": [
+        "Iran",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Iran",
+        "Persian",
+        "Ravenscourt Park"
+      ],
+      "content": "Middle East Neighbourhood restaurant Joojeh saffron chicken; Kashk-e bademjan"
+    },
+    {
+      "id": "restaurant:hafez:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Hafez",
+      "summary": "Iran · 5 Hereford Road, London W2 4AB, UK",
+      "url": "/it/cucine-del-mondo/?venue=hafez",
+      "tags": [
+        "Iran",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Iran",
+        "Persian",
+        "Bayswater"
+      ],
+      "content": "Middle East Neighbourhood restaurant Jujeh poussin; Zeytun Hafez marinated olives"
+    },
+    {
+      "id": "restaurant:behesht-kensal-green:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Behesht (Kensal Green)",
+      "summary": "Iran · 1082–1086 Harrow Road, London NW10 5NL, UK",
+      "url": "/it/cucine-del-mondo/?venue=behesht-kensal-green",
+      "tags": [
+        "Iran",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Iran",
+        "Persian",
+        "Kensal Green"
+      ],
+      "content": "Middle East Neighbourhood restaurant Ghormeh sabzi with rice; Mirza ghasemi"
+    },
+    {
+      "id": "restaurant:mihbaj:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Mihbaj",
+      "summary": "Giordania / Palestina · 153 Praed Street, London W2 1RL, UK",
+      "url": "/it/cucine-del-mondo/?venue=mihbaj",
+      "tags": [
+        "Giordania / Palestina",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Jordan",
+        "Giordania",
+        "Palestine",
+        "Palestina",
+        "Paddington"
+      ],
+      "content": "Middle East Jordanian–Palestinian café and kitchen Molokhia with chicken and saffron rice; Hummus"
+    },
+    {
+      "id": "restaurant:damasca:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Damasca",
+      "summary": "Siria · 70 Central Road, Worcester Park KT4 8HX, UK",
+      "url": "/it/cucine-del-mondo/?venue=damasca",
+      "tags": [
+        "Siria",
+        "Worcester Park (KT)"
+      ],
+      "keywords": [
+        "Syria",
+        "Siria",
+        "Jordan",
+        "Giordania",
+        "Worcester Park"
+      ],
+      "content": "Middle East Syrian restaurant serving Jordanian mansaf Jordanian lamb mansaf; Lentil soup"
+    },
+    {
+      "id": "restaurant:jakobs:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Jakobs",
+      "summary": "Armenia · 20 Gloucester Road, South Kensington, London SW7 4RB, UK",
+      "url": "/it/cucine-del-mondo/?venue=jakobs",
+      "tags": [
+        "Armenia",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Armenia",
+        "Armenian",
+        "Persian",
+        "Gloucester Road"
+      ],
+      "content": "Caucasus Armenian and Persian café and deli Armenian stuffed aubergine; Crunchy za’atar"
+    },
+    {
+      "id": "restaurant:balzambars:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Balzambārs",
+      "summary": "Lettonia · 72 Queensborough Terrace, Bayswater, London W2 3SH, UK",
+      "url": "/it/cucine-del-mondo/?venue=balzambars",
+      "tags": [
+        "Lettonia",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Latvia",
+        "Lettonia",
+        "Baltic states",
+        "Paesi baltici",
+        "Baltic",
+        "Bayswater / Queensway"
+      ],
+      "content": "Europe Latvian community bar with Saturday dinner Saturday Latvian dinner main (changes weekly); Soup"
+    },
+    {
+      "id": "restaurant:berneliu-uzeiga-shepherds-inn-beckton:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Bernelių Užeiga (Shepherd’s Inn Beckton)",
+      "summary": "Lituania · 16 Mary Rose Mall, Beckton, London E6 5LX, UK",
+      "url": "/it/cucine-del-mondo/?venue=berneliu-uzeiga-shepherds-inn-beckton",
+      "tags": [
+        "Lituania",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Lithuania",
+        "Lituania",
+        "Baltic states",
+        "Paesi baltici",
+        "Baltic",
+        "Beckton DLR"
+      ],
+      "content": "Europe Lithuanian tavern Meat cepelinai (potato dumplings); Šaltibarščiai (cold beetroot soup)"
+    },
+    {
+      "id": "restaurant:grill-shack-tiki-bar:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Grill Shack & Tiki Bar",
+      "summary": "Haiti · 15 The Vale, Acton, London W3 7SH, UK",
+      "url": "/it/cucine-del-mondo/?venue=grill-shack-tiki-bar",
+      "tags": [
+        "Haiti",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Haiti",
+        "Caribbean",
+        "Caraibi",
+        "Acton Central"
+      ],
+      "content": "Caribbean Haitian neighbourhood restaurant Griot (fried pork with pikliz); Soup joumou (Haitian pumpkin soup)"
+    },
+    {
+      "id": "restaurant:flava-pepper:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Flava Pepper",
+      "summary": "Barbados · 132 Brixton Hill, London SW2 1RS, UK",
+      "url": "/it/cucine-del-mondo/?venue=flava-pepper",
+      "tags": [
+        "Barbados",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Barbados",
+        "Caribbean",
+        "Caraibi",
+        "Brixton (bus)"
+      ],
+      "content": "Caribbean Barbadian-led Caribbean restaurant Bajan BBQ chicken; Fried plantain"
+    },
+    {
+      "id": "restaurant:cubana-waterloo:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Cubana (Waterloo)",
+      "summary": "Cuba · 48 Lower Marsh, Waterloo, London SE1 7RG, UK",
+      "url": "/it/cucine-del-mondo/?venue=cubana-waterloo",
+      "tags": [
+        "Cuba",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Cuba",
+        "Caribbean",
+        "Caraibi",
+        "Waterloo"
+      ],
+      "content": "Caribbean Cuban restaurant and bar Grilled Cubano sandwich; Frijoles negros (Cuban black beans)"
+    },
+    {
+      "id": "restaurant:casa-mofongo:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Casa Mofongo",
+      "summary": "Repubblica Dominicana · 171 Coldharbour Lane, London SE5 9PA, UK",
+      "url": "/it/cucine-del-mondo/?venue=casa-mofongo",
+      "tags": [
+        "Repubblica Dominicana",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Dominican Republic",
+        "Repubblica Dominicana",
+        "Caribbean",
+        "Caraibi",
+        "Loughborough Junction"
+      ],
+      "content": "Caribbean Dominican neighbourhood restaurant Bandera Dominicana; Dominican empanada"
+    },
+    {
+      "id": "restaurant:rainbow-bakery:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Rainbow Bakery",
+      "summary": "Santa Lucia · 596 Kingsland Road, Dalston, London E8 4AH, UK",
+      "url": "/it/cucine-del-mondo/?venue=rainbow-bakery",
+      "tags": [
+        "Santa Lucia",
+        "Est (E)"
+      ],
+      "keywords": [
+        "St Lucia",
+        "Santa Lucia",
+        "Caribbean",
+        "Caraibi",
+        "Saint Lucia",
+        "St Lucian",
+        "Saint Lucian",
+        "Dalston Junction"
+      ],
+      "content": "Caribbean Saint Lucian bakery and hot-food takeaway Chicken roti; Saltfish fritter"
+    },
+    {
+      "id": "restaurant:lutong-pinoy:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Lutong Pinoy",
+      "summary": "Filippine · 10 Kenway Road, Earl’s Court, London SW5 0RR, UK",
+      "url": "/it/cucine-del-mondo/?venue=lutong-pinoy",
+      "tags": [
+        "Filippine",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Earl’s Court"
+      ],
+      "content": "Asia Filipino home-cooking restaurant Sizzling pork sisig rice meal; Vegetable lumpia"
+    },
+    {
+      "id": "restaurant:adelas-carinderia:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Adela’s Carinderia",
+      "summary": "Filippine · 72 Goldhawk Road, Shepherd’s Bush, London W12 8HA, UK",
+      "url": "/it/cucine-del-mondo/?venue=adelas-carinderia",
+      "tags": [
+        "Filippine",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Goldhawk Road"
+      ],
+      "content": "Asia Filipino carinderia Chicken adobo; Steamed rice"
+    },
+    {
+      "id": "restaurant:adobo-pho:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Adobo & Pho",
+      "summary": "Filippine · 24 Shepherd’s Bush Green, London W12 8PH, UK",
+      "url": "/it/cucine-del-mondo/?venue=adobo-pho",
+      "tags": [
+        "Filippine",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Shepherd’s Bush"
+      ],
+      "content": "Asia Filipino and Vietnamese restaurant Pork adobo in coconut milk; Egg fried rice"
+    },
+    {
+      "id": "restaurant:cirilo-filipino-kainan:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Cirilo Filipino Kainan",
+      "summary": "Filippine · 4 Cable Street, London E1 8JG, UK",
+      "url": "/it/cucine-del-mondo/?venue=cirilo-filipino-kainan",
+      "tags": [
+        "Filippine",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Tower Gateway / Aldgate East"
+      ],
+      "content": "Asia Family-run Filipino restaurant Beef kare-kare; Steamed rice"
+    },
+    {
+      "id": "restaurant:dcocina-holloway:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "D’Cocina (Holloway)",
+      "summary": "Filippine · Unit 14, 8 Hornsey Street, London N7 8EG, UK",
+      "url": "/it/cucine-del-mondo/?venue=dcocina-holloway",
+      "tags": [
+        "Filippine",
+        "Nord (N)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Holloway Road"
+      ],
+      "content": "Asia Filipino neighbourhood restaurant Chicken inasal; Kwek-kwek (battered quail eggs)"
+    },
+    {
+      "id": "restaurant:inihaw-charlton:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Inihaw (Charlton)",
+      "summary": "Filippine · 3 The Village, Charlton, London SE7 8UG, UK",
+      "url": "/it/cucine-del-mondo/?venue=inihaw-charlton",
+      "tags": [
+        "Filippine",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Charlton"
+      ],
+      "content": "Asia Family-run Filipino grill Pork sisig; Garlic fried rice"
+    },
+    {
+      "id": "restaurant:inihaw-westbourne-park:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Inihaw (Westbourne Park)",
+      "summary": "Filippine · 109 Westbourne Park Road, London W2 5QL, UK",
+      "url": "/it/cucine-del-mondo/?venue=inihaw-westbourne-park",
+      "tags": [
+        "Filippine",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Westbourne Park / Royal Oak"
+      ],
+      "content": "Asia Filipino grill and restaurant Pancit palabok; Vegetable lumpia Shanghai"
+    },
+    {
+      "id": "restaurant:turo-turo-tooting:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Turo Turo (Tooting)",
+      "summary": "Filippine · 102 Tooting High Street, London SW17 0RR, UK",
+      "url": "/it/cucine-del-mondo/?venue=turo-turo-tooting",
+      "tags": [
+        "Filippine",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Tooting Broadway"
+      ],
+      "content": "Asia Filipino barbecue restaurant and bar Chicken inasal; Vegetable lumpia"
+    },
+    {
+      "id": "restaurant:kasa-kin:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Kasa & Kin",
+      "summary": "Filippine · 52–53 Poland Street, Soho, London W1F 7NQ, UK",
+      "url": "/it/cucine-del-mondo/?venue=kasa-kin",
+      "tags": [
+        "Filippine",
+        "Ovest (W)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Oxford Circus"
+      ],
+      "content": "Asia Filipino grill and bakery Pork sisig; Garlic fried rice"
+    },
+    {
+      "id": "restaurant:kada-london:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Kada London",
+      "summary": "Filippine · 255 Paradise Row, Bethnal Green, London E2 9LE, UK",
+      "url": "/it/cucine-del-mondo/?venue=kada-london",
+      "tags": [
+        "Filippine",
+        "Est (E)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Bethnal Green"
+      ],
+      "content": "Asia Filipino restaurant and bar in a railway arch Beef tapa with garlic rice and egg (breakfast menu); Vegetable lumpia"
+    },
+    {
+      "id": "restaurant:apo-restobar:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Apo Restobar",
+      "summary": "Filippine · 148 Falcon Road, Battersea, London SW11 2LW, UK",
+      "url": "/it/cucine-del-mondo/?venue=apo-restobar",
+      "tags": [
+        "Filippine",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Clapham Junction"
+      ],
+      "content": "Asia Filipino restaurant and bar Sizzling pork sisig; Vegetable spring rolls"
+    },
+    {
+      "id": "restaurant:belly-bistro:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Belly Bistro",
+      "summary": "Filippine · 157 Kentish Town Road, London NW1 8PD, UK",
+      "url": "/it/cucine-del-mondo/?venue=belly-bistro",
+      "tags": [
+        "Filippine",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Kentish Town"
+      ],
+      "content": "Asia French-Filipino bistro Braised cabbage ‘Toyomansi’; Fragrant jasmine rice"
+    },
+    {
+      "id": "restaurant:filishack-peckham:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Filishack (Peckham)",
+      "summary": "Filippine · 130 Peckham Hill Street, London SE15 5JT, UK",
+      "url": "/it/cucine-del-mondo/?venue=filishack-peckham",
+      "tags": [
+        "Filippine",
+        "Sud-est (SE)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Peckham Rye"
+      ],
+      "content": "Asia Filipino street-food takeaway Chicken inasal rice box; Courgette bites"
+    },
+    {
+      "id": "restaurant:spoon-rice-willesden:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Spoon & Rice (Willesden)",
+      "summary": "Filippine · 16 High Road, Willesden, London NW10 2QG, UK",
+      "url": "/it/cucine-del-mondo/?venue=spoon-rice-willesden",
+      "tags": [
+        "Filippine",
+        "Nord-ovest (NW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Willesden Green"
+      ],
+      "content": "Asia Filipino street-food counter Pinoy grilled chicken; Chicken lumpia"
+    },
+    {
+      "id": "restaurant:chelsangel-filipino-cuisine:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "ChelsAngel Filipino Cuisine",
+      "summary": "Filippine · Unit 8, Broadway Market, 29 Tooting High Street, London SW17 0RJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=chelsangel-filipino-cuisine",
+      "tags": [
+        "Filippine",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Tooting Broadway"
+      ],
+      "content": "Asia Filipino market café Tapsilog (beef tapa, garlic rice and egg); Pork barbecue skewer"
+    },
+    {
+      "id": "restaurant:ading-ysas-kitchen:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Ading Ysa’s Kitchen",
+      "summary": "Filippine · Unit 58, Broadway Market, Tooting High Street, London SW17 0RJ, UK",
+      "url": "/it/cucine-del-mondo/?venue=ading-ysas-kitchen",
+      "tags": [
+        "Filippine",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Tooting Broadway"
+      ],
+      "content": "Asia Family-run Filipino market restaurant Chicken adobo; Lumpia"
+    },
+    {
+      "id": "restaurant:kapihan-battersea:it",
+      "type": "restaurant",
+      "locale": "it",
+      "title": "Kapihan (Battersea)",
+      "summary": "Filippine · 138 Battersea Park Road, London SW11 4LY, UK",
+      "url": "/it/cucine-del-mondo/?venue=kapihan-battersea",
+      "tags": [
+        "Filippine",
+        "Sud-ovest (SW)"
+      ],
+      "keywords": [
+        "Philippines",
+        "Filippine",
+        "Filipino",
+        "Pinoy",
+        "Battersea Park"
+      ],
+      "content": "Asia Filipino café and bakery serving meals Tapsilog (marinated beef, garlic rice and egg); Talong (aubergine)"
+    },
+    {
       "id": "article:blackheath-greenwich-walk:it",
       "type": "article",
       "locale": "it",
@@ -387,6 +2393,21 @@
       "updated_at": "2026-09-27T17:23:43+01:00"
     },
     {
+      "id": "article:crossness-pumping-station:it",
+      "type": "article",
+      "locale": "it",
+      "title": "Crossness, la stazione di pompaggio in ghisa dipinta",
+      "summary": "Colonne rosse, foglie di ghisa e macchine a vapore. Per capire Crossness, conviene partire dagli archi e poi seguire il percorso delle acque di scarico.",
+      "url": "/it/journal/crossness-stazione-pompaggio/",
+      "tags": [],
+      "keywords": [
+        "Abbey Wood · Londra industriale",
+        "Crossness: la stazione di pompaggio vittoriana"
+      ],
+      "content": "Sotto gli archi di Crossness lo sguardo si ferma prima sulle foglie di ghisa, poi sulle passerelle e sui meccanismi sospesi sopra la testa. Fanno tutti parte della stessa sala macchine. Il colore mette in risalto proprio gli elementi che reggono l’edificio e permettevano di lavorarci. Dove finivano le acque di scarico Crossness entrò in funzione nel 1865, come parte della rete fognaria progettata da Joseph Bazalgette. Qui arrivavano le acque di scarico della zona a sud del Tamigi. Quattro macchine a vapore le sollevavano in un serbatoio da cui venivano scaricate nel fiume con la marea calante. Per la città era il tratto finale di un’opera immensa. Per chi lavorava a Crossness significava sollevare una massa d’acqua, ancora e ancora. Di solito la storia comincia con la Grande Puzza del 1858. Qui conviene chiedersi che relazione abbia quell’estate nel centro di Londra con un impianto costruito parecchio lontano. I nuovi collettori intercettavano scarichi che prima raggiungevano direttamente il tratto urbano del Tamigi. A Crossness il serbatoio permetteva di aspettare la marea calante prima di riversarli nel fiume. Era una soluzione diversa dalla depurazione moderna. Cambiava soprattutto il luogo e il momento dello scarico. Pensa anche alla direzione del percorso. Lungo una fognatura l’acqua scende per gravità, poi arriva a una quota da cui non può proseguire da sola. Il compito delle macchine di Crossness era darle quell’ultimo dislivello. Il serbatoio e il fiume contano quanto i motori, se vuoi capire l’impianto nel suo insieme. Fai qualche passo indietro per osservare un bilanciere e immaginare lo spazio che gli serve per muoversi. La macchina restaurata si chiama Prince Consort e viene messa in moto nelle giornate dedicate. Le altre raccontano ciò che accadde nel frattempo: la tecnologia originale fu aggiornata, poi arrivarono le pompe diesel e la sala rimase ferma, finché i volontari non cominciarono a recuperarla. Segui il movimento prima delle targhe Un bilanciere si capisce meglio di lato. La macchina a vapore mette in movimento un’estremità, l’altra trasmette il moto al sistema di pompaggio. Guarda quanto spazio libero serve attorno alle parti mobili. Passerelle e aperture acquistano senso appena distingui ciò che deve oscillare, ciò che occorre raggiungere e ciò che deve restare fermo. Nell’aprile del 1865 fu il principe di Galles a mettere in moto le macchine, una cerimonia che dice molto dell’importanza pubblica dell’opera. Poi arrivarono sistemi più moderni e i grandi bilancieri persero la loro funzione. Dopo anni di restauro il Prince Consort tornò a funzionare a vapore nel 2003. È una data da ricordare accanto al 1865, perché spiega come mai oggi sia ancora possibile vedere la macchina al lavoro. L’Ottagono, un arco alla volta Fermati sul bordo dell’Ottagono e guarda attraverso gli archi. Da lì si coglie il ritmo delle colonne, delle foglie dipinte e delle ringhiere, interrotto dalle parti più massicce della struttura. Le decorazioni meritano tempo, ma anche la mostra sul Great Stink aiuta a mettere a fuoco il senso del luogo. Quel che succedeva qui dipendeva da quanto accadeva nelle strade e nelle case di tutta Londra. Guarda l’arco dal lato in ombra L’architettura porta la firma di Charles Henry Driver. Confronta i toni scuri dei mattoni e del ferro fuori dallo spazio centrale con i rossi, i verdi e le foglie chiare dell’Ottagono. Da certe angolazioni li vedi insieme. Scegli una colonna, seguila fino alla galleria e poi guarda come il motivo gira l’angolo. Le decorazioni danno un ordine a una sala in cui all’inizio non si sa bene dove posare gli occhi. A prima vista il colore può sembrare uno sfoggio vittoriano. Poi ti accorgi che aiuta a leggere l’ambiente. La differenza fra ciò che sorregge, ciò che fa da ringhiera e ciò che separa due spazi si coglie anche prima di capire ogni parte del motore. È sorprendente che in una stazione di pompaggio municipale si sia dedicata tanta attenzione a quel che avrebbero visto le persone che ci lavoravano. Prima la data, poi il treno Il Crossness Engines Trust apre in date selezionate. Scegli uno Steaming Day se vuoi vedere il Prince Consort in movimento, oppure una visita guidata per dedicare più tempo alla storia e alla ghisa. Controlla la scheda della giornata: da Abbey Wood c’è un autobus d’epoca negli Steaming Days e in molti eventi speciali. Per una visita guidata ordinaria, in genere l’ultimo tratto va organizzato a parte. Se ti interessano la fotografia e la ghisa, anche una giornata con le macchine ferme ha molto da offrire. Se vuoi capire il movimento, scegli una data indicata esplicitamente dal Trust come Steaming Day e guarda il bilanciere per più di un ciclo. Da lontano si apprezza la scala. Da vicino si nota quanto lentamente possa muoversi una cosa tanto pesante. Prima di tornare verso Abbey Wood, cerca entrambe le prospettive. Prima di uscire, prova a rimettere insieme le tre parti della visita: come gli scarichi arrivavano a Crossness, che cosa faceva il bilanciere e in quale momento il Tamigi riceveva quel che era stato raccolto. Si torna facilmente a casa con la foto dell’Ottagono. Si porta via qualcosa di diverso quando si riesce a seguire tutto il percorso, dalla città al fiume. È raro poter capire un pezzo di una rete urbana alla scala di una stanza, avendo sotto gli occhi sia lo spazio per la macchina sia la distanza di chi ci lavorava.",
+      "updated_at": "2026-12-01T10:14:02Z"
+    },
+    {
       "id": "article:crystal-palace-park:it",
       "type": "article",
       "locale": "it",
@@ -429,6 +2450,36 @@
       "updated_at": "2026-10-24T10:05:35+01:00"
     },
     {
+      "id": "article:eltham-palace:it",
+      "type": "article",
+      "locale": "it",
+      "title": "Eltham Palace, una casa anni Trenta accanto a una sala medievale",
+      "summary": "Un lucernario rotondo, una sala da pranzo con animali intarsiati e il soffitto di una sala reale. A Eltham si passa dall’uno all’altro in pochi passi.",
+      "url": "/it/journal/eltham-palace-art-deco-medioevo/",
+      "tags": [],
+      "keywords": [
+        "Londra sud-est · Architettura",
+        "Eltham Palace: interni Art Déco e una sala medievale"
+      ],
+      "content": "Dal giardino cerca il punto in cui il muro di pietra con le alte finestre gotiche incontra la casa in mattoni. Sembra un accostamento maturato nel corso di secoli. In realtà buona parte della residenza moderna fu costruita fra il 1933 e il 1936. Stephen e Virginia Courtauld incaricarono gli architetti Seely e Paget di progettare una casa che inglobasse la parte meglio conservata del palazzo reale. Al ritorno in giardino osserva di nuovo quel punto. I mattoni e le cornici in pietra aiutano l’ala nuova a sposarsi con la sala antica. Il colonnato curvo all’ingresso fa intuire che all’interno cambia tutto. Per orientarsi a Eltham è più interessante partire da qui che da una lista di date: che cosa hanno voluto riprendere gli architetti, e dove si sono presi la libertà di fare a modo loro? Un atrio che insegna a guardare Nell’atrio il lucernario tondo porta lo sguardo verso l’alto, mentre le pareti curve in legno lo fanno girare per tutta la stanza. Il progettista svedese Rolf Engströmer inserì negli intarsi figure e paesaggi. Cerca il vichingo e il soldato romano. La stanza ha forme moderne, ma il passato compare qui, prima ancora di arrivare alla sala medievale. Nella sala da pranzo vale la pena guardare le porte da vicino. Gli animali e gli uccelli furono disegnati dal vivo allo zoo di Londra. Sono questi particolari a rendere interessante il passaggio da una stanza all’altra, anche perché i Courtauld mescolavano gusti diversi e l’etichetta Art Déco ne descrive soltanto una parte. Quello che si perde guardando soltanto i mobili Per l’epoca era una casa tecnologicamente ambiziosa. Gli orologi erano regolati dalla rete elettrica, c’era un centralino telefonico privato e un impianto distribuiva la musica dei dischi negli ambienti del pianterreno. L’aspirazione centralizzata faceva capo al seminterrato. Sono scelte domestiche che diventano più facili da immaginare se ti fermi e cerchi le cose che qualcuno avrebbe usato una sera qualunque prima di cena. Nel bagno di Virginia, il mosaico dorato e l’onice danno una misura diversa del lusso rispetto al legno e alla luce dell’atrio. Perfino Mah Jongg, il lemure dalla coda ad anelli della coppia, aveva un ambiente riscaldato. La stanza delle mappe suggerisce un’altra abitudine della famiglia. Le carte ricoprivano le pareti e facevano della preparazione di un viaggio, o del ricordo di quello precedente, una cosa da tenere sempre sott’occhio. La seconda vita della Great Hall La Great Hall fu costruita per Edoardo IV negli anni Settanta del Quattrocento. Fermati sotto il tetto e segui con gli occhi il succedersi delle campate in legno. Dopo le stanze domestiche, la scala di questa sala cambia completamente il passo della visita. Del palazzo in cui Enrico VIII trascorse parte dell’infanzia rimane soprattutto questo ambiente. Nei dettagli dell’arredo, però, si legge anche il restauro dei Courtauld e il modo in cui negli anni Trenta si immaginava una sala medievale. Prova a confrontare la Great Hall con l’atrio. Nella sala medievale le campate in legno portano lo sguardo in fondo, lungo un asse ben definito. Nell’atrio le pareti e le sedute lo fanno girare attorno a un centro. Anche così si capisce che cosa ci si aspettasse da chi entrava. Da una parte c’è tutta la distanza che serve per una cerimonia di corte. Dall’altra ci si siede abbastanza vicini per conversare. Un altro confronto si può fare guardando verso l’estremità rialzata della sala e poi voltandosi verso il fondo. In una residenza di corte la posizione di chi partecipava a un banchetto, e la sua distanza da chi lo presiedeva, si vedevano a colpo d’occhio. Anche vuota, la sala conserva le proporzioni che permettono di immaginarlo. Il restauro novecentesco incide su quel che vedi oggi. Vale la pena leggere una didascalia prima di attribuire al Medioevo una scelta d’arredo. Poi torna con lo sguardo verso l’alto: il ritmo delle travi è più facile da leggere dei mobili. Passando da un’ala all’altra, fai caso anche alla luce. Nella sala antica entra dalle finestre alte lungo le pareti. Nell’atrio viene soprattutto dall’alto e cade al centro, dove stanno le sedute. Due modi diversi di dire a chi entra dove guardare e dove fermarsi. Una casa in tempo di guerra Se gli ambienti sotterranei sono accessibili, visitali tenendo a mente il piano di sopra. I Courtauld si rifugiavano nel seminterrato durante i bombardamenti e rimasero a Eltham per buona parte della guerra. La camera oscura e la sala da biliardo aiutano a immaginare quegli spazi meglio della parola bunker, da sola. Le cene e i rifugi antiaerei appartengono a stagioni diverse, ma alla stessa casa. Il palazzo visto dal fossato Riserva un po’ di tempo ai sentieri del giardino. Dal basso si capisce meglio il rapporto fra la casa e la sala, due parti molto diverse che il fossato e il verde aiutano a leggere insieme. Il ponte e l’acqua sono una buona conclusione dopo gli interni. Prima di partire consulta il calendario di English Heritage: vale la pena avere margine per vedere anche l’esterno, senza dover attraversare il giardino di fretta. Alla prima visita concediti di ritornare su un particolare, invece di distribuire lo stesso tempo a ogni stanza. Un intarsio o un serramento spesso si capisce meglio al secondo passaggio. Poi, fuori, prova a distinguere i due edifici senza guardare le didascalie. Parti dalle finestre, dalle giunzioni fra materiali e dal fossato. Alla fine il palazzo appare come una serie di decisioni prese da persone che avevano intenzione di abitarlo davvero.",
+      "updated_at": "2026-12-01T10:14:02Z"
+    },
+    {
+      "id": "article:hanwell-locks-osterley-park:it",
+      "type": "article",
+      "locale": "it",
+      "title": "Da Hanwell Locks a Osterley Park, fra chiuse e ponti sovrapposti",
+      "summary": "Sei chiuse, una strada sopra un canale sopra una ferrovia, poi un parco e una casa georgiana. Il percorso tiene insieme due paesaggi diversi della stessa Londra.",
+      "url": "/it/journal/hanwell-chiuse-osterley-park/",
+      "tags": [],
+      "keywords": [
+        "Londra ovest · Passeggiata lungo il canale",
+        "Hanwell Locks, Three Bridges e Osterley Park a piedi"
+      ],
+      "content": "A Hanwell guarda il livello dell’acqua prima della paratoia. Quella che sulla mappa sembra una linea piatta è una scala di sei chiuse. A piedi si sale in pochi minuti. Per una barca carica era un lavoro assai più lungo. Da Green Lane lungo le chiuse Raggiungi il Grand Union Canal da Green Lane, vicino al pub The Fox, e segui l’alzaia in salita verso Three Bridges. Accanto alle vasche delle chiuse cerca i bacini laterali, costruiti per conservare acqua e riutilizzarla. Il lungo muro in mattoni apparteneva al vecchio manicomio di Hanwell, oggi parte del complesso del St Bernard’s Hospital. Muro, bacini e chiuse sono tutelati insieme: lungo il sentiero si capisce quanto poco spazio li separi. Prima di salire lungo tutte le chiuse fermati a una sola vasca. Le travi lunghe azionano le paratoie. La vasca accoglie la barca mentre l’acqua sale o scende. Dall’alzaia puoi leggere il dislivello dalla traccia dell’acqua sulla muratura. Dopo averlo visto una volta, sarà più facile capire quel che si ripete lungo il percorso. Se passa una barca, lascia spazio all’equipaggio e guarda in che ordine si aprono e si chiudono le paratoie. I bacini laterali aggiungono un dettaglio. Quando si svuotava la chiusa, una parte dell’acqua poteva essere conservata per l’uso successivo. Sapendolo, anche le forme del terreno fra il canale e il muro diventano leggibili. In una delle chiuse il bacino era sotterraneo. Il sistema occupava quindi più spazio di quanto lasci intendere oggi il sentiero. Il muro dell’ospedale si riconosce più facilmente dei bacini. Cerca l’apertura murata che i Ramblers associano alle consegne di carbone alla vecchia istituzione. È la traccia di un edificio che riceveva merci dal canale, oltre che di un confine. Basta guardarla dall’alzaia. Tre livelli e due ponti A Windmill Bridge alza lo sguardo verso la strada, poi cerca di capire dove passa la ferrovia. Nel progetto di Brunel, Windmill Lane passa sopra il Grand Union Canal, che a sua volta attraversa la trincea ferroviaria in una vasca di ghisa. Tre percorsi e due ponti. Dall’alzaia si capisce meglio il ruolo della vasca e dei muri in mattoni. Se vuoi limitarti al tratto più breve, questo è il punto in cui tornare verso Green Lane. Brunel doveva far passare una ferrovia dove già transitavano barche e veicoli. La struttura aprì nel 1859. Se riesci, osservala prima dall’alzaia e poi dal marciapiede sulla strada. In superficie è facile passare oltre senza accorgersi di nulla, perché la strada sembra fare il suo solito mestiere. Vista dall’acqua, invece, si intuisce quanto lavoro sia servito per far convivere i tre percorsi. La deviazione per Osterley Per continuare, rimani sull’alzaia oltre Norwood Top Lock fino a Norwood Road. Da lì segui in senso inverso le indicazioni dei Ramblers attraverso Norwood Green, oltre la chiesa di St Mary’s e i campi verso Osterley Park Farm. Tieni a portata di mano la guida per riconoscere i passaggi fra i campi e gli attraversamenti stradali. Dopo la pioggia metti in conto qualche tratto fangoso. A Norwood Green cambia il passo. Dopo il canale stretto e il lungo muro, usa la chiesa e lo spazio verde come punti di riferimento. Poi vengono i sentieri fra i campi e l’attraversamento dell’autostrada. È il tratto che permette di arrivare a Osterley compiendo una vera traversata. La passeggiata finisce davanti a Osterley House, la residenza che Robert Adam rielaborò per la famiglia Child. Dal parco si vede come la facciata si inserisca nel paesaggio della tenuta. Se vuoi visitare gli interni, calcola la partenza in base all’orario della casa: parco, giardino e residenza hanno orari distinti. Per tornare in città, esci dal viale principale verso Jersey Road e prosegui fino alla stazione della metropolitana di Osterley. Dal portico alla sala etrusca Prima di entrare fermati ai piedi della scalinata. Da qui si vede quanto sono alte le colonne e quanto è profondo il portico. Salendo cambia la prospettiva sulla facciata. Lungo il canale i dislivelli risolvevano problemi di trasporto. Qui regolano il modo in cui un ospite si avvicina alla casa. All’interno cerca la sala etrusca e il letto di rappresentanza. Nella prima si vede come Adam riuscisse a far proseguire lo stesso disegno fra pareti e arredi. Il letto, invece, prende possesso della stanza come una scenografia. Anche con la casa chiusa puoi goderti il parco. Se gli interni sono il motivo per cui allunghi il percorso, calcola il tempo a ritroso dall’ultimo ingresso e lascia più flessibili le soste sul canale. Quale dei due percorsi scegliere Se resti sul canale, chiuse e Three Bridges sono già la visita. Torna verso Green Lane dopo aver visto l’incrocio dai due livelli accessibili. Nel percorso lungo, il parco cambia davvero terreno e passo. Calcola una sosta a Osterley: arrivare alla facciata, scattare una foto e ripartire subito lascia fuori buona parte dell’esperienza. Se piove o la casa chiude presto, puoi fermarti al canale e tornare un’altra volta per la tenuta. Se invece vuoi fare tutto nella stessa giornata, tieni le indicazioni per la deviazione a portata di mano prima di arrivare a Norwood Road, dove si lascia l’acqua.",
+      "updated_at": "2026-12-01T10:14:02Z"
+    },
+    {
       "id": "article:highgate-cemetery:it",
       "type": "article",
       "locale": "it",
@@ -448,6 +2499,21 @@
       ],
       "content": "Quale parte di Highgate Cemetery visitare? Scegli East per la tomba di Karl Marx e i viali più ampi. Scegli West per l’Egyptian Avenue, il Circle of Lebanon e i percorsi più ripidi tra le tombe vittoriane. Gli ingressi si affacciano l’uno di fronte all’altro su Swain’s Lane. Controlla biglietti, orari e visite guidate prima di partire e prevedi due o tre ore per vedere entrambi i settori. Highgate Cemetery viene spesso ridotto a una sola tomba: quella di Karl Marx, fotografata sotto una monumentale testa in bronzo. È una prima tappa comprensibile, ma rischia di appiattire un luogo il cui vero tema è il modo in cui Londra ricorda i propri morti. East e West Cemetery si fronteggiano ai lati di Swain’s Lane, eppure offrono esperienze molto diverse. Aperto nel 1839, Highgate fu uno dei grandi cimiteri privati creati attorno alla Londra vittoriana. Offriva un’alternativa paesaggistica ai camposanti urbani sovraffollati. Moda, religione, classe sociale e nuove idee sulla memoria sono incise nei monumenti; la natura ha aggiunto un altro strato, ammorbidendo la pietra e trasformando i viali progettati in bosco. Iniziare a East: nomi in un paesaggio aperto L’East Cemetery è il lato più semplice da esplorare in autonomia. I sentieri sono più larghi, lo spazio è aperto e qui riposano molte figure importanti del Novecento. Marx attira il pubblico più numeroso, ma vale la pena fermarsi. Il monumento risale al 1956, molto dopo la sua morte, e il suo carattere pubblico e dichiarativo contrasta con le pietre più intime attorno. Le sepolture vicine allargano il racconto. Quella di Malcolm McLaren porta con sé la provocazione del manager dei Sex Pistols. L’artista Patrick Caulfield, la scrittrice George Eliot, lo scienziato Michael Faraday e molti altri fanno di East una mappa culturale compressa. Più discreto è il monumento a forma di pianoforte di Harry Thornton: una tastiera e uno spartito in pietra per un musicista morto nel 1918. Non è una lista di celebrità. La varietà mostra come sia cambiato il linguaggio della memoria, dal simbolismo vittoriano al design moderno e all’umorismo personale. Osservate anche i dettagli senza firma: lettere consumate, edera che entra in una cornice, una radice che devia lentamente il sentiero. Attraversare verso West: l’architettura diventa teatro Il West Cemetery è più antico, fitto e scenografico. Il paesaggio trasforma la sepoltura in processione. I percorsi curvano, le viste si chiudono e si riaprono, i monumenti emergono dalla vegetazione. L’Egyptian Avenue stringe il passaggio fra portali massicci; più in alto, il Circle of Lebanon dispone mausolei attorno alla cavità lasciata da un antico cedro. È qui che Highgate assomiglia maggiormente all’immagine romantica che molti visitatori portano con sé. Ma l’atmosfera non è semplice abbandono. La conservazione deve conciliare edifici storici, fauna e accesso sicuro in un paesaggio che si sta riprendendo da anni di incuria, da quando i Friends of Highgate Cemetery ne assunsero la responsabilità negli anni Settanta. Il contrasto è utile: East è biografico, fatto di nomi, vite e segni individuali; West è spaziale, costruito con chiusure, salite, ombra e rivelazioni. Vederli entrambi evita che uno dei due diventi un cliché. Lasciarsi interrompere dai dettagli Alcuni momenti più intensi non hanno un nome celebre. Le radici stringono lapidi basse, gli angeli perdono i lineamenti, il granito lucido si affianca all’arenaria porosa. Una fila curva di mausolei può creare una piccola strada urbana per i morti. Anche le forme ripetute — urne, colonne spezzate, mani unite — cambiano mentre il bosco le assorbe. La fotografia funziona meglio con lentezza. Le inquadrature ampie spiegano il rapporto tra monumenti e paesaggio; i dettagli mostrano la trattativa fra materia e tempo. Ogni tomba è il memoriale di qualcuno, non un oggetto di scena. Restate sui percorsi, non appoggiatevi né salite sulle strutture e non intralciate familiari o visite guidate. Pianificare la visita prima di arrivare Highgate è un cimitero attivo con ingresso a pagamento. I biglietti per East, West e le visite guidate si acquistano sul sito ufficiale; disponibilità e orari di chiusura cambiano con le stagioni. Il day ticket consente la visita autonoma secondo le regole in vigore, mentre i tour aggiungono aree e interpretazioni facili da perdere. Calcolate due o tre ore per entrambi i lati senza fretta. Il terreno comprende pendenze, superfici irregolari e gradini, soprattutto a West. Servono scarpe adatte al fango anche quando il centro di Londra è asciutto; controllate la pagina ufficiale il giorno stesso. Marx può portarvi a Highgate, ma è il dialogo fra pietra, bosco e memoria in trasformazione a giustificare il viaggio. Uscendo, percorrete un breve tratto di Swain’s Lane. I muri di cinta e il ritorno improvviso alle case ordinarie rendono ancora più visibile il mondo costruito del cimitero.",
       "updated_at": "2026-12-11T13:20:00Z"
+    },
+    {
+      "id": "article:london-cabmens-shelters:it",
+      "type": "article",
+      "locale": "it",
+      "title": "I chioschi verdi dei tassisti londinesi",
+      "summary": "Ci stavano una cucina e una decina di cocchieri. Tre di questi minuscoli ritrovi si possono ancora vedere in una sola passeggiata.",
+      "url": "/it/journal/chioschi-verdi-tassisti-londra/",
+      "tags": [],
+      "keywords": [
+        "Londra ovest · Storie di strada",
+        "I chioschi verdi dei tassisti di Londra"
+      ],
+      "content": "Un taxi si ferma accanto a un chiosco verde. I taxi di oggi hanno ben poco in comune con le carrozze di fine Ottocento, eppure il chiosco è ancora lì, a portata di chi lavora sulla strada. Prima di cercare la targa, guarda quanto spazio occupa sul marciapiede. Un pasto caldo accanto alla fila delle carrozze Nella Londra vittoriana i cocchieri non potevano lasciare incustodita la carrozza al posteggio. Per ripararsi o mangiare qualcosa bisognava trovare un locale vicino e qualcuno che tenesse d’occhio il mezzo. Dal 1875 il Cabmen’s Shelter Fund cominciò a costruire piccoli rifugi accanto ai posteggi. Avevano una cucina e posto per una decina di persone. Erano vietati alcol, gioco d’azzardo e parolacce. Sul suolo pubblico il chiosco doveva occupare più o meno lo spazio di un cavallo con la sua carrozza. Tra i promotori del fondo c’erano il capitano George C Armstrong e il conte di Shaftesbury. Secondo il racconto riportato da Historic England, durante un temporale Armstrong cercò un taxi e scoprì che i cocchieri si erano riparati nei pub. Quello che per un passeggero era un contrattempo rivelava un problema quotidiano. Londra contava su persone disposte a passare ore all’aperto senza un posto vicino in cui scaldarsi tenendo d’occhio la carrozza. Prova a metterti al posto di chi guidava. Il passeggero sale, fa il suo tragitto e poi entra da qualche parte. Il cocchiere può passare gran parte della giornata in attesa del prossimo cliente. Una stufa e una panca cambiano il senso di quell’attesa. La scelta decisiva fu mettere quei pochi metri quadrati proprio dove servivano. Un locale più grande, due strade più in là, avrebbe risolto un altro problema. Historic England ne censisce tredici, tutti tutelati. Il modello più riconoscibile si deve all’architetto Maximillian Clarke. Una volta imparato a distinguere il tetto e le pareti verdi, cerca anche le lettere CSF, le iniziali del fondo, intagliate nel legno di alcuni esemplari. Come riconoscerli dall’altro lato della strada Comincia dal tetto. La piccola torretta di ventilazione e i pannelli triangolari si distinguono più facilmente di un’insegna all’altezza degli occhi. Poi guarda le proporzioni: la lunga parete scandita dalle finestre, il fianco corto e il tetto che dà all’edificio una presenza notevole rispetto allo spazio che occupa. Fra il traffico e le piante spesso si vede soltanto la parte alta. Una volta trovato il chiosco, osserva il lato verso la carreggiata e quello con lo sportello. Da una parte capisci come l’edificio si inserisce nella strada, dall’altra come si serve qualcuno a piedi. In una fotografia d’epoca può cambiare quasi tutto intorno al riparo. La sagoma rimane familiare. Da South Kensington al Tamigi Esci dalla stazione di South Kensington e cerca il primo riparo su Thurloe Place. Fai qualche passo indietro sul marciapiede per vederne il tetto e i fianchi. Prosegui verso Pont Street, a Knightsbridge, per il secondo. Accostarli aiuta a leggere le differenze: uno sportello, un’insegna o una finestra raccontano come ciascun chiosco è stato adattato nel tempo. A Thurloe Place si capisce subito il rapporto con la carreggiata. Historic England colloca il riparo in mezzo alla strada davanti a Oratory House. Guardalo dal marciapiede. L’Oratorio e i musei vicini portano lo sguardo verso l’alto. Il chiosco ha la scala di una persona seduta ad aspettare. A Pont Street cambia soprattutto il contesto. Il riparo fu installato nel 1892 per sostituirne uno ormai inservibile. La scheda di Historic England ricorda che a pagarlo furono in gran parte gli abitanti del quartiere. Fra le case signorili e il traffico, vale la pena tenere a mente quel dettaglio. Per i residenti era un servizio della strada a cui valeva la pena contribuire. Da Pont Street scendi attraverso Chelsea fino ad Albert Bridge. Poco lontano, sul lungofiume, trovi il chiosco noto come The Pier, che risale al 1912. La strada trafficata accanto al Tamigi è il posto giusto per concludere: anche senza una carrozza in attesa si capisce subito perché a un cocchiere servisse un riparo a due passi dal posteggio. Sul lungofiume guarda prima l’insieme, poi il legno. Albert Bridge si fa notare da lontano perché deve indicare un attraversamento. Il chiosco svolgeva un compito opposto: aspettava in un punto in cui poteva servire. Il soprannome The Pier viene dal vicino Cadogan Pier, un buon indizio di come chi lavorava in strada si orientasse per punti di riferimento. Se hai tempo per due sole tappe, il confronto fra Pont Street e l’argine basta a dare un senso alla passeggiata. Se trovi lo sportello aperto I posti a sedere all’interno sono riservati ai tassisti abilitati. Molti chioschi servono anche il pubblico da uno sportello, con orari che dipendono dal singolo esercizio. La passeggiata funziona anche a chioschi chiusi. La mappa di Historic England permette di continuare un altro giorno fra Bloomsbury, Westminster e St John’s Wood. La prossima volta che passi a Russell Square o a Temple Place cerca la stessa sagoma. C’è ancora un posteggio nelle vicinanze? Da quale lato si apre lo sportello? Sono due modi di leggere la strada anche quando il chiosco è chiuso. A Russell Square puoi cominciare un’altra uscita, questa volta a Bloomsbury. Cerca le cancellate della piazza dietro il chiosco e confrontale con la posizione del riparo in mezzo alla strada a Thurloe Place. Il modello si adatta a entrambi i posti. Cambia il modo in cui ci arrivi a piedi, e cambia lo spazio che la strada gli mette a disposizione. Una volta presa l’abitudine, ti ritrovi a notare anche la posizione di altri piccoli edifici di servizio.",
+      "updated_at": "2026-12-01T10:14:02Z"
     },
     {
       "id": "article:london-city-farms:it",
@@ -490,6 +2556,27 @@
       ],
       "content": "I più piccoli spazi verdi di Londra vengono facilmente definiti ‘gemme nascoste’. L’espressione è lusinghiera ma incompleta. Un community garden non vale perché i turisti non lo hanno ancora scoperto. Conta perché residenti, volontari e organizzazioni locali si sono assunti la responsabilità di un terreno trascurato, danneggiato, minacciato o semplicemente assente dalla mappa pubblica. I sette giardini qui sotto sono molto diversi. Uno riempie uno stretto passaggio vicino a London Bridge; un altro occupa una vecchia linea ferroviaria; due sono nati su aree bombardate. Alcuni si concentrano sulla coltivazione, altri su fauna, programmi sociali o sul diritto di sedersi senza dover pagare. Tutti dipendono da persone e finanziamenti. Visitateli come piccole infrastrutture sociali, non come fondali decorativi. Per altri luoghi e occasioni di volontariato, usate la rete Capital Growth, che collega oltre 2.000 spazi di coltivazione in tutta Londra. Gibbon’s Rent Secret Garden: un vicolo diventato generoso Gibbon’s Rent collega Magdalen Street e Holyrood Street, vicino a London Bridge. Prima della trasformazione del 2012 era un passaggio a lungo ignorato. L’architetto Andrew Burns e la paesaggista Sarah Eberle lavorarono con Team London Bridge, Architecture Foundation e Southwark Council per creare un container garden senza cancellare il carattere stretto del vicolo. La raccolta dell’acqua piovana sostiene una collezione mutevole di piante locali ed esotiche portate da residenti e attività della zona. Una Little Library invita a prendere o lasciare libri. Questi dettagli rendono il progetto più di un intervento di arredo urbano: acqua, piante e libri circolano. Dieci minuti bastano per vedere lo spazio, ma la lezione più importante è che un passaggio non deve diventare una destinazione per diventare accogliente. Informazioni ufficiali per la visita → Culpeper Community Garden: un parco condiviso attraverso gli appezzamenti Culpeper si trova dietro strade trafficate vicino ad Angel e Chapel Market. Funziona contemporaneamente come giardino pubblico e progetto ambientale di comunità. I sentieri passano fra prato, stagni, aiuole ornamentali, aree per la fauna e decine di piccoli appezzamenti usati da residenti e gruppi, comprese persone che non hanno uno spazio esterno a casa. Il risultato non è né un parco comunale né un allotment chiuso agli estranei. Impegno privato e accesso pubblico si sovrappongono. I bambini osservano lo stagno, chi lavora in zona usa il prato, i volontari curano le aiuole e i titolari degli appezzamenti danno al giardino il suo carattere sempre diverso. Culpeper è gratuito e prova ad aprire quasi tutti i giorni, ma personale ed eventi possono modificare l’accesso. Davanti a un cancello chiuso, la risposta giusta non è irritarsi: è ricordare che una piccola charity mantiene ciò che appare spontaneo. Informazioni ufficiali per la visita → Calthorpe Community Garden: lo spazio verde come programma sociale Calthorpe occupa un sito più ampio vicino a King’s Cross, ma il valore maggiore non è visivo. Da oltre quarant’anni usa giardini, coltivazioni, sport e attività creative per sostenere salute e relazioni. Ci sono luoghi per sedersi e coltivare, ma anche attività per giovani, corsi di orticoltura e un programma regolare che rende il giardino utile a gruppi diversi in momenti diversi. È questo che distingue uno spazio di comunità dal paesaggio passivo. Il terreno ospita relazioni oltre alle piante. Calthorpe accoglie anche i visitatori occasionali, ma osservate ciò che accade ai margini: raised beds, aree sportive, volontari e spazi d’incontro rivelano un’organizzazione costruita intorno alla partecipazione. La posizione in una zona di sviluppo intensissimo rende ancora più significativa la presenza di terreno aperto e governato localmente. Informazioni ufficiali per la visita → The Hoxton Trust Community Garden: un giardino legato all’aiuto concreto The Hoxton Trust mantiene un giardino insolitamente fitto su Hoxton Street, in una zona dove molti residenti vivono in appartamenti senza spazio esterno privato. I volontari curano alberi, fiori, compost e habitat, mentre il giardino ospita gruppi, eventi e uso quotidiano informale. Le piante sono ricche, ma il contesto organizzativo è ancora più rivelatore. Il Trust offre anche consulenza legale gratuita e sostiene organizzazioni locali. Giardino e assistenza legale possono sembrare attività scollegate; nella pratica, entrambe riducono l’isolamento e danno accesso a risorse altrimenti difficili da ottenere. Proseguendo verso Old Street, l’articolo su Wesley’s Chapel e Bunhill Fields aggiunge un altro livello alla storia sociale locale, dal dissenso religioso alle riforme e agli spazi pubblici di sepoltura. Informazioni ufficiali per la visita → Dalston Eastern Curve Garden: una ferrovia che si sostiene da sola Dalston Eastern Curve Garden è nato nel 2010 su una parte del vecchio tracciato ferroviario che collegava Dalston Junction alla North London Line. Alberi e vegetazione fitta nascondono oggi buona parte della città circostante; tavoli, aree per bambini e un padiglione trasformano il sito lungo e stretto in una sala comune all’aperto. Il café bar non è un accessorio. Le entrate finanziano la gestione quotidiana e aiutano a mantenere l’ingresso libero. Comprare una bevanda ha quindi un rapporto diretto con la cura dello spazio. Dalston è vivace più che silenzioso, soprattutto nei weekend e durante gli eventi. Andate presto per osservare le piante; tornate più tardi se volete capire come lo stesso giardino diventi punto d’incontro, luogo per famiglie e impresa sociale. Informazioni ufficiali per la visita → Bonnington Square Pleasure Garden: un’area bombardata diventata stanza subtropicale Bonnington Square, vicino a Vauxhall, fu costruita nell’Ottocento per i lavoratori della ferrovia. Le case distrutte durante la Seconda guerra mondiale lasciarono un vuoto centrale che in seguito divenne un playground trascurato e poi un terreno abbandonato. I residenti formarono una garden association e, negli anni Novanta, lo trasformarono nel Pleasure Garden: un nome che richiama volutamente i ben più grandi Vauxhall Pleasure Gardens. Le piante uniscono il giardino inglese a un carattere antipodeo, quasi subtropicale: palme, bambù, un grande noce e fogliame su più livelli fanno sembrare lo spazio più ampio. Frammenti industriali e sentieri gli danno struttura. La storia cooperativa del quartiere conta quanto le piante. I residenti non si limitarono ad abbellire un lotto avanzato; estesero il verde alle strade circostanti e crearono un modello di cura collettiva mantenuto attraverso giornate di volontariato. Informazioni ufficiali per la visita → The Phoenix Garden: fauna dietro il West End The Phoenix Garden occupa un’ex area bombardata dietro il Phoenix Theatre, fra Soho e Covent Garden. Fondato nel 1984, è sopravvissuto in una zona dove quasi ogni metro quadrato è sottoposto a pressione commerciale. Aiuole sinuose, un piccolo stagno e un padiglione creano habitat per insetti, uccelli e anfibi, offrendo a lavoratori e visitatori del West End un luogo tranquillo per una pausa. La posizione centrale può nascondere il lavoro necessario. Il giardino è una charity sostenuta da donazioni, amici e volontari. L’apertura quotidiana dall’alba al tramonto è la regola, ma eventi privati o manutenzione possono modificarla. Il cancello e l’insegna dipinta a mano fanno parte del fascino; il risultato più forte è che un luogo nato dalla distruzione continui, quattro decenni dopo, a servire natura e persone. Informazioni ufficiali per la visita → Come usare bene questi spazi Non provate a collezionare tutti e sette in un giorno. Costruite piccole passeggiate: Gibbon’s Rent con Borough e Bermondsey; Culpeper e Calthorpe con Regent’s Canal; Hoxton e Dalston come coppia nell’est; Bonnington con Vauxhall; Phoenix con Soho e Covent Garden. Controllate la pagina dell’organizzazione prima di un viaggio dedicato, soprattutto in inverno o quando è previsto un evento. I community garden sono gratuiti, ma non sono privi di costi. Usate la caffetteria dove esiste, donate, partecipate a una giornata di lavoro o condividete il link ufficiale per il volontariato. Restate sui percorsi e nelle aree pubbliche, evitate di fotografare persone riconoscibili senza permesso e non trattate gli appezzamenti alimentari come aiuole da esposizione. Una visita breve e rispettosa è più utile che trasformare un rifugio locale in un altro affollato luogo della ‘Londra segreta’. Questi giardini non riconquistano soltanto terreno. Riconquistano la possibilità che uno spazio prezioso di Londra venga gestito per l’uso, l’incontro e la cura, invece che per il massimo rendimento finanziario.",
       "updated_at": "2026-10-12T00:23:45+01:00"
+    },
+    {
+      "id": "article:london-museum-smithfield:it",
+      "type": "article",
+      "locale": "it",
+      "title": "London Museum: quando anche l’edificio racconta la città",
+      "summary": "Un ex mercato all’ingrosso, una ferrovia ancora in funzione e oggetti che raccontano duemila anni di vita londinese. A Smithfield anche il contenitore merita la visita.",
+      "url": "/it/journal/london-museum-smithfield/",
+      "tags": [
+        "London Museum",
+        "Smithfield",
+        "Storia di Londra",
+        "Musei",
+        "Patrimonio industriale"
+      ],
+      "keywords": [
+        "Smithfield · Musei e architettura",
+        "London Museum: cosa vedere nel nuovo museo di Smithfield"
+      ],
+      "content": "A Londra i musei non mancano, ma in quanti si può vedere passare un treno vero mentre si visitano le collezioni? Il 28 novembre 2026 il London Museum ha aperto la sua nuova sede a Smithfield, quattro anni dopo la chiusura delle sale del Barbican. Il trasferimento è interessante per ragioni che vanno ben oltre gli oggetti esposti. Già l’edificio merita una visita. Da mercato a museo Arrivando da Farringdon, prima di entrare fermati a osservare l’esterno. L’ex General Market appartiene a una zona di Londra in cui la necessità di rifornire di cibo una città in continua crescita ha determinato la forma di intere strade. Le strutture in ferro, i muri di mattoni e le ampie coperture vittoriane erano stati progettati per il commercio, non per ospitare un museo. Gli edifici del mercato sono stati recuperati, non sostituiti. Una volta dentro, alza lo sguardo verso il tetto e poi osserva gli spazi ai livelli inferiori. Il contrasto tra le strutture restaurate e i nuovi allestimenti permette di riconoscere la funzione originaria dell’edificio anche senza leggere i pannelli. Smithfield è una sede particolarmente adatta a un museo dedicato a Londra. In poche centinaia di metri convivono strade medievali, istituzioni che hanno attraversato i secoli, mercati all’ingrosso e infrastrutture ferroviarie. Il museo si è trasferito dentro la storia che vuole raccontare. Tre modi di scoprire Londra Il nuovo museo si articola in tre aree: Real Time, Our Time e Past Time. Vale la pena capire il senso di questi nomi prima di cominciare la visita: non indicano semplicemente tre periodi storici, ma tre modi diversi di leggere la città. Real Time introduce la Londra contemporanea attraverso informazioni su una città in continua evoluzione. Our Time, attorno alla cupola centrale, è uno spazio di incontro e di riflessione sulle esperienze dei londinesi. Past Time conduce invece nelle gallerie inferiori, dove la storia della città risale fino alla Londra romana. La discesa ha un significato particolare. Nel centro di Londra, per ritrovare le tracce delle epoche precedenti bisogna spesso scendere sotto il livello del marciapiede. Qui il percorso attraverso l’edificio aiuta a capire come la città di oggi sia cresciuta sopra quelle che l’hanno preceduta. Non è necessario vedere tutto durante la prima visita. Meglio soffermarsi sulle sale che suscitano maggiore interesse e lasciare le altre per un’altra occasione. La gratuità delle collezioni permanenti rende questa scelta particolarmente sensata per chi vive a Londra. Un treno che non è diventato un pezzo da museo Una delle particolarità della nuova sede è una finestra affacciata sulla ferrovia in funzione. I treni Thameslink continuano a passare sotto Smithfield, vicino agli spazi sotterranei del museo. Non si tratta di una ricostruzione o di un filmato: è un tratto della rete ferroviaria che ogni giorno trasporta persone attraverso Londra. Il rapporto tra il mercato e la ferrovia nasceva da esigenze molto concrete. Portare merci nel centro di una metropoli in rapida espansione richiedeva infrastrutture di dimensioni difficili da immaginare osservando soltanto le strade. Gli ambienti inferiori del mercato aiutano a comprendere questo legame. Vale la pena aspettare qualche minuto davanti alla finestra. In un museo dedicato a una città che non ha mai smesso di trasformarsi, vedere un’infrastruttura ancora in funzione racconta qualcosa che nessuna ricostruzione potrebbe riprodurre allo stesso modo. La Londra della gente comune Nelle collezioni ci sono alcuni oggetti celebri della storia londinese: il tesoro di Cheapside, la carrozza del Lord Mayor e le testimonianze del movimento delle suffragette. Le tavolette romane per la scrittura offrono un incontro diverso con il passato, conservando tracce di persone che vivevano e lavoravano qui molto prima che esistessero le strade attuali. Ma alcuni degli oggetti più interessanti sono proprio quelli che difficilmente troverebbero posto in un museo d’arte. Syd’s Coffee Stall ricorda le piccole attività commerciali che accompagnavano la vita lavorativa dei londinesi. Racconta la stessa città della carrozza del Lord Mayor, ma dall’altra parte del bancone. Il fatberg di Whitechapel è un reperto decisamente meno elegante. Il suo interesse sta in ciò che racconta delle infrastrutture sotto i nostri piedi e delle conseguenze delle abitudini quotidiane. I piranha dipinti da Banksy su una vecchia garitta della polizia appartengono invece a una storia molto più recente, quella della trasformazione degli oggetti che popolano le nostre strade. Vale la pena mettere idealmente questi reperti uno accanto all’altro. Per capire una città non bastano i suoi palazzi più belli e i suoi abitanti più illustri. Anche ciò che le persone comprano, buttano, riparano o utilizzano per guadagnarsi da vivere ha molto da raccontare. Non fermarti al museo Dedica un po’ di tempo anche a Smithfield. A pochi passi si trova St Bartholomew the Great, con il suo straordinario interno medievale. La Charterhouse offre un’altra prospettiva sulla lunga storia delle istituzioni della zona, mentre St John’s Gate, a Clerkenwell, e il Museum of the Order of St John permettono di approfondirne un capitolo diverso. Per concludere il giro in un luogo più tranquillo, raggiungi Postman’s Park e leggi le targhe dedicate alle persone che hanno perso la vita nel tentativo di salvarne altre. Dopo una visita a un museo dedicato alla vita dei londinesi, è una tappa particolarmente appropriata. Scegli uno o due di questi luoghi, senza cercare di visitarli tutti. Verifica separatamente gli orari e le modalità di accesso, soprattutto per gli interni storici. Anche le strade che li collegano fanno parte della visita. Informazioni per la visita Il museo si trova a Smithfield, vicino alla stazione di Farringdon. L’ingresso alle collezioni permanenti è gratuito; consulta il sito ufficiale per gli orari aggiornati, le eventuali prenotazioni e le mostre temporanee a pagamento. Per una prima visita calcola due o tre ore, qualcosa in più se vuoi esplorare il quartiere. L’apertura è inoltre soltanto la prima fase del progetto. Il recupero dell’adiacente Poultry Market dovrebbe completare un’ulteriore tappa nel 2028. Ci saranno quindi altri motivi per tornare. Il museo racconta la storia di Londra. Nelle strade che lo circondano si può continuare a leggerla.",
+      "updated_at": "2026-11-29T21:18:58Z"
     },
     {
       "id": "article:london-neighbourhood-food-markets:it",
@@ -578,6 +2665,21 @@
       "updated_at": "2026-11-12T22:27:27Z"
     },
     {
+      "id": "article:novelty-automation:it",
+      "type": "article",
+      "locale": "it",
+      "title": "Novelty Automation, la sala giochi di Holborn dove le battute sono meccaniche",
+      "summary": "Due pupazzi di legno tengono una casetta spaccata in due. A Novelty Automation è un invito a giocare.",
+      "url": "/it/journal/novelty-automation-sala-giochi-holborn/",
+      "tags": [],
+      "keywords": [
+        "Holborn · Giochi meccanici",
+        "Novelty Automation: la sala giochi meccanica di Holborn"
+      ],
+      "content": "In Divorce conviene guardare prima la casetta. Due pupazzi di legno la stringono da lati opposti e una crepa scende dal tetto verso la porta. Un quadrante indica come sta andando la separazione. Se sei in compagnia, è una buona macchina da cui cominciare. Leggi il quadrante prima di infilare il gettone. Quella che di solito è una discussione su chi si prende cosa diventa una faccenda misurabile. Fa già sorridere prima che i pupazzi si muovano. Poi devi trovare qualcuno che accetti di mettersi dall’altra parte della macchina. In questo piccolo accordo c’è già parecchio dello spirito del posto. La battuta arriva quando il meccanismo si muove Novelty Automation è una piccola sala giochi su Princeton Street, a Holborn. Molte macchine sono di Tim Hunkin, ingegnere e disegnatore, altre sono opera di autori ospiti. Hunkin iniziò a costruirle per il Cabaret Mechanical Theatre di Covent Garden e in seguito aprì una sala giochi sul molo di Southwold. A Londra ritrovi lo stesso gusto da luna park per le istruzioni semplici alle quali viene voglia di obbedire. C’è anche una storia londinese dietro al gioco. Nel 1985 il Cabaret Mechanical Theatre si trasferì da Falmouth a Covent Garden. Aveva già scoperto che il pubblico era disposto a pagare per mettere in moto un automa con le proprie mani. Hunkin, a sua volta, ha passato parte della carriera a spiegare le macchine di tutti i giorni con disegni e programmi televisivi. Qui il funzionamento è spesso parte del divertimento. Puoi seguire con lo sguardo ciò che accade dopo che hai mosso una leva. Southwold è un buon termine di paragone. Un gioco sul molo deve farsi capire al volo da chi passa, poi farsi ricordare in pochi minuti. A Holborn la formula è la stessa, anche quando l’argomento sembra l’ultimo a cui penseresti in una sala giochi sul mare. Guarda le istruzioni e le scritte, oltre ai pezzi che si muovono. Spesso è la serietà con cui sono presentate a far funzionare la battuta. Il bello è l’attesa fra il momento in cui fai quello che la macchina ti chiede e quello in cui capisci dove vuole andare a parare. In Divorce la casa e le espressioni dei due pupazzi fanno già buona parte del lavoro. Resta a guardare la coppia successiva: anche la sua reazione fa parte della scena. Fai caso alla differenza fra il gesto che controlli e quello che ti costringe ad aspettare. Un quadrante ti dà qualcosa da seguire. A un pupazzo immobile puoi attribuire tutte le intenzioni che vuoi. Se ti metti in un punto da cui vedi sia la macchina sia chi la usa, ti accorgi di quando il giocatore si sporge: ha intuito la battuta e ora vuole vedere se la macchina arriverà davvero fino in fondo. Il parere dell’esperto In Is It Art? presenti un oggetto a un signore in cravatta e aspetti il verdetto. Prova con qualcosa di banale che hai in tasca. Basta la vetrina per dare all’oggetto un’importanza che un attimo prima di certo non aveva. Il meccanismo funziona proprio perché l’esperto si prende così sul serio. Guarda bene il personaggio dietro il vetro. La cravatta, la posa e il piedistallo bianco suggeriscono che nell’istituzione tutto sia stato predisposto come si deve. L’oggetto che hai portato prende in prestito quell’autorevolezza per qualche secondo. La differenza fra presentargli una cosa scelta con cura e tirare fuori uno scontrino può essere più divertente del verdetto stesso. In Pet or Meat giri la freccia di una ruota sotto un agnello e aspetti di vedere dove si ferma. Il gioco ha la forma familiare di una ruota da luna park. Sono le due parole fra cui oscilla la freccia a rendere meno innocente il gesto. Tre macchine bastano per una prima visita, se ti fermi a guardare cosa succede. Divorce mette due persone ai lati della stessa faccenda. Is It Art? ti fa affidare a un esperto. Pet or Meat consegna la decisione a una freccia. Fatti in quest’ordine, i tre giochi mostrano quanto si possa variare a partire dallo stesso invito: metti un gettone e vedi che cosa succede. Se ti interessa più il meccanismo, studia la ruota e nota come tutta la macchina ti induca a fissarla prima del risultato. Prima un giro, poi i gettoni L’ingresso è gratuito e si paga per giocare. Fai un giro, controlla quali macchine sono disponibili e scegline un paio prima di comprare i gettoni. La sala è piccola e nei momenti di punta può esserci da aspettare fuori. Sul sito trovi gli orari, i prezzi aggiornati dei gettoni e le informazioni sull’accesso. Comincia con un gioco e lascia il tempo per vedere cosa fanno gli altri, soprattutto se sei con qualcuno che preferisce guardare. Un salto fra un impegno e l’altro in centro basta per un giro e una prova. Vale la pena restare di più se vuoi vedere come cambia una stessa scena con giocatori diversi. Prima di uscire, dai un’ultima occhiata ai comandi. Qui fanno la loro parte perfino una manopola e un quadrante. Se hai in mente una macchina precisa, la lista sul sito è un buon punto di partenza. Lascia però spazio a una scoperta. Quando la sala è piena, meglio vedere un giro intero che passare il tempo a cambiare fila. In una foto si coglie già la faccia del pupazzo. Dal vivo si vede la pausa prima che succeda qualcosa e si sente quello che dice chi ha appena giocato.",
+      "updated_at": "2026-12-01T10:14:02Z"
+    },
+    {
       "id": "article:one-leadenhall-terrace:it",
       "type": "article",
       "locale": "it",
@@ -597,6 +2699,25 @@
       ],
       "content": "I nuovi punti panoramici di Londra puntano quasi sempre sull’altezza. La Terrace at One Leadenhall offre qualcosa di più utile: la vicinanza. Dal quarto piano Leadenhall Market è subito sotto, i campanili emergono fra gli uffici e la City moderna appare meno come una cartolina e più come un meccanismo urbano complesso. L’ingresso è gratuito, normalmente non serve prenotare e dalla strada si sale in pochi minuti. È quindi una tappa facile da inserire in una passeggiata senza dover organizzare l’intera giornata attorno alla visita. Perché una terrazza bassa può funzionare meglio Quattro piani sembrano pochi in un quartiere di grattacieli. È proprio questo il vantaggio. Dall’alto Londra tende ad appiattirsi in un panorama lontano; qui si riconoscono ancora i rapporti fra gli edifici. Si vede il tetto di Leadenhall Market, i frammenti in pietra e mattoni sopravvissuti attorno e le grandi strutture contemporanee che oggi riempiono le stesse strade. Piante e sedute rendono lo spazio più accogliente senza trasformarlo in un ristorante panoramico. È davvero una terrazza pubblica, non un bar dove ci si sente obbligati a ordinare qualcosa. In una giornata piena bastano dieci minuti; con un caffè e un po’ di tempo, la vista merita di più. Come trovare l’ingresso L’accesso dedicato è all’8 di Whittington Avenue. Due ascensori portano direttamente al quarto piano. Arrivando da Leadenhall Street l’entrata può sembrare meno evidente del previsto: non serve infilarsi negli altri ingressi degli uffici. Non è prevista una prenotazione ordinaria e l’accesso è gratuito. La capienza è però limitata, mentre controlli di sicurezza o chiusure temporanee possono modificare le modalità di ingresso. Lo spazio è all’aperto: vento forte e maltempo cambiano parecchio l’esperienza. Se vieni apposta, controlla prima la pagina ufficiale. Che cosa osservare Comincia da Leadenhall Market. Visto dall’alto, il tetto vittoriano si legge come una struttura completa e non soltanto come un soffitto decorato intravisto fra i negozi. Poi allarga lo sguardo: il Walkie Talkie, i campanili e la distesa compressa dei tetti mostrano quanto poco spazio vuoto esista nella City. Cerca anche St Paul’s, che fa capolino fra gli edifici. La luce trasforma rapidamente il panorama. A metà giornata emergono i dettagli; nel tardo pomeriggio aumentano i riflessi e il contrasto fra pietra e vetro. Dopo il tramonto l’atmosfera migliora, anche se diventa più difficile leggere gli edifici storici in basso. Per fotografare è più utile un moderato grandangolo che l’aspettativa di una vista libera a 360 gradi. Parapetti, piante e la torre stessa entrano nelle composizioni. Non sono ostacoli: spiegano il punto preciso da cui stai guardando. Inseriscila in una passeggiata nella City Da sola può essere una visita breve, quindi conviene abbinarla a luoghi che invitano alla stessa attenzione. Attraversa Leadenhall Market, osserva il reticolo medievale attorno a St Michael Cornhill oppure prosegui verso il Monument e il Tamigi. Anche i draghi che segnano i confini della City offrono un ottimo filo conduttore. La terrazza è inoltre una pausa intelligente lungo il percorso fra Liverpool Street e London Bridge. Invece di attraversare la City di corsa, usala per decidere che cosa merita uno sguardo più attento una volta tornato a terra. Vale una deviazione? Sì, se sei già in centro o ami l’architettura. No, se cerchi soltanto la massima altezza o un grande osservatorio al coperto. One Leadenhall è modesta per gli standard dei grattacieli, ed è proprio per questo che ha personalità. Il piacere non sta nel vedere più Londra, ma nel capire meglio un frammento molto denso della città. Molti belvedere gratuiti hanno successo perché imitano le attrazioni a pagamento. Questo è più originale: restituisce alla City le sue proporzioni, gli strati e gli incontri poco armoniosi. Quattro piani bastano.",
       "updated_at": "2026-10-16T21:27:15+01:00"
+    },
+    {
+      "id": "article:oyster-contactless-family:it",
+      "type": "article",
+      "locale": "it",
+      "title": "Oyster o contactless a Londra? La scelta per le famiglie",
+      "summary": "L’età dei bambini, le date del soggiorno e le carte che hai già possono cambiare la scelta.",
+      "url": "/it/journal/oyster-o-contactless-famiglie-londra/",
+      "tags": [
+        "Oyster",
+        "contactless",
+        "TfL"
+      ],
+      "keywords": [
+        "Londra pratica · Trasporti",
+        "Oyster o contactless a Londra con bambini | London Advanced"
+      ],
+      "content": "Per un soggiorno nelle zone 1–2, parti dall’età dei bambini. In una famiglia con due adulti, un bambino di 10 anni e uno di 13, gli adulti possono pagare con due carte contactless separate, il più piccolo può viaggiare gratis sui servizi previsti se accompagnato e il tredicenne può usare una Oyster con lo sconto Young Visitor. Confronta i costi per le tue date. Adulti: usa sempre la stessa carta o lo stesso dispositivo Il contactless è comodo se la carta è accettata da TfL. Ogni adulto deve avere il proprio mezzo di pagamento e, nei viaggi in cui serve anche il tocco in uscita, deve usare lo stesso dispositivo o la stessa carta usati in entrata. La carta fisica e il telefono su cui l’hai memorizzata possono essere trattati come due mezzi di pagamento distinti. Con una carta estera, controlla anche eventuali commissioni della banca. Meno di 11 anni: verifica su quali servizi si viaggia gratis Su Tube, DLR, London Overground ed Elizabeth line, i bambini sotto gli 11 anni possono viaggiare gratis se accompagnati da un adulto pagante, entro i limiti previsti da TfL. La regola può cambiare sui treni National Rail. Verifica le condizioni per i bambini se l’itinerario prevede treni fuori dalla rete TfL. Da 11 a 15 anni: chiedi lo sconto Young Visitor Un addetto TfL può caricare lo sconto Young Visitor sulla Oyster del ragazzo. Per un massimo di 14 giorni, lo sconto dimezza le tariffe pay as you go e i relativi tetti rispetto a quelli per adulti. Una carta contactless normale non applica questo sconto. Se devi acquistare una Oyster, includi il costo della carta e considera quanto credito potrebbe rimanere a fine soggiorno. Il tetto settimanale segue il calendario La settimana tariffaria TfL va da lunedì a domenica. Un soggiorno da giovedì a martedì attraversa due settimane tariffarie. Per una visita di più giorni, confronta il totale previsto, la somma da caricare sulla Oyster e il credito residuo. Le stime del calcolatore coprono le zone 1–2 e presumono viaggi sufficienti a raggiungere il tetto giornaliero. Per una corsa precisa, anche da o verso un aeroporto, usa il Single Fare Finder di TfL. Apri il calcolatore Oyster e contactless per il tuo soggiorno.",
+      "updated_at": "2026-12-11T13:20:00Z"
     },
     {
       "id": "article:parkland-walk:it",
@@ -723,6 +2844,21 @@
       ],
       "content": "Il V&A East Storehouse non assomiglia a un museo tradizionale. Non c’è una sequenza obbligata di sale e nessuno prova a dare alla collezione un’aria definitiva. Qui diventano visibili i sistemi di deposito, il lavoro di conservazione e quegli accostamenti improbabili che normalmente restano lontani dal pubblico. È una differenza sostanziale. All’inizio colpisce soprattutto l’architettura — un grande vuoto centrale, scaffalature industriali, oggetti distribuiti su più piani — ma la novità più interessante riguarda il modo di raccontare la collezione. Non sei costretto a seguire una tesi già pronta: devi costruire da solo il tuo percorso. Un deposito in cui si può davvero entrare Lo Storehouse ha aperto nel 2025 a Here East, sul lato occidentale del Queen Elizabeth Olympic Park. Conserva oltre 500.000 oggetti, circa 1.000 archivi e centinaia di migliaia di libri. I numeri rendono l’idea delle dimensioni, non dell’esperienza. La Weston Collections Hall è il cuore del percorso. Piccole esposizioni si inseriscono dentro e attorno al deposito operativo, mescolando nomi celebri a oggetti che difficilmente avrebbero una sala tutta per loro. Un interno storico può trovarsi accanto a moda, mobili, materiali teatrali o frammenti di architettura. Proprio l’assenza di una gerarchia ordinata rende la visita interessante: la collezione somiglia meno a un manuale e più a un enorme archivio di ciò che le persone hanno progettato, costruito e immaginato. Non è un magazzino con qualche didascalia aggiunta. Passerelle, aperture e lunghe prospettive permettono di leggere lo spazio senza fingere che tutto sia sempre in mostra. Alcune aree continuano a essere luoghi di lavoro; altre consentono di avvicinarsi a pezzi di grandi dimensioni che a South Kensington troverebbero difficilmente posto. Dove vale la pena fermarsi L’errore sarebbe affrontare l’edificio come una lista da completare. Conviene invece vagare, guardare verso l’alto e lasciare che un oggetto faccia cambiare direzione. Le piccole sezioni attorno alla sala centrale sono ottimi punti di partenza, ma spesso sono gli accostamenti casuali a restare più impressi. Fai attenzione ai cambi di scala. Si passa in pochi metri da un’opera monumentale a un dettaglio apparentemente secondario: un’etichetta, un supporto da imballaggio, la traccia di un restauro o un oggetto sistemato provvisoriamente. È un modo efficace per ricordare che un museo non è mai un contenitore neutrale. Ciò che vediamo dipende da scelte continue su conservazione, accesso e interpretazione. Lo Study Centre porta questa idea ancora più avanti. Con il servizio Order an Object del V&A è possibile chiedere di consultare, su appuntamento, materiali non esposti. Nello stesso edificio si trova il David Bowie Centre, sede permanente dell’archivio e spazio per mostre a rotazione. Entrambi richiedono un minimo di organizzazione: prima di partire conviene controllare le modalità aggiornate. Quanto tempo serve Per una prima visita possono bastare novanta minuti, ma due o tre ore sono più realistiche se vuoi seguire diversi fili senza correre. L’impianto aperto inganna: una vetrina che sembra piccola dall’altro lato della sala può trattenerti per venti minuti. Non occorre vedere tutto. Scegli un piano, segui un materiale o un tema che ti incuriosisce e lascia qualcosa per la volta successiva. Con l’ingresso gratuito, tornare è molto più sensato che tentare di assimilare mezzo milione di oggetti in un solo pomeriggio. Come arrivare senza complicarsi la vita Hackney Wick è la stazione più comoda. Il tratto a piedi verso Here East è semplice una volta imboccato il lato giusto del canale, anche se i nomi dei grandi complessi della zona possono far sembrare il percorso meno immediato. Meglio controllare l’ultimo tratto sulla mappa invece di affidarsi soltanto al codice postale. Stratford offre molti più collegamenti ferroviari e Underground, ma richiede poi una camminata più lunga, un autobus locale oppure la navetta di Here East quando è in servizio. Con il bel tempo, attraversare l’Olympic Park può diventare parte della giornata. A chi piacerà di più Lo Storehouse è particolarmente adatto a chi ama il design, l’architettura, gli archivi o la vita concreta dei musei. È anche un buon indirizzo per chi conosce già le sale principali di South Kensington e vuole ritrovare la stessa collezione da un punto di vista completamente diverso. Può invece lasciare perplesso chi cerca una breve lista di capolavori e un itinerario ben segnalato che li unisca. La libertà è autentica, ma richiede al visitatore di fare una parte del lavoro. Non è un limite: è precisamente l’idea su cui si regge il museo. Si entra per le dimensioni spettacolari. Si resta perché si capisce quante decisioni precedono ogni oggetto esposto in un museo. Il V&A East Storehouse è insolito non perché contenga soltanto cose mai viste, ma perché ridefinisce ciò che consideriamo parte di un museo. Deposito, ricerca, catalogazione e conservazione smettono di essere funzioni nascoste e diventano esperienza pubblica: incompleta, a tratti disorientante e proprio per questo molto più interessante.",
       "updated_at": "2026-11-02T21:45:51Z"
+    },
+    {
+      "id": "article:walthamstow-wood-street-village-neon:it",
+      "type": "article",
+      "locale": "it",
+      "title": "A piedi per Walthamstow, dal mercato di Wood Street ai neon di God’s Own Junkyard",
+      "summary": "Il corridoio di un vecchio cinema, una casa del Quattrocento e un capannone pieno di insegne al neon. Tre soste per un pomeriggio a E17.",
+      "url": "/it/journal/walthamstow-wood-street-village-neon/",
+      "tags": [],
+      "keywords": [
+        "Londra est · Passeggiate di quartiere",
+        "Walthamstow a piedi: Wood Street, il Village e i neon"
+      ],
+      "content": "A Wood Street Indoor Market guarda prima di tutto il passaggio d’ingresso. Era il corridoio che portava gli spettatori dalla strada alla sala. La sala del cinema è stata demolita nel 2019, mentre il passaggio è ancora lì e oggi conduce a botteghe di dischi, vestiti e oggetti che non avevi nessuna intenzione di comprare. È la prima di tre tappe in cui qualcosa di vecchio ha trovato un altro uso. Il corridoio del mercato Dalla stazione di Wood Street raggiungi il mercato coperto. Il cinema aprì nel 1912 come Wood Street Picture Palace e chiuse nel 1955 con il nome di Rio. Nello stesso anno arrivarono le botteghe. L’ingresso stretto e il corridoio a ferro di cavallo invitano a curiosare anche oltre i primi negozi. Su uno scaffale può capitare di trovare una custodia per dischi con l’indirizzo del negozio che la vendette a Leytonstone. Questi dettagli raccontano il quartiere quanto gli edifici. Prima di entrare fermati sul lato opposto della strada. Dalla facciata indovineresti ben poco di quel che c’è dietro. Al cinema serviva una sala larga oltre un’apertura relativamente stretta. La sala è sparita, il percorso d’ingresso è rimasto. La curva del corridoio è anche ciò che rende interessante il mercato di oggi. Le botteghe si guardano fra loro, invece di susseguirsi lungo una vetrina continua. Fai un giro prima di scegliere dove fermarti. Le custodie dei vecchi dischi nella foto portano indirizzi e nomi di negozi. Se stai cercando un album, rischi di non farci caso. È anche per questo che vale la pena osservarle: un oggetto di seconda mano può dirti dove fu comprato all’inizio e dove è tornato in circolazione. Quell’indirizzo di Leytonstone è un piccolo pezzo di storia locale, senza la targhetta che lo annunci. La casa più antica sulla strada del Village Prosegui verso Walthamstow Village e cerca l’Ancient House su Church Lane, di fronte a St Mary’s. Guarda da dove la struttura a graticcio lascia spazio al rivestimento in assi di legno. La casa, che risale al Quattrocento, è cambiata parecchio. È stata anche un negozio di biciclette e ora è suddivisa in abitazioni. La tappa è tutta dalla strada. Vale la pena girare l’angolo per vedere più di una facciata. Alla prima occhiata viene naturale fermarsi davanti al graticcio. Fai qualche passo lungo Church Lane e compaiono le modifiche: da una parte il timpano e le travi a vista, dall’altra le assi bianche e la muratura in basso. Historic England documenta restauri nel 1934 e nel 2001–02. Guarda come convivono le varie parti, prima ancora di cercare quella più antica. Prima di proseguire, prenditi un po’ di tempo nel Village. La chiesa e l’Ancient House si vedono quasi nello stesso colpo d’occhio. Su Orford Road, invece, s’incontra chi va a fare la spesa, chi si ferma a mangiare e chi sta semplicemente tornando a casa. È una buona pausa fra il corridoio coperto del mercato e le pareti stipate del capannone. Per qualche minuto conviene guardare come si incrociano le strade. Con un po’ di tempo in più, puoi fermarti a St Mary’s senza aggiungere un’altra tappa dall’altra parte del quartiere. La posizione della chiesa accanto all’Ancient House aiuta a leggere il vecchio centro del Village. Se è aperta e hai tempo, entra. Da Church Lane si coglie già il rapporto fra i due edifici, e il passaggio verso il complesso industriale acquista più senso. È la parte della passeggiata in cui vale di più andare piano, anche perché buona parte di quel che c’è da vedere è per strada. Insegne accese a Shernhall Street Da Church Lane continua verso il Ravenswood Industrial Estate e cerca God’s Own Junkyard. Chris Bracey costruiva e collezionava neon e recuperava insegne pubblicitarie e oggetti di scena destinati a sparire. Scegli un’insegna e prova a immaginarla al suo posto originario. Per strada doveva farsi leggere in pochi secondi. Qui puoi fermarti e vedere come era fatta. Comincia dalla facciata. Sul muro di mattoni bianchi della fotografia si distinguono già parecchi modi di disegnare le scritte. Alcune indicano qualcosa, altre reclamizzano un locale o attirano l’occhio solo per come sono fatte. Dovevano contendersi l’attenzione, e si capisce anche osservandole alla distanza di pochi passi. All’interno segui con gli occhi il tubo di un’insegna e guarda come lo hanno piegato per formare le lettere. Poi chiediti che differenza ci sia fra una scritta fatta per farsi vedere da chi cammina e una pensata per comparire in un film. La raccolta mette vicini oggetti nati per usi diversi. Qui puoi guardarli uno alla volta e decidere da solo dove soffermarti. Il mercato prima dei neon Venerdì e sabato sono i giorni in cui normalmente trovi aperte entrambe le tappe al coperto. Parti dal mercato, dove gli orari delle singole botteghe possono variare, e lascia il capannone per ultimo. Prima di partire verifica eventuali cambiamenti sui siti dei due gestori. La domenica puoi comunque passeggiare per il Village e arrivare ai neon, mentre il mercato è chiuso. Meglio un pomeriggio con un po’ di margine che tre soste di corsa. Se hai tempo in più, spendilo prima al mercato. L’Ancient House si vede dalla strada e il Village è un buon posto per una sosta. Dopo il capannone puoi tornare verso la stazione di Walthamstow Central.",
+      "updated_at": "2026-12-01T10:14:02Z"
     },
     {
       "id": "article:wandle-trail:it",
@@ -922,143 +3058,148 @@
       "updated_at": "2026-10-09T11:22:35+01:00"
     },
     {
-      "id": "event:riles-all-love-bsmt-2026:it",
+      "id": "event:upminster-windmill-open-day-2026:it",
       "type": "event",
       "locale": "it",
-      "title": "Rilès: ALL LOVE alla BSMT Gallery",
-      "summary": "ven 27 nov · BSMT Gallery · Gratuito — Dalla vetrina della BSMT, Rilès copia a mano la Bibbia di giorno e compone un nuovo album nella stessa stanza ogni sera: una performance di durata fatta di ripetizione e attenzione.",
-      "url": "/it/eventi/#event-riles-all-love-bsmt-2026",
-      "tags": [
-        "Arte e design",
-        "Gratuito",
-        "Hackney",
-        "free"
-      ],
-      "keywords": [
-        "BSMT Gallery",
-        "529 Kingsland Road, London",
-        "E8 4AR",
-        "Hackney",
-        "evento eventi questa settimana weekend gratuito economico"
-      ],
-      "content": "Dalla vetrina della BSMT, Rilès copia a mano la Bibbia di giorno e compone un nuovo album nella stessa stanza ogni sera: una performance di durata fatta di ripetizione e attenzione.",
-      "updated_at": "2026-11-26T15:06:06+00:00",
-      "expires_at": "2026-11-27T22:15:00+00:00"
-    },
-    {
-      "id": "event:london-museum-smithfield-opening-2026:it",
-      "type": "event",
-      "locale": "it",
-      "title": "Il London Museum apre a Smithfield",
-      "summary": "sab 28 nov · London Museum · Gratuito — Il museo della città inaugura una nuova fase nel restaurato General Market vittoriano di Smithfield, tra collezioni londinesi e architettura del mercato, con apertura serale speciale.",
-      "url": "/it/eventi/#event-london-museum-smithfield-opening-2026",
+      "title": "Mercatino e apertura del mulino di Upminster",
+      "summary": "sab 19 dic · Upminster Windmill · Gratuito — Il mulino restaurato di Upminster apre per un mercatino locale, musica stagionale e accesso al giardino; con £6 si sale in autonomia tra i suoi ingranaggi.",
+      "url": "/it/eventi/#event-upminster-windmill-open-day-2026",
       "tags": [
         "Patrimonio e storia",
         "Gratuito",
-        "City of London",
+        "Havering",
         "free"
       ],
       "keywords": [
-        "London Museum",
-        "General Market, West Smithfield, London",
-        "EC1A 9AG",
-        "City of London",
+        "Upminster Windmill",
+        "88 St Mary's Lane, Upminster, London",
+        "RM14 2QL",
+        "Havering",
         "evento eventi questa settimana weekend gratuito economico"
       ],
-      "content": "Il museo della città inaugura una nuova fase nel restaurato General Market vittoriano di Smithfield, tra collezioni londinesi e architettura del mercato, con apertura serale speciale.",
-      "updated_at": "2026-11-26T15:06:06+00:00",
-      "expires_at": "2026-11-28T23:15:00+00:00"
+      "content": "Il mulino restaurato di Upminster apre per un mercatino locale, musica stagionale e accesso al giardino; con £6 si sale in autonomia tra i suoi ingranaggi.",
+      "updated_at": "2026-12-17T10:56:24+00:00",
+      "expires_at": "2026-12-19T15:15:00+00:00"
     },
     {
-      "id": "event:studio-pottery-open-studio-2026:it",
+      "id": "event:ashes-and-architecture-crypt-2026:it",
       "type": "event",
       "locale": "it",
-      "title": "Weekend di studi aperti da Studio Pottery London",
-      "summary": "sab 28 nov · Studio Pottery London · Gratuito — Uno studio di ceramica attivo a Belgravia apre per un solo weekend, mettendo il pubblico a contatto con 30 artisti, i loro processi e le opere fatte a mano nel luogo di produzione.",
-      "url": "/it/eventi/#event-studio-pottery-open-studio-2026",
+      "title": "Ashes & Architecture nella cripta",
+      "summary": "sab 19 dic · The Crypt Gallery at St Pancras Church · Gratuito — Un'installazione di un solo giorno porta musica, poesia, film, abiti e manufatti nelle volte in mattoni sotto St Pancras Church; la visita diurna è gratuita e senza prenotazione.",
+      "url": "/it/eventi/#event-ashes-and-architecture-crypt-2026",
       "tags": [
         "Arte e design",
         "Gratuito",
-        "City of Westminster",
+        "Camden",
         "free"
       ],
       "keywords": [
-        "Studio Pottery London",
-        "29 Eccleston Place, London",
-        "SW1W 9NF",
-        "City of Westminster",
+        "The Crypt Gallery at St Pancras Church",
+        "165 Euston Road, London",
+        "NW1 2BA",
+        "Camden",
         "evento eventi questa settimana weekend gratuito economico"
       ],
-      "content": "Uno studio di ceramica attivo a Belgravia apre per un solo weekend, mettendo il pubblico a contatto con 30 artisti, i loro processi e le opere fatte a mano nel luogo di produzione.",
-      "updated_at": "2026-11-26T15:06:06+00:00",
-      "expires_at": "2026-11-29T17:15:00+00:00"
+      "content": "Un'installazione di un solo giorno porta musica, poesia, film, abiti e manufatti nelle volte in mattoni sotto St Pancras Church; la visita diurna è gratuita e senza prenotazione.",
+      "updated_at": "2026-12-17T10:56:24+00:00",
+      "expires_at": "2026-12-19T17:15:00+00:00"
     },
     {
-      "id": "event:cody-dock-frost-fair-2026:it",
+      "id": "event:winter-solstice-family-festival-2026:it",
       "type": "event",
       "locale": "it",
-      "title": "Frost Fair a Cody Dock",
-      "summary": "sab 28 nov · Cody Dock · Gratuito — Cody Dock riprende la tradizione delle fiere sul Tamigi gelato lungo il basso Lea, con artigiani locali, laboratori, musica, una processione di lanterne e una nuova installazione in ferro.",
-      "url": "/it/eventi/#event-cody-dock-frost-fair-2026",
+      "title": "Festival familiare del solstizio d'inverno",
+      "summary": "sab 19 dic · National Maritime Museum · Gratuito — A Greenwich, danze ceilidh, racconti, lanterne e marionette d'ombra si uniscono alle osservazioni del Sole e della Luna in un'intera giornata gratuita e senza prenotazione.",
+      "url": "/it/eventi/#event-winter-solstice-family-festival-2026",
       "tags": [
         "Cultura locale",
         "Gratuito",
-        "Newham",
+        "Greenwich",
         "free"
       ],
       "keywords": [
-        "Cody Dock",
-        "11c South Crescent, London",
-        "E16 4TL",
-        "Newham",
+        "National Maritime Museum",
+        "Romney Road, Greenwich, London",
+        "SE10 9NF",
+        "Greenwich",
         "evento eventi questa settimana weekend gratuito economico"
       ],
-      "content": "Cody Dock riprende la tradizione delle fiere sul Tamigi gelato lungo il basso Lea, con artigiani locali, laboratori, musica, una processione di lanterne e una nuova installazione in ferro.",
-      "updated_at": "2026-11-26T15:06:06+00:00",
-      "expires_at": "2026-11-28T17:15:00+00:00"
+      "content": "A Greenwich, danze ceilidh, racconti, lanterne e marionette d'ombra si uniscono alle osservazioni del Sole e della Luna in un'intera giornata gratuita e senza prenotazione.",
+      "updated_at": "2026-12-17T10:56:24+00:00",
+      "expires_at": "2026-12-19T17:15:00+00:00"
     },
     {
-      "id": "event:wallace-collection-festive-late-2026:it",
+      "id": "event:future-festival-migration-2026:it",
       "type": "event",
       "locale": "it",
-      "title": "Apertura serale festiva della Wallace Collection",
-      "summary": "sab 28 nov · The Wallace Collection · Gratuito — Hertford House resta aperta dopo l'orario con musica, tour della collezione, laboratori di carta e armature da provare, mentre le sale storiche si vestono d'inverno.",
-      "url": "/it/eventi/#event-wallace-collection-festive-late-2026",
+      "title": "The Future Festival",
+      "summary": "sab 19 dic · The Albany · Gratuito — Il gruppo giovani del Migration Museum porta all'Albany ricamo palestinese, danze ghanesi e latinoamericane, musica dal vivo, laboratori sull'identità e cibo srilankese gratuito.",
+      "url": "/it/eventi/#event-future-festival-migration-2026",
       "tags": [
-        "Arte e design",
+        "Cultura locale",
         "Gratuito",
-        "City of Westminster",
+        "Lewisham",
         "free"
       ],
       "keywords": [
-        "The Wallace Collection",
-        "Hertford House, Manchester Square, London",
-        "W1U 3BN",
-        "City of Westminster",
+        "The Albany",
+        "Douglas Way, Deptford, London",
+        "SE8 4AG",
+        "Lewisham",
         "evento eventi questa settimana weekend gratuito economico"
       ],
-      "content": "Hertford House resta aperta dopo l'orario con musica, tour della collezione, laboratori di carta e armature da provare, mentre le sale storiche si vestono d'inverno.",
-      "updated_at": "2026-11-26T15:06:06+00:00",
-      "expires_at": "2026-11-28T21:15:00+00:00"
+      "content": "Il gruppo giovani del Migration Museum porta all'Albany ricamo palestinese, danze ghanesi e latinoamericane, musica dal vivo, laboratori sull'identità e cibo srilankese gratuito.",
+      "updated_at": "2026-12-17T10:56:24+00:00",
+      "expires_at": "2026-12-19T18:15:00+00:00"
     },
     {
-      "id": "article:oyster-contactless-family:it",
-      "type": "article",
+      "id": "event:olympic-park-lantern-walk-2026:it",
+      "type": "event",
       "locale": "it",
-      "title": "Oyster o contactless a Londra? La scelta per le famiglie",
-      "summary": "L’età dei bambini, le date del soggiorno e le carte che hai già possono cambiare la scelta.",
-      "url": "/it/journal/oyster-o-contactless-famiglie-londra/",
+      "title": "Light Up the Season: passeggiata con le lanterne",
+      "summary": "sab 19 dic · Timber Lodge Café · Gratuito — Si costruisce una lanterna di carta al Timber Lodge, poi si cammina al crepuscolo con il quartiere nel nord del Queen Elizabeth Olympic Park: tutto gratuito e senza biglietto.",
+      "url": "/it/eventi/#event-olympic-park-lantern-walk-2026",
       "tags": [
-        "Oyster",
-        "contactless",
-        "TfL"
+        "Community",
+        "Gratuito",
+        "Newham",
+        "free"
       ],
       "keywords": [
-        "Londra pratica · Trasporti",
-        "Oyster o contactless a Londra con bambini | London Advanced"
+        "Timber Lodge Café",
+        "1A Honour Lea Avenue, Queen Elizabeth Olympic Park, London",
+        "E20 1DY",
+        "Newham",
+        "evento eventi questa settimana weekend gratuito economico"
       ],
-      "content": "Per un soggiorno nelle zone 1–2, parti dall’età dei bambini. In una famiglia con due adulti, un bambino di 10 anni e uno di 13, gli adulti possono pagare con due carte contactless separate, il più piccolo può viaggiare gratis sui servizi previsti se accompagnato e il tredicenne può usare una Oyster con lo sconto Young Visitor. Confronta i costi per le tue date. Adulti: usa sempre la stessa carta o lo stesso dispositivo Il contactless è comodo se la carta è accettata da TfL. Ogni adulto deve avere il proprio mezzo di pagamento e, nei viaggi in cui serve anche il tocco in uscita, deve usare lo stesso dispositivo o la stessa carta usati in entrata. La carta fisica e il telefono su cui l’hai memorizzata possono essere trattati come due mezzi di pagamento distinti. Con una carta estera, controlla anche eventuali commissioni della banca. Meno di 11 anni: verifica su quali servizi si viaggia gratis Su Tube, DLR, London Overground ed Elizabeth line, i bambini sotto gli 11 anni possono viaggiare gratis se accompagnati da un adulto pagante, entro i limiti previsti da TfL. La regola può cambiare sui treni National Rail. Verifica le condizioni per i bambini se l’itinerario prevede treni fuori dalla rete TfL. Da 11 a 15 anni: chiedi lo sconto Young Visitor Un addetto TfL può caricare lo sconto Young Visitor sulla Oyster del ragazzo. Per un massimo di 14 giorni, lo sconto dimezza le tariffe pay as you go e i relativi tetti rispetto a quelli per adulti. Una carta contactless normale non applica questo sconto. Se devi acquistare una Oyster, includi il costo della carta e considera quanto credito potrebbe rimanere a fine soggiorno. Il tetto settimanale segue il calendario La settimana tariffaria TfL va da lunedì a domenica. Un soggiorno da giovedì a martedì attraversa due settimane tariffarie. Per una visita di più giorni, confronta il totale previsto, la somma da caricare sulla Oyster e il credito residuo. Le stime del calcolatore coprono le zone 1–2 e presumono viaggi sufficienti a raggiungere il tetto giornaliero. Per una corsa precisa, anche da o verso un aeroporto, usa il Single Fare Finder di TfL. Apri il calcolatore Oyster e contactless per il tuo soggiorno.",
-      "updated_at": "2026-12-11T13:20:00Z"
+      "content": "Si costruisce una lanterna di carta al Timber Lodge, poi si cammina al crepuscolo con il quartiere nel nord del Queen Elizabeth Olympic Park: tutto gratuito e senza biglietto.",
+      "updated_at": "2026-12-17T10:56:24+00:00",
+      "expires_at": "2026-12-19T19:15:00+00:00"
+    },
+    {
+      "id": "event:banqueting-house-open-day-2026:it",
+      "type": "event",
+      "locale": "it",
+      "title": "Apertura invernale della Banqueting House",
+      "summary": "dom 20 dic · Banqueting House · £10 adults; £8 concessions; kids free — L'ultima apertura invernale svela l'edificio di Inigo Jones sopravvissuto al palazzo di Whitehall, dal soffitto di Rubens alla sala da bere reale nelle volte; l'ingresso adulto costa £10.",
+      "url": "/it/eventi/#event-banqueting-house-open-day-2026",
+      "tags": [
+        "Patrimonio e storia",
+        "£10 adults; £8 concessions; kids free",
+        "Westminster",
+        "cheap"
+      ],
+      "keywords": [
+        "Banqueting House",
+        "Whitehall, London",
+        "SW1A 2ER",
+        "Westminster",
+        "evento eventi questa settimana weekend gratuito economico"
+      ],
+      "content": "L'ultima apertura invernale svela l'edificio di Inigo Jones sopravvissuto al palazzo di Whitehall, dal soffitto di Rubens alla sala da bere reale nelle volte; l'ingresso adulto costa £10.",
+      "updated_at": "2026-12-17T10:56:24+00:00",
+      "expires_at": "2026-12-20T16:15:00+00:00"
     }
   ]
 }

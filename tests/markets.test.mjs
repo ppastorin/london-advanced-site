@@ -88,8 +88,19 @@ test('date ranges are inclusive, accept one bound and safely reorder reversed bo
  assert.ok(result.every(m=>m.date>='2026-12-01'&&m.date<='2026-12-07'));
 });
 test('cards escape untrusted fields and distinguish missing hours and category graphics',()=>{
- const m={...all.find(m=>m.id==='growing'),name:'<img onerror=alert(1)>',description:{en:'<script>bad</script>',it:'Test'}};
- const html=marketCard(m,'en','2026-11-20');assert.ok(!html.includes('<script>'));assert.match(html,/&lt;img/);assert.match(html,/Check organiser for hours/);assert.match(html,/Category illustration/);assert.match(html,/Regular schedule/);assert.doesNotMatch(html,/undefined/);
+ const m={...all.find(m=>m.id==='slc-newcross'&&m.date==='2027-03-07'),name:'<img onerror=alert(1)>',description:{en:'<script>bad</script>',it:'Test'}};
+ const html=marketCard(m,'en','2026-11-20');assert.ok(!html.includes('<script>'));assert.match(html,/&lt;img/);assert.match(html,/Check organiser for hours/);assert.match(html,/Category illustration/);assert.match(html,/Announced date/);assert.doesNotMatch(html,/undefined/);
+});
+
+test('fortnightly refresh extends verified coverage and keeps announced dates separate',()=>{
+ assert.equal(feed.updated,'2026-12-18');assert.equal(feed.coverageEnd,'2027-03-31');
+ const growing=all.find(m=>m.id==='growing'&&m.date==='2027-03-06');
+ assert.equal(growing.start,'10:00');assert.equal(growing.end,'14:30');assert.equal(growing.evidence,'regular');
+ assert.ok(all.some(m=>m.id==='hall-sun'&&m.date==='2027-01-03'&&m.evidence==='announced'));
+ assert.ok(all.some(m=>m.id==='peckham'&&m.date==='2027-02-14'&&m.evidence==='announced'));
+ assert.ok(all.some(m=>m.id==='slc-beckenham-spring'&&m.date==='2027-03-29'&&m.evidence==='announced'));
+ assert.ok(all.some(m=>m.id==='adams-antiques'&&m.date==='2027-12-12'&&m.evidence==='announced'));
+ assert.ok(!all.some(m=>m.id==='giant'&&m.date==='2027-03-07'));
 });
 test('bilingual pages are paired, indexable and linked to real related routes',async()=>{
  for(const [locale,route,other] of [['en','markets','it/strumenti/mercati'],['it','it/strumenti/mercati','markets']]) {
