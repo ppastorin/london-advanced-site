@@ -237,7 +237,7 @@ section[id] { scroll-margin-top: 76px; }
   border-top: 8px solid var(--red);
 }
 .calendar-promo-image { min-height: 360px; padding: clamp(22px, 3.5vw, 50px); display: grid; place-items: center; background: #2a2928; }
-.calendar-promo-image img { width: 100%; max-height: 460px; object-fit: contain; box-shadow: 0 18px 44px rgba(0,0,0,.34); }
+.calendar-promo-image img { width: 100%; height: auto !important; aspect-ratio: 1384 / 1096; max-height: 460px; object-fit: contain; box-shadow: 0 18px 44px rgba(0,0,0,.34); }
 .calendar-promo-copy { padding: clamp(44px, 6vw, 94px); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
 .calendar-promo-copy .eyebrow { color: #f2a8a2; }
 .calendar-promo-copy h2 { max-width: 780px; margin: 16px 0 22px; font: 400 clamp(44px, 6vw, 78px)/.98 var(--serif); }
@@ -255,7 +255,7 @@ section[id] { scroll-margin-top: 76px; }
 .photo-promo-button { color: #fff; background: var(--ink); border-color: var(--ink); }
 .photo-promo-button:hover { background: var(--red); border-color: var(--red); }
 .photo-promo-image { min-height: 390px; padding: clamp(22px, 4vw, 58px); display: grid; place-items: center; background: #d3b77b; }
-.photo-promo-image img { width: 100%; max-height: 470px; object-fit: contain; box-shadow: 0 18px 44px rgba(58,40,17,.28); }
+.photo-promo-image img { width: 100%; height: auto !important; aspect-ratio: 1075 / 796; max-height: 470px; object-fit: contain; box-shadow: 0 18px 44px rgba(58,40,17,.28); }
 
 .tools { border-top: 1px solid var(--line); }
 .section-heading { max-width: 600px; margin-bottom: 34px; }
