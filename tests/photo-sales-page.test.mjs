@@ -24,5 +24,7 @@ test("the bilingual photography campaign links to accurate Payhip offers", async
   assert.ok(sitemap.includes("https://www.londonadvanced.com/photos/"));
   assert.ok(sitemap.includes("https://www.londonadvanced.com/it/fotografie/"));
   assert.ok(css.includes("@media (max-width: 600px)"));
+  assert.match(css, /height:\s*auto\s*!important/);
+  assert.ok(css.includes("aspect-ratio: 1075 / 796"));
   await access("dist/photos/photos.css");
 });
