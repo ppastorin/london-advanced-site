@@ -41,10 +41,10 @@ export function normaliseRailService(item,detail){
 }
 export function filterRail(rows,selection){const list=array(rows).filter(r=>r.destination&&r.scheduled);return selection.mode==='platform'?list.filter(r=>r.platform&&r.platform.toUpperCase()===selection.platform.toUpperCase()).slice(0,3):list.slice(0,5);}
 // Cache only upstream public transport data, never authenticated responses or cookies.
-export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.default,now=Date.now}={}){
+export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.default,now=Date.now,cacheOrigin='https://www.londonadvanced.com'}={}){
  const inFlight=new Map();
  async function cached(key,ttl,load){
-  const req=new Request(`https://www.londonadvanced.com/__departure-desk-cache/${encodeURIComponent(key)}`);
+  const req=new Request(`${cacheOrigin}/__departure-desk-cache/${encodeURIComponent(key)}`);
   if(cache){try{const hit=await cache.match(req);if(hit)return await hit.json();}catch{}}
   if(inFlight.has(key))return inFlight.get(key);
   const pending=(async()=>{const value=await load();if(cache){try{await cache.put(req,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json','Cache-Control':`public, max-age=${ttl}`}}));}catch{}}return value;})();
@@ -63,7 +63,7 @@ export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.de
  }
  // Shared per-colo cooldown across every TfL endpoint, scoped to anonymous vs
  // configured key. Do not retry a 429 repeatedly from independently refreshing boards.
- const tflCooldown=new Request('https://www.londonadvanced.com/__departure-desk-cache/tfl-backoff-v1-'+(env.LA_TFL_APP_KEY?'keyed':'anonymous'));
+ const tflCooldown=new Request(cacheOrigin+'/__departure-desk-cache/tfl-backoff-v1-'+(env.LA_TFL_APP_KEY?'keyed':'anonymous'));
  let tflRetryAt=0;
  const tfl=async path=>{
   let blockedUntil=tflRetryAt;

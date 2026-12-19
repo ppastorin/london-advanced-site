@@ -1,5 +1,6 @@
 // Isolated review environment only. Never import this file into the production Worker.
 import {handleDepartureDesk} from '../../worker/departure-desk/index.mjs';
+import {createProviders} from '../../worker/departure-desk/providers.mjs';
 const cookieName='__Host-la_dd_preview';
 const encoder=new TextEncoder();
 const EN='/departure-desk/',IT='/it/strumenti/tabelloni-partenze/';
@@ -51,7 +52,7 @@ export function createPreviewHandler(assets,{now=Date.now,providers,expectedOrig
   const authenticate=async req=>json({member:await session(req,env,now())?{profile:{state:'active'}}:null});
   if(path==='/api/account/session')return request.method==='GET'?authenticate(request):json({error:'method_not_allowed'},405);
   if(path.startsWith('/api/account/departure-desk/')){
-   const resp=await handleDepartureDesk(request,env,{authenticate,...(providers?{providers}:{})});
+   const resp=await handleDepartureDesk(request,env,{authenticate,providers:providers||createProviders(env,{cacheOrigin:expectedOrigin||url.origin})});
    const h=new Headers(resp.headers);h.set('X-Robots-Tag','noindex, nofollow');return new Response(resp.body,{status:resp.status,headers:h});
   }
   if(request.method!=='GET'&&request.method!=='HEAD')return json({error:'method_not_allowed'},405);
