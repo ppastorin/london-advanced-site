@@ -31,3 +31,11 @@ test('reviewer access is distinct from production membership, authenticated, ori
  const logout=await post('/preview/logout/','');assert.match(logout.headers.get('Set-Cookie'),/Max-Age=0/);
  time=start+3600001;assert.equal((await get(api+'catalogue',cookie)).status,401);assert.equal((await post('/preview/access/','code='+code)).status,403);
 });
+test('native form pages preserve same-origin Origin without leaking referrers to external sites',async()=>{
+ for(const route of ['/preview/access/','/preview/access/?lang=it','/departure-desk/','/it/strumenti/tabelloni-partenze/']){
+  const page=await get(route);assert.equal(page.headers.get('Referrer-Policy'),'same-origin');
+ }
+ assert.equal((await get('/api/account/session')).headers.get('Referrer-Policy'),'no-referrer');
+ // A privacy-stripped or cross-site request is still rejected, with readable recovery guidance.
+ const blocked=await post('/preview/access/','code=invalid','null');assert.equal(blocked.status,403);assert.match(await blocked.text(),/Open the preview directly in a new browser tab/);
+});
