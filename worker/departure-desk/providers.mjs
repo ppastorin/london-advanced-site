@@ -23,7 +23,8 @@ export function marketplaceUrl(raw,kind,value){
 const clean=(value,max=180)=>String(value??'').replace(/[\x00-\x1f\x7f]/g,' ').trim().slice(0,max);
 const array=value=>Array.isArray(value)?value:[];
 const current=()=>new Date().toISOString();
-export class FeedError extends Error { constructor(code){super(code);this.code=code;} }
+export class FeedError extends Error { constructor(code,retryAfter=0){super(code);this.code=code;this.retryAfter=retryAfter;} }
+function retrySeconds(value){const numeric=Number(value);const seconds=value&&Number.isFinite(numeric)?numeric:value?(Date.parse(value)-Date.now())/1000:120;return Math.min(900,Math.max(60,Math.ceil(Number.isFinite(seconds)?seconds:120)));}
 export function normaliseTube(rows,selection,now=Date.now()){
  const arrivals=array(rows).filter(r=>r.lineId===selection.line && (selection.direction==='northbound'?/northbound/i.test(r.platformName??''):r.direction===selection.direction))
   .map(r=>({destination:clean(r.destinationName??r.towards).replace(/ Underground Station$/i,''), expectedAt:Number.isFinite(Date.parse(r.expectedArrival))?Date.parse(r.expectedArrival):Number.isFinite(r.timeToStation)?now+Math.max(0,r.timeToStation)*1000:NaN,
@@ -55,11 +56,28 @@ export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.de
   const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);
   try{
    let response;try{response=await fetchImpl(url,{headers:{Accept:'application/json',...headers},signal:controller.signal,redirect:'manual'});}catch{throw new FeedError('source_unavailable');}
+   if(response.status===429)throw new FeedError('source_rate_limited',retrySeconds(response.headers.get('Retry-After')));
    if(!response.ok)throw new FeedError(response.status===401||response.status===403?'source_not_authorised':'source_unavailable');
    try{return await response.json();}catch{throw new FeedError('source_unavailable');}
   }finally{clearTimeout(timer);}
  }
- const tfl=async path=>{const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);return json(url.toString());};
+ // Shared per-colo cooldown across every TfL endpoint, scoped to anonymous vs
+ // configured key. Do not retry a 429 repeatedly from independently refreshing boards.
+ const tflCooldown=new Request('https://www.londonadvanced.com/__departure-desk-cache/tfl-backoff-v1-'+(env.LA_TFL_APP_KEY?'keyed':'anonymous'));
+ let tflRetryAt=0;
+ const tfl=async path=>{
+  let blockedUntil=tflRetryAt;
+  if(cache){try{const hit=await cache.match(tflCooldown);if(hit)blockedUntil=Math.max(blockedUntil,Number(await hit.text())||0);}catch{}}
+  if(blockedUntil>now())throw new FeedError('source_rate_limited',Math.ceil((blockedUntil-now())/1000));
+  const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);
+  try{return await json(url.toString());}catch(err){
+   if(err instanceof FeedError&&err.code==='source_rate_limited'){
+    tflRetryAt=now()+err.retryAfter*1000;
+    if(cache){try{await cache.put(tflCooldown,new Response(String(tflRetryAt),{headers:{'Cache-Control':'public, max-age='+err.retryAfter}}));}catch{}}
+   }
+   throw err;
+  }
+ };
  const useRdm=!!(env.LA_RDM_BOARD_URL||env.LA_RDM_BOARD_KEY||env.LA_RDM_DETAILS_URL||env.LA_RDM_DETAILS_KEY);
  const legacyRail=async path=>{if(!env.LA_DARWIN_USERNAME||!env.LA_DARWIN_PASSWORD)throw new FeedError('rail_not_configured');const credentials=btoa(`${env.LA_DARWIN_USERNAME}:${env.LA_DARWIN_PASSWORD}`);return json(DARWIN+path,{Authorization:`Basic ${credentials}`});};
  const railBoard=async station=>{if(!useRdm)return legacyRail(`/GetDepartureBoard/${station}?numRows=120&timeOffset=0&timeWindow=120`);if(!env.LA_RDM_BOARD_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_BOARD_URL||RDM_ENDPOINTS.board,'board',station);url.search=new URLSearchParams({numRows:'120',timeOffset:'0',timeWindow:'120'}).toString();return json(url.toString(),{'x-apikey':env.LA_RDM_BOARD_KEY});};

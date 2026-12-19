@@ -37,3 +37,14 @@ test('RDM smoke check uses all three credentials separately and reports only sum
 test('RDM probe safely fails closed with no credentials, unexpected station schema or invalid host',async()=>{const {probeRdm,summariseStationReference}=await import('../scripts/check-departure-desk-rdm.mjs');let called=0;const p=await probeRdm({LA_RDM_STATIONS_KEY:'fake',LA_RDM_STATIONS_URL:'https://example.com/stations'},{fetchImpl:async()=>{called++;throw Error('must not fetch');}});assert.equal(p.ok,false);assert.equal(p.knowledgebase.reason,'invalid_endpoint');assert.equal(called,0);assert.equal(summariseStationReference({unexpected:[]}).reason,'unrecognised_station_schema');assert.equal(summariseStationReference([{crs:'CLJ'}]).ok,false);});
 
 test('Worker transport rejects redirects without forwarding any credential',async()=>{let calls=0;const p=createProviders({LA_RDM_BOARD_KEY:'fake-key'},{cache:null,fetchImpl:async(url,opts)=>{calls++;assert.equal(opts.redirect,'manual');assert.ok(opts.signal instanceof AbortSignal);return new Response(null,{status:302,headers:{Location:'https://example.com/'} });}});await assert.rejects(p.rail({station:'CLJ',mode:'concourse'}),/source_unavailable/);assert.equal(calls,1);});
+test('TfL HTTP 429 cooldown blocks subsequent endpoints and survives across provider instances',async()=>{
+ const entries=new Map();const cache={match:async req=>entries.get(req.url)?.clone(),put:async(req,res)=>entries.set(req.url,res.clone())};
+ let calls=0,time=Date.parse('2026-12-19T23:00:00Z');
+ const fetchImpl=async()=>{calls++;return calls===1?new Response(null,{status:429,headers:{'Retry-After':'90'}}):Response.json([]);};
+ const a=createProviders({},{cache,fetchImpl,now:()=>time});
+ await assert.rejects(a.tubeStations(),/source_rate_limited/);
+ await assert.rejects(a.status(),/source_rate_limited/);
+ const b=createProviders({},{cache,fetchImpl,now:()=>time});
+ await assert.rejects(b.status(),/source_rate_limited/);assert.equal(calls,1);
+ time+=91000;assert.deepEqual((await b.status()).rows,[]);assert.equal(calls,2);
+});

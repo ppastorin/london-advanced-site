@@ -23,7 +23,7 @@ function adaptPage(source,locale,active){const it=locale==='it';const own=new Se
  const banner='<aside style="background:#e8eee8;color:#284733;padding:10px 16px;text-align:center;font:600 14px system-ui">'+(it?'Anteprima isolata — non è il sito pubblico.':'Isolated preview — not the public website.')+(active?' <form method="post" action="/preview/logout/?lang='+locale+'" style="display:inline"><button type="submit" style="font:inherit;color:#284733;background:none;border:0;text-decoration:underline;cursor:pointer">'+(it?'Esci dall’anteprima':'Sign out of preview')+'</button></form>':'')+'</aside>';
  const accessCopy=it?'Per provare le selezioni, usa il codice temporaneo dell’anteprima.':'To test the board selectors, use the temporary reviewer code.';
  const linkCopy=it?'Accesso anteprima':'Preview access';
- page=page.replace(/(<body[^>]*>)/,'$1'+banner).replace(/(<p id="dd-account-message">)[\s\S]*?(<\/p>)/,'$1'+accessCopy+'$2').replace(/(<a class="dd-button" href="\/preview\/access\/[^"]*">)[\s\S]*?(<\/a>)/,'$1'+linkCopy+'$2');
+ page=page.replace('id="departure-desk"','id="departure-desk" data-preview="true"').replace(/(<body[^>]*>)/,'$1'+banner).replace(/(<p id="dd-account-message">)[\s\S]*?(<\/p>)/,'$1'+accessCopy+'$2').replace(/(<a class="dd-button" href="\/preview\/access\/[^"]*">)[\s\S]*?(<\/a>)/,'$1'+linkCopy+'$2');
  return page;
 }
 export function createPreviewHandler(assets,{now=Date.now,providers,expectedOrigin}={}){

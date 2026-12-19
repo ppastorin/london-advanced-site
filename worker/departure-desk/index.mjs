@@ -27,7 +27,7 @@ export async function handleDepartureDesk(request,env,{authenticate,providers=cr
  if(session.member.profile?.state!=='active')return bad('account_unavailable',403,cookie);
  if(path==='catalogue'){
   if(url.search)return bad('invalid_request',400,cookie);
-  try{return respond({tube:await providers.tubeStations(),rail:terminalStations,railPlatforms:platformStations,platformReference},200,cookie);}catch{return respond({tube:[],rail:terminalStations,railPlatforms:platformStations,platformReference,tubeUnavailable:true},200,cookie);}
+  try{return respond({tube:await providers.tubeStations(),rail:terminalStations,railPlatforms:platformStations,platformReference},200,cookie);}catch(err){return respond({tube:[],rail:terminalStations,railPlatforms:platformStations,platformReference,tubeUnavailable:true,tubeUnavailableReason:err instanceof FeedError?err.code:'catalogue_unavailable'},200,cookie);}
  }
  if(path==='platforms'){
   const station=url.searchParams.get('station');
