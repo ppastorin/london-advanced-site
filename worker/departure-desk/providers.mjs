@@ -1,0 +1,65 @@
+import { tubeCatalogue, tubeLines } from '../../departure-desk/catalogue.mjs';
+const TFL='https://api.tfl.gov.uk';
+const DARWIN='https://realtime.nationalrail.co.uk/LDBWS/api/20220120';
+const clean=(value,max=180)=>String(value??'').replace(/[\x00-\x1f\x7f]/g,' ').trim().slice(0,max);
+const array=value=>Array.isArray(value)?value:[];
+const current=()=>new Date().toISOString();
+export class FeedError extends Error { constructor(code){super(code);this.code=code;} }
+export function normaliseTube(rows,selection,now=Date.now()){
+ const arrivals=array(rows).filter(r=>r.lineId===selection.line && (selection.direction==='northbound'?/northbound/i.test(r.platformName??''):r.direction===selection.direction))
+  .map(r=>({destination:clean(r.destinationName??r.towards).replace(/ Underground Station$/i,''), expectedAt:Number.isFinite(Date.parse(r.expectedArrival))?Date.parse(r.expectedArrival):Number.isFinite(r.timeToStation)?now+Math.max(0,r.timeToStation)*1000:NaN,
+    expiresAt:Date.parse(r.timeToLive)||null,platform:clean(r.platformName),id:clean(r.id||r.vehicleId)}))
+  .filter(r=>r.destination&&Number.isFinite(r.expectedAt)&&r.expectedAt>=now-15000&&(!r.expiresAt||r.expiresAt>now))
+  .sort((a,b)=>a.expectedAt-b.expectedAt);
+ const seen=new Set();return arrivals.filter(r=>{const key=r.id||`${r.destination}:${r.expectedAt}`;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,3);
+}
+export function normaliseRailService(item,detail){
+ const destination=array(item.destination).map(d=>clean(d.locationName)).filter(Boolean).join(' / ');
+ const calls=array(detail?.subsequentCallingPoints??item.subsequentCallingPoints).map(group=>array(group.callingPoint??group).map(c=>({name:clean(c.locationName),cancelled:c.isCancelled===true,scheduled:clean(c.st,12),expected:clean(c.et,20)})).filter(c=>c.name));
+ return {id:clean(item.serviceID,300),destination,scheduled:clean(item.std,12),expected:clean(item.etd,30),platform:clean(item.platform,10),operator:clean(item.operator),
+  cancelled:item.isCancelled===true,reason:clean(item.cancelReason||item.delayReason,350),length:Number.isInteger(item.length)&&item.length>0?item.length:null,callingGroups:calls,detailsAvailable:!!detail||Array.isArray(item.subsequentCallingPoints)};
+}
+export function filterRail(rows,selection){const list=array(rows).filter(r=>r.destination&&r.scheduled);return selection.mode==='platform'?list.filter(r=>r.platform&&r.platform.toUpperCase()===selection.platform.toUpperCase()).slice(0,3):list.slice(0,5);}
+// Cache only upstream public transport data, never authenticated responses or cookies.
+export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.default,now=Date.now}={}){
+ const inFlight=new Map();
+ async function cached(key,ttl,load){
+  const req=new Request(`https://www.londonadvanced.com/__departure-desk-cache/${encodeURIComponent(key)}`);
+  if(cache){try{const hit=await cache.match(req);if(hit)return await hit.json();}catch{}}
+  if(inFlight.has(key))return inFlight.get(key);
+  const pending=(async()=>{const value=await load();if(cache){try{await cache.put(req,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json','Cache-Control':`public, max-age=${ttl}`}}));}catch{}}return value;})();
+  inFlight.set(key,pending);try{return await pending;}finally{inFlight.delete(key);}
+ }
+ async function json(url,headers={}){
+  let response;try{response=await fetchImpl(url,{headers:{Accept:'application/json',...headers},signal:AbortSignal.timeout(8000)});}catch{throw new FeedError('source_unavailable');}
+  if(!response.ok)throw new FeedError(response.status===401||response.status===403?'source_not_authorised':'source_unavailable');
+  try{return await response.json();}catch{throw new FeedError('source_unavailable');}
+ }
+ const tfl=async path=>{const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);return json(url.toString());};
+ const rail=async path=>{if(!env.LA_DARWIN_USERNAME||!env.LA_DARWIN_PASSWORD)throw new FeedError('rail_not_configured');const credentials=btoa(`${env.LA_DARWIN_USERNAME}:${env.LA_DARWIN_PASSWORD}`);return json(DARWIN+path,{Authorization:`Basic ${credentials}`});};
+ return {
+  async tubeStations(){return cached('tube-zones-1-4-v1',86400,async()=>{
+   const all=[];let page=1;for(;page<=12;page++){
+    const response=await tfl(`/StopPoint/Mode/tube?page=${page}`);const stops=Array.isArray(response)?response:response?.stopPoints;
+    if(!Array.isArray(stops))throw new FeedError('catalogue_unavailable');
+    all.push(...stops);if(Array.isArray(response)||stops.length<1000||(Number.isFinite(response.total)&&all.length>=response.total))break;
+   }
+   if(page>12)throw new FeedError('catalogue_unavailable');
+   const stations=tubeCatalogue(all);if(!stations.length)throw new FeedError('catalogue_unavailable');return stations;
+  });},
+  async tube(selection){const data=await cached(`tfl-arrivals:${selection.station}`,15,()=>tfl(`/StopPoint/${encodeURIComponent(selection.station)}/Arrivals`));
+   if(!Array.isArray(data))throw new FeedError('source_unavailable');const directions={};for(const r of data){if(r.lineId===selection.line&&['inbound','outbound'].includes(r.direction)&&r.platformName)directions[r.direction]=clean(r.platformName);}return {mode:'tube',selection,rows:normaliseTube(data,selection,now()),directions,updatedAt:current(),source:'TfL'};},
+  async status(){const data=await cached('tfl-line-status',60,()=>tfl('/Line/Mode/tube/Status'));
+   if(!Array.isArray(data))throw new FeedError('source_unavailable');return {mode:'status',rows:data.filter(x=>tubeLines.includes(x.id)).map(x=>({line:clean(x.name),status:array(x.lineStatuses).map(y=>clean(y.statusSeverityDescription)).filter(Boolean).join(' / '),reason:array(x.lineStatuses).map(y=>clean(y.reason,500)).filter(Boolean).join(' ')})),updatedAt:current(),source:'TfL'};},
+  async rail(selection){const payload=await cached(`darwin-board:${selection.station}`,25,()=>rail(`/GetDepartureBoard/${selection.station}?numRows=120&timeOffset=0&timeWindow=120`));
+   if(!payload||typeof payload!=='object'||(!Array.isArray(payload.trainServices)&&payload.trainServices!=null))throw new FeedError('source_unavailable');
+   if(payload.areServicesAvailable===false)throw new FeedError('source_unavailable');
+   const services=array(payload.trainServices);const all=services.map(item=>normaliseRailService(item));
+   const selected=filterRail(all,selection);const rows=await Promise.all(selected.map(async x=>{
+    const item=services.find(s=>s.serviceID===x.id);if(!item?.serviceID||!x.id)return x;
+    try{const detail=await cached(`darwin-details:${encodeURIComponent(item.serviceID)}`,25,()=>rail(`/GetServiceDetails/${encodeURIComponent(item.serviceID)}`));return normaliseRailService(item,detail);}catch{return x;}
+   }));
+   return {mode:selection.mode,selection,rows,platforms:[...new Set(all.map(x=>x.platform).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en-GB',{numeric:true})),platformAvailable:payload.platformAvailable!==false,unassignedCount:all.filter(x=>!x.platform).length,updatedAt:payload.generatedAt||current(),source:'National Rail / Darwin'};
+  }
+ };
+}

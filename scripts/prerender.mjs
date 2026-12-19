@@ -10,6 +10,7 @@ import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
 import { buildSearch } from "./build-search.mjs";
 import { buildMemberAccounts } from "./build-member-accounts.mjs";
+import { buildDepartureDesk } from "./build-departure-desk.mjs";
 import { buildWorldStudio } from "./build-world-studio.mjs";
 import { buildSitemap } from "./build-sitemap.mjs";
 import { buildGuidePages } from "./build-guide-pages.mjs";
@@ -1076,6 +1077,7 @@ export async function prerender() {
   const memberStaging = process.argv.includes("--world-cuisines-staging");
   const restaurants = await buildWorldCuisines({ indexable: !includeDrafts && !workerPreview && !memberStaging });
   await buildMemberAccounts({ preview: true });
+  await buildDepartureDesk();
   await buildWorldStudio({ preview: true });
   await buildSearch({ restaurants });
   await buildLegalPages();
