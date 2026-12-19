@@ -1,14 +1,23 @@
 import { tubeCatalogue, tubeLines } from '../../departure-desk/catalogue.mjs';
 const TFL='https://api.tfl.gov.uk';
 const DARWIN='https://realtime.nationalrail.co.uk/LDBWS/api/20220120';
+// Public endpoints taken from the owner's actual RDM subscriptions (19 Dec 2026).
+// These URLs are not secrets. Each API key must be supplied as a server-only binding.
+export const RDM_ENDPOINTS=Object.freeze({
+ board:'https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepartureBoard/{crs}',
+ details:'https://api1.raildata.org.uk/1010-service-details1_2/LDBWS/api/20220120/GetServiceDetails/{serviceid}',
+ stations:'https://api1.raildata.org.uk/1010-nationalrail-knowledgebase-stations-feed-_json_---production5_0/stations'
+});
 // RDM products are versioned separately. Configure the exact subscription endpoints with
 // no credentials in the URL. Restrict key-bearing requests to the RDM API gateway.
 export function marketplaceUrl(raw,kind,value){
+ if(!['board','details','stations'].includes(kind))throw new FeedError('rail_not_configured');
  const names=kind==='board'?['GetDepartureBoard','GetDepBoardWithDetails']:['GetServiceDetails'];
  const template=String(raw??'').trim();
- const urlPattern=new RegExp(`/(?:${names.join('|')})(?:/\\{(?:crs|serviceID|serviceId)\\})?/?$`,'i');
+ const urlPattern=kind==='stations'?/\/stations\/?$/i:new RegExp(`/(?:${names.join('|')})(?:/\\{(?:crs|serviceID|serviceId)\\})?/?$`,'i');
  let u,pathname;try{u=new URL(template);pathname=decodeURIComponent(u.pathname);}catch{throw new FeedError('rail_not_configured');}
  if(u.protocol!=='https:'||!/^api[0-9]+\.raildata\.org\.uk$/i.test(u.hostname)||u.port||u.username||u.password||u.search||u.hash||!urlPattern.test(pathname))throw new FeedError('rail_not_configured');
+ if(kind==='stations')return u;
  u.pathname=pathname.replace(/\/\{(?:crs|serviceID|serviceId)\}\/?$/i,'').replace(/\/$/,'')+'/'+encodeURIComponent(value);return u;
 }
 const clean=(value,max=180)=>String(value??'').replace(/[\x00-\x1f\x7f]/g,' ').trim().slice(0,max);
@@ -48,10 +57,10 @@ export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.de
  const tfl=async path=>{const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);return json(url.toString());};
  const useRdm=!!(env.LA_RDM_BOARD_URL||env.LA_RDM_BOARD_KEY||env.LA_RDM_DETAILS_URL||env.LA_RDM_DETAILS_KEY);
  const legacyRail=async path=>{if(!env.LA_DARWIN_USERNAME||!env.LA_DARWIN_PASSWORD)throw new FeedError('rail_not_configured');const credentials=btoa(`${env.LA_DARWIN_USERNAME}:${env.LA_DARWIN_PASSWORD}`);return json(DARWIN+path,{Authorization:`Basic ${credentials}`});};
- const railBoard=async station=>{if(!useRdm)return legacyRail(`/GetDepartureBoard/${station}?numRows=120&timeOffset=0&timeWindow=120`);if(!env.LA_RDM_BOARD_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_BOARD_URL,'board',station);url.search=new URLSearchParams({numRows:'120',timeOffset:'0',timeWindow:'120'}).toString();return json(url.toString(),{'x-apikey':env.LA_RDM_BOARD_KEY});};
- const stationBoard=async station=>{const payload=await cached(`darwin-board:${useRdm?'rdm':'legacy'}:${station}`,25,()=>railBoard(station));if(!payload||typeof payload!=='object'||(!Array.isArray(payload.trainServices)&&payload.trainServices!=null)||payload.areServicesAvailable===false)throw new FeedError('source_unavailable');return payload;};
+ const railBoard=async station=>{if(!useRdm)return legacyRail(`/GetDepartureBoard/${station}?numRows=120&timeOffset=0&timeWindow=120`);if(!env.LA_RDM_BOARD_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_BOARD_URL||RDM_ENDPOINTS.board,'board',station);url.search=new URLSearchParams({numRows:'120',timeOffset:'0',timeWindow:'120'}).toString();return json(url.toString(),{'x-apikey':env.LA_RDM_BOARD_KEY});};
+ const stationBoard=async station=>{const payload=await cached(`darwin-board:${useRdm?'rdm':'legacy'}:${station}`,25,()=>railBoard(station));if(!payload||typeof payload!=='object'||(!Array.isArray(payload.trainServices)&&payload.trainServices!=null)||(!Array.isArray(payload.trainServices)&&!payload.crs&&!payload.locationName)||payload.areServicesAvailable===false)throw new FeedError('source_unavailable');return payload;};
  const announcedPlatforms=all=>[...new Set(all.map(x=>x.platform).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en-GB',{numeric:true}));
- const railDetail=async id=>{if(!useRdm)return legacyRail(`/GetServiceDetails/${encodeURIComponent(id)}`);if(!env.LA_RDM_DETAILS_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_DETAILS_URL,'details',id);return json(url.toString(),{'x-apikey':env.LA_RDM_DETAILS_KEY});};
+ const railDetail=async id=>{if(!useRdm)return legacyRail(`/GetServiceDetails/${encodeURIComponent(id)}`);if(!env.LA_RDM_DETAILS_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_DETAILS_URL||RDM_ENDPOINTS.details,'details',id);return json(url.toString(),{'x-apikey':env.LA_RDM_DETAILS_KEY});};
  return {
   async tubeStations(){return cached('tube-zones-1-4-v1',86400,async()=>{
    const all=[];let page=1;for(;page<=12;page++){
