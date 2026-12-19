@@ -1,4 +1,4 @@
-import { additionalPlatformStations } from "./platform-catalogue.mjs";
+import { additionalPlatformStations, platformReference } from "./platform-catalogue.mjs";
 // National Rail's official London Terminals group, plus the requested Clapham Junction.
 // https://www.nationalrail.co.uk/travel-information/travelling-in-london/
 export const terminalStations = Object.freeze([
@@ -33,6 +33,9 @@ export function tubeCatalogue(points){
  return [...result.values()].sort((a,b)=>a.name.localeCompare(b.name,'en-GB'));
 }
 
-// Platform mode has a separate catalogue so the broader London network can be added
-// without expanding the concourse whitelist. Explicit physical platforms supplement live allocations.
-export const platformStations=Object.freeze([...new Map([...terminalStations,...additionalPlatformStations.filter(s=>/^[A-Z]{3}$/.test(s.id)&&typeof s.name==="string"&&Array.isArray(s.platforms)&&s.platforms.every(p=>platformPattern.test(p)))].map(s=>[s.id,s])).values()].sort((a,b)=>a.name.localeCompare(b.name,"en-GB")));
+// Separate station scope for platform mode. Older BPLAN codes only provide provisional
+// suggestions; they never become confirmed physical platforms automatically.
+export { platformReference };
+const terminalNames=new Map(terminalStations.map(s=>[s.id,s.name]));
+const stationRefs=additionalPlatformStations.filter(s=>/^[A-Z]{3}$/.test(s.id)&&typeof s.name==='string'&&Array.isArray(s.platforms)&&s.platforms.every(p=>platformPattern.test(p))).map(s=>({...s,name:terminalNames.get(s.id)||s.name,referencePlatforms:(s.referencePlatforms||[]).filter(p=>platformPattern.test(p))}));
+export const platformStations=Object.freeze([...new Map([...terminalStations,...stationRefs].map(s=>[s.id,s])).values()].sort((a,b)=>a.name.localeCompare(b.name,'en-GB')));

@@ -1,4 +1,4 @@
-import { terminalStations, platformStations, fixedBoards, platformPattern } from '../../departure-desk/catalogue.mjs';
+import { terminalStations, platformStations, platformReference, fixedBoards, platformPattern } from '../../departure-desk/catalogue.mjs';
 import { createProviders, FeedError } from './providers.mjs';
 const prefix='/api/account/departure-desk/';
 const terminalMap=new Map(terminalStations.map(s=>[s.id,s.name]));
@@ -6,7 +6,7 @@ const platformMap=new Map(platformStations.map(s=>[s.id,s.name]));
 const allowedKeys={tube:['mode','station','line','direction'],platform:['mode','station','platform'],concourse:['mode','station'],status:['mode']};
 function respond(body,status=200,cookie){const headers=new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});if(cookie)headers.set('Set-Cookie',cookie);return Response.json(body,{status,headers});}
 const bad=(code,status,cookie)=>respond({error:code},status,cookie);
-function unavailable(selection,error){return {mode:selection.mode,selection,rows:[],source:selection.mode==='tube'?'TfL':'National Rail / Darwin',unavailable:error instanceof FeedError?error.code:'source_unavailable'};}
+function unavailable(selection,error){return {mode:selection.mode,selection,rows:[],source:['tube','status'].includes(selection.mode)?'TfL':'National Rail / Darwin',unavailable:error instanceof FeedError?error.code:'source_unavailable'};}
 async function board(providers,selection){try{return selection.mode==='tube'?await providers.tube(selection):selection.mode==='status'?await providers.status():await providers.rail(selection);}catch(err){return unavailable(selection,err);}}
 export async function handleDepartureDesk(request,env,{authenticate,providers=createProviders(env)}={}){
  const url=new URL(request.url);if(request.method!=='GET')return bad('method_not_allowed',405);
@@ -17,7 +17,7 @@ export async function handleDepartureDesk(request,env,{authenticate,providers=cr
   const entries=await Promise.all(Object.entries(fixedBoards).map(async ([key,s])=>{const result=await board(providers,s);const {platforms,directions,unassignedCount,...preview}=result;return [key,preview];}));
   return respond({boards:Object.fromEntries(entries)});
  }
- if(!['catalogue','board'].includes(path))return bad('not_found',404);
+ if(!['catalogue','board','platforms'].includes(path))return bad('not_found',404);
  if(typeof authenticate!=='function')return bad('account_service_unavailable',503);
  // Reuse the same verified London Advanced session and active account profile checks.
  let auth;try{auth=await authenticate(new Request(new URL('/api/account/session',url.origin),{headers:{Cookie:request.headers.get('Cookie')||''}}));}catch{return bad('account_service_unavailable',503);}
@@ -27,7 +27,12 @@ export async function handleDepartureDesk(request,env,{authenticate,providers=cr
  if(session.member.profile?.state!=='active')return bad('account_unavailable',403,cookie);
  if(path==='catalogue'){
   if(url.search)return bad('invalid_request',400,cookie);
-  try{return respond({tube:await providers.tubeStations(),rail:terminalStations,railPlatforms:platformStations},200,cookie);}catch{return respond({tube:[],rail:terminalStations,railPlatforms:platformStations,tubeUnavailable:true},200,cookie);}
+  try{return respond({tube:await providers.tubeStations(),rail:terminalStations,railPlatforms:platformStations,platformReference},200,cookie);}catch{return respond({tube:[],rail:terminalStations,railPlatforms:platformStations,platformReference,tubeUnavailable:true},200,cookie);}
+ }
+ if(path==='platforms'){
+  const station=url.searchParams.get('station');
+  if([...url.searchParams.keys()].some(k=>k!=='station')||url.searchParams.getAll('station').length!==1||!platformMap.has(station))return bad('invalid_selection',400,cookie);
+  try{return respond(await providers.railPlatforms(station),200,cookie);}catch(err){return respond({platforms:[],unavailable:err instanceof FeedError?err.code:'source_unavailable'},200,cookie);}
  }
  const mode=url.searchParams.get('mode');if(!Object.hasOwn(allowedKeys,mode)||[...url.searchParams.keys()].some(k=>!allowedKeys[mode].includes(k)||url.searchParams.getAll(k).length!==1))return bad('invalid_request',400,cookie);
  let selection={mode};const station=url.searchParams.get('station');
