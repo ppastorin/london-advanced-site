@@ -12,6 +12,7 @@ import json
 import re
 import zipfile
 from collections import defaultdict
+from contextlib import contextmanager
 from datetime import datetime
 from pathlib import Path
 
@@ -24,52 +25,69 @@ def parse_date(value):
     return datetime.strptime(value.strip(), '%d-%m-%Y %H:%M:%S').date()
 
 
-def parse_pif(archive):
-    """Use exactly one gzip or text member without extracting user-supplied paths."""
-    with zipfile.ZipFile(archive) as z:
-        members = [x for x in z.namelist() if x.endswith(('.txt.gz', '.txt'))]
-        if len(members) != 1:
-            raise ValueError('Expected exactly one PIF text file')
-        with z.open(members[0]) as member:
-            stream = gzip.GzipFile(fileobj=member) if members[0].endswith('.gz') else member
-            header = None
-            locations = set()
-            platforms = defaultdict(set)
-            count = 0
-            for raw in stream:
-                row = raw.decode('cp1252').rstrip('\r\n').split('\t')
-                typ = row[0]
-                if typ == 'PIF':
-                    if header is not None:
-                        raise ValueError('Duplicate PIF header')
-                    header = {k: parse_date(row[i]).isoformat() for k,i in [('validFrom',4),('validUntil',5),('generated',8)]}
-                    if header['validFrom'] > header['validUntil']:
-                        raise ValueError('Invalid PIF date range')
-                elif typ in ('LOC','PLT'):
-                    if header is None:
-                        raise ValueError('Missing PIF header')
-                    if typ == 'PLT':
-                        count += 1
-                    # Include records applicable anywhere in this extract's own period,
-                    # not records that merely exist in the file but had already expired.
-                    if row[1] != 'A' or not TIPLOC.fullmatch(row[2].strip()):
-                        continue
-                    start, end = row[4].strip(), row[5].strip()
-                    if start and parse_date(start).isoformat() > header['validUntil']:
-                        continue
-                    if end and parse_date(end).isoformat() < header['validFrom']:
-                        continue
-                    code = row[2].strip()
-                    if typ == 'LOC':
-                        locations.add(code)
-                    else:
-                        platform = row[3].strip().upper()
-                        if PLATFORM.fullmatch(platform):
-                            platforms[code].add(platform)
-            if header is None or count == 0:
-                raise ValueError('Missing header or platform records')
-    return header, locations, platforms, count
+@contextmanager
+def open_pif(archive):
+    """Stream a standalone PIF (.gz or .txt) or exactly one member of a ZIP."""
+    archive = Path(archive)
+    if archive.suffix.lower() == '.gz':
+        with gzip.open(archive, 'rb') as stream:
+            yield stream
+    elif archive.suffix.lower() == '.txt':
+        with archive.open('rb') as stream:
+            yield stream
+    else:
+        with zipfile.ZipFile(archive) as z:
+            members = [x for x in z.namelist() if x.endswith(('.txt.gz', '.txt'))]
+            if len(members) != 1:
+                raise ValueError('Expected exactly one PIF text file')
+            with z.open(members[0]) as member:
+                if members[0].endswith('.gz'):
+                    with gzip.GzipFile(fileobj=member) as stream:
+                        yield stream
+                else:
+                    yield member
 
+
+def parse_pif(archive):
+    """Read the header and applicable LOC/PLT records, without extracting paths."""
+    with open_pif(archive) as stream:
+        header = None
+        locations = set()
+        platforms = defaultdict(set)
+        count = 0
+        for raw in stream:
+            row = raw.decode('cp1252').rstrip('\r\n').split('\t')
+            typ = row[0]
+            if typ == 'PIF':
+                if header is not None:
+                    raise ValueError('Duplicate PIF header')
+                header = {k: parse_date(row[i]).isoformat() for k,i in [('validFrom',4),('validUntil',5),('generated',8)]}
+                if header['validFrom'] > header['validUntil']:
+                    raise ValueError('Invalid PIF date range')
+            elif typ in ('LOC','PLT'):
+                if header is None:
+                    raise ValueError('Missing PIF header')
+                if typ == 'PLT':
+                    count += 1
+                # Include records applicable anywhere in this extract's own period,
+                # not records that merely exist in the file but had already expired.
+                if row[1] != 'A' or not TIPLOC.fullmatch(row[2].strip()):
+                    continue
+                start, end = row[4].strip(), row[5].strip()
+                if start and parse_date(start).isoformat() > header['validUntil']:
+                    continue
+                if end and parse_date(end).isoformat() < header['validFrom']:
+                    continue
+                code = row[2].strip()
+                if typ == 'LOC':
+                    locations.add(code)
+                else:
+                    platform = row[3].strip().upper()
+                    if PLATFORM.fullmatch(platform):
+                        platforms[code].add(platform)
+        if header is None or count == 0:
+            raise ValueError('Missing header or platform records')
+    return header, locations, platforms, count
 
 def build_review(archive, reference):
     header, locations, platforms, count = parse_pif(archive)

@@ -42,6 +42,9 @@ class PlatformImport(unittest.TestCase):
             self.assertEqual(stations[0]['platforms'],[])
             self.assertEqual(stations[0]['referencePlatforms'],['11','12','15F'])
             self.assertEqual(stations[1]['referencePlatforms'],[])
+            (path/'pif.txt.gz').write_bytes(gzip.compress(('\n'.join(rows)+'\n').encode('cp1252')))
+            gzip_header,gzip_stations,gzip_count=BPLAN.build_review(path/'pif.txt.gz',path/'ref.csv')
+            self.assertEqual((gzip_header,gzip_stations,gzip_count),(header,stations,count))
 
 
 if __name__=='__main__':

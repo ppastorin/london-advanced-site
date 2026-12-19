@@ -50,9 +50,14 @@ export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.de
   inFlight.set(key,pending);try{return await pending;}finally{inFlight.delete(key);}
  }
  async function json(url,headers={}){
-  let response;try{response=await fetchImpl(url,{headers:{Accept:'application/json',...headers},signal:AbortSignal.timeout(8000),redirect:'error'});}catch{throw new FeedError('source_unavailable');}
-  if(!response.ok)throw new FeedError(response.status===401||response.status===403?'source_not_authorised':'source_unavailable');
-  try{return await response.json();}catch{throw new FeedError('source_unavailable');}
+  // The isolated Worker live probe succeeded with AbortController/manual redirect.
+  // Never follow redirects with credentials; any 3xx is rejected as a non-OK response.
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   let response;try{response=await fetchImpl(url,{headers:{Accept:'application/json',...headers},signal:controller.signal,redirect:'manual'});}catch{throw new FeedError('source_unavailable');}
+   if(!response.ok)throw new FeedError(response.status===401||response.status===403?'source_not_authorised':'source_unavailable');
+   try{return await response.json();}catch{throw new FeedError('source_unavailable');}
+  }finally{clearTimeout(timer);}
  }
  const tfl=async path=>{const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);return json(url.toString());};
  const useRdm=!!(env.LA_RDM_BOARD_URL||env.LA_RDM_BOARD_KEY||env.LA_RDM_DETAILS_URL||env.LA_RDM_DETAILS_KEY);
