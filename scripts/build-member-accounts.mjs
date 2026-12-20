@@ -2,7 +2,6 @@ import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { copy, routes } from "../members/copy.mjs";
 import { reviewCopy } from "../world-cuisines/review-copy.mjs";
-import { routes as directoryRoutes } from "../world-cuisines/copy.mjs";
 import { escapeHtml, footer, navigation, pageHead } from "./build-journal.mjs";
 
 function renderPolicy(markdown, locale) {
@@ -38,7 +37,7 @@ function page(locale, policySource) {
   }).replace("</head>", '<meta name="referrer" content="no-referrer"></head>');
   return `${head}<body>${navigation(locale, "member-account", other)}
 <main class="account-main">
-<p><a id="account-return" href="${directoryRoutes[locale]}">${escapeHtml(t.back)}</a></p>
+<p><a id="account-return" href="${locale === "it" ? "/it/" : "/"}">${escapeHtml(t.back)}</a></p>
 <h1>${escapeHtml(t.title)}</h1><p>${escapeHtml(t.description)}</p>
 <noscript><p>${escapeHtml(t.serviceUnavailable)}</p></noscript>
 <p id="account-status" role="status" aria-live="polite" tabindex="-1">${escapeHtml(t.working)}</p>

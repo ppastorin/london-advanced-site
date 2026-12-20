@@ -31,7 +31,7 @@ function renderAbout(locale) {
     <p>${escapeHtml(a.planning)}</p>
     <h3>${escapeHtml(a.reviewsHeading)}</h3>
     <p id="wc-registration-status">${escapeHtml(a.availability)}</p>
-    <ol><li>${escapeHtml(a.signup)} <a id="wc-signup" href="${memberRoutes[locale]}?flow=signup" hidden>${escapeHtml(memberCopy[locale].signup)}</a></li><li>${escapeHtml(a.write)}</li></ol>
+    <ol><li>${escapeHtml(a.signup)} <a id="wc-signup" href="${memberRoutes[locale]}?from=world-cuisines&amp;flow=signup" hidden>${escapeHtml(memberCopy[locale].signup)}</a></li><li>${escapeHtml(a.write)}</li></ol>
     <p>${escapeHtml(a.moderation)}</p>
   </div>
 </dialog>`;
@@ -59,7 +59,7 @@ function renderPage(locale, indexable, foodArticle) {
 ${navigation(locale, "world-cuisines", alternateRoute)}
 <main class="wc-main" id="wc-main">
   <header class="wc-intro">
-    <div class="wc-title-row"><h1>${t.title}</h1><button class="wc-text-button" id="wc-about-open" type="button" aria-haspopup="dialog" aria-controls="wc-about">${t.about.label}</button><a id="wc-account" href="${memberRoutes[locale]}" hidden>${escapeHtml(memberCopy[locale].title)}</a></div>
+    <div class="wc-title-row"><h1>${t.title}</h1><button class="wc-text-button" id="wc-about-open" type="button" aria-haspopup="dialog" aria-controls="wc-about">${t.about.label}</button><a id="wc-account" href="${memberRoutes[locale]}?from=world-cuisines" hidden>${escapeHtml(memberCopy[locale].title)}</a></div>
     ${t.introduction.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join("")}
   </header>
   <noscript><p>${t.noScript}</p></noscript>
