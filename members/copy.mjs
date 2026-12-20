@@ -1,7 +1,7 @@
 export const routes = { en: "/account/", it: "/it/account/" };
 export const copy = {
   en: {
-    title: "Your London Advanced account", description: "Manage your details and access your World Cuisines reviews.",
+    title: "London Advanced account", description: "Log in or create a free account to access member tools, including Departure Desk and World Cuisines, and manage your profile and security settings.",
     login: "Log in", signup: "Create account", recover: "Forgot password?", resend: "Send another code",
     verify: "Verify your email", reset: "Reset password", profile: "Save profile", password: "Change password",
     emailChange: "Change email address", verifyEmail: "Confirm email change", email: "Email address", newEmail: "New email address",
@@ -9,7 +9,7 @@ export const copy = {
     code: "Code from your email", agree: "I accept the member terms and review rules.", readRules: "Read the member terms and review rules", privacy: "Privacy notice",
     logout: "Sign out", logoutAll: "Sign out on all devices", export: "Request a copy of my data", closure: "Close my account",
     closeConfirm: "I understand that my public reviews will be withdrawn and account deletion will begin.",
-    byline: "Published reviews show your first name and surname initial. Your email stays private.",
+    byline: "Your email stays private. If you publish a restaurant review, it shows your first name and surname initial.",
     passwordHint: "Use at least 12 characters. You can paste a password or use a password manager.",
     signupSent: "Enter the code from the verification email. Check spam if you cannot find it.",
     recoverSent: "If an account uses this address, it will receive a code. Enter it here with your new password.",
@@ -20,7 +20,7 @@ export const copy = {
     profileSaved: "Profile saved.", signedOut: "Signed out.",
     closureQueued: "Account closure started. Your public reviews have been withdrawn.", exportQueued: "We received your request for a copy of your data.",
     reference: "Request reference", serviceUnavailable: "Accounts are temporarily unavailable. Try again later.",
-    registrationPaused: "Registration is currently paused.", working: "Please wait…", back: "Back to World Cuisines",
+    registrationPaused: "Registration is currently paused.", working: "Please wait…", back: "Back to London Advanced", backDirectory: "Back to World Cuisines", backDepartureDesk: "Return to Departure Desk",
     support: "Account support", preferences: "Account details", security: "Password and sign-in", data: "Your data", accountEmail: "Verified email address",
     terms: "Member terms and review rules", termsText: "You are responsible for your account and what you submit. Send one review per venue you have visited yourself. Disclose conflicts and leave out personal details about other people. Reviews are checked before publication. You can withdraw your review, report a review or ask the site owner to reconsider a moderation decision.",
     closureHelp: "Closing your account starts the deletion process and immediately withdraws published reviews. Contact us if you need help with an existing request.",
@@ -35,7 +35,7 @@ export const copy = {
     },
   },
   it: {
-    title: "Il tuo account London Advanced", description: "Gestisci i tuoi dati e accedi alle recensioni di Cucine del mondo.",
+    title: "Account London Advanced", description: "Accedi o crea un account gratuito per utilizzare gli strumenti riservati agli iscritti, tra cui Tabelloni delle partenze e Cucine del mondo, e gestire il tuo profilo e la sicurezza dell’account.",
     login: "Accedi", signup: "Crea un account", recover: "Hai dimenticato la password?", resend: "Invia un nuovo codice",
     verify: "Verifica l’indirizzo email", reset: "Reimposta la password", profile: "Salva il profilo", password: "Cambia password",
     emailChange: "Cambia indirizzo email", verifyEmail: "Conferma il cambio di indirizzo", email: "Indirizzo email", newEmail: "Nuovo indirizzo email",
@@ -43,7 +43,7 @@ export const copy = {
     code: "Codice ricevuto via email", agree: "Accetto le condizioni di iscrizione e le regole per le recensioni.", readRules: "Leggi le condizioni e le regole per le recensioni", privacy: "Informativa sulla privacy",
     logout: "Esci", logoutAll: "Esci da tutti i dispositivi", export: "Richiedi una copia dei miei dati", closure: "Chiudi il mio account",
     closeConfirm: "Ho capito che le mie recensioni pubbliche verranno ritirate e che inizierà la cancellazione dell’account.",
-    byline: "Le recensioni pubblicate mostrano il tuo nome e l’iniziale del cognome. Il tuo indirizzo email rimane privato.",
+    byline: "Il tuo indirizzo email rimane privato. Se pubblichi una recensione, verranno mostrati il tuo nome e l’iniziale del cognome.",
     passwordHint: "Usa almeno 12 caratteri. Puoi incollare la password o usare un gestore di password.",
     signupSent: "Inserisci il codice ricevuto via email. Controlla la posta indesiderata se non trovi il messaggio.",
     recoverSent: "Se esiste un account con questo indirizzo, riceverai un codice. Inseriscilo qui insieme alla nuova password.",
@@ -54,7 +54,7 @@ export const copy = {
     profileSaved: "Profilo salvato.", signedOut: "Hai effettuato l’uscita.",
     closureQueued: "La chiusura dell’account è iniziata. Le tue recensioni pubbliche sono state ritirate.", exportQueued: "Abbiamo ricevuto la richiesta di una copia dei tuoi dati.",
     reference: "Riferimento della richiesta", serviceUnavailable: "Gli account non sono disponibili al momento. Riprova più tardi.",
-    registrationPaused: "Le iscrizioni sono momentaneamente sospese.", working: "Attendi…", back: "Torna a Cucine del mondo",
+    registrationPaused: "Le iscrizioni sono momentaneamente sospese.", working: "Attendi…", back: "Torna a London Advanced", backDirectory: "Torna a Cucine del mondo", backDepartureDesk: "Torna ai tabelloni delle partenze",
     support: "Assistenza per l’account", preferences: "Dati dell’account", security: "Password e accesso", data: "I tuoi dati", accountEmail: "Indirizzo email verificato",
     terms: "Condizioni di iscrizione e regole per le recensioni", termsText: "Sei responsabile del tuo account e dei contenuti che invii. Pubblica una sola recensione per ogni locale che hai visitato di persona. Dichiara eventuali conflitti di interesse ed evita di includere dati personali di altre persone. Le recensioni vengono esaminate prima della pubblicazione. Puoi ritirare o segnalare una recensione e chiedere al responsabile del sito di riesaminare una decisione.",
     closureHelp: "La chiusura dell’account avvia la procedura di cancellazione e ritira subito le recensioni pubblicate. Contattaci se hai bisogno di assistenza per una richiesta già inviata.",
