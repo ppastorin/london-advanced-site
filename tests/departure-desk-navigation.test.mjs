@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {addDepartureDeskHomeNavigation} from '../scripts/departure-desk-navigation.mjs';
+import {readFile,readdir} from 'node:fs/promises';
+import {addDepartureDeskNavigation} from '../scripts/departure-desk-navigation.mjs';
 
 for (const [file,route,anchor,label] of [
   ['index.html','/departure-desk/','/world-cuisines/','Departure Desk'],
@@ -14,10 +14,10 @@ for (const [file,route,anchor,label] of [
     assert.equal(count(`href="${route}"`),2);
     assert.equal(count(`href="${anchor}"`),2);
     assert.equal(count(`data-track="app-menu:${label}"`),2);
-    assert.equal(addDepartureDeskHomeNavigation(page,file),page);
-    assert.equal(addDepartureDeskHomeNavigation(page,'studio/index.html'),page);
+    assert.equal(addDepartureDeskNavigation(page,file),page);
+    assert.equal(addDepartureDeskNavigation(page,'studio/index.html'),page);
     const before=page.replaceAll(new RegExp(`<a href="${route}"[^>]*>[\\s\\S]*?<\\/a>`,'g'),'');
-    assert.equal(addDepartureDeskHomeNavigation(before,file).split(`href="${route}"`).length-1,2);
+    assert.equal(addDepartureDeskNavigation(before,file).split(`href="${route}"`).length-1,2);
   });
 }
 test('Meteo Dress mirrors the Italian home page Tools menus',async()=>{
@@ -29,5 +29,46 @@ test('Meteo Dress mirrors the Italian home page Tools menus',async()=>{
  const routes=panel=>[...panel.matchAll(/href="([^"]+)"/g)].map(([,href])=>href);
  assert.deepEqual(routes(desktop),routes(home));
  assert.deepEqual(routes(mobile),routes(home));
- assert.equal(addDepartureDeskHomeNavigation(html,'meteo-dress/index.html'),html);
+ assert.equal(addDepartureDeskNavigation(html,'meteo-dress/index.html'),html);
+});
+
+test('every public header with a World Cuisines link has the corresponding localized Departure Desk link in each menu',async()=>{
+ const files=await readdir('dist',{recursive:true});
+ let checked=0;
+ for(const relative of files){
+  if(!relative.endsWith('.html')||relative.startsWith('studio/'))continue;
+  const page=await readFile('dist/'+relative,'utf8');
+  const header=page.match(/<header class="(?:site-nav(?: legal-nav)?|portal-nav|search-header|calendar-nav|wtm-nav|photo-nav)">[\s\S]*?<\/header>/)?.[0];
+  if(!header)continue;
+  const it=/<html\b[^>]*\blang="it(?:-|")/i.test(page);
+  const route=it?'/it/strumenti/tabelloni-partenze/':'/departure-desk/';
+  const anchor=it?'/it/cucine-del-mondo/':'/world-cuisines/';
+  const panels=[...header.matchAll(/<div class="[^"]*\b(?:tools-menu-panel|mobile-menu-panel|portal-tools-panel|portal-mobile-panel)\b[^"]*">([\s\S]*?)<\/div>/g)].map(m=>m[1]);
+  for(const menu of panels.length?panels:[header]){
+   if(!menu.includes(`href="${anchor}"`)&&!header.includes('class="photo-nav"'))continue;
+   assert.equal(menu.split(`href="${route}"`).length-1,1,`Missing or duplicated Departure Desk in ${relative}`);
+   checked++;
+  }
+  assert.equal(addDepartureDeskNavigation(page,relative),page,`Non-idempotent navigation in ${relative}`);
+ }
+ assert.ok(checked>200,`Too few public navigation surfaces checked: ${checked}`);
+});
+
+test('repairs only the missing menu and leaves unrelated headers, body links and Studio unchanged',()=>{
+ const anchor='<a href="/world-cuisines/"><span>Restaurants</span><strong>World Cuisines</strong></a>';
+ const present='<a href="/departure-desk" class="not-a-route">Other link</a><a href="/departure-desk/">Departure Desk</a>';
+ const html=`<html lang="en-GB"><header class="site-nav"><div class="tools-menu-panel">${anchor}${present}</div><div class="mobile-menu-panel">${anchor}</div></header><main>${anchor}</main></html>`;
+ const updated=addDepartureDeskNavigation(html,'journal/index.html');
+ assert.equal(updated.split('href="/departure-desk/"').length-1,2);
+ assert.ok(updated.endsWith(`<main>${anchor}</main></html>`));
+ assert.equal(addDepartureDeskNavigation(updated,'journal/index.html'),updated);
+ assert.equal(addDepartureDeskNavigation(html,'studio/index.html'),html);
+ assert.equal(addDepartureDeskNavigation(html.replace('class="site-nav"','class="demo-header"'),'wtm/demo/index.html'),html.replace('class="site-nav"','class="demo-header"'));
+});
+
+test('the active Departure Desk link is marked current in both language menus',async()=>{
+ for(const route of ['departure-desk/','it/strumenti/tabelloni-partenze/']){
+  const page=await readFile('dist/'+route+'index.html','utf8');
+  assert.equal([...page.matchAll(new RegExp(`href="/${route}"[^>]*aria-current="page"`,'g'))].length,2);
+ }
 });

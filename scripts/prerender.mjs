@@ -21,7 +21,7 @@ import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
 import { addWorldCuisinesNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
-import { addDepartureDeskHomeNavigation } from "./departure-desk-navigation.mjs";
+import { addDepartureDeskNavigation } from "./departure-desk-navigation.mjs";
 import { KOFI_URL } from "./site-config.mjs";
 import { addSitewideSupport } from "./support-cta.mjs";
 
@@ -1120,7 +1120,7 @@ export async function prerender() {
         .replace("</body>", '<script src="/analytics.js" defer></script></body>');
     }
     updated = addWorldCuisinesNavigation(updated, relative);
-    updated = addDepartureDeskHomeNavigation(updated, relative);
+    updated = addDepartureDeskNavigation(updated, relative);
     if (updated !== original) await writeFile(file, updated);
   }
 
