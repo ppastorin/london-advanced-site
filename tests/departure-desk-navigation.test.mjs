@@ -20,3 +20,14 @@ for (const [file,route,anchor,label] of [
     assert.equal(addDepartureDeskHomeNavigation(before,file).split(`href="${route}"`).length-1,2);
   });
 }
+test('Meteo Dress mirrors the Italian home page Tools menus',async()=>{
+ const html=await readFile('dist/meteo-dress/index.html','utf8');
+ const homepage=await readFile('dist/it/index.html','utf8');
+ const desktop=html.match(/<div class="portal-dropdown-panel portal-tools-panel">([\s\S]*?)<\/div>/)?.[1];
+ const mobile=html.match(/<strong>Strumenti<\/strong>([\s\S]*?)<strong>Esplora<\/strong>/)?.[1];
+ const home=homepage.match(/<div class="nav-menu-panel tools-menu-panel">([\s\S]*?)<\/div>/)?.[1];
+ const routes=panel=>[...panel.matchAll(/href="([^"]+)"/g)].map(([,href])=>href);
+ assert.deepEqual(routes(desktop),routes(home));
+ assert.deepEqual(routes(mobile),routes(home));
+ assert.equal(addDepartureDeskHomeNavigation(html,'meteo-dress/index.html'),html);
+});
