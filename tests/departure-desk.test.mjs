@@ -50,3 +50,18 @@ test('TfL HTTP 429 cooldown blocks subsequent endpoints and survives across prov
 });
 test('isolated Worker cache uses preview origin, not production cache keys',async()=>{const cacheKeys=[];const cache={match:async req=>{cacheKeys.push(req.url)},put:async req=>{cacheKeys.push(req.url)}};const p=createProviders({LA_RDM_BOARD_KEY:'fake'},{cache,cacheOrigin:'https://preview.example.com',fetchImpl:async()=>Response.json({trainServices:[]})});await p.rail({station:'CLJ',mode:'concourse'});assert.ok(cacheKeys.length>=2);assert.ok(cacheKeys.every(url=>url.startsWith('https://preview.example.com/')));});
 test('three-panel concourse fits a portrait tablet; wider layouts keep internal scrolling',async()=>{const stylesheet=await readFile('departure-desk/departure-desk.css','utf8');const app=await readFile('departure-desk/app.mjs','utf8');assert.match(stylesheet,/\[data-mode=concourse\]\[data-count="3"\] canvas\{min-width:620px\}/);assert.match(stylesheet,/\[data-mode=concourse\]\[data-count="5"\] canvas\{min-width:940px\}/);assert.match(app,/dd-active-shell'\)\.dataset\.count=String\(count\)/);assert.equal(await readFile('dist/departure-desk/departure-desk.css','utf8'),stylesheet);assert.equal(await readFile('dist/departure-desk/app.mjs','utf8'),app);});
+test('phone portrait guidance and an always-available immersive control are generated bilingually',async()=>{
+ const css=await readFile('departure-desk/departure-desk.css','utf8'),app=await readFile('departure-desk/app.mjs','utf8');
+ for(const [route,title] of [['departure-desk','Rotate your phone to landscape'],['it/strumenti/tabelloni-partenze','Ruota il telefono in orizzontale']]){
+  const page=await readFile('dist/'+route+'/index.html','utf8');
+  assert.equal((page.match(/class="dd-rotate" role="note"/g)||[]).length,2);
+  assert.ok(page.includes(title));assert.match(page,/id="dd-fullscreen" aria-pressed="false" aria-controls="dd-active"/);
+ }
+ assert.match(css,/@media\(max-width:600px\) and \(orientation:portrait\)/);
+ assert.match(css,/\.dd-active\.dd-screen-fallback\{position:fixed;inset:0/);
+ assert.match(css,/height:100vh;height:100dvh/);assert.match(css,/\.dd-active\.dd-screen-mode \.dd-shell\[data-mode\] canvas\{min-width:0/);
+ assert.match(app,/if\(!request\)\{useScreenFallback\(\);return;\}/);
+ assert.match(app,/catch\{useScreenFallback\(\);\}/);
+ assert.doesNotMatch(app,/full\.hidden=true/);
+ assert.equal(await readFile('dist/departure-desk/app.mjs','utf8'),app);assert.equal(await readFile('dist/departure-desk/departure-desk.css','utf8'),css);
+});

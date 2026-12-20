@@ -24,7 +24,7 @@ function init(root){
  function cancel(){clearInterval(interval);interval=0;abort?.abort();abort=null;platformAbort?.abort();platformAbort=null;requestVersion++;}
  function destroyPreviews(){for(const v of previews.values())v.display.destroy();previews.clear();}
  function initPreviews(){for(const el of root.querySelectorAll('[data-teaser]')){const name=el.dataset.teaser;const previewCount=name==='concourse'?initialCount:5;if(name==='concourse')el.closest('.dd-shell').dataset.count=String(previewCount);previews.set(name,{display:createDisplay(el,{mode:name,count:previewCount}),message:root.querySelector(`[data-message="${name}"]`),latest:null});}}
- function setPublic(reason){cancel();member=false;active?.destroy();active=null;memberView.hidden=true;publicView.hidden=false;access.hidden=false;byId('dd-account-message').textContent=reason||t.account;destroyPreviews();initPreviews();refreshTeasers();interval=setInterval(refreshTeasers,30000);}
+ function setPublic(reason){cancel();member=false;leaveScreen(false);active?.destroy();active=null;memberView.hidden=true;publicView.hidden=false;access.hidden=false;byId('dd-account-message').textContent=reason||t.account;destroyPreviews();initPreviews();refreshTeasers();interval=setInterval(refreshTeasers,30000);}
  async function refreshTeasers(){if(document.hidden||member)return;if(abort)return;const ac=new AbortController();abort=ac;try{const data=await get(api+'teasers',ac.signal);if(member||ac.signal.aborted)return;for(const [mode,p] of previews){const next=data.boards?.[mode];if(next){if(next.unavailable&&p.latest&&!p.latest.unavailable){p.message.textContent=t.stale;p.message.classList.add('dd-outage');}else{p.latest=next;p.display.update(next);displayMessage(p.message,next);}}}}catch(e){if(!ac.signal.aborted&&!member)for(const p of previews.values()){p.message.textContent=p.latest?t.stale:t.unavailable;p.message.classList.add('dd-outage');if(!p.latest)p.display.update({mode:[...previews].find(([,v])=>v===p)?.[0],rows:[],unavailable:true});}}finally{if(abort===ac)abort=null;}}
  function syncLines(){const s=catalogue.tube.find(x=>x.id===station.value),saved=modeSelections.tube;const options=(s?.lines??[]).map(id=>({id,name:id.split('-').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' & ')}));selectOptions(line,options,saved.line);selectOptions(direction,[{id:'inbound',name:t.inbound},{id:'outbound',name:t.outbound}],saved.direction);}
  function fillPlatformChoices(stationId,live=[]){const dl=byId('dd-platforms');dl.replaceChildren();const record=catalogue.railPlatforms.find(x=>x.id===stationId);const historical=record?.referencePlatforms||[],physical=record?.platforms||[];const announced=new Set(live);const verified=new Set(physical);for(const p of [...new Set([...live,...physical,...historical])].filter(p=>platformPattern.test(p)).sort((a,b)=>a.localeCompare(b,'en-GB',{numeric:true}))){const option=document.createElement('option');option.value=p;option.label=announced.has(p)?t.platformLive:verified.has(p)?t.platformVerified:t.platformReference;dl.append(option);}byId('dd-platform-help').textContent=historical.length?t.platformHistoricalHint:t.platformHint;}
@@ -52,7 +52,52 @@ function init(root){
  line.addEventListener('change',()=>refreshMember(true));direction.addEventListener('change',()=>refreshMember(true));platform.addEventListener('change',()=>refreshMember(true));platform.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();refreshMember(true);}});
  byId('dd-count').addEventListener('click',e=>{const b=e.target.closest('button[data-count]');if(!b)return;count=Number(b.dataset.count);active?.count(count);controlCount();});
  byId('dd-pause').addEventListener('click',()=>{if(!active)return;active.pause(!active.isPaused());syncPause();});
- const full=byId('dd-fullscreen');if(!document.fullscreenEnabled)full.hidden=true;else full.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await byId('dd-active').requestFullscreen();}catch{}});document.addEventListener('fullscreenchange',()=>{full.textContent=document.fullscreenElement?t.exitFullscreen:t.fullscreen;});
+ // Native fullscreen is preferable, but iPhone and in-app browsers may not
+ // expose it for a canvas/container. A viewport-filling display mode is always available.
+ const full=byId('dd-fullscreen'),screen=byId('dd-active');
+ let screenFallback=false,screenPending=false;
+ const nativeScreen=()=>document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement;
+ function syncScreen(){
+  const enabled=screenFallback||nativeScreen()===screen;
+  screen.classList.toggle('dd-screen-mode',enabled);
+  screen.classList.toggle('dd-screen-fallback',screenFallback);
+  document.documentElement.classList.toggle('dd-screen-lock',screenFallback);
+  document.body.classList.toggle('dd-screen-lock',screenFallback);
+  if(screenFallback){screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.setAttribute('aria-labelledby','dd-active-title');}
+  else {screen.removeAttribute('role');screen.removeAttribute('aria-modal');screen.removeAttribute('aria-labelledby');}
+  full.textContent=enabled?t.exitFullscreen:t.fullscreen;
+  full.setAttribute('aria-pressed',String(enabled));
+ }
+ function useScreenFallback(){if(!member||nativeScreen()===screen)return;screenFallback=true;syncScreen();full.focus({preventScroll:true});}
+ function leaveScreen(restoreFocus=true){
+  if(screenFallback){screenFallback=false;syncScreen();if(restoreFocus&&member)full.focus({preventScroll:true});}
+  if(nativeScreen()===screen){const exit=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;try{Promise.resolve(exit?.call(document)).catch(()=>{});}catch{}}
+ }
+ async function enterScreen(){
+  if(!member||screenPending)return;
+  const request=(document.fullscreenEnabled!==false&&screen.requestFullscreen)||((document.webkitFullscreenEnabled!==false)&&screen.webkitRequestFullscreen);
+  if(!request){useScreenFallback();return;}
+  screenPending=true;
+  try{
+   const result=request.call(screen);
+   if(result&&typeof result.then==='function')await result;
+   else await new Promise(resolve=>setTimeout(resolve,300)); // legacy WebKit reports via its event
+   if(!member){leaveScreen(false);return;}
+   if(nativeScreen()===screen)syncScreen();else useScreenFallback();
+  }catch{useScreenFallback();}finally{screenPending=false;}
+ }
+ full.addEventListener('click',()=>{if(screenFallback||nativeScreen()===screen)leaveScreen();else enterScreen();});
+ function onNativeScreenChange(){if(nativeScreen()===screen)screenFallback=false;syncScreen();if(!member&&nativeScreen()===screen)leaveScreen(false);}
+ document.addEventListener('fullscreenchange',onNativeScreenChange);document.addEventListener('webkitfullscreenchange',onNativeScreenChange);
+ document.addEventListener('keydown',e=>{if(!screenFallback)return;
+  if(e.key==='Escape'){e.preventDefault();leaveScreen();return;}
+  if(e.key==='Tab'){
+   const focusable=[...screen.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter(el=>!el.closest('[hidden]')&&el.getClientRects().length);
+   const first=focusable[0],last=focusable.at(-1);if(!first)return;
+   if(e.shiftKey&&(document.activeElement===first||!screen.contains(document.activeElement))){e.preventDefault();last.focus();}
+   else if(!e.shiftKey&&(document.activeElement===last||!screen.contains(document.activeElement))){e.preventDefault();first.focus();}
+  }
+ });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(member)refreshMember(false);else{tryMember();refreshTeasers();}});window.addEventListener('pageshow',event=>{if(event.persisted&&!member)tryMember();});
  controlCount();tryMember();
 }
