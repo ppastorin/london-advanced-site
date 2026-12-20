@@ -10,7 +10,7 @@ function respond(body,status=200,cookie){const headers=new Headers({'Cache-Contr
 const bad=(code,status,cookie)=>respond({error:code},status,cookie);
 function unavailable(selection,error){return {mode:selection.mode,selection,rows:[],source:['tube','status'].includes(selection.mode)?'TfL':'National Rail / Darwin',unavailable:error instanceof FeedError?error.code:'source_unavailable'};}
 async function board(providers,selection){try{return selection.mode==='tube'?await providers.tube(selection):selection.mode==='status'?await providers.status():await providers.rail(selection);}catch(err){return unavailable(selection,err);}}
-export async function handleDepartureDesk(request,env,{authenticate,providers=createProviders(env),includeReferencePlatforms=false}={}){
+export async function handleDepartureDesk(request,env,{authenticate,requireShared=false,providers=createProviders(env,{requireShared}),includeReferencePlatforms=false}={}){
  const url=new URL(request.url);if(request.method!=='GET')return bad('method_not_allowed',405);
  const path=url.pathname.slice(prefix.length);
  // No query parameters, no arbitrary mode, station or platform. Public snapshots never share a member response.

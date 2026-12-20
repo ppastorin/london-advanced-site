@@ -198,7 +198,10 @@ for (const locale of ["en", "it"]) {
 const wranglerText = requireFile("wrangler.jsonc");
 try {
   const wrangler = JSON.parse(wranglerText);
-  if (wrangler.main !== "./worker/index.mjs") fail('wrangler.jsonc must use "./worker/index.mjs" as its Worker entrypoint.');
+  if (wrangler.main !== "./worker/entry.mjs") fail('wrangler.jsonc must use "./worker/entry.mjs" as its Worker entrypoint.');
+  const workerEntry = requireFile("worker/entry.mjs");
+  if (!workerEntry.includes("export { default } from './index.mjs'") || !workerEntry.includes("export { DepartureDeskTransport } from './departure-desk/durable-transport.mjs'")) fail("The Worker entrypoint must preserve the main handler and export the Departure Desk coordinator.");
+  if (!wrangler.durable_objects?.bindings?.some(b => b.name === "LA_DD_TRANSPORT" && b.class_name === "DepartureDeskTransport") || !wrangler.migrations?.some(m => m.new_sqlite_classes?.includes("DepartureDeskTransport"))) fail("The Departure Desk SQLite coordinator binding and migration are required.");
   if (wrangler.assets?.directory !== "./dist") fail('wrangler.jsonc must set assets.directory to "./dist".');
   if (wrangler.assets?.binding !== "ASSETS") fail('wrangler.jsonc must expose the static assets as the "ASSETS" binding.');
   if (!wrangler.assets?.run_worker_first?.includes("/api/contact")) fail("The contact endpoint must run through the Worker.");
