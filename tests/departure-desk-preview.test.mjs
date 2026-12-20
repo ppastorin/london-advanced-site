@@ -39,3 +39,17 @@ test('native form pages preserve same-origin Origin without leaking referrers to
  // A privacy-stripped or cross-site request is still rejected, with readable recovery guidance.
  const blocked=await post('/preview/access/','code=invalid','null');assert.equal(blocked.status,403);assert.match(await blocked.text(),/Open the preview directly in a new browser tab/);
 });
+
+test('preview retains same-origin manifest, PDF and icon links and serves binary downloads byte for byte',async()=>{
+ const bytes=Uint8Array.from([37,80,68,70,45,0,255,128,10]);
+ const route='/departure-desk/';
+ const pdf=route+'departure-desk-setup-en.pdf',icon=route+'icon-192.png',manifest=route+'manifest-en.webmanifest';
+ const localAssets={...assets,[route]:{type:'text/html',body:'<html><body><link rel="manifest" href="'+manifest+'"><link rel="apple-touch-icon" href="'+icon+'"><a href="'+pdf+'" download>PDF</a></body></html>'},[pdf]:{type:'application/pdf',encoding:'base64',body:Buffer.from(bytes).toString('base64')},[icon]:{type:'image/png',encoding:'base64',body:Buffer.from(bytes).toString('base64')},[manifest]:{type:'application/manifest+json',body:JSON.stringify({display:'standalone',start_url:route})}};
+ const handler=createPreviewHandler(localAssets,{now:()=>start,providers,expectedOrigin:origin});
+ const response=await handler(new Request(origin+route),env);const page=await response.text();
+ for(const path of [pdf,icon,manifest])assert.ok(page.includes('href="'+path+'"'));
+ for(const path of [pdf,icon]){const r=await handler(new Request(origin+path),env);assert.equal(r.status,200);assert.deepEqual(new Uint8Array(await r.arrayBuffer()),bytes);assert.equal(r.headers.get('Content-Type'),localAssets[path].type);if(path===pdf)assert.match(r.headers.get('Content-Disposition'),/attachment; filename="departure-desk-setup-en.pdf"/);}
+ const h=await handler(new Request(origin+pdf,{method:'HEAD'}),env);assert.equal((await h.arrayBuffer()).byteLength,0);assert.equal(h.headers.get('Content-Type'),'application/pdf');
+ const m=await handler(new Request(origin+manifest),env);assert.equal(m.headers.get('Content-Type'),'application/manifest+json');assert.equal((await m.json()).display,'standalone');
+ assert.equal((await handler(new Request(origin+api+'catalogue'),env)).status,401);
+});

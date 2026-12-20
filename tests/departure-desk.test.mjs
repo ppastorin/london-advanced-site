@@ -82,3 +82,19 @@ test('immersive board-only mode hides chrome by default and exposes just the exi
  assert.match(app,/if\(e\.key==='Tab'\)\{e\.preventDefault\(\);revealScreenControls\(true\);\}/);
  for(const [file,source] of [['app.mjs',app],['departure-desk.css',css],['copy.mjs',copy]])assert.equal(await readFile('dist/departure-desk/'+file,'utf8'),source);
 });
+
+test('bilingual setup guide includes both operating systems, downloadable PDF and installable standalone metadata',async()=>{
+ const guide=JSON.parse(await readFile('departure-desk/setup-guide.json','utf8'));
+ for(const [locale,route] of [['en','/departure-desk/'],['it','/it/strumenti/tabelloni-partenze/']]){
+  const page=await readFile('dist'+route+'index.html','utf8'),g=guide[locale];
+  assert.match(page,/href="#dd-setup"/);assert.match(page,/id="dd-setup" aria-labelledby="dd-setup-title"/);
+  assert.ok(page.includes(g.pdfName));assert.ok(page.includes('download="'+g.pdfName+'"'));assert.ok(page.indexOf('id="dd-setup"')>page.indexOf('<\/details><\/section>'));
+  assert.ok(page.includes('manifest-'+locale+'.webmanifest'));assert.match(page,/rel="apple-touch-icon".*icon-180.png/);
+  const manifest=JSON.parse(await readFile('dist/departure-desk/manifest-'+locale+'.webmanifest','utf8'));
+  assert.equal(manifest.display,'standalone');assert.equal(manifest.start_url,route);assert.equal(manifest.id,route);assert.equal(manifest.scope,'/');
+  assert.deepEqual(manifest.icons.map(x=>x.sizes),['192x192','512x512']);
+  const pdf=await readFile('dist/departure-desk/'+g.pdfName);assert.equal(pdf.subarray(0,5).toString(),'%PDF-');assert.deepEqual(pdf,await readFile('departure-desk/'+g.pdfName));
+  for(const p of g.platforms){assert.ok(page.includes(p.optionalTitle));assert.ok(p.steps.length>=4);}
+ }
+ for(const size of [180,192,512]){const image=await readFile('dist/departure-desk/icon-'+size+'.png');assert.equal(image.readUInt32BE(16),size);assert.equal(image.readUInt32BE(20),size);assert.deepEqual(image,await readFile('departure-desk/icon-'+size+'.png'));}
+});

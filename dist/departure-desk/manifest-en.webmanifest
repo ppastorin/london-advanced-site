@@ -1,0 +1,26 @@
+{
+  "id": "/departure-desk/",
+  "name": "Departure Desk",
+  "short_name": "Departure Desk",
+  "lang": "en-GB",
+  "description": "Live London Underground and National Rail information, displayed as classic amber passenger information boards.",
+  "start_url": "/departure-desk/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080906",
+  "theme_color": "#101511",
+  "icons": [
+    {
+      "src": "/departure-desk/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/departure-desk/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

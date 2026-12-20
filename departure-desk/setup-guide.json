@@ -1,0 +1,118 @@
+{
+  "en": {
+    "title": "Turn your phone or tablet into a departure board",
+    "intro": "Use a spare device and a landscape stand to create a live desk display, without buying dedicated hardware. Leave the device connected to Wi-Fi and power.",
+    "jump": "How to set up a dedicated display",
+    "download": "Download the setup guide (PDF)",
+    "platforms": [
+      {
+        "title": "iPhone & iPad",
+        "subtitle": "Safari · iOS / iPadOS",
+        "steps": [
+          {"title":"Add the web app to your Home Screen","body":"Open the Departure Desk page in Safari, not the sign-in page. Tap Share (on some versions, More → Share; on iPad, Share → View More). Choose Add to Home Screen, switch on Open as Web App if offered, then tap Add. If the option is missing, look under Edit Actions."},
+          {"title":"Open it from its new icon","body":"Return to the Home Screen, tap the Departure Desk icon and sign in if prompted. A web app normally opens without Safari’s address bar. On older versions, the icon may behave differently."},
+          {"title":"Keep the display on","body":"Go to Settings → Display & Brightness → Auto-Lock → Never, if available. If Auto-Lock is stuck at 30 seconds, turn off Low Power Mode in Settings → Battery (or Battery → Power Mode). Do not remove your passcode. A managed device may restrict these settings."},
+          {"title":"Allow landscape","body":"Open Control Centre and turn off Portrait Orientation Lock (Rotation Lock on iPad). Turn the device sideways before activating Full screen."}
+        ],
+        "optionalTitle":"Optional: restrict the device to this app",
+        "optional":"For a dedicated display, Guided Access (Settings → Accessibility → Guided Access) can restrict the device to one app. Set a Guided Access passcode, review Display Auto-Lock and keep touch enabled. Start from the web app using the accessibility shortcut (usually a triple-click of the side, top or Home button); test how to end the session before leaving it on a stand.",
+        "sources":[
+          {"label":"Apple: iPhone web apps","url":"https://support.apple.com/en-gb/guide/iphone/iphea86e5236/ios"},
+          {"label":"Apple: iPad web apps","url":"https://support.apple.com/en-gb/guide/ipad/ipad8f1f7a29/ipados"},
+          {"label":"Apple: Auto-Lock on iPhone","url":"https://support.apple.com/en-gb/guide/iphone/iph7117338a8/ios"},
+          {"label":"Apple: Auto-Lock on iPad","url":"https://support.apple.com/en-gb/guide/ipad/ipad11dbabaf/ipados"},
+          {"label":"Apple: Low Power Mode","url":"https://support.apple.com/en-gb/101604"},
+          {"label":"Apple: Guided Access","url":"https://support.apple.com/en-gb/111795"}
+        ]
+      },
+      {
+        "title":"Android phones & tablets",
+        "subtitle":"Chrome · Android",
+        "steps":[
+          {"title":"Install the web app","body":"Open the Departure Desk page in Chrome, not the sign-in page. Tap the three-dot menu → Install and create shortcut → Install. On other versions, look for Install app or Add to Home screen. Confirm the installation."},
+          {"title":"Open it from its new icon","body":"Tap the Departure Desk icon and sign in if prompted. If Chrome only offers Create shortcut, use that instead; it may open an ordinary browser tab with an address bar. The app’s Full screen button still helps."},
+          {"title":"Set screen timeout","body":"Go to Settings → Display (or Display & touch) → Screen timeout. Select Never if offered, otherwise the longest available duration; turn off Adaptive timeout if offered. The exact menus vary by manufacturer. Do not remove your PIN or password."},
+          {"title":"Allow landscape","body":"Open Quick Settings and enable Auto-rotate (or switch off Portrait lock). Some devices also show a rotate button when you turn them sideways."}
+        ],
+        "optionalTitle":"If the screen still turns off while charging",
+        "optional":"On a spare, personally owned Android device, use Developer options → Stay awake. To enable Developer options, find Settings → About phone/tablet → Build number (on Samsung, Software information → Build number), tap it seven times, then return to Settings and find Developer options (often under System). Turn on only Stay awake; leave USB debugging off. This works while plugged in where supported. Turn it off when finished.",
+        "sources":[
+          {"label":"Google: install web apps","url":"https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=en-GB"},
+          {"label":"Google: create shortcuts","url":"https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DAndroid&hl=en-gb"},
+          {"label":"Google: Pixel display settings","url":"https://support.google.com/pixelphone/answer/6111557?hl=en-GB"},
+          {"label":"Android Developers: Stay awake","url":"https://developer.android.com/studio/debug/dev-options"}
+        ]
+      }
+    ],
+    "dailyTitle":"Use your departure board every day",
+    "daily":[
+      {"title":"Choose the board","body":"Open the Home Screen icon, sign in if required, and select a Tube station and direction, a railway platform, a main station departure board, or Tube line status."},
+      {"title":"Enter display mode","body":"Turn the device sideways and choose Full screen. Only the board remains. Tap the screen to temporarily reveal Exit full screen; it disappears after four seconds. Exit to change the board."},
+      {"title":"Keep it live","body":"Keep the web app in the foreground on a reliable Wi-Fi connection. If it is closed, locked, or its session expires, reopen it, sign in if necessary and select your board again. Exit fullscreen to check the latest update time; reconnect or reload if updates stop."}
+    ],
+    "careTitle":"Long-running display",
+    "care":"Use a stable stand and a suitable charger; leave space for ventilation. Set moderate brightness, especially on OLED screens, and switch the display off when not in use to reduce image retention, wear and energy use. Restore normal auto-lock and power settings afterwards. An unlocked device should only be left in a secure place. The board requires internet access; it does not operate offline.",
+    "sourcesTitle":"Official device instructions",
+    "careSource":{"label":"Apple: OLED display care","url":"https://support.apple.com/en-gb/109039"},
+    "pdfName":"departure-desk-setup-en.pdf",
+    "pdfFooter":"London Advanced · Departure Desk | Mobile setup guide"
+  },
+  "it": {
+    "title":"Trasforma lo smartphone o il tablet in un tabellone delle partenze",
+    "intro":"Riutilizza un dispositivo che non usi e un supporto orizzontale per creare un tabellone da scrivania in tempo reale, senza acquistare apparecchiature dedicate. Tieni il dispositivo collegato al Wi-Fi e all’alimentazione.",
+    "jump":"Come allestire un tabellone da scrivania",
+    "download":"Scarica la guida di configurazione (PDF)",
+    "platforms":[
+      {
+        "title":"iPhone e iPad",
+        "subtitle":"Safari · iOS / iPadOS",
+        "steps":[
+          {"title":"Aggiungi l’app web alla schermata Home","body":"Apri in Safari la pagina dei tabelloni, non quella di accesso. Tocca Condividi (in alcune versioni Altro → Condividi; su iPad, Condividi → Visualizza altro). Seleziona Aggiungi alla schermata Home, attiva Apri come app web se disponibile e tocca Aggiungi. Se non trovi l’opzione, cerca in Modifica azioni."},
+          {"title":"Apri il tabellone dalla nuova icona","body":"Torna alla schermata Home, tocca l’icona del tabellone e accedi se richiesto. L’app web normalmente si apre senza la barra degli indirizzi di Safari. Nelle versioni meno recenti il comportamento può variare."},
+          {"title":"Mantieni lo schermo acceso","body":"Vai in Impostazioni → Schermo e luminosità → Blocco automatico → Mai, se disponibile. Se il blocco resta a 30 secondi, disattiva Risparmio energetico in Impostazioni → Batteria (o Batteria → Modalità di alimentazione). Non rimuovere il codice di sblocco. Sui dispositivi gestiti alcune opzioni possono essere limitate."},
+          {"title":"Consenti la visualizzazione orizzontale","body":"Apri Centro di Controllo e disattiva il blocco dell’orientamento verticale (blocco rotazione su iPad). Ruota il dispositivo prima di attivare Schermo intero."}
+        ],
+        "optionalTitle":"Facoltativo: limita l’uso alla sola app",
+        "optional":"Su un dispositivo dedicato puoi limitare l’uso a una sola app con Accesso Guidato (Impostazioni → Accessibilità → Accesso Guidato). Imposta un codice per Accesso Guidato, verifica il blocco automatico dello schermo e mantieni attivo il tocco. Avvia la sessione dall’app web con l’abbreviazione di accessibilità (di solito tre pressioni del tasto laterale, superiore o Home); prova anche come terminarla prima di lasciare il dispositivo sul supporto.",
+        "sources":[
+          {"label":"Apple: app web su iPhone","url":"https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios"},
+          {"label":"Apple: app web su iPad","url":"https://support.apple.com/it-it/guide/ipad/ipad8f1f7a29/ipados"},
+          {"label":"Apple: blocco automatico su iPhone","url":"https://support.apple.com/it-it/guide/iphone/iph7117338a8/ios"},
+          {"label":"Apple: blocco automatico su iPad","url":"https://support.apple.com/it-it/guide/ipad/ipad11dbabaf/ipados"},
+          {"label":"Apple: risparmio energetico","url":"https://support.apple.com/it-it/101604"},
+          {"label":"Apple: Accesso Guidato","url":"https://support.apple.com/it-it/111795"}
+        ]
+      },
+      {
+        "title":"Smartphone e tablet Android",
+        "subtitle":"Chrome · Android",
+        "steps":[
+          {"title":"Installa l’app web","body":"Apri in Chrome la pagina dei tabelloni, non quella di accesso. Tocca il menu con tre puntini → Installa e crea scorciatoia → Installa. In altre versioni cerca Installa app o Aggiungi alla schermata Home. Conferma l’installazione."},
+          {"title":"Apri il tabellone dalla nuova icona","body":"Tocca l’icona del tabellone dalla schermata Home e accedi se richiesto. Se Chrome propone solo Crea scorciatoia, usala: potrebbe aprire una normale scheda del browser con la barra degli indirizzi. Il pulsante Schermo intero è comunque disponibile."},
+          {"title":"Imposta il timeout dello schermo","body":"Vai in Impostazioni → Display (o Display e tocco) → Timeout schermo. Se disponibile, seleziona Mai, altrimenti l’intervallo più lungo; disattiva il timeout adattivo se presente. I menu variano a seconda del produttore. Non rimuovere il PIN o la password."},
+          {"title":"Consenti la visualizzazione orizzontale","body":"Apri le impostazioni rapide e attiva Rotazione automatica (oppure disattiva il blocco verticale). Alcuni dispositivi propongono anche un pulsante di rotazione quando li giri."}
+        ],
+        "optionalTitle":"Se lo schermo si spegne anche sotto carica",
+        "optional":"Su un dispositivo Android personale non più usato abitualmente, cerca Opzioni sviluppatore → Rimani attivo (schermo sempre acceso). Per attivare le opzioni, vai in Impostazioni → Info sul telefono/tablet → Numero build (su Samsung, Informazioni software → Versione build), toccalo sette volte, poi torna nelle impostazioni e cerca Opzioni sviluppatore (spesso sotto Sistema). Attiva solo Rimani attivo; lascia disattivato il debug USB. Se supportata, la funzione mantiene acceso lo schermo sotto carica. Disattivala quando hai finito.",
+        "sources":[
+          {"label":"Google: installare app web","url":"https://support.google.com/chrome/answer/9658361?co=GENIE.Platform%3DAndroid&hl=it"},
+          {"label":"Google: creare scorciatoie","url":"https://support.google.com/chrome/answer/15085120?co=GENIE.Platform%3DAndroid&hl=it"},
+          {"label":"Google: impostazioni display Pixel","url":"https://support.google.com/pixelphone/answer/6111557?hl=it"},
+          {"label":"Android Developers: Rimani attivo","url":"https://developer.android.com/studio/debug/dev-options?hl=it"}
+        ]
+      }
+    ],
+    "dailyTitle":"Usa il tabellone ogni giorno",
+    "daily":[
+      {"title":"Scegli cosa visualizzare","body":"Apri l’icona dalla schermata Home, accedi se richiesto e seleziona una stazione e direzione della metro, un binario ferroviario, un tabellone di stazione o lo stato delle linee della metro."},
+      {"title":"Attiva la modalità di visualizzazione","body":"Ruota il dispositivo in orizzontale e seleziona Schermo intero. Resta visibile solo il tabellone. Tocca lo schermo per far apparire temporaneamente Esci da schermo intero: il pulsante scompare dopo quattro secondi. Esci per cambiare tabellone."},
+      {"title":"Mantieni attivi gli aggiornamenti","body":"Lascia l’app web in primo piano e collegata a una rete Wi-Fi affidabile. Se si chiude, si blocca il dispositivo o scade la sessione, riaprila, accedi se necessario e seleziona di nuovo il tabellone. Esci da schermo intero per verificare l’orario dell’ultimo aggiornamento; riconnettiti o ricarica la pagina se gli aggiornamenti si interrompono."}
+    ],
+    "careTitle":"Per un utilizzo prolungato",
+    "care":"Usa un supporto stabile e un caricatore adatto, lasciando spazio per la ventilazione. Imposta una luminosità moderata, soprattutto sugli schermi OLED, e spegni il display quando non lo usi per ridurre la persistenza delle immagini, l’usura e il consumo. Ripristina poi le normali impostazioni di blocco e risparmio energetico. Lascia il dispositivo sbloccato solo in un luogo sicuro. Il tabellone richiede una connessione a Internet e non funziona offline.",
+    "sourcesTitle":"Istruzioni ufficiali dei dispositivi",
+    "careSource":{"label":"Apple: cura dello schermo OLED","url":"https://support.apple.com/it-it/109039"},
+    "pdfName":"departure-desk-setup-it.pdf",
+    "pdfFooter":"London Advanced · Tabelloni delle partenze | Guida per dispositivi mobili"
+  }
+}
