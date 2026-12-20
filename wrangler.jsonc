@@ -1,7 +1,9 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "london-advanced-site",
-  "main": "./worker/index.mjs",
+  "main": "./worker/entry.mjs",
+  "durable_objects": { "bindings": [{ "name": "LA_DD_TRANSPORT", "class_name": "DepartureDeskTransport" }] },
+  "migrations": [{ "tag": "departure-desk-transport-v1", "new_sqlite_classes": ["DepartureDeskTransport"] }],
   "compatibility_date": "2026-09-19",
   "compatibility_flags": ["nodejs_compat"],
   "keep_vars": true,

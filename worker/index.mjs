@@ -1,4 +1,5 @@
 import { handleDepartureDesk } from "./departure-desk/index.mjs";
+import { coordinator, DD_GROUPS } from "./departure-desk/capacity.mjs";
 import { runWorldAccountJobs } from "./members/account-jobs.mjs";
 import { handlePublicReviews } from "./members/world-reviews.mjs";
 import { handleWorldStudio } from "./members/world-studio.mjs";
@@ -1008,6 +1009,7 @@ export async function handleDayTripsImport(request, fetchImpl = fetch) {
 export default {
   scheduled(_event, env, ctx) {
     ctx.waitUntil(runWorldAccountJobs(env));
+    for (const group of DD_GROUPS) ctx.waitUntil(Promise.resolve().then(() => coordinator(env, group).maintenance(group)).catch(() => console.error(JSON.stringify({ event: "departure_desk_maintenance_unavailable", group }))));
   },
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1015,7 +1017,7 @@ export default {
     if (url.pathname === "/studio/world-cuisines" || url.pathname.startsWith("/studio/world-cuisines/")) {
       return handleWorldStudio(request, env);
     }
-    if (url.pathname.startsWith("/api/account/departure-desk/")) return handleDepartureDesk(request, env, { authenticate: sessionRequest => handleMemberAccount(sessionRequest, env) });
+    if (url.pathname.startsWith("/api/account/departure-desk/")) return handleDepartureDesk(request, env, { requireShared: true, authenticate: sessionRequest => handleMemberAccount(sessionRequest, env) });
     if (url.pathname.startsWith("/api/account/")) return handleMemberAccount(request, env);
     if (url.pathname === '/api/studio/day-trips/import') return handleDayTripsImport(request);
     if (url.pathname === "/api/meteo-dress-products") return handleMeteoDressProducts(request, env);
