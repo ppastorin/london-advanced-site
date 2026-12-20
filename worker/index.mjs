@@ -1,3 +1,4 @@
+import { handleDepartureDesk } from "./departure-desk/index.mjs";
 import { runWorldAccountJobs } from "./members/account-jobs.mjs";
 import { handlePublicReviews } from "./members/world-reviews.mjs";
 import { handleWorldStudio } from "./members/world-studio.mjs";
@@ -1014,6 +1015,7 @@ export default {
     if (url.pathname === "/studio/world-cuisines" || url.pathname.startsWith("/studio/world-cuisines/")) {
       return handleWorldStudio(request, env);
     }
+    if (url.pathname.startsWith("/api/account/departure-desk/")) return handleDepartureDesk(request, env, { authenticate: sessionRequest => handleMemberAccount(sessionRequest, env) });
     if (url.pathname.startsWith("/api/account/")) return handleMemberAccount(request, env);
     if (url.pathname === '/api/studio/day-trips/import') return handleDayTripsImport(request);
     if (url.pathname === "/api/meteo-dress-products") return handleMeteoDressProducts(request, env);

@@ -1,12 +1,11 @@
 import { copy, routes } from "./copy.mjs";
+import { accountReturnTarget } from "./return-target.mjs";
 import { reviewCopy } from "/world-cuisines/review-copy.mjs";
 
 const locale = document.documentElement.lang.startsWith("it") ? "it" : "en";
 const t = copy[locale];
 const url = new URL(location.href);
-const directory = locale === "it" ? "/it/cucine-del-mondo/" : "/world-cuisines/";
-const venueId = url.searchParams.get("venue") ?? "";
-const returnTo = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(venueId) ? `${directory}?venue=${venueId}` : directory;
+const { directory, returnTo, fromDepartureDesk } = accountReturnTarget(locale, url.searchParams);
 const guest = document.querySelector("#account-guest");
 const member = document.querySelector("#account-member");
 const status = document.querySelector("#account-status");
@@ -14,6 +13,7 @@ const panels = [...document.querySelectorAll("[data-panel]")];
 const forms = [...document.querySelectorAll("form[data-action]")];
 const returnLink = document.querySelector("#account-return");
 returnLink.href = returnTo;
+if (fromDepartureDesk) returnLink.textContent = locale === "it" ? "Torna ai tabelloni delle partenze" : "Return to Departure Desk";
 const alternate = routes[locale === "it" ? "en" : "it"];
 for (const link of document.querySelectorAll(`header a[href="${alternate}"]`)) link.search = url.search;
 
@@ -137,7 +137,7 @@ for (const button of document.querySelectorAll("[data-logout]")) button.addEvent
 
 async function finish(action, fields, result) {
   if (action === "login" || action === "verify") {
-    if (venueId && returnTo !== directory && result.profile?.state === "active" && result.profile?.acceptedTerms === options.termsVersion) {
+    if (returnTo !== directory && result.profile?.state === "active" && result.profile?.acceptedTerms === options.termsVersion) {
       location.assign(returnTo);
       return;
     }
@@ -228,3 +228,4 @@ try {
   if (error.message === "sign_in_required" || error.message === "account_unavailable") showGuest("login");
   explain(error);
 }
+

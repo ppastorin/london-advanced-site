@@ -10,6 +10,7 @@ import { buildJournal, escapeHtml } from "./build-journal.mjs";
 import { buildItineraries } from "./build-itineraries.mjs";
 import { buildSearch } from "./build-search.mjs";
 import { buildMemberAccounts } from "./build-member-accounts.mjs";
+import { buildDepartureDesk } from "./build-departure-desk.mjs";
 import { buildWorldStudio } from "./build-world-studio.mjs";
 import { buildSitemap } from "./build-sitemap.mjs";
 import { buildGuidePages } from "./build-guide-pages.mjs";
@@ -20,6 +21,7 @@ import { buildPressPages } from "./build-press-pages.mjs";
 import { buildMarkets, linkMarkets } from "./build-markets.mjs";
 import { buildDayTrips } from "./build-day-trips.mjs";
 import { addWorldCuisinesNavigation, buildWorldCuisines } from "./build-world-cuisines.mjs";
+import { addDepartureDeskHomeNavigation } from "./departure-desk-navigation.mjs";
 import { KOFI_URL } from "./site-config.mjs";
 import { addSitewideSupport } from "./support-cta.mjs";
 
@@ -1076,6 +1078,7 @@ export async function prerender() {
   const memberStaging = process.argv.includes("--world-cuisines-staging");
   const restaurants = await buildWorldCuisines({ indexable: !includeDrafts && !workerPreview && !memberStaging });
   await buildMemberAccounts({ preview: true });
+  await buildDepartureDesk();
   await buildWorldStudio({ preview: true });
   await buildSearch({ restaurants });
   await buildLegalPages();
@@ -1117,6 +1120,7 @@ export async function prerender() {
         .replace("</body>", '<script src="/analytics.js" defer></script></body>');
     }
     updated = addWorldCuisinesNavigation(updated, relative);
+    updated = addDepartureDeskHomeNavigation(updated, relative);
     if (updated !== original) await writeFile(file, updated);
   }
 

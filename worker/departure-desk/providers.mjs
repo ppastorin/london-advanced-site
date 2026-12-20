@@ -1,0 +1,111 @@
+import { tubeCatalogue, tubeLines } from '../../departure-desk/catalogue.mjs';
+const TFL='https://api.tfl.gov.uk';
+const DARWIN='https://realtime.nationalrail.co.uk/LDBWS/api/20220120';
+// Public endpoints taken from the owner's actual RDM subscriptions (19 Dec 2026).
+// These URLs are not secrets. Each API key must be supplied as a server-only binding.
+export const RDM_ENDPOINTS=Object.freeze({
+ board:'https://api1.raildata.org.uk/1010-live-departure-board-dep1_2/LDBWS/api/20220120/GetDepartureBoard/{crs}',
+ details:'https://api1.raildata.org.uk/1010-service-details1_2/LDBWS/api/20220120/GetServiceDetails/{serviceid}',
+ stations:'https://api1.raildata.org.uk/1010-nationalrail-knowledgebase-stations-feed-_json_---production5_0/stations'
+});
+// RDM products are versioned separately. Configure the exact subscription endpoints with
+// no credentials in the URL. Restrict key-bearing requests to the RDM API gateway.
+export function marketplaceUrl(raw,kind,value){
+ if(!['board','details','stations'].includes(kind))throw new FeedError('rail_not_configured');
+ const names=kind==='board'?['GetDepartureBoard','GetDepBoardWithDetails']:['GetServiceDetails'];
+ const template=String(raw??'').trim();
+ const urlPattern=kind==='stations'?/\/stations\/?$/i:new RegExp(`/(?:${names.join('|')})(?:/\\{(?:crs|serviceID|serviceId)\\})?/?$`,'i');
+ let u,pathname;try{u=new URL(template);pathname=decodeURIComponent(u.pathname);}catch{throw new FeedError('rail_not_configured');}
+ if(u.protocol!=='https:'||!/^api[0-9]+\.raildata\.org\.uk$/i.test(u.hostname)||u.port||u.username||u.password||u.search||u.hash||!urlPattern.test(pathname))throw new FeedError('rail_not_configured');
+ if(kind==='stations')return u;
+ u.pathname=pathname.replace(/\/\{(?:crs|serviceID|serviceId)\}\/?$/i,'').replace(/\/$/,'')+'/'+encodeURIComponent(value);return u;
+}
+const clean=(value,max=180)=>String(value??'').replace(/[\x00-\x1f\x7f]/g,' ').trim().slice(0,max);
+const array=value=>Array.isArray(value)?value:[];
+const current=()=>new Date().toISOString();
+export class FeedError extends Error { constructor(code,retryAfter=0){super(code);this.code=code;this.retryAfter=retryAfter;} }
+function retrySeconds(value){const numeric=Number(value);const seconds=value&&Number.isFinite(numeric)?numeric:value?(Date.parse(value)-Date.now())/1000:120;return Math.min(900,Math.max(60,Math.ceil(Number.isFinite(seconds)?seconds:120)));}
+export function normaliseTube(rows,selection,now=Date.now()){
+ const arrivals=array(rows).filter(r=>r.lineId===selection.line && (selection.direction==='northbound'?/northbound/i.test(r.platformName??''):r.direction===selection.direction))
+  .map(r=>({destination:clean(r.destinationName??r.towards).replace(/ Underground Station$/i,''), expectedAt:Number.isFinite(Date.parse(r.expectedArrival))?Date.parse(r.expectedArrival):Number.isFinite(r.timeToStation)?now+Math.max(0,r.timeToStation)*1000:NaN,
+    expiresAt:Date.parse(r.timeToLive)||null,platform:clean(r.platformName),id:clean(r.id||r.vehicleId)}))
+  .filter(r=>r.destination&&Number.isFinite(r.expectedAt)&&r.expectedAt>=now-15000&&(!r.expiresAt||r.expiresAt>now))
+  .sort((a,b)=>a.expectedAt-b.expectedAt);
+ const seen=new Set();return arrivals.filter(r=>{const key=r.id||`${r.destination}:${r.expectedAt}`;if(seen.has(key))return false;seen.add(key);return true;}).slice(0,3);
+}
+export function normaliseRailService(item,detail){
+ const destination=array(item.destination).map(d=>clean(d.locationName)).filter(Boolean).join(' / ');
+ const calls=array(detail?.subsequentCallingPoints??item.subsequentCallingPoints).map(group=>array(group.callingPoint??group).map(c=>({name:clean(c.locationName),cancelled:c.isCancelled===true,scheduled:clean(c.st,12),expected:clean(c.et,20)})).filter(c=>c.name));
+ return {id:clean(item.serviceID,300),destination,scheduled:clean(item.std,12),expected:clean(item.etd,30),platform:clean(item.platform,10),operator:clean(item.operator),
+  cancelled:item.isCancelled===true,reason:clean(item.cancelReason||item.delayReason,350),length:Number.isInteger(item.length)&&item.length>0?item.length:null,callingGroups:calls,detailsAvailable:!!detail||Array.isArray(item.subsequentCallingPoints)};
+}
+export function filterRail(rows,selection){const list=array(rows).filter(r=>r.destination&&r.scheduled);return selection.mode==='platform'?list.filter(r=>r.platform&&r.platform.toUpperCase()===selection.platform.toUpperCase()).slice(0,3):list.slice(0,5);}
+// Cache only upstream public transport data, never authenticated responses or cookies.
+export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.default,now=Date.now,cacheOrigin='https://www.londonadvanced.com'}={}){
+ const inFlight=new Map();
+ async function cached(key,ttl,load){
+  const req=new Request(`${cacheOrigin}/__departure-desk-cache/${encodeURIComponent(key)}`);
+  if(cache){try{const hit=await cache.match(req);if(hit)return await hit.json();}catch{}}
+  if(inFlight.has(key))return inFlight.get(key);
+  const pending=(async()=>{const value=await load();if(cache){try{await cache.put(req,new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json','Cache-Control':`public, max-age=${ttl}`}}));}catch{}}return value;})();
+  inFlight.set(key,pending);try{return await pending;}finally{inFlight.delete(key);}
+ }
+ async function json(url,headers={}){
+  // The isolated Worker live probe succeeded with AbortController/manual redirect.
+  // Never follow redirects with credentials; any 3xx is rejected as a non-OK response.
+  const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   let response;try{response=await fetchImpl(url,{headers:{Accept:'application/json',...headers},signal:controller.signal,redirect:'manual'});}catch{throw new FeedError('source_unavailable');}
+   if(response.status===429)throw new FeedError('source_rate_limited',retrySeconds(response.headers.get('Retry-After')));
+   if(!response.ok)throw new FeedError(response.status===401||response.status===403?'source_not_authorised':'source_unavailable');
+   try{return await response.json();}catch{throw new FeedError('source_unavailable');}
+  }finally{clearTimeout(timer);}
+ }
+ // Shared per-colo cooldown across every TfL endpoint, scoped to anonymous vs
+ // configured key. Do not retry a 429 repeatedly from independently refreshing boards.
+ const tflCooldown=new Request(cacheOrigin+'/__departure-desk-cache/tfl-backoff-v1-'+(env.LA_TFL_APP_KEY?'keyed':'anonymous'));
+ let tflRetryAt=0;
+ const tfl=async path=>{
+  let blockedUntil=tflRetryAt;
+  if(cache){try{const hit=await cache.match(tflCooldown);if(hit)blockedUntil=Math.max(blockedUntil,Number(await hit.text())||0);}catch{}}
+  if(blockedUntil>now())throw new FeedError('source_rate_limited',Math.ceil((blockedUntil-now())/1000));
+  const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);
+  try{return await json(url.toString());}catch(err){
+   if(err instanceof FeedError&&err.code==='source_rate_limited'){
+    tflRetryAt=now()+err.retryAfter*1000;
+    if(cache){try{await cache.put(tflCooldown,new Response(String(tflRetryAt),{headers:{'Cache-Control':'public, max-age='+err.retryAfter}}));}catch{}}
+   }
+   throw err;
+  }
+ };
+ const useRdm=!!(env.LA_RDM_BOARD_URL||env.LA_RDM_BOARD_KEY||env.LA_RDM_DETAILS_URL||env.LA_RDM_DETAILS_KEY);
+ const legacyRail=async path=>{if(!env.LA_DARWIN_USERNAME||!env.LA_DARWIN_PASSWORD)throw new FeedError('rail_not_configured');const credentials=btoa(`${env.LA_DARWIN_USERNAME}:${env.LA_DARWIN_PASSWORD}`);return json(DARWIN+path,{Authorization:`Basic ${credentials}`});};
+ const railBoard=async station=>{if(!useRdm)return legacyRail(`/GetDepartureBoard/${station}?numRows=120&timeOffset=0&timeWindow=120`);if(!env.LA_RDM_BOARD_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_BOARD_URL||RDM_ENDPOINTS.board,'board',station);url.search=new URLSearchParams({numRows:'120',timeOffset:'0',timeWindow:'120'}).toString();return json(url.toString(),{'x-apikey':env.LA_RDM_BOARD_KEY});};
+ const stationBoard=async station=>{const payload=await cached(`darwin-board:${useRdm?'rdm':'legacy'}:${station}`,25,()=>railBoard(station));if(!payload||typeof payload!=='object'||(!Array.isArray(payload.trainServices)&&payload.trainServices!=null)||(!Array.isArray(payload.trainServices)&&!payload.crs&&!payload.locationName)||payload.areServicesAvailable===false)throw new FeedError('source_unavailable');return payload;};
+ const announcedPlatforms=all=>[...new Set(all.map(x=>x.platform).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en-GB',{numeric:true}));
+ const railDetail=async id=>{if(!useRdm)return legacyRail(`/GetServiceDetails/${encodeURIComponent(id)}`);if(!env.LA_RDM_DETAILS_KEY)throw new FeedError('rail_not_configured');const url=marketplaceUrl(env.LA_RDM_DETAILS_URL||RDM_ENDPOINTS.details,'details',id);return json(url.toString(),{'x-apikey':env.LA_RDM_DETAILS_KEY});};
+ return {
+  async tubeStations(){return cached('tube-zones-1-4-v1',86400,async()=>{
+   const all=[];let page=1;for(;page<=12;page++){
+    const response=await tfl(`/StopPoint/Mode/tube?page=${page}`);const stops=Array.isArray(response)?response:response?.stopPoints;
+    if(!Array.isArray(stops))throw new FeedError('catalogue_unavailable');
+    all.push(...stops);if(Array.isArray(response)||stops.length<1000||(Number.isFinite(response.total)&&all.length>=response.total))break;
+   }
+   if(page>12)throw new FeedError('catalogue_unavailable');
+   const stations=tubeCatalogue(all);if(!stations.length)throw new FeedError('catalogue_unavailable');return stations;
+  });},
+  async tube(selection){const data=await cached(`tfl-arrivals:${selection.station}`,15,()=>tfl(`/StopPoint/${encodeURIComponent(selection.station)}/Arrivals`));
+   if(!Array.isArray(data))throw new FeedError('source_unavailable');const directions={};for(const r of data){if(r.lineId===selection.line&&['inbound','outbound'].includes(r.direction)&&r.platformName)directions[r.direction]=clean(r.platformName);}return {mode:'tube',selection,rows:normaliseTube(data,selection,now()),directions,updatedAt:current(),source:'TfL'};},
+  async status(){const data=await cached('tfl-line-status',60,()=>tfl('/Line/Mode/tube/Status'));
+   if(!Array.isArray(data))throw new FeedError('source_unavailable');return {mode:'status',rows:data.filter(x=>tubeLines.includes(x.id)).map(x=>({line:clean(x.name),status:array(x.lineStatuses).map(y=>clean(y.statusSeverityDescription)).filter(Boolean).join(' / '),reason:array(x.lineStatuses).map(y=>clean(y.reason,500)).filter(Boolean).join(' ')})),updatedAt:current(),source:'TfL'};},
+  async railPlatforms(station){const payload=await stationBoard(station);const all=array(payload.trainServices).map(item=>normaliseRailService(item));return {platforms:announcedPlatforms(all),updatedAt:payload.generatedAt||current(),source:'National Rail / Darwin'};},
+  async rail(selection){const payload=await stationBoard(selection.station);
+   const services=array(payload.trainServices);const all=services.map(item=>normaliseRailService(item));
+   const selected=filterRail(all,selection);const rows=await Promise.all(selected.map(async x=>{
+    const item=services.find(s=>s.serviceID===x.id);if(!item?.serviceID||!x.id||x.detailsAvailable)return x;
+    try{const detail=await cached(`darwin-details:${useRdm?'rdm':'legacy'}:${encodeURIComponent(item.serviceID)}`,25,()=>railDetail(item.serviceID));return normaliseRailService(item,detail);}catch{return x;}
+   }));
+   return {mode:selection.mode,selection,rows,platforms:announcedPlatforms(all),platformAvailable:payload.platformAvailable!==false,unassignedCount:all.filter(x=>!x.platform).length,updatedAt:payload.generatedAt||current(),source:'National Rail / Darwin'};
+  }
+ };
+}
