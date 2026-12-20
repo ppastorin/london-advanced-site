@@ -65,3 +65,20 @@ test('phone portrait guidance and an always-available immersive control are gene
  assert.doesNotMatch(app,/full\.hidden=true/);
  assert.equal(await readFile('dist/departure-desk/app.mjs','utf8'),app);assert.equal(await readFile('dist/departure-desk/departure-desk.css','utf8'),css);
 });
+
+test('immersive board-only mode hides chrome by default and exposes just the exit on deliberate interaction',async()=>{
+ const css=await readFile('departure-desk/departure-desk.css','utf8'),app=await readFile('departure-desk/app.mjs','utf8'),copy=await readFile('departure-desk/copy.mjs','utf8');
+ for(const [route,hint] of [['departure-desk','Tap or click the board in full screen'],['it/strumenti/tabelloni-partenze','Tocca o fai clic sul tabellone a schermo intero']]){
+  const page=await readFile('dist/'+route+'/index.html','utf8');
+  assert.match(page,/id="dd-active" class="dd-active" tabindex="-1"/);assert.match(page,/aria-describedby="dd-screen-hint"/);assert.ok(page.includes(hint));
+ }
+ assert.match(css,/\.dd-active\.dd-screen-mode \.dd-actions,.*\.dd-screen-mode \.dd-screen-hint\{display:none\}/);
+ assert.match(css,/\.dd-active\.dd-screen-mode\.dd-screen-controls \.dd-actions\{display:flex;position:absolute/);
+ assert.match(css,/\.dd-screen-mode \.dd-actions #dd-pause,\.dd-active\.dd-screen-mode \.dd-actions #dd-count\{display:none\}/);
+ assert.match(css,/\.dd-screen-mode \.dd-shell\{[^}]+overflow:hidden;padding:0;border:0/);
+ assert.match(app,/screen\.addEventListener\('click',e=>\{if\(screenEnabled\(\)&&!e\.target\.closest\('\.dd-actions'\)\)revealScreenControls\(\);\}/);
+ assert.match(app,/if\(enabled!==wasEnabled\)\{hideScreenControls\(\)/);
+ assert.match(app,/setTimeout\(\(\)=>\{if\(document\.activeElement!==full\|\|!full\.matches\(':focus-visible'\)\)hideScreenControls\(\);\},4000\)/);
+ assert.match(app,/if\(e\.key==='Tab'\)\{e\.preventDefault\(\);revealScreenControls\(true\);\}/);
+ for(const [file,source] of [['app.mjs',app],['departure-desk.css',css],['copy.mjs',copy]])assert.equal(await readFile('dist/departure-desk/'+file,'utf8'),source);
+});

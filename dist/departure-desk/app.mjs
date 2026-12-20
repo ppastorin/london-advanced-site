@@ -55,20 +55,30 @@ function init(root){
  // Native fullscreen is preferable, but iPhone and in-app browsers may not
  // expose it for a canvas/container. A viewport-filling display mode is always available.
  const full=byId('dd-fullscreen'),screen=byId('dd-active');
- let screenFallback=false,screenPending=false;
+ let screenFallback=false,screenPending=false,screenControlsTimer=0;
  const nativeScreen=()=>document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement;
+ const screenEnabled=()=>screenFallback||nativeScreen()===screen;
+ function hideScreenControls(){clearTimeout(screenControlsTimer);screenControlsTimer=0;screen.classList.remove('dd-screen-controls');if(screenEnabled()&&document.activeElement===full)screen.focus({preventScroll:true});}
+ function revealScreenControls(keyboard=false){
+  if(!screenEnabled())return;
+  clearTimeout(screenControlsTimer);screen.classList.add('dd-screen-controls');
+  if(keyboard)full.focus({preventScroll:true});
+  // Leave the exit visible while a keyboard user is focused on it.
+  screenControlsTimer=setTimeout(()=>{if(document.activeElement!==full||!full.matches(':focus-visible'))hideScreenControls();},4000);
+ }
  function syncScreen(){
-  const enabled=screenFallback||nativeScreen()===screen;
+  const enabled=screenEnabled(),wasEnabled=screen.classList.contains('dd-screen-mode');
   screen.classList.toggle('dd-screen-mode',enabled);
   screen.classList.toggle('dd-screen-fallback',screenFallback);
   document.documentElement.classList.toggle('dd-screen-lock',screenFallback);
   document.body.classList.toggle('dd-screen-lock',screenFallback);
-  if(screenFallback){screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.setAttribute('aria-labelledby','dd-active-title');}
-  else {screen.removeAttribute('role');screen.removeAttribute('aria-modal');screen.removeAttribute('aria-labelledby');}
+  if(enabled){screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');screen.setAttribute('aria-label',t.member);}
+  else {screen.removeAttribute('role');screen.removeAttribute('aria-modal');screen.removeAttribute('aria-label');}
   full.textContent=enabled?t.exitFullscreen:t.fullscreen;
   full.setAttribute('aria-pressed',String(enabled));
+  if(enabled!==wasEnabled){hideScreenControls();if(enabled)screen.focus({preventScroll:true});else if(member)full.focus({preventScroll:true});}
  }
- function useScreenFallback(){if(!member||nativeScreen()===screen)return;screenFallback=true;syncScreen();full.focus({preventScroll:true});}
+ function useScreenFallback(){if(!member||nativeScreen()===screen)return;screenFallback=true;syncScreen();}
  function leaveScreen(restoreFocus=true){
   if(screenFallback){screenFallback=false;syncScreen();if(restoreFocus&&member)full.focus({preventScroll:true});}
   if(nativeScreen()===screen){const exit=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;try{Promise.resolve(exit?.call(document)).catch(()=>{});}catch{}}
@@ -86,17 +96,17 @@ function init(root){
    if(nativeScreen()===screen)syncScreen();else useScreenFallback();
   }catch{useScreenFallback();}finally{screenPending=false;}
  }
- full.addEventListener('click',()=>{if(screenFallback||nativeScreen()===screen)leaveScreen();else enterScreen();});
+ full.addEventListener('click',()=>{if(screenEnabled())leaveScreen();else enterScreen();});
+ // A touch/click anywhere on the display reveals only the exit button. The
+ // entry button's own click must never reveal the controls on first entry.
+ screen.addEventListener('click',e=>{if(screenEnabled()&&!e.target.closest('.dd-actions'))revealScreenControls();});
+ full.addEventListener('blur',()=>{if(screenEnabled()&&screen.classList.contains('dd-screen-controls'))revealScreenControls();});
  function onNativeScreenChange(){if(nativeScreen()===screen)screenFallback=false;syncScreen();if(!member&&nativeScreen()===screen)leaveScreen(false);}
  document.addEventListener('fullscreenchange',onNativeScreenChange);document.addEventListener('webkitfullscreenchange',onNativeScreenChange);
- document.addEventListener('keydown',e=>{if(!screenFallback)return;
+ document.addEventListener('keydown',e=>{
+  if(!screenEnabled())return;
   if(e.key==='Escape'){e.preventDefault();leaveScreen();return;}
-  if(e.key==='Tab'){
-   const focusable=[...screen.querySelectorAll('button:not([disabled]),[tabindex="0"]')].filter(el=>!el.closest('[hidden]')&&el.getClientRects().length);
-   const first=focusable[0],last=focusable.at(-1);if(!first)return;
-   if(e.shiftKey&&(document.activeElement===first||!screen.contains(document.activeElement))){e.preventDefault();last.focus();}
-   else if(!e.shiftKey&&(document.activeElement===last||!screen.contains(document.activeElement))){e.preventDefault();first.focus();}
-  }
+  if(e.key==='Tab'){e.preventDefault();revealScreenControls(true);}
  });
  document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(member)refreshMember(false);else{tryMember();refreshTeasers();}});window.addEventListener('pageshow',event=>{if(event.persisted&&!member)tryMember();});
  controlCount();tryMember();

@@ -5,13 +5,14 @@
 /* A mobile portrait notice appears immediately before the board, not below it. */
 .dd-rotate{display:none;align-items:center;gap:12px;padding:13px 15px;margin:0 0 12px;color:#392800;background:#fff2c6;border:2px solid #d5a12b;border-radius:7px}.dd-rotate-icon{display:inline-flex;flex:0 0 34px;height:34px;align-items:center;justify-content:center;border:1px solid #b17c13;border-radius:50%;font-size:26px;font-weight:700;line-height:1}.dd-rotate strong{display:block;font-size:16px;line-height:1.2}.dd-rotate div span{display:block;margin-top:3px;font-size:13px;line-height:1.35}.dd-main #dd-fullscreen{background:#315943;color:#fff;border-color:#315943;font-weight:700}
 @media(max-width:600px) and (orientation:portrait){.dd-rotate{display:flex}}
-/* The fallback occupies the dynamic visible viewport. Native fullscreen uses
-   the same flex layout and controls. Fit the canvas without any horizontal scroll. */
+/* Fullscreen is a board-only display. Keep the original aspect ratio and
+   safe areas; controls float over it only after a deliberate interaction. */
 html.dd-screen-lock,body.dd-screen-lock{overflow:hidden;overscroll-behavior:none}
-.dd-active.dd-screen-mode{background:#121410;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:5px;width:100%;height:100vh;height:100dvh;padding:8px;box-sizing:border-box;overflow:auto}
-.dd-active.dd-screen-fallback{position:fixed;inset:0;z-index:2147483647;max-width:none;max-height:none;padding:8px;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-.dd-active.dd-screen-mode .dd-actions,.dd-active.dd-screen-mode .dd-board-title,.dd-active.dd-screen-mode .dd-message,.dd-active.dd-screen-mode .dd-rotate{flex-shrink:0;margin:0}
-.dd-active.dd-screen-mode .dd-shell{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-height:0;max-height:none;width:100%;box-sizing:border-box;overflow:hidden;padding:5px}
-.dd-active.dd-screen-mode .dd-shell[data-mode] canvas{min-width:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
-.dd-active.dd-screen-mode .dd-board-title,.dd-active.dd-screen-mode .dd-message{color:#dfe3d8}.dd-active.dd-screen-mode .dd-panel-count span{color:white}.dd-active.dd-screen-mode .dd-swipe{display:none}
-@media(max-height:500px) and (orientation:landscape){.dd-active.dd-screen-mode .dd-actions{gap:5px}.dd-active.dd-screen-mode button{min-height:36px;padding:6px 9px}.dd-active.dd-screen-mode .dd-panel-count{gap:4px}.dd-active.dd-screen-mode .dd-board-title,.dd-active.dd-screen-mode .dd-message{font-size:12px;min-height:0}}
+.dd-active.dd-screen-mode{position:relative;background:#080906;display:flex;align-items:center;justify-content:center;width:100%;height:100vh;height:100dvh;box-sizing:border-box;overflow:hidden;padding:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);outline:none}
+.dd-active.dd-screen-fallback{position:fixed;inset:0;z-index:2147483647;max-width:none;max-height:none}
+.dd-active.dd-screen-mode .dd-actions,.dd-active.dd-screen-mode .dd-board-title,.dd-active.dd-screen-mode .dd-message,.dd-active.dd-screen-mode .dd-rotate,.dd-active.dd-screen-mode .dd-swipe,.dd-active.dd-screen-mode .dd-screen-hint{display:none}
+.dd-active.dd-screen-mode .dd-shell{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-width:0;min-height:0;width:100%;height:100%;box-sizing:border-box;overflow:hidden;padding:0;border:0;border-radius:0;box-shadow:none;background:transparent;outline:none}
+.dd-active.dd-screen-mode .dd-shell[data-mode] canvas{min-width:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:0}
+.dd-active.dd-screen-mode.dd-screen-controls .dd-actions{display:flex;position:absolute;z-index:1;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));margin:0}
+.dd-active.dd-screen-mode .dd-actions #dd-pause,.dd-active.dd-screen-mode .dd-actions #dd-count{display:none}
+.dd-screen-hint{margin:0 0 9px;color:#536257;font-size:12px}
