@@ -1,5 +1,5 @@
 import { copy } from './copy.mjs';
-import { fixedBoards, platformPattern } from './catalogue.mjs';
+import { fixedBoards, platformPattern } from './board-constants.mjs';
 import { createDisplay, stationCalls, status } from './display.mjs';
 const root=document.querySelector('#departure-desk');
 if(root)init(root);

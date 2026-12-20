@@ -10,12 +10,8 @@ export const terminalStations = Object.freeze([
  ['VIC','London Victoria'], ['WAT','London Waterloo'], ['WAE','London Waterloo East'],
 ].map(([id,name])=>({id,name})).sort((a,b)=>a.name.localeCompare(b.name,'en-GB')));
 export const tubeLines = Object.freeze(['bakerloo','central','circle','district','hammersmith-city','jubilee','metropolitan','northern','piccadilly','victoria','waterloo-city']);
-export const fixedBoards = Object.freeze({
- tube: {mode:'tube',station:'940GZZLUBST',line:'bakerloo',direction:'northbound',name:'Baker Street'},
- platform: {mode:'platform',station:'CLJ',platform:'11',name:'Clapham Junction'},
- concourse: {mode:'concourse',station:'WAT',name:'London Waterloo'},
-});
-export const platformPattern=/^(?:[0-9]{1,2}[A-Z]{0,2}|[A-Z]{1,2})$/i;
+export { fixedBoards, platformPattern } from './board-constants.mjs';
+import { platformPattern } from './board-constants.mjs';
 const property=(station,key)=>station.additionalProperties?.find(p=>String(p.key).toLowerCase()===key.toLowerCase())?.value;
 export function tubeCatalogue(points){
  const result=new Map();

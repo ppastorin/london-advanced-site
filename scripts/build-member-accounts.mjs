@@ -94,5 +94,6 @@ export async function buildMemberAccounts({ preview = false, output = "dist" } =
     await mkdir(folder, { recursive: true });
     await writeFile(path.join(folder, "index.html"), page(locale, policy));
   }
-  await Promise.all(["app.mjs", "copy.mjs", "account.css"].map(file => copyFile(path.join("members", file), path.join(output, "account", file))));
+  await Promise.all(["app.mjs", "copy.mjs", "return-target.mjs", "account.css"].map(file => copyFile(path.join("members", file), path.join(output, "account", file))));
 }
+

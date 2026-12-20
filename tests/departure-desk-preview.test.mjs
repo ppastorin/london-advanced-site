@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createPreviewHandler,reviewerCode} from '../preview/departure-desk/handler.mjs';
 const origin='https://preview.example.com',key='a'.repeat(64),start=Date.parse('2026-12-19T23:00:00Z');
 const env={LA_DD_PREVIEW_SESSION_KEY:key,LA_DD_PREVIEW_EXPIRES_AT:String(start+3600000)};
-const template='<html><body><p id="dd-account-message">Register</p><a class="dd-button" href="/account/">Account</a><a href="/markets/">Markets</a><a href="/it/strumenti/tabelloni-partenze/">Italiano</a></body></html>';
+const template='<html><body><p id="dd-account-message">Register</p><a class="dd-button" href="/account/?from=departure-desk">Account</a><a href="/markets/">Markets</a><a href="/it/strumenti/tabelloni-partenze/">Italiano</a></body></html>';
 const assets={'/departure-desk/':{body:template,type:'text/html'},'/it/strumenti/tabelloni-partenze/':{body:template,type:'text/html'}};
 const api='/api/account/departure-desk/';
 let time=start;

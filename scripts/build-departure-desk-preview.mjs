@@ -3,7 +3,7 @@ import {readFile,mkdir,writeFile} from 'node:fs/promises';
 const rows=[
  ['/departure-desk/','dist/departure-desk/index.html','text/html; charset=utf-8'],
  ['/it/strumenti/tabelloni-partenze/','dist/it/strumenti/tabelloni-partenze/index.html','text/html; charset=utf-8'],
- ...['app','catalogue','platform-catalogue','copy','pixels','display'].map(name=>['/departure-desk/'+name+'.mjs','dist/departure-desk/'+name+'.mjs','application/javascript; charset=utf-8']),
+ ...['app','board-constants','copy','pixels','display'].map(name=>['/departure-desk/'+name+'.mjs','dist/departure-desk/'+name+'.mjs','application/javascript; charset=utf-8']),
  ['/departure-desk/departure-desk.css','dist/departure-desk/departure-desk.css','text/css; charset=utf-8'],
  ...['en','it'].map(lang=>['/departure-desk/manifest-'+lang+'.webmanifest','dist/departure-desk/manifest-'+lang+'.webmanifest','application/manifest+json']),
  ...['en','it'].map(lang=>['/departure-desk/departure-desk-setup-'+lang+'.pdf','dist/departure-desk/departure-desk-setup-'+lang+'.pdf','application/pdf',true]),
