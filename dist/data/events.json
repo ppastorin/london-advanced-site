@@ -1,83 +1,32 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-17T10:56:24+00:00",
-  "valid_from": "2026-12-17",
-  "valid_until": "2026-12-20",
+  "generated_at": "2026-12-21T10:32:59+00:00",
+  "valid_from": "2026-12-21",
+  "valid_until": "2026-12-27",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
-    "ashes-and-architecture-crypt-2026",
-    "future-festival-migration-2026",
-    "olympic-park-lantern-walk-2026"
+    "winter-light-helio-state-2026",
+    "trains-dochouse-best-of-2026"
   ],
   "events": [
     {
-      "id": "upminster-windmill-open-day-2026",
-      "title_en": "Upminster Windmill Christmas Market and Open Day",
-      "title_it": "Mercatino e apertura del mulino di Upminster",
-      "summary_en": "Upminster's restored smock mill opens for a local Christmas market, seasonal music and garden access; a £6 ticket adds a self-guided climb past its working machinery.",
-      "summary_it": "Il mulino restaurato di Upminster apre per un mercatino locale, musica stagionale e accesso al giardino; con £6 si sale in autonomia tra i suoi ingranaggi.",
-      "start": "2026-12-19T10:00:00+00:00",
-      "end": "2026-12-19T15:00:00+00:00",
+      "id": "winter-light-helio-state-2026",
+      "title_en": "Winter Light featuring Helio State",
+      "title_it": "Winter Light con Helio State",
+      "summary_en": "The Southbank Centre's free outdoor light trail includes Helio State, a solar-inspired sculpture whose shifting display responds to live readings from the Sun.",
+      "summary_it": "Il percorso luminoso gratuito del Southbank Centre include Helio State, una scultura ispirata al Sole che cambia seguendo rilevazioni solari in tempo reale.",
+      "start": "2026-12-25T09:00:00+00:00",
+      "end": "2026-12-25T23:59:00+00:00",
       "venue": {
-        "name": "Upminster Windmill",
-        "address": "88 St Mary's Lane, Upminster, London",
-        "postcode": "RM14 2QL",
-        "borough": "Havering"
+        "name": "Riverside Terrace, Southbank Centre",
+        "address": "Belvedere Road, London",
+        "postcode": "SE1 8XX",
+        "borough": "Lambeth"
       },
       "price": {
         "amount_gbp": 0,
-        "display": "Free entry; mill tour £6",
-        "classification": "free"
-      },
-      "booking": {
-        "required": false,
-        "status": "drop-in",
-        "url": null
-      },
-      "category": "heritage-history",
-      "advanced": {
-        "score": 9,
-        "reason": "A free local market doubles as a rare open day at a restored east London windmill, with low-cost access to the working upper floors.",
-        "breakdown": {
-          "non_obvious": 2,
-          "place_story": 2,
-          "unusual_access": 2,
-          "local_character": 1,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "Londonist"
-      ],
-      "official_url": "https://www.upminsterwindmill.org/whatson/christmas-fair-2025-sgyt6",
-      "verification": {
-        "verified_at": "2026-12-17T10:56:24+00:00",
-        "confidence": "high",
-        "source_url": "https://www.upminsterwindmill.org/whatson/christmas-fair-2025-sgyt6"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-17T10:56:24+00:00",
-      "expire_at": "2026-12-19T15:15:00+00:00",
-      "duplicate_key": "upminster-windmill-open-day-2026-12-19"
-    },
-    {
-      "id": "ashes-and-architecture-crypt-2026",
-      "title_en": "Ashes & Architecture in the Crypt Gallery",
-      "title_it": "Ashes & Architecture nella cripta",
-      "summary_en": "A one-day installation brings music, poetry, film, garments and artefacts into the brick vaults beneath St Pancras Church; daytime viewing is free and unticketed.",
-      "summary_it": "Un'installazione di un solo giorno porta musica, poesia, film, abiti e manufatti nelle volte in mattoni sotto St Pancras Church; la visita diurna è gratuita e senza prenotazione.",
-      "start": "2026-12-19T10:00:00+00:00",
-      "end": "2026-12-19T17:00:00+00:00",
-      "venue": {
-        "name": "The Crypt Gallery at St Pancras Church",
-        "address": "165 Euston Road, London",
-        "postcode": "NW1 2BA",
-        "borough": "Camden"
-      },
-      "price": {
-        "amount_gbp": 0,
-        "display": "Free daytime entry",
+        "display": "Free",
         "classification": "free"
       },
       "booking": {
@@ -87,164 +36,62 @@
       },
       "category": "art-design",
       "advanced": {
-        "score": 9,
-        "reason": "A one-day multidisciplinary installation uses the subterranean architecture of a central London church, with free drop-in access.",
+        "score": 7,
+        "reason": "A free riverside trail turns live solar data into a changing light sculpture, adding an unusual science-led layer to the South Bank after dark.",
         "breakdown": {
           "non_obvious": 3,
-          "place_story": 2,
-          "unusual_access": 2,
+          "place_story": 1,
+          "unusual_access": 1,
           "local_character": 0,
           "value": 2
         }
       },
       "newsletter_sources": [
-        "Cheapskate London"
-      ],
-      "official_url": "https://www.eventbrite.com/e/ashes-architecture-inder-paul-sandhu-tickets-2005598621466",
-      "verification": {
-        "verified_at": "2026-12-17T10:56:24+00:00",
-        "confidence": "high",
-        "source_url": "https://www.eventbrite.com/e/ashes-architecture-inder-paul-sandhu-tickets-2005598621466"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-17T10:56:24+00:00",
-      "expire_at": "2026-12-19T17:15:00+00:00",
-      "duplicate_key": "ashes-and-architecture-crypt-2026-12-19"
-    },
-    {
-      "id": "winter-solstice-family-festival-2026",
-      "title_en": "Winter Solstice Family Festival",
-      "title_it": "Festival familiare del solstizio d'inverno",
-      "summary_en": "Greenwich mixes ceilidhs, folktales, lantern and shadow-puppet making with telescope views of the Sun and Moon in a full day of free drop-in activities.",
-      "summary_it": "A Greenwich, danze ceilidh, racconti, lanterne e marionette d'ombra si uniscono alle osservazioni del Sole e della Luna in un'intera giornata gratuita e senza prenotazione.",
-      "start": "2026-12-19T10:30:00+00:00",
-      "end": "2026-12-19T17:00:00+00:00",
-      "venue": {
-        "name": "National Maritime Museum",
-        "address": "Romney Road, Greenwich, London",
-        "postcode": "SE10 9NF",
-        "borough": "Greenwich"
-      },
-      "price": {
-        "amount_gbp": 0,
-        "display": "Free",
-        "classification": "free"
-      },
-      "booking": {
-        "required": false,
-        "status": "drop-in",
-        "url": null
-      },
-      "category": "local-culture",
-      "advanced": {
-        "score": 8,
-        "reason": "A one-day free programme connects Greenwich astronomy with global solstice folklore through live dance, making and observing.",
-        "breakdown": {
-          "non_obvious": 2,
-          "place_story": 2,
-          "unusual_access": 1,
-          "local_character": 1,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "Londonist",
-        "Cheapskate London",
         "London x London"
       ],
-      "official_url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival",
+      "official_url": "https://www.southbankcentre.co.uk/whats-on/winter-light/",
       "verification": {
-        "verified_at": "2026-12-17T10:56:24+00:00",
+        "verified_at": "2026-12-21T10:32:59+00:00",
         "confidence": "high",
-        "source_url": "https://www.rmg.co.uk/whats-on/national-maritime-museum/winter-solstice-festival"
+        "source_url": "https://www.southbankcentre.co.uk/whats-on/winter-light/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-17T10:56:24+00:00",
-      "expire_at": "2026-12-19T17:15:00+00:00",
-      "duplicate_key": "winter-solstice-family-festival-2026-12-19"
+      "publish_at": "2026-12-21T10:32:59+00:00",
+      "expire_at": "2026-12-26T00:14:00+00:00",
+      "duplicate_key": "winter-light-helio-state-2026-12-25"
     },
     {
-      "id": "future-festival-migration-2026",
-      "title_en": "The Future Festival",
-      "title_it": "The Future Festival",
-      "summary_en": "The Migration Museum's youth panel fills The Albany with Palestinian embroidery, Ghanaian and Latin American dance, live music, identity workshops and free Sri Lankan food.",
-      "summary_it": "Il gruppo giovani del Migration Museum porta all'Albany ricamo palestinese, danze ghanesi e latinoamericane, musica dal vivo, laboratori sull'identità e cibo srilankese gratuito.",
-      "start": "2026-12-19T15:00:00+00:00",
-      "end": "2026-12-19T18:00:00+00:00",
+      "id": "trains-dochouse-best-of-2026",
+      "title_en": "Trains: archive cinema at DocHouse",
+      "title_it": "Trains: cinema d'archivio al DocHouse",
+      "summary_en": "Maciej Drygas' wordless film assembles black-and-white railway footage into a portrait of 20th-century Europe, returning for DocHouse's Best of 2026 season.",
+      "summary_it": "Il film senza parole di Maciej Drygas compone immagini ferroviarie in bianco e nero in un ritratto dell'Europa del Novecento, per il Best of 2026 del DocHouse.",
+      "start": "2026-12-27T16:00:00+00:00",
+      "end": "2026-12-27T17:26:00+00:00",
       "venue": {
-        "name": "The Albany",
-        "address": "Douglas Way, Deptford, London",
-        "postcode": "SE8 4AG",
-        "borough": "Lewisham"
+        "name": "Bertha DocHouse at Curzon Bloomsbury",
+        "address": "The Brunswick Centre, London",
+        "postcode": "WC1N 1AW",
+        "borough": "Camden"
       },
       "price": {
-        "amount_gbp": 0,
-        "display": "Free",
-        "classification": "free"
+        "amount_gbp": 10,
+        "display": "£10 adult; £7 concession",
+        "classification": "cheap"
       },
       "booking": {
         "required": true,
         "status": "required",
-        "url": "https://www.eventbrite.co.uk/e/the-future-festival-tickets-2004657223720"
+        "url": "https://www.curzon.com/ticketing/seats/BLO1-115645"
       },
-      "category": "local-culture",
+      "category": "heritage-history",
       "advanced": {
-        "score": 9,
-        "reason": "A youth-made one-off festival puts migration stories into hands-on cultural practice at a major Deptford community venue, entirely free.",
+        "score": 7,
+        "reason": "A specialist independent cinema revives an award-winning, wordless archive film that turns railway history into a portrait of twentieth-century Europe.",
         "breakdown": {
-          "non_obvious": 2,
-          "place_story": 2,
-          "unusual_access": 2,
-          "local_character": 1,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "Cheapskate London"
-      ],
-      "official_url": "https://www.migrationmuseum.org/events/the-future-festival-an-event-by-young-people-for-young-people/",
-      "verification": {
-        "verified_at": "2026-12-17T10:56:24+00:00",
-        "confidence": "high",
-        "source_url": "https://www.migrationmuseum.org/events/the-future-festival-an-event-by-young-people-for-young-people/"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-17T10:56:24+00:00",
-      "expire_at": "2026-12-19T18:15:00+00:00",
-      "duplicate_key": "future-festival-migration-2026-12-19"
-    },
-    {
-      "id": "olympic-park-lantern-walk-2026",
-      "title_en": "Light Up the Season: Lantern Walk",
-      "title_it": "Light Up the Season: passeggiata con le lanterne",
-      "summary_en": "Make a paper lantern at Timber Lodge, then join neighbours for a free twilight procession through the north of Queen Elizabeth Olympic Park, with no ticket required.",
-      "summary_it": "Si costruisce una lanterna di carta al Timber Lodge, poi si cammina al crepuscolo con il quartiere nel nord del Queen Elizabeth Olympic Park: tutto gratuito e senza biglietto.",
-      "start": "2026-12-19T17:00:00+00:00",
-      "end": "2026-12-19T19:00:00+00:00",
-      "venue": {
-        "name": "Timber Lodge Café",
-        "address": "1A Honour Lea Avenue, Queen Elizabeth Olympic Park, London",
-        "postcode": "E20 1DY",
-        "borough": "Newham"
-      },
-      "price": {
-        "amount_gbp": 0,
-        "display": "Free",
-        "classification": "free"
-      },
-      "booking": {
-        "required": false,
-        "status": "drop-in",
-        "url": null
-      },
-      "category": "community",
-      "advanced": {
-        "score": 9,
-        "reason": "A free one-evening workshop and neighbourhood procession turns the Olympic Park landscape into a locally made lantern route.",
-        "breakdown": {
-          "non_obvious": 2,
-          "place_story": 2,
-          "unusual_access": 2,
+          "non_obvious": 3,
+          "place_story": 1,
+          "unusual_access": 0,
           "local_character": 1,
           "value": 2
         }
@@ -252,66 +99,16 @@
       "newsletter_sources": [
         "Londonist"
       ],
-      "official_url": "https://www.queenelizabetholympicpark.co.uk/festival/winter-adventure-2026/light-season-lantern-walk",
+      "official_url": "https://dochouse.org/event/trains/",
       "verification": {
-        "verified_at": "2026-12-17T10:56:24+00:00",
+        "verified_at": "2026-12-21T10:32:59+00:00",
         "confidence": "high",
-        "source_url": "https://www.queenelizabetholympicpark.co.uk/festival/winter-adventure-2026/light-season-lantern-walk"
+        "source_url": "https://dochouse.org/event/trains/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-17T10:56:24+00:00",
-      "expire_at": "2026-12-19T19:15:00+00:00",
-      "duplicate_key": "olympic-park-lantern-walk-2026-12-19"
-    },
-    {
-      "id": "banqueting-house-open-day-2026",
-      "title_en": "Banqueting House Winter Open Day",
-      "title_it": "Apertura invernale della Banqueting House",
-      "summary_en": "The last winter open day unlocks Inigo Jones's surviving fragment of Whitehall Palace, from the Rubens ceiling to the vaulted royal drinking den below; adult admission is £10.",
-      "summary_it": "L'ultima apertura invernale svela l'edificio di Inigo Jones sopravvissuto al palazzo di Whitehall, dal soffitto di Rubens alla sala da bere reale nelle volte; l'ingresso adulto costa £10.",
-      "start": "2026-12-20T10:00:00+00:00",
-      "end": "2026-12-20T16:00:00+00:00",
-      "venue": {
-        "name": "Banqueting House",
-        "address": "Whitehall, London",
-        "postcode": "SW1A 2ER",
-        "borough": "Westminster"
-      },
-      "price": {
-        "amount_gbp": 10,
-        "display": "£10 adults; £8 concessions; kids free",
-        "classification": "cheap"
-      },
-      "booking": {
-        "required": true,
-        "status": "required",
-        "url": "https://booking.hrp.org.uk/BH/tickets/select?market=HRP&is-return=false&product=BHADM&date=2026-12-20"
-      },
-      "category": "heritage-history",
-      "advanced": {
-        "score": 9,
-        "reason": "A rare final winter opening gives low-cost access to the sole surviving ceremonial fragment of Whitehall Palace, including its Rubens ceiling and undercroft.",
-        "breakdown": {
-          "non_obvious": 2,
-          "place_story": 2,
-          "unusual_access": 2,
-          "local_character": 1,
-          "value": 2
-        }
-      },
-      "newsletter_sources": [
-        "ianVisits"
-      ],
-      "official_url": "https://www.hrp.org.uk/banqueting-house/whats-on/open-days/",
-      "verification": {
-        "verified_at": "2026-12-17T10:56:24+00:00",
-        "confidence": "high",
-        "source_url": "https://www.hrp.org.uk/banqueting-house/whats-on/open-days/"
-      },
-      "publication_status": "approved",
-      "publish_at": "2026-12-17T10:56:24+00:00",
-      "expire_at": "2026-12-20T16:15:00+00:00",
-      "duplicate_key": "banqueting-house-open-day-2026-12-20"
+      "publish_at": "2026-12-21T10:32:59+00:00",
+      "expire_at": "2026-12-27T17:41:00+00:00",
+      "duplicate_key": "trains-dochouse-2026-12-27-1600"
     }
   ]
 }
