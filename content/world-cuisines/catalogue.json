@@ -4102,5 +4102,89 @@
       51.474659,
       -0.15509
     ]
+  },
+  {
+    "status": "Listed / check before visiting",
+    "priceDate": "2026-12-21",
+    "addressDate": "2026-12-21",
+    "priceBasis": "Example main + starter/side + modelled 12.5% service; no drinks",
+    "priceBand": "£20–25",
+    "planningBand": "£20–25",
+    "legacyLow": "",
+    "legacyHigh": "",
+    "area": "South East (SE)",
+    "name": "Persepolis",
+    "country": "Iran",
+    "region": "Middle East",
+    "address": "28–30 Peckham High Street, London SE15 5DT, UK",
+    "station": "Peckham Rye",
+    "main": "Khoresht with rice, salad and yoghurt",
+    "mainPrice": "14.50",
+    "starter": "Sabzi khordan (fresh herbs, walnuts, white cheese and bread)",
+    "starterPrice": "6",
+    "venueType": "Vegetarian Persian deli and restaurant",
+    "confidence": "Published dine-in menu",
+    "website": "https://foratasteofpersia.co.uk/restaurant/",
+    "priceSource": "https://foratasteofpersia.co.uk/restaurant/",
+    "tags": [
+      "Persian",
+      "Vegetarian",
+      "Peckham"
+    ],
+    "cuisineRegion": "Middle East",
+    "dishes": "Khoresht (Persian stew); sabzi khordan; saffron tempeh kebab",
+    "zone": "2",
+    "total": "23.06",
+    "map": "https://www.google.com/maps/search/?api=1&query=Persepolis+Peckham&query_place_id=ChIJ0xmPXXUDdkgR83zodK1GNX8",
+    "id": "persepolis",
+    "continent": "Asia",
+    "postcode": "SE15 5DT",
+    "coordinates": [
+      51.473452,
+      -0.072758
+    ]
+  },
+  {
+    "status": "Listed / check before visiting",
+    "priceDate": "2026-12-21",
+    "addressDate": "2026-12-21",
+    "priceBasis": "Example main + starter/side + modelled 12.5% service; no drinks",
+    "priceBand": "£20–25",
+    "planningBand": "£20–25",
+    "legacyLow": "",
+    "legacyHigh": "",
+    "area": "South East (SE)",
+    "name": "The Reggae Shack",
+    "country": "Jamaica",
+    "region": "Caribbean",
+    "address": "36 Floyd Road, Charlton, London SE7 8AN, UK",
+    "station": "Charlton",
+    "main": "Jerk chicken with rice (Main + Rice deal)",
+    "mainPrice": "14",
+    "starter": "Fried plantain",
+    "starterPrice": "6",
+    "venueType": "Jamaican takeaway",
+    "confidence": "Delivery listing prices. Check in-store prices",
+    "website": "https://thereggaeshackonline.co.uk/",
+    "priceSource": "https://www.ubereats.com/store/the-reggae-shack/f8acc8cf-fc7f-5d47-90f7-8010655f5de1",
+    "tags": [
+      "Caribbean",
+      "Charlton"
+    ],
+    "relatedPlaces": [
+      "Caribbean"
+    ],
+    "cuisineRegion": "Caribbean",
+    "dishes": "Jerk chicken; curried goat; oxtail; rice and peas; fried plantain",
+    "zone": "3",
+    "total": "22.50",
+    "map": "https://www.google.com/maps/search/?api=1&query=The+Reggae+Shack+Charlton&query_place_id=ChIJJ3RZItSp2EcROIgqvO5PBsA",
+    "id": "the-reggae-shack",
+    "continent": "North America",
+    "postcode": "SE7 8AN",
+    "coordinates": [
+      51.487044,
+      0.03452
+    ]
   }
 ]
