@@ -11,9 +11,9 @@ const source = JSON.parse(await readFile("content/world-cuisines/catalogue.json"
 const catalogue = publicCatalogue(source);
 
 test("retains the reviewed catalogue and canonical cuisine labels", () => {
-  assert.equal(catalogue.length, 108);
+  assert.equal(catalogue.length, 110);
   assert.deepEqual(catalogue.map(venue => venue.id), source.map(venue => venue.id));
-  assert.equal(new Set(catalogue.map(venue => venue.id)).size, 108);
+  assert.equal(new Set(catalogue.map(venue => venue.id)).size, 110);
   const places = new Set(catalogue.flatMap(venuePlaces));
   for (const label of ["St Lucia", "Turkey", "Nordic countries", "Armenia", "Latvia", "Lithuania", "Baltic states", "Caribbean"]) {
     assert.ok(places.has(label), label);

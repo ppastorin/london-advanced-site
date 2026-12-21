@@ -71,7 +71,7 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await assert.rejects(db.query('select public.la_sync_venues($1::text[])', [[]]), /invalid_catalogue/);
   await assert.rejects(db.query('select * from la_private.member_profiles'), /permission denied/);
   await db.exec('reset role');
-  assert.equal((await db.query('select count(*)::int as n from la_private.venue_branches where active')).rows[0].n, 108);
+  assert.equal((await db.query('select count(*)::int as n from la_private.venue_branches where active')).rows[0].n, venues.length);
   assert.equal((await db.query('select count(*)::int as n from la_private.reviews')).rows[0].n, 0);
   await db.query('update la_private.release_settings set intake_open = true');
   const branch = venues[0];

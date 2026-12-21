@@ -2212,6 +2212,44 @@
       "content": "Asia Filipino café and bakery serving meals Tapsilog (marinated beef, garlic rice and egg); Talong (aubergine)"
     },
     {
+      "id": "restaurant:persepolis:en",
+      "type": "restaurant",
+      "locale": "en",
+      "title": "Persepolis",
+      "summary": "Iran · 28–30 Peckham High Street, London SE15 5DT, UK",
+      "url": "/world-cuisines/?venue=persepolis",
+      "tags": [
+        "Iran",
+        "South East (SE)"
+      ],
+      "keywords": [
+        "Iran",
+        "Persian",
+        "Vegetarian",
+        "Peckham",
+        "Peckham Rye"
+      ],
+      "content": "Middle East Vegetarian Persian deli and restaurant Khoresht (Persian stew); sabzi khordan; saffron tempeh kebab"
+    },
+    {
+      "id": "restaurant:the-reggae-shack:en",
+      "type": "restaurant",
+      "locale": "en",
+      "title": "The Reggae Shack",
+      "summary": "Jamaica · 36 Floyd Road, Charlton, London SE7 8AN, UK",
+      "url": "/world-cuisines/?venue=the-reggae-shack",
+      "tags": [
+        "Jamaica",
+        "South East (SE)"
+      ],
+      "keywords": [
+        "Jamaica",
+        "Caribbean",
+        "Charlton"
+      ],
+      "content": "Caribbean Jamaican takeaway Jerk chicken; curried goat; oxtail; rice and peas; fried plantain"
+    },
+    {
       "id": "article:blackheath-greenwich-walk:en",
       "type": "article",
       "locale": "en",
