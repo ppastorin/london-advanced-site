@@ -295,8 +295,8 @@ function transformAppJs(source){
     ["href=\"/photos/\"","href=\"/it/fotografie/\""]
   ];
   pairs.unshift(
-    ["Independent London guide · 12 free tools", "Guida indipendente di Londra · 13 strumenti gratuiti"],
-    ["Twelve focused tools. No account, no app download and no generic recommendations.", "Tredici strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico."],
+    ["Independent London guide · 12 free tools", "Guida indipendente di Londra · 12 strumenti gratuiti"],
+    ["Twelve focused tools. No account, no app download and no generic recommendations.", "Dodici strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico."],
     ...pressPairs, ...supportPairs, ...photoPairs
   );
   pairs.push(["Explore the guide","Esplora la guida"]);
