@@ -47,6 +47,9 @@ test('both homepages include a localized Departure Desk card with dedicated boar
  const app=await readFile('dist/app.js','utf8');
  assert.match(app,/departures:\s*'<svg/);
  assert.match(app,/departures:\s*`<svg class="departure-board-graphic"/);
+ const css=await readFile('dist/styles.css','utf8');
+ assert.match(css,/\.visual-departures \{ --visual-bg: #d9dbd8; \}/);
+ assert.doesNotMatch(css,/\.visual-departures \{ --visual-bg: #171b18; \}/);
 });
 
 test('every public header with a World Cuisines link has the corresponding localized Departure Desk link in each menu',async()=>{
