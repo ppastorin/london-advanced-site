@@ -220,6 +220,7 @@ try {
 
 const expectedTools = new Map([
   ["world-cuisines", { href: "/world-cuisines/", embedUrl: "/world-cuisines/", indexable: false }],
+  ["departure-desk", { href: "/departure-desk/", embedUrl: "/departure-desk/", indexable: false }],
   ["day-trips", { href: "/day-trips/", embedUrl: "/day-trips/", indexable: false }],
   ["markets", { href: "/markets/", embedUrl: "/markets/" }],
   ["london-dashboard", {
@@ -248,7 +249,7 @@ const expectedTools = new Map([
   ["bookshops", { href: "/bookshops/", embedUrl: "/bookshops/" }]
 ]);
 
-const nativeTools = new Set(["loo-finder", "charity-shops", "bookshops", "markets", "day-trips", "world-cuisines"]);
+const nativeTools = new Set(["loo-finder", "charity-shops", "bookshops", "markets", "day-trips", "world-cuisines", "departure-desk"]);
 
 const homepageHtml = requireFile("dist/index.html");
 const italianHomepageHtml = requireFile("dist/it/index.html");

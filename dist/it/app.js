@@ -10,7 +10,9 @@ const icons = {
   spark: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/><path d="m19 16 .7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7L19 16Z"/></svg>',
   loo: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8M9 4v5a3 3 0 0 0 6 0V4M7 20h10M9 13v7M15 13v7"/><circle cx="12" cy="9" r="5"/></svg>',
   charity: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l-1 12H5L4 8Z"/><path d="M8 8a4 4 0 0 1 8 0M9 13h6M9 16h4"/></svg>',
-  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H11v18H6.5A3.5 3.5 0 0 0 3 23V5.5Z"/><path d="M21 5.5A3.5 3.5 0 0 0 17.5 2H13v18h4.5A3.5 3.5 0 0 1 21 23V5.5Z"/></svg>'
+  book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H11v18H6.5A3.5 3.5 0 0 0 3 23V5.5Z"/><path d="M21 5.5A3.5 3.5 0 0 0 17.5 2H13v18h4.5A3.5 3.5 0 0 1 21 23V5.5Z"/></svg>',
+  cuisine: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M6 12h12M12 6c1.7 1.8 2.5 3.8 2.5 6S13.7 16.2 12 18M12 6c-1.7 1.8-2.5 3.8-2.5 6s.8 4.2 2.5 6M3 4v5c0 1.1.9 2 2 2v9M21 4c-2 0-3 2-3 4v4h3V4Zm0 8v8"/></svg>',
+  departures: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="3"/><path d="M5 10h14M8 18l-2 3m10-3 2 3M8 14h.01M16 14h.01M9 6h6"/></svg>'
 };
 
 function icon(name) {
@@ -26,7 +28,9 @@ const visualMotifs = {
   spark: `<div class="mood-orbit" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="mood-word mood-one">TRANQUILLA</span><span class="mood-word mood-two">CURIOSA</span>`,
   loo: `<svg class="loo-route-graphic" viewBox="0 0 184 88" aria-hidden="true"><path class="loo-route-line" d="M10 70C34 64 35 39 59 39s29 28 54 21 16-10 27-12"/><circle class="loo-route-start" cx="10" cy="70" r="5"/><path class="loo-route-pin" d="M151 12c-12.2 0-22 9.8-22 22 0 16.5 22 38 22 38s22-21.5 22-38c0-12.2-9.8-22-22-22Z"/><circle class="loo-route-core" cx="151" cy="34" r="7"/></svg>`,
   charity: `<svg class="charity-shop-graphic" viewBox="0 0 184 88" aria-hidden="true"><path d="M25 29h134l-8 47H33l-8-47Z"/><path d="M57 29c0-22 70-22 70 0M52 48h80M52 61h54"/><circle cx="145" cy="17" r="8"/></svg>`,
-  book: `<svg class="charity-shop-graphic" viewBox="0 0 184 88" aria-hidden="true"><path d="M16 18c25-7 50-3 76 10v48C66 63 41 59 16 66V18Z"/><path d="M168 18c-25-7-50-3-76 10v48c26-13 51-17 76-10V18Z"/><path d="M33 32c14-2 27 0 41 6M33 45c14-2 27 0 41 6M151 32c-14-2-27 0-41 6M151 45c-14-2-27 0-41 6"/></svg>`
+  book: `<svg class="charity-shop-graphic" viewBox="0 0 184 88" aria-hidden="true"><path d="M16 18c25-7 50-3 76 10v48C66 63 41 59 16 66V18Z"/><path d="M168 18c-25-7-50-3-76 10v48c26-13 51-17 76-10V18Z"/><path d="M33 32c14-2 27 0 41 6M33 45c14-2 27 0 41 6M151 32c-14-2-27 0-41 6M151 45c-14-2-27 0-41 6"/></svg>`,
+  cuisine: `<svg class="cuisine-globe" viewBox="0 0 184 88" aria-hidden="true"><circle cx="104" cy="44" r="34"/><path d="M70 44h68M104 10c13 11 19 22 19 34s-6 23-19 34M104 10C91 21 85 32 85 44s6 23 19 34M46 15v27c0 8 6 14 14 14v23M29 15v14m9-14v14m-18-14v14c0 7 6 13 13 13h5"/></svg>`,
+  departures: `<svg class="departure-board-graphic" viewBox="0 0 184 88" aria-hidden="true"><rect x="9" y="9" width="166" height="70" rx="5"/><path d="M22 27h34m16 0h71M22 44h47m16 0h58M22 61h39m17 0h65"/><circle cx="156" cy="27" r="3"/><circle cx="156" cy="44" r="3"/><circle cx="156" cy="61" r="3"/></svg>`
 };
 
 function appCards() {
@@ -352,7 +356,7 @@ function render() {
 
     <section class="hero">
       <div class="hero-intro">
-        <span class="eyebrow">Guida indipendente di Londra · 12 strumenti gratuiti</span>
+        <span class="eyebrow">Guida indipendente di Londra · 13 strumenti gratuiti</span>
         <h1>La città oltre<br><em>l’ovvio.</em></h1>
         <p>Trova luoghi insoliti, organizza spostamenti più intelligenti e scopri l’atmosfera di Londra prima di partire.</p>
         <div class="hero-actions"><button class="button primary" type="button" data-scroll-target="tools">Esplora gli strumenti</button><a class="text-link" href="${DATA.links.guideLanding}" data-track="guide:hero">Scopri la guida →</a></div>
@@ -386,7 +390,7 @@ function render() {
     </section>
 
     <section id="tools" class="tools section-wrap">
-      <div class="section-heading tool-heading"><div><span>01 / Londra pratica</span><h2>Scegli ciò che ti serve adesso.</h2></div><p>Dodici strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico.</p></div>
+      <div class="section-heading tool-heading"><div><span>01 / Londra pratica</span><h2>Scegli ciò che ti serve adesso.</h2></div><p>Tredici strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico.</p></div>
       <div class="app-grid">${appCards()}</div>
     </section>
 

@@ -17,7 +17,8 @@ for (const [file,route,anchor,label] of [
     assert.equal(addDepartureDeskNavigation(page,file),page);
     assert.equal(addDepartureDeskNavigation(page,'studio/index.html'),page);
     const before=page.replaceAll(new RegExp(`<a href="${route}"[^>]*>[\\s\\S]*?<\\/a>`,'g'),'');
-    assert.equal(addDepartureDeskNavigation(before,file).split(`href="${route}"`).length-1,2);
+    const repaired=addDepartureDeskNavigation(before,file).match(/<header class="site-nav">[\s\S]*?<\/header>/)[0];
+    assert.equal(repaired.split(`href="${route}"`).length-1,2);
   });
 }
 test('Meteo Dress mirrors the Italian home page Tools menus',async()=>{
@@ -30,6 +31,22 @@ test('Meteo Dress mirrors the Italian home page Tools menus',async()=>{
  assert.deepEqual(routes(desktop),routes(home));
  assert.deepEqual(routes(mobile),routes(home));
  assert.equal(addDepartureDeskNavigation(html,'meteo-dress/index.html'),html);
+});
+
+test('both homepages include a localized Departure Desk card with dedicated board artwork',async()=>{
+ for(const [file,route,name] of [
+  ['index.html','/departure-desk/','Departure Desk'],
+  ['it/index.html','/it/strumenti/tabelloni-partenze/','Tabelloni delle partenze']
+ ]){
+  const page=await readFile('dist/'+file,'utf8');
+  const card=page.match(new RegExp(`<a class="app-card[^"]*" href="${route}"[\\s\\S]*?<\\/a>`))?.[0];
+  assert.ok(card,`Missing ${name} card in ${file}`);
+  assert.match(card,/class="app-visual visual-departures"/);
+  assert.ok(card.includes(`<h3>${name}</h3>`));
+ }
+ const app=await readFile('dist/app.js','utf8');
+ assert.match(app,/departures:\s*'<svg/);
+ assert.match(app,/departures:\s*`<svg class="departure-board-graphic"/);
 });
 
 test('every public header with a World Cuisines link has the corresponding localized Departure Desk link in each menu',async()=>{

@@ -309,6 +309,29 @@
       "content": "Explore neighbourhood restaurants Find London neighbourhood restaurants by cuisine, area and meal price."
     },
     {
+      "id": "tool:departure-desk:en",
+      "type": "tool",
+      "locale": "en",
+      "title": "Departure Desk",
+      "summary": "See live London Underground and National Rail information on classic amber departure boards.",
+      "url": "/departure-desk/",
+      "tags": [
+        "Live train and Tube boards · free account"
+      ],
+      "keywords": [
+        "departure board",
+        "departures",
+        "live trains",
+        "train platform",
+        "station concourse",
+        "tube arrivals",
+        "underground arrivals",
+        "line status",
+        "National Rail"
+      ],
+      "content": "Live train and Tube boards · free account See live London Underground and National Rail information on classic amber departure boards."
+    },
+    {
       "id": "restaurant:jenecheru:en",
       "type": "restaurant",
       "locale": "en",

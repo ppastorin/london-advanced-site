@@ -110,7 +110,16 @@ window.LONDON_ADVANCED={
       "description": "Trova i ristoranti di quartiere a Londra per cucina, zona e prezzo.",
       "href": "/it/cucine-del-mondo/",
       "embedUrl": "/it/cucine-del-mondo/",
-      "icon": "spark"
+      "icon": "cuisine"
+    },
+    {
+      "id": "departure-desk",
+      "name": "Tabelloni delle partenze",
+      "short": "Treni e metro in tempo reale · account gratuito",
+      "description": "Informazioni in tempo reale della metropolitana e delle ferrovie londinesi, nei classici tabelloni a LED color ambra.",
+      "href": "/it/strumenti/tabelloni-partenze/",
+      "embedUrl": "/it/strumenti/tabelloni-partenze/",
+      "icon": "departures"
     }
   ],
   "stories": [

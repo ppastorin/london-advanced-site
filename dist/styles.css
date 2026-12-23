@@ -316,6 +316,13 @@ section[id] { scroll-margin-top: 76px; }
 .loo-route-core { fill:#487a5e; }
 .visual-charity { --visual-bg:#e7dfcf; }
 .charity-shop-graphic{position:absolute;right:18px;bottom:8px;width:min(176px,calc(100% - 96px));fill:rgba(255,255,255,.72);stroke:#6b4e34;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.visual-cuisine { --visual-bg: #ead7c9; }
+.cuisine-globe { position:absolute; right:14px; bottom:4px; width:min(184px,calc(100% - 90px)); fill:rgba(255,255,255,.48); stroke:#8b4e36; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+.visual-departures { --visual-bg: #171b18; }
+.visual-departures::before { opacity:.28; background-image:linear-gradient(rgba(242,174,70,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(242,174,70,.18) 1px,transparent 1px); }
+.visual-departures .app-icon { color:#f2ae46; border-color:rgba(242,174,70,.72); background:rgba(255,255,255,.06); }
+.visual-departures .app-number { color:#f2ae46; }
+.departure-board-graphic { position:absolute; right:13px; bottom:7px; width:min(184px,calc(100% - 94px)); fill:none; stroke:#f2ae46; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.9; }
 .app-copy { min-height: 154px; padding: 20px 22px 18px; display: flex; flex: 1; flex-direction: column; }
 .app-card h3 { margin: 5px 0 7px; font-size: 21px; line-height: 1.15; }
 .app-card p { margin: 0; color: #5d5d5d; font-size: 14px; line-height: 1.48; }
