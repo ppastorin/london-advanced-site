@@ -1,4 +1,5 @@
-import { tubeCatalogue, tubeLines } from '../../departure-desk/catalogue.mjs';
+import { tubeLines } from '../../departure-desk/catalogue.mjs';
+import { tubeStations } from '../../departure-desk/tube-stations.mjs';
 import { coordinator, DD_BINDING, snapshotSpec } from './capacity.mjs';
 const TFL='https://api.tfl.gov.uk';
 const DARWIN='https://realtime.nationalrail.co.uk/LDBWS/api/20220120';
@@ -59,7 +60,7 @@ export function transportRequest(env,kind,id){
  const spec=snapshotSpec(kind,id);
  if(!spec)throw new FeedError('source_unavailable');
  if(spec.group==='tfl'){
-  const path=kind==='tube-arrivals'?'/StopPoint/'+encodeURIComponent(id)+'/Arrivals':kind==='tube-catalogue'?'/StopPoint/Mode/tube?page='+id:'/Line/Mode/tube/Status';
+  const path=kind==='tube-arrivals'?'/StopPoint/'+encodeURIComponent(id)+'/Arrivals':'/Line/Mode/tube/Status';
   const url=new URL(TFL+path);if(env.LA_TFL_APP_KEY)url.searchParams.set('app_key',env.LA_TFL_APP_KEY);
   return {url:url.toString(),headers:{}};
  }
@@ -130,15 +131,7 @@ export function createProviders(env,{fetchImpl=fetch,cache=globalThis.caches?.de
  const announcedPlatforms=all=>[...new Set(all.map(x=>x.platform).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'en-GB',{numeric:true}));
  const railDetail=async id=>{const r=transportRequest(env,'rail-detail',id);return json(r.url,r.headers);};
  return {
-  async tubeStations(){return cached(shared?'tube-zones-1-4-global-v1':'tube-zones-1-4-v1',shared?3600:86400,async()=>{
-   const all=[];let page=1;for(;page<=12;page++){
-    const response=shared?await snapshot('tube-catalogue',String(page),'',()=>null):await tfl(`/StopPoint/Mode/tube?page=${page}`);const stops=Array.isArray(response)?response:response?.stopPoints;
-    if(!Array.isArray(stops))throw new FeedError('catalogue_unavailable');
-    all.push(...stops);if(Array.isArray(response)||stops.length<1000||(Number.isFinite(response.total)&&all.length>=response.total))break;
-   }
-   if(page>12)throw new FeedError('catalogue_unavailable');
-   const stations=tubeCatalogue(all);if(!stations.length)throw new FeedError('catalogue_unavailable');return stations;
-  });},
+  async tubeStations(){return tubeStations;},
   async tube(selection){const data=await snapshot('tube-arrivals',selection.station,`tfl-arrivals:${selection.station}`,()=>tfl(`/StopPoint/${encodeURIComponent(selection.station)}/Arrivals`));
    if(!Array.isArray(data))throw new FeedError('source_unavailable');const directions={};for(const r of data){if(r.lineId===selection.line&&['inbound','outbound'].includes(r.direction)&&r.platformName)directions[r.direction]=clean(r.platformName);}return {mode:'tube',selection,rows:normaliseTube(data,selection,now()),directions,updatedAt:current(),source:'TfL'};},
   async status(){const data=await snapshot('tube-status','all','tfl-line-status',()=>tfl('/Line/Mode/tube/Status'));

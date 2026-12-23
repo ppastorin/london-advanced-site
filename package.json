@@ -11,6 +11,7 @@
     "check": "npm test",
     "validate:events": "node scripts/validate-events.mjs dist/data/events.json",
     "build:fare": "node scripts/build-fare-calculator.mjs",
+    "update:departure-desk-tube-stations": "node scripts/update-departure-desk-tube-stations.mjs",
     "prerender": "node scripts/prerender.mjs",
     "prerender:world-cuisines-staging": "node scripts/prerender.mjs --world-cuisines-staging",
     "prerender:preview": "node scripts/prerender.mjs --drafts",
