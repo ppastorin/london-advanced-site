@@ -1,5 +1,6 @@
 // Fixed coordination identities: rail shares one aggregate budget across both RDM
-// subscriptions; TfL shares one across arrivals, catalogue and line status.
+// subscriptions; TfL shares one across arrivals and line status. The versioned Tube
+// station catalogue is deployment metadata and never consumes the live-data budget.
 export const DD_BINDING = 'LA_DD_TRANSPORT';
 export const DD_GROUPS = Object.freeze(['rail', 'tfl']);
 const SECOND = 1000, MINUTE = 60 * SECOND, HOUR = 60 * MINUTE, DAY = 24 * HOUR;
@@ -10,7 +11,6 @@ export const snapshotSpecs = Object.freeze({
   // Service IDs originate from the upstream board, not the browser; encode as one path segment.
   'rail-detail': { group: 'rail', ttl: 25, valid: id => id.length > 0 && id.length <= 300 && !/[\x00-\x1f\x7f]/.test(id) },
   'tube-arrivals': { group: 'tfl', ttl: 15, valid: id => /^940GZZLU[A-Z0-9]+$/.test(id) && id.length <= 30 },
-  'tube-catalogue': { group: 'tfl', ttl: 86400, valid: id => /^(?:[1-9]|1[0-2])$/.test(id) },
   'tube-status': { group: 'tfl', ttl: 60, valid: id => id === 'all' }
 });
 export function snapshotSpec(kind, id) {
