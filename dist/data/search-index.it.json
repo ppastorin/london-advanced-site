@@ -305,6 +305,29 @@
       "content": "Scopri i ristoranti di quartiere Trova i ristoranti di quartiere a Londra per cucina, zona e prezzo."
     },
     {
+      "id": "tool:departure-desk:it",
+      "type": "tool",
+      "locale": "it",
+      "title": "Tabelloni delle partenze",
+      "summary": "Informazioni in tempo reale della metropolitana e delle ferrovie londinesi, nei classici tabelloni a LED color ambra.",
+      "url": "/it/strumenti/tabelloni-partenze/",
+      "tags": [
+        "Treni e metro in tempo reale · account gratuito"
+      ],
+      "keywords": [
+        "tabellone partenze",
+        "partenze",
+        "treni in tempo reale",
+        "binario",
+        "stazione",
+        "arrivi metro",
+        "metropolitana in tempo reale",
+        "stato linee",
+        "National Rail"
+      ],
+      "content": "Treni e metro in tempo reale · account gratuito Informazioni in tempo reale della metropolitana e delle ferrovie londinesi, nei classici tabelloni a LED color ambra."
+    },
+    {
       "id": "restaurant:jenecheru:it",
       "type": "restaurant",
       "locale": "it",

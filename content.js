@@ -82,7 +82,16 @@ window.LONDON_ADVANCED = {
       description: "Find London neighbourhood restaurants by cuisine, area and meal price.",
       href: "/world-cuisines/",
       embedUrl: "/world-cuisines/",
-      icon: "spark"
+      icon: "cuisine"
+    },
+    {
+      id: "departure-desk",
+      name: "Departure Desk",
+      short: "Live train and Tube boards · free account",
+      description: "See live London Underground and National Rail information on classic amber departure boards.",
+      href: "/departure-desk/",
+      embedUrl: "/departure-desk/",
+      icon: "departures"
     }
   ],
   stories: [

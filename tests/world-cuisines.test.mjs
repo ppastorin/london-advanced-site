@@ -126,6 +126,17 @@ test("publishes the guide and every stable venue in both site search indexes", a
   }
 });
 
+test("uses a cuisine-specific homepage icon instead of the London by Mood artwork", async () => {
+  for (const file of ["dist/content.js", "dist/it/content.js"]) {
+    const source = await readFile(file, "utf8");
+    const entry = source.match(/id["']?:\s*["']world-cuisines["'][\s\S]*?icon["']?:\s*["']([^"']+)["']/)?.[1];
+    assert.equal(entry, "cuisine", file);
+  }
+  const app = await readFile("dist/app.js", "utf8");
+  assert.match(app, /cuisine:\s*'<svg/);
+  assert.match(app, /cuisine:\s*`<svg class="cuisine-globe"/);
+});
+
 test("review ratings have five required, labelled choices per category in both languages and restore saved scores", async () => {
   const { createRatingFields } = await import("../dist/world-cuisines/reviews.mjs");
   const { reviewCopy } = await import("../world-cuisines/review-copy.mjs");

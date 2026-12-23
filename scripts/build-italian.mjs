@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { KOFI_URL } from "./site-config.mjs";
 import { copy as worldCuisines, routes as worldCuisinesRoutes } from "../world-cuisines/copy.mjs";
+import { copy as departureDesk, routes as departureDeskRoutes } from "../departure-desk/copy.mjs";
 
 const root = process.cwd();
 const dist = path.join(root, "dist");
@@ -154,9 +155,15 @@ const tools = [
   },
   {
     id: "world-cuisines", route: worldCuisinesRoutes.it, enRoute: worldCuisinesRoutes.en,
-    name: worldCuisines.it.nav, short: worldCuisines.it.short, icon: "spark",
+    name: worldCuisines.it.nav, short: worldCuisines.it.short, icon: "cuisine",
     description: "Trova i ristoranti di quartiere a Londra per cucina, zona e prezzo.",
     embedUrl: worldCuisinesRoutes.it, native: true
+  },
+  {
+    id: "departure-desk", route: departureDeskRoutes.it, enRoute: departureDeskRoutes.en,
+    name: departureDesk.it.title, short: "Treni e metro in tempo reale · account gratuito", icon: "departures",
+    description: departureDesk.it.intro,
+    embedUrl: departureDeskRoutes.it, native: true
   }
 ];
 
@@ -287,7 +294,11 @@ function transformAppJs(source){
     ["Barbican photograph from the London Advanced collection","Fotografia del Barbican dalla collezione London Advanced"],
     ["href=\"/photos/\"","href=\"/it/fotografie/\""]
   ];
-  pairs.unshift(...pressPairs, ...supportPairs, ...photoPairs);
+  pairs.unshift(
+    ["Independent London guide · 12 free tools", "Guida indipendente di Londra · 13 strumenti gratuiti"],
+    ["Twelve focused tools. No account, no app download and no generic recommendations.", "Tredici strumenti mirati. Nessun account, nessuna app da scaricare e nessun consiglio generico."],
+    ...pressPairs, ...supportPairs, ...photoPairs
+  );
   pairs.push(["Explore the guide","Esplora la guida"]);
   let out=source;
   for(const [a,b] of pairs) out=out.split(a).join(b);

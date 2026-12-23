@@ -69,5 +69,12 @@
       "en": ["world cuisines", "London restaurants", "neighbourhood restaurants", "international food", "restaurant map", "meal price", "Filipino", "Armenian", "Baltic", "Caribbean"],
       "it": ["cucine del mondo", "ristoranti a Londra", "cucina internazionale", "mappa dei ristoranti", "prezzi", "filippina", "armena", "baltica", "caraibica"]
     }
+  },
+  {
+    "id": "departure-desk",
+    "keywords": {
+      "en": ["departure board", "departures", "live trains", "train platform", "station concourse", "tube arrivals", "underground arrivals", "line status", "National Rail"],
+      "it": ["tabellone partenze", "partenze", "treni in tempo reale", "binario", "stazione", "arrivi metro", "metropolitana in tempo reale", "stato linee", "National Rail"]
+    }
   }
 ]
