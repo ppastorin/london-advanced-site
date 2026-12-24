@@ -1,28 +1,28 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-21T10:32:59+00:00",
-  "valid_from": "2026-12-21",
+  "generated_at": "2026-12-24T11:01:08+00:00",
+  "valid_from": "2026-12-24",
   "valid_until": "2026-12-27",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
-    "winter-light-helio-state-2026",
+    "monet-dreams-piccadilly-2026",
     "trains-dochouse-best-of-2026"
   ],
   "events": [
     {
-      "id": "winter-light-helio-state-2026",
-      "title_en": "Winter Light featuring Helio State",
-      "title_it": "Winter Light con Helio State",
-      "summary_en": "The Southbank Centre's free outdoor light trail includes Helio State, a solar-inspired sculpture whose shifting display responds to live readings from the Sun.",
-      "summary_it": "Il percorso luminoso gratuito del Southbank Centre include Helio State, una scultura ispirata al Sole che cambia seguendo rilevazioni solari in tempo reale.",
-      "start": "2026-12-25T09:00:00+00:00",
-      "end": "2026-12-25T23:59:00+00:00",
+      "id": "monet-dreams-piccadilly-2026",
+      "title_en": "Monet Dreams: Prologue at Piccadilly Lights",
+      "title_it": "Monet Dreams: Prologue a Piccadilly Circus",
+      "summary_en": "At 8.26pm on Christmas Day, Piccadilly Lights screens Refik Anadol’s 100-second reimagining of Monet’s Water Lilies. You can watch free from the pavement.",
+      "summary_it": "Alle 20:26 di Natale, il maxischermo di Piccadilly Circus proietta una rilettura di 100 secondi delle Ninfee di Monet, firmata da Refik Anadol. Si guarda gratis dalla piazza.",
+      "start": "2026-12-25T20:26:00+00:00",
+      "end": "2026-12-25T20:27:40+00:00",
       "venue": {
-        "name": "Riverside Terrace, Southbank Centre",
-        "address": "Belvedere Road, London",
-        "postcode": "SE1 8XX",
-        "borough": "Lambeth"
+        "name": "Piccadilly Lights",
+        "address": "Piccadilly Circus, London",
+        "postcode": "W1J 9HS",
+        "borough": "Westminster"
       },
       "price": {
         "amount_gbp": 0,
@@ -36,12 +36,12 @@
       },
       "category": "art-design",
       "advanced": {
-        "score": 7,
-        "reason": "A free riverside trail turns live solar data into a changing light sculpture, adding an unusual science-led layer to the South Bank after dark.",
+        "score": 8,
+        "reason": "A 100-second digital commission turns a West End advertising landmark into a free public screen, marking a century since Monet’s death.",
         "breakdown": {
           "non_obvious": 3,
           "place_story": 1,
-          "unusual_access": 1,
+          "unusual_access": 2,
           "local_character": 0,
           "value": 2
         }
@@ -49,16 +49,16 @@
       "newsletter_sources": [
         "London x London"
       ],
-      "official_url": "https://www.southbankcentre.co.uk/whats-on/winter-light/",
+      "official_url": "https://circa.art/exhibition/refik-anadol-monet-dreams-prologue/",
       "verification": {
-        "verified_at": "2026-12-21T10:32:59+00:00",
+        "verified_at": "2026-12-24T11:04:17+00:00",
         "confidence": "high",
-        "source_url": "https://www.southbankcentre.co.uk/whats-on/winter-light/"
+        "source_url": "https://circa.art/exhibition/refik-anadol-monet-dreams-prologue/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-21T10:32:59+00:00",
-      "expire_at": "2026-12-26T00:14:00+00:00",
-      "duplicate_key": "winter-light-helio-state-2026-12-25"
+      "publish_at": "2026-12-24T11:01:08+00:00",
+      "expire_at": "2026-12-25T20:42:40+00:00",
+      "duplicate_key": "monet-dreams-piccadilly-2026-12-25-2026"
     },
     {
       "id": "trains-dochouse-best-of-2026",
@@ -76,13 +76,13 @@
       },
       "price": {
         "amount_gbp": 10,
-        "display": "£10 adult; £7 concession",
+        "display": "£10 adult; £7 senior or student",
         "classification": "cheap"
       },
       "booking": {
         "required": true,
         "status": "required",
-        "url": "https://www.curzon.com/ticketing/seats/BLO1-115645"
+        "url": "https://www.curzon.com/ticketing/seats/BLO1-115645/"
       },
       "category": "heritage-history",
       "advanced": {
@@ -101,12 +101,12 @@
       ],
       "official_url": "https://dochouse.org/event/trains/",
       "verification": {
-        "verified_at": "2026-12-21T10:32:59+00:00",
+        "verified_at": "2026-12-24T11:04:17+00:00",
         "confidence": "high",
         "source_url": "https://dochouse.org/event/trains/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-21T10:32:59+00:00",
+      "publish_at": "2026-12-24T11:01:08+00:00",
       "expire_at": "2026-12-27T17:41:00+00:00",
       "duplicate_key": "trains-dochouse-2026-12-27-1600"
     }
