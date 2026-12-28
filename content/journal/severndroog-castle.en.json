@@ -1,0 +1,111 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "severndroog-castle",
+  "editorial_status": "published",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-28T20:30:00Z"
+  },
+  "title": "Severndroog Castle: the London castle that was never a castle",
+  "slug": "severndroog-castle-shooters-hill",
+  "seo_title": "Severndroog Castle: views and history on Shooter’s Hill",
+  "description": "Discover Severndroog Castle in southeast London: a Georgian Gothic folly, its East India Company history, ancient woodland and rooftop views.",
+  "eyebrow": "Shooter’s Hill · Architecture & history",
+  "dek": "A triangular tower rises out of the woods in southeast London. The view is magnificent, but the name takes you much further than the horizon.",
+  "body": "Look up at Severndroog Castle from the path through Castle Wood. There are battlements, pointed windows and little towers at the corners. The brickwork is Georgian, though, and the building is much too small to have been a fortress. Walk round it and you find that it has only three sides. A castle with a triangular plan sitting alone in a wood is a fairly good reason to ask what it was actually built for.\n\nThere is another surprise. Shooter’s Hill is about 132 metres above sea level, an elevation that matters in a city whose famous viewpoints usually require a skyscraper. For once the geographical height is doing most of the work. The tower merely supplies the last few metres needed to get above the trees.\n\n## A name borrowed from India\n\nIn 1784 Lady Anne James commissioned the building in memory of her husband, Sir William James, who had died the previous year. James had made his career with the East India Company. The name Severndroog is an anglicised version of Suvarnadurg, a fortress off the western coast of India that he captured in 1755. The stone inscription on the tower explicitly commemorates that conquest.\n\nThe point is worth lingering over. A Georgian family put up a monument on a London hillside to celebrate a naval victory thousands of miles away. The exotic name has survived long enough to sound like something from a fairy tale. It is actually a clue to a history of British expansion in India and to the fortunes and reputations made through the Company. Lady Anne’s expression of loss and the celebration of imperial power occupy the same building.\n\n## The Gothic look is deliberate\n\nThe Historic England listing describes a three-storey triangular tower with hexagonal turrets. Some of the apparent windows are blind or painted imitations. Look at the white surrounds, the pointed arches and the crenellations: they are the architectural shorthand of a castle, used here to make a memorial rather than to defend a territory. The odd geometry makes the building look different from each approach.\n\nIt is easy to understand why such structures are described as follies. A folly could be a statement about taste, wealth or a particular landscape. This one had quite a specific message, however. Its Gothic silhouette gives drama to the setting and to the memory it was designed to preserve. The tiny model inside is useful for understanding its plan before heading upstairs.\n\n## London without the usual foreground\n\nOn reaching the viewing platform, take the time to look in different directions. In one of the photographs the cluster of Canary Wharf dominates a much more extensive landscape of suburbs and trees. Turn towards the City and another group of towers identifies a different centre of London. The two skylines are not interchangeable, and here the distance between them becomes apparent.\n\nMost central London viewing platforms give you the river, bridges and familiar monuments immediately below. At Severndroog the foreground is predominantly green and the dense city is further away. You begin to see the capital as a collection of separate places joined together, rather than a single skyline. Clear weather makes a difference; a slightly misty day can make the scale harder to read.\n\n## The castle that people saved\n\nThe monument was closed to the public in 1988 and deteriorated. A community campaign and the work of the Severndroog Castle Building Preservation Trust brought about its restoration and reopening in 2014. That is the other story of the building: a monument to an eighteenth-century officer was reclaimed as a place for people who live nearby.\n\nGo on a day when you can enter the tower, rather than trusting that a building in a public woodland must be open. The rooftop involves stairs and can close in adverse weather; the tea room has its own opening schedule. Allow an hour or more for the visit and the paths through Castle Wood, and consider extending the walk into nearby Oxleas Wood. Even without going upstairs, the approach gives a sense of how unusual it is to find this much woodland so close to a built-up part of the capital.\n\nBefore you leave, look once more at the inscription from ground level. The glass towers in the distance belong to modern London’s economy. The small brick tower at your feet belongs to a rather different economic story. Both are part of what made London the city it is today.",
+  "images": [
+    {
+      "src": "/assets/journal/severndroog-castle/severndroog-castle-6.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Severndroog Castle’s brick turrets, battlements and pointed windows viewed from below",
+      "caption": "A Georgian tower borrowing the vocabulary of a medieval castle.",
+      "credit": "Paolo Pastorino",
+      "width": 1367,
+      "height": 1708
+    },
+    {
+      "src": "/assets/journal/severndroog-castle/severndroog-castle-1.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "Scale model of Severndroog Castle beside a window",
+      "caption": "The triangular arrangement is easier to appreciate in miniature.",
+      "credit": "Paolo Pastorino",
+      "width": 1367,
+      "height": 1708,
+      "after_paragraph": 6
+    },
+    {
+      "src": "/assets/journal/severndroog-castle/severndroog-castle-2.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "London’s eastern skyline and Canary Wharf from the rooftop",
+      "caption": "Beyond the woods, the towers of Docklands mark the changing scale of the city.",
+      "credit": "Paolo Pastorino",
+      "width": 1092,
+      "height": 1365,
+      "after_paragraph": 8
+    },
+    {
+      "src": "/assets/journal/severndroog-castle/severndroog-castle-4.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "The City of London skyline seen from Severndroog Castle",
+      "caption": "The City, seen from a viewpoint far removed from its glass towers.",
+      "credit": "Paolo Pastorino",
+      "width": 1092,
+      "height": 1365,
+      "after_paragraph": 10
+    }
+  ],
+  "practical": [
+    {
+      "label": "Address",
+      "value": "Castle Wood, Shooter’s Hill, London SE18 3RT."
+    },
+    {
+      "label": "Getting there",
+      "value": "Buses 89, 244 or 486 to Memorial Hospital; then a short uphill walk.",
+      "url": "https://severndroogcastle.org.uk/visit/"
+    },
+    {
+      "label": "Cost and opening",
+      "value": "Adult £5; child £3.50. Tower normally open Sunday; check the current opening schedule and weather before travelling.",
+      "url": "https://severndroogcastle.org.uk/visit/"
+    },
+    {
+      "label": "Access",
+      "value": "Stairs to the roof; woodland paths and limited rooftop capacity. Check the venue’s access information.",
+      "url": "https://severndroogcastle.org.uk/visit/"
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "escape-the-crowds",
+    "london-by-mood"
+  ],
+  "related_articles": [
+    "eltham-palace"
+  ],
+  "sources": [
+    {
+      "label": "Severndroog Castle — History and restoration",
+      "url": "https://severndroogcastle.org.uk/about/",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "label": "Historic England — Grade II* listed building",
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1289792",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "label": "Severndroog Castle — Plan your visit",
+      "url": "https://severndroogcastle.org.uk/visit/",
+      "checked_at": "2026-12-28"
+    }
+  ],
+  "reading_minutes": 5,
+  "published_at": "2026-12-28T20:30:00Z",
+  "updated_at": "2026-12-28T20:30:00Z"
+}

@@ -1,0 +1,110 @@
+{
+  "workflow_help": "Draft → Review → Approved → Published",
+  "article_id": "estorick-collection",
+  "editorial_status": "published",
+  "approval": {
+    "status": "approved",
+    "approved_by": "Paolo Pastorino",
+    "approved_at": "2026-12-28T20:30:00Z"
+  },
+  "title": "Estorick Collection: come l’arte italiana del Novecento ha trovato casa a Canonbury",
+  "slug": "estorick-collection-arte-italiana-canonbury",
+  "seo_title": "Estorick Collection: arte italiana del Novecento a Londra",
+  "description": "Visita la Estorick Collection a Canonbury: Futurismo, arte italiana del Novecento, storia dei collezionisti e una casa georgiana diventata museo.",
+  "eyebrow": "Canonbury · Arte e collezionismo",
+  "dek": "In una casa georgiana di Islington, un secolo di esperimenti italiani sul modo di guardare. Le dimensioni delle sale fanno parte del piacere della visita.",
+  "body": "Cominciate dall’edificio, anziché dai quadri. Alla Estorick Collection i muri di mattoni e le finestre a ghigliottina si alzano sopra le vetrate del caffè. All’interno, i pavimenti in legno e le proporzioni delle stanze ricordano ancora che questa era una casa. Nulla nell’architettura fa pensare a una collezione d’arte dedicata alla velocità, alle macchine e alle inquietudini del Novecento.\n\nÈ proprio questo contrasto a rendere interessante la visita. Londra ha musei enormi in cui l’Italia è spesso sinonimo di Rinascimento. Qui, in una piazza residenziale di Canonbury, si può trascorrere un pomeriggio con l’Italia venuta dopo. Le sale sono sei, non sei ali di un palazzo: le dimensioni permettono di riservare a poche opere l’attenzione che meritano.\n\n## Come è arrivata la collezione a Londra\n\nEric Estorick era un sociologo e scrittore americano che aveva scoperto l’arte moderna europea durante gli studi a New York. L’interesse si trasformò in una passione per il collezionismo, soprattutto dopo il suo trasferimento in Inghilterra nel secondo dopoguerra. Insieme alla moglie Salome raccolse un notevole insieme di opere italiane moderne, quando questa parte della storia dell’arte era ancora poco rappresentata nelle collezioni britanniche.\n\nLa visita ricorda anche quanto la vita culturale di una città dipenda dalle scelte dei singoli. Dal 1966 al 1975 gli Estorick prestarono opere alla Tate. In seguito rifiutarono diverse offerte di acquisto: una fondazione avrebbe garantito l’unità della raccolta. La casa di Canonbury fu acquistata nel 1994 e il museo aprì nel gennaio del 1998. Non nacque come istituzione culturale italiana promossa dallo Stato, ma dalla curiosità e dalle scelte di due collezionisti.\n\n## Le altre vite della casa\n\nNorthampton Lodge, come si chiamava l’edificio, risale ai primi anni dell’Ottocento. Ospitò successivamente un’attività di produzione di fiori artificiali e divenne poi casa e studio dell’architetto Colin St John Wilson. Un collegamento particolarmente interessante a Londra: Wilson progettò la British Library, un edificio pubblico dalle dimensioni quasi opposte a quelle di questa casa.\n\nCon la trasformazione in museo, le proporzioni domestiche delle stanze sono diventate parte del modo in cui si osserva l’arte. Al livello inferiore furono ricavati un ingresso moderno e spazi espositivi. Fate caso al rapporto tra le cornici, le pareti e il pavimento in legno. In una galleria enorme un quadro può diventare uno dei tanti oggetti da vedere. Qui le dimensioni della stanza possono dare a un piccolo disegno lo stesso peso di una grande tela.\n\n## Il Futurismo è l’inizio, non tutta la storia\n\nIl nucleo della collezione permanente è il Futurismo, il movimento italiano nato nel 1909. Artisti come Umberto Boccioni, Giacomo Balla, Gino Severini e Carlo Carrà cercarono di rappresentare un mondo moderno fatto di movimento, luce elettrica e rumore. Un quadro poteva suggerire non soltanto l’oggetto che abbiamo davanti, ma ciò che gli accade intorno o la sensazione di vederlo in movimento.\n\nL’entusiasmo futurista per il progresso tecnologico aveva anche risvolti politici inquietanti, tra cui l’esaltazione della guerra da parte di alcuni esponenti del movimento. Si può apprezzarne l’inventiva formale senza condividerne le idee. Anzi, queste contraddizioni sono parte dell’interesse che le opere suscitano ancora oggi. Provate a osservare come un quadro restituisce il movimento attraverso linee che si intersecano, forme scomposte o ripetizioni cromatiche, invece che attraverso la raffigurazione riconoscibile di una macchina.\n\nLa collezione va ben oltre il Futurismo. Pensate agli spazi enigmatici di Giorgio de Chirico, alle composizioni silenziose di Giorgio Morandi o all’atmosfera delle sculture di Medardo Rosso. Sono modi radicalmente diversi di osservare il mondo. La visita diventa più interessante quando si smette di cercare il prossimo nome famoso e si confronta il modo in cui due opere affrontano lo stesso problema, che sia lo spazio o la luce.\n\n## Lasciate un po’ di tempo a Canonbury\n\nNon c’è bisogno di correre da una sala all’altra. Tornate con più calma su un’opera che all’inizio non aveva attirato la vostra attenzione, magari un disegno o una stampa. Le mostre temporanee modificano l’allestimento: controllate il programma anziché dare per scontato di trovare sempre un’opera esposta. Il museo possiede anche una biblioteca specialistica consultabile su appuntamento da ricercatori e soci.\n\nCalcolate un’ora o un’ora e mezza, poi tornate in Canonbury Square. La stazione di Highbury & Islington è a pochi minuti a piedi, ma appena si lascia la strada principale il ritmo cambia rapidamente. Vale la pena esplorare le vie intorno alla piazza prima o dopo la visita. Avendo più tempo, si può proseguire verso Upper Street e Camden Passage.\n\nIn una città che ci invita a collezionare musei come fossero trofei, la Estorick propone qualcosa di diverso. Si può uscire dopo aver guardato davvero tre quadri anziché averne fotografati trenta. Un ottimo modo per trascorrere un pomeriggio a Londra.",
+  "images": [
+    {
+      "src": "/assets/journal/estorick-collection/estorick-collection-1.jpg",
+      "role": "hero",
+      "display_mode": "natural",
+      "alt": "Muri in mattoni e finestre a ghigliottina della Estorick Collection sopra il caffè vetrato",
+      "caption": "Dietro i mattoni georgiani, una collezione dedicata a un’Italia molto più recente.",
+      "credit": "Paolo Pastorino",
+      "width": 1367,
+      "height": 2048
+    },
+    {
+      "src": "/assets/journal/estorick-collection/estorick-collection-2.jpg",
+      "role": "inline",
+      "display_mode": "natural",
+      "alt": "Sala con pavimenti in legno, quadri incorniciati e busto su un piedistallo",
+      "caption": "Le dimensioni delle sale consentono ai dipinti, alle sculture e all’architettura di convivere.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1367,
+      "after_paragraph": 6
+    },
+    {
+      "src": "/assets/journal/estorick-collection/estorick-collection-3.jpg",
+      "role": "closing",
+      "display_mode": "natural",
+      "alt": "Parete con piccoli disegni e stampe incorniciati sopra il pavimento in legno",
+      "caption": "Le opere più silenziose invitano a rallentare, soprattutto dopo l’energia del Futurismo.",
+      "credit": "Paolo Pastorino",
+      "width": 2048,
+      "height": 1367,
+      "after_paragraph": 10
+    }
+  ],
+  "practical": [
+    {
+      "label": "Indirizzo",
+      "value": "39a Canonbury Square, Islington, London N1 2AN."
+    },
+    {
+      "label": "Come arrivare",
+      "value": "Highbury & Islington (Victoria line e London Overground); pochi minuti a piedi."
+    },
+    {
+      "label": "Costo e orari",
+      "value": "Adulti £9,50; riduzioni e ingresso gratuito sotto i 18 anni. Normalmente da mercoledì a domenica: verificare orari e mostre.",
+      "url": "https://www.estorickcollection.com/visitor-information"
+    },
+    {
+      "label": "Accessibilità",
+      "value": "Quattro delle sei sale sono accessibili in sedia a rotelle; consultare le informazioni dettagliate.",
+      "url": "https://www.estorickcollection.com/visitor-information"
+    }
+  ],
+  "related_tools": [
+    "smart-navigation",
+    "london-by-mood",
+    "escape-the-crowds"
+  ],
+  "related_articles": [
+    "quentin-blake-centre",
+    "camden-passage"
+  ],
+  "sources": [
+    {
+      "label": "Estorick Collection — History of the collectors",
+      "url": "https://www.estorickcollection.com/history-of-the-collectors",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "label": "Estorick Collection — The building",
+      "url": "https://www.estorickcollection.com/the-building",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "label": "Estorick Collection — The collection",
+      "url": "https://www.estorickcollection.com/the-collection",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "label": "Estorick Collection — Visitor information",
+      "url": "https://www.estorickcollection.com/visitor-information",
+      "checked_at": "2026-12-28"
+    },
+    {
+      "label": "Estorick Collection — The library",
+      "url": "https://www.estorickcollection.com/the-library",
+      "checked_at": "2026-12-28"
+    }
+  ],
+  "reading_minutes": 5,
+  "published_at": "2026-12-28T20:30:00Z",
+  "updated_at": "2026-12-28T20:30:00Z"
+}
