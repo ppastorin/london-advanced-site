@@ -41,7 +41,7 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await db.exec(await readFile('supabase/migrations/20261213183207_world_cuisines_account_jobs.sql', 'utf8'));
   await db.exec(await readFile('supabase/migrations/20261213183557_world_cuisines_review_bylines.sql', 'utf8'));
   await db.exec(await readFile('supabase/migrations/20261228214603_world_cuisines_owner_review_alerts.sql', 'utf8'));
-  await db.exec(await readFile('supabase/migrations/20261228215426_world_cuisines_review_summaries.sql', 'utf8'));
+  await db.exec(await readFile('supabase/migrations/20261228215828_world_cuisines_review_summaries.sql', 'utf8'));
   await db.query(`insert into auth.users (id, email_confirmed_at) values ($1, now()), ($2, now()), ($3, null), ($4, now())`, [anna, leo, noEmail, spoofModerator]);
   await db.exec("insert into auth.sessions (id, user_id) select id, id from auth.users");
   await db.query("update auth.users set email = 'reader@example.test' where id = $1", [anna]);
