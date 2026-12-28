@@ -234,7 +234,8 @@ export async function loadRestaurantReviews(venue, root, locale, signal) {
     if (!results) return false;
     if (reset) content.replaceChildren();
     count = results.count;
-    text.textContent = count ? t.rating(results.average, count) : t.empty;
+    const average = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    text.textContent = count ? t.rating(average.format(results.average), count) : t.empty;
     for (const review of results.reviews) content.append(reviewCard(review, results.reportSiteKey, t, locale, signal));
     offset += results.reviews.length;
     more.hidden = offset >= count || !results.reviews.length;

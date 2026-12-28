@@ -1,5 +1,7 @@
 export const reviewCopy = {
   en: {
+    cardEmpty: "No reviews yet", cardUnavailable: "Reviews unavailable",
+    cardCount: count => `${count} ${count === 1 ? "review" : "reviews"}`,
     title: "London Advanced member reviews", empty: "No member reviews have been published for this venue yet.",
     rating: (average, count) => `${average} out of 5 · ${count} ${count === 1 ? "review" : "reviews"}`,
     write: "Write a review", signup: "Create a free account", login: "Log in to write a review", mine: "My reviews", mineEmpty: "You haven’t written a review yet.", suspended: "Your account’s review submissions are suspended.",
@@ -19,6 +21,8 @@ export const reviewCopy = {
     reasons: { fake_or_incentivised: "Fake or incentivised review", conflict: "Conflict of interest", personal_information: "Personal information", harassment: "Harassment", dispute: "Disputed information", other: "Other reason" },
   },
   it: {
+    cardEmpty: "Nessuna recensione", cardUnavailable: "Recensioni non disponibili",
+    cardCount: count => `${count} ${count === 1 ? "recensione" : "recensioni"}`,
     title: "Recensioni degli iscritti a London Advanced", empty: "Non ci sono ancora recensioni pubblicate per questo locale.",
     rating: (average, count) => `${average} su 5 · ${count} ${count === 1 ? "recensione" : "recensioni"}`,
     write: "Scrivi una recensione", signup: "Crea un account gratuito", login: "Accedi per scrivere una recensione", mine: "Le mie recensioni", mineEmpty: "Non hai ancora scritto recensioni.", suspended: "Il tuo account è sospeso dall’invio di recensioni.",

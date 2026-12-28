@@ -41,6 +41,7 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await db.exec(await readFile('supabase/migrations/20261213183207_world_cuisines_account_jobs.sql', 'utf8'));
   await db.exec(await readFile('supabase/migrations/20261213183557_world_cuisines_review_bylines.sql', 'utf8'));
   await db.exec(await readFile('supabase/migrations/20261228214603_world_cuisines_owner_review_alerts.sql', 'utf8'));
+  await db.exec(await readFile('supabase/migrations/20261228215426_world_cuisines_review_summaries.sql', 'utf8'));
   await db.query(`insert into auth.users (id, email_confirmed_at) values ($1, now()), ($2, now()), ($3, null), ($4, now())`, [anna, leo, noEmail, spoofModerator]);
   await db.exec("insert into auth.sessions (id, user_id) select id, id from auth.users");
   await db.query("update auth.users set email = 'reader@example.test' where id = $1", [anna]);
@@ -85,6 +86,9 @@ test("World Cuisines database keeps review, profile and moderation data within t
   async function visible() {
     return (await db.query('select public.la_public_venue_reviews($1) as public', [branch])).rows[0].public;
   }
+  async function summaries() {
+    return (await db.query('select public.la_public_world_review_summaries() as summaries')).rows[0].summaries;
+  }
   async function decide(subject, operation, review, revision, action) {
     return db.query('select public.la_decide_world_review($1,$2,$3,$4,$5,$6)',
       [subject, operation, review, revision, action, 'Synthetic moderation decision.']);
@@ -128,7 +132,9 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await as('anon');
   const approved = await visible();
   assert.equal(approved.count, 1);
-  assert.equal(approved.average, 5);
+  assert.equal(approved.average, 4.2);
+  assert.deepEqual(await summaries(), { [branch]: { count: 1, average: 4.2 } });
+  await assert.rejects(db.query('select * from la_private.world_review_summaries'), /permission denied/);
   assert.equal(approved.reviews[0].byline, 'Anna P.');
   assert.equal(approved.reviews[0].body, firstBody);
   for (const field of ['member_id', 'email', 'last_name']) assert.equal(approved.reviews[0][field], undefined);
@@ -148,7 +154,7 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await as('service_role');
   await as('anon');
   assert.equal((await visible()).reviews[0].body, editBody);
-  assert.equal((await visible()).average, 3);
+  assert.equal((await visible()).average, 3.8);
   assert.equal((await visible()).reviews[0].byline, 'Anne P.');
   await as('service_role');
   const reportCmd = 'select public.la_report_world_review($1,$2,$3,$4,$5,$6,$7) as id';
@@ -196,6 +202,20 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await assert.rejects(submit(id(5), id(4), firstBody, 5), /contribution_unavailable/);
   await as('service_role');
   await db.query(act, [owner, id(40), anna, 'account_reactivate', 'suspended', 'Account restored.']);
+  await as('authenticated', leo);
+  const second = await submit(id(90), null, 'Friendly service and crisp, freshly made bread.', 2);
+  await as('anon');
+  assert.deepEqual(await summaries(), { [branch]: { count: 1, average: 4 } });
+  await as('service_role');
+  await decide(owner, id(91), second.id, id(90), 'approve');
+  await as('anon');
+  assert.deepEqual(await summaries(), { [branch]: { count: 2, average: 3.8 } });
+  assert.equal((await visible()).average, 3.8);
+  await as('authenticated', leo);
+  await db.query("select public.la_withdraw_world_review($1,$2,'all')", [branch, id(90)]);
+  await as('anon');
+  assert.deepEqual(await summaries(), { [branch]: { count: 1, average: 4 } });
+  await as('service_role');
   const notifications = (await db.query('select public.la_claim_review_notifications(1) as jobs')).rows[0].jobs;
   assert.equal(notifications.length, 1);
   assert.equal(notifications[0].email, 'reader@example.test');
@@ -207,7 +227,7 @@ test("World Cuisines database keeps review, profile and moderation data within t
   await assert.rejects(db.query('select public.la_open_account_export($1,$2)', ['unrelated-owner',id(41)]), /owner_required/);
   const exported = (await db.query('select public.la_open_account_export($1,$2) as account', [owner,id(41)])).rows[0].account;
   assert.equal(exported.member.email, 'second-reader@example.test');
-  assert.deepEqual(exported.reviews, []);
+  assert.equal(exported.reviews.length, 1);
   await db.query("select public.la_resolve_account_request($1,$2,'complete_export','Delivered securely in synthetic test')", [owner,id(41)]);
   await assert.rejects(db.query('select public.la_open_account_export($1,$2)', [owner,id(41)]), /account_unavailable/);
   await as('authenticated', anna);

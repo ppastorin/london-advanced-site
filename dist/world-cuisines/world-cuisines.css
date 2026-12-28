@@ -63,7 +63,11 @@
 .wc-card-link:hover { text-decoration: underline; text-underline-offset: .13em; }
 .wc-card-link span { color: var(--wc-accent); }
 .wc-category { color: #7d3928; font-size: .76rem; font-weight: 700; }
-.wc-card .wc-price { margin-top: auto; padding-top: .12rem; font-weight: 700; font-size: .87rem; }
+.wc-card-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .22rem .65rem; margin-top: auto; padding-top: .32rem; }
+.wc-card-rating { display: flex; flex-wrap: wrap; align-items: baseline; gap: .18rem .35rem; color: var(--wc-muted); font-size: .8rem; }
+.wc-card-rating:empty { display: none; }
+.wc-card-score { display: inline-flex; gap: .28rem; align-items: baseline; padding: .08rem .36rem; border-radius: .3rem; background: #f5e5cd; color: #693420; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.wc-card .wc-price { font-weight: 700; font-size: .87rem; }
 .wc-button, .wc-text-button { cursor: pointer; min-height: 40px; font: inherit; font-size: .86rem; font-weight: 700; }
 .wc-button { padding: .28rem .55rem; border: 1px solid #9d9283; border-radius: .4rem; color: #25231f; background: #fffcf6; }
 .wc-text-button { padding: 0; border: 0; color: #7d3928; background: none; text-align: left; text-decoration: underline; text-underline-offset: .2em; }

@@ -1,13 +1,16 @@
 import { loadRestaurantReviews } from "./reviews.mjs";
+import { reviewCopy } from "./review-copy.mjs";
 import { copy, geographicLabel } from "./copy.mjs";
 import { externalLink, matchesVenues, mealPrice, venuePlaces } from "./catalogue.mjs";
 
 const byId = id => document.getElementById("wc-" + id);
 const locale = document.documentElement.lang.startsWith("it") ? "it" : "en";
 const t = copy[locale];
+const reviewText = reviewCopy[locale];
 const language = locale === "it" ? "it-IT" : "en-GB";
 const label = value => geographicLabel(value, locale);
 const currency = new Intl.NumberFormat(language, { style: "currency", currency: "GBP", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const ratingNumber = new Intl.NumberFormat(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const dates = new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "Europe/London" });
 const escape = value => String(value ?? "").replace(/[&<>"']/g, character =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -21,6 +24,8 @@ let catalogue = [];
 let restaurantMap;
 let reviewLoad;
 let limit = pageSize;
+let reviewSummaries;
+let summaryRequest = 0;
 
 function options(select, values) {
   const previous = select.value;
@@ -38,12 +43,41 @@ function planningPrice(venue) {
   return range + " · " + t.estimate;
 }
 
+function cardRating(id) {
+  if (reviewSummaries === undefined) return "";
+  if (reviewSummaries === null) return escape(reviewText.cardUnavailable);
+  const rating = reviewSummaries.get(id);
+  if (!rating) return escape(reviewText.cardEmpty);
+  return `<span class="wc-card-score"><span aria-hidden="true">★</span> <strong>${ratingNumber.format(rating.average)} / 5</strong></span>
+    <span>${escape(reviewText.cardCount(rating.count))}</span>`;
+}
+
+async function loadReviewSummaries() {
+  const request = ++summaryRequest;
+  try {
+    const response = await fetch("/api/world-cuisines/review-summaries", { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error("Review summaries unavailable");
+    const { summaries } = await response.json();
+    if (request !== summaryRequest) return;
+    reviewSummaries = new Map(Object.entries(summaries));
+  } catch {
+    if (request !== summaryRequest) return;
+    reviewSummaries = null;
+  }
+  for (const rating of byId("cards").querySelectorAll("[data-review-venue]")) {
+    rating.innerHTML = cardRating(rating.dataset.reviewVenue);
+  }
+}
+
 function card(venue) {
   return `<article class="wc-card">
     <p class="wc-category">${escape(label(venue.country))}</p>
     <h3><button type="button" class="wc-card-link" data-venue="${venue.id}" aria-haspopup="dialog" aria-label="${escape(t.viewLabel(venue.name))}">${escape(venue.name)}<span aria-hidden="true">→</span></button></h3>
     <p class="wc-note">${escape(label(venue.area))}${venue.station ? " · " + escape(venue.station) : ""}</p>
-    <p class="wc-price">${escape(planningPrice(venue))}</p>
+    <div class="wc-card-meta">
+      <p class="wc-card-rating" data-review-venue="${venue.id}">${cardRating(venue.id)}</p>
+      <p class="wc-price">${escape(planningPrice(venue))}</p>
+    </div>
   </article>`;
 }
 
@@ -140,6 +174,7 @@ byId("cards").addEventListener("click", event => {
   const venue = button && catalogue.find(item => item.id === button.dataset.venue);
   if (venue) openVenue(venue);
 });
+dialog.addEventListener("review-withdrawn", loadReviewSummaries);
 dialog.addEventListener("close", () => {
   if (dialog.open) return;
   reviewLoad?.abort();
@@ -161,6 +196,7 @@ async function loadAccountAvailability() {
 }
 
 void loadAccountAvailability();
+void loadReviewSummaries();
 
 try {
   const response = await fetch("/data/world-cuisines/catalogue.json");
