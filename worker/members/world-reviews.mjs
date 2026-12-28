@@ -43,6 +43,10 @@ export async function handlePublicReviews(request, env, fetchImpl = fetch) {
   const url = new URL(request.url);
   if (env.LA_WORLD_REVIEWS_ENABLED !== "true" || url.origin !== env.LA_MEMBER_ORIGIN) return failure("not_found", 404);
   const rpc = supabaseRpc(env, fetchImpl);
+  if (request.method === "GET" && url.pathname === "/api/world-cuisines/review-summaries") {
+    const result = await rpc("la_public_world_review_summaries", {});
+    return result.error ?? success({ summaries: result.data });
+  }
   const match = /^\/api\/world-cuisines\/venues\/([^/]+)\/reviews$/.exec(url.pathname);
   if (request.method === "GET" && match && branchId.test(match[1])) {
     const result = await rpc("la_public_venue_reviews", { branch: match[1], page_size: 20, page_start: boundedOffset(url.searchParams.get("offset")) });
