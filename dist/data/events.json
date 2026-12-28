@@ -1,28 +1,29 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-24T11:01:08+00:00",
-  "valid_from": "2026-12-24",
-  "valid_until": "2026-12-27",
+  "generated_at": "2026-12-28T10:33:04+00:00",
+  "valid_from": "2026-12-28",
+  "valid_until": "2027-01-03",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
-    "monet-dreams-piccadilly-2026",
-    "trains-dochouse-best-of-2026"
+    "yuko-mohri-in-concert-new-years-day",
+    "balkan-roma-jam-jamboree-2027-01-02",
+    "giant-london-flea-2027-01-03"
   ],
   "events": [
     {
-      "id": "monet-dreams-piccadilly-2026",
-      "title_en": "Monet Dreams: Prologue at Piccadilly Lights",
-      "title_it": "Monet Dreams: Prologue a Piccadilly Circus",
-      "summary_en": "At 8.26pm on Christmas Day, Piccadilly Lights screens Refik Anadol’s 100-second reimagining of Monet’s Water Lilies. You can watch free from the pavement.",
-      "summary_it": "Alle 20:26 di Natale, il maxischermo di Piccadilly Circus proietta una rilettura di 100 secondi delle Ninfee di Monet, firmata da Refik Anadol. Si guarda gratis dalla piazza.",
-      "start": "2026-12-25T20:26:00+00:00",
-      "end": "2026-12-25T20:27:40+00:00",
+      "id": "yuko-mohri-in-concert-new-years-day",
+      "title_en": "Yuko Mohri: In Concert at the Barbican",
+      "title_it": "Yuko Mohri: In Concert al Barbican",
+      "summary_en": "Water, moving objects and light turn the Barbican’s Curve into a changing sound installation. It opens at noon on New Year’s Day.",
+      "summary_it": "Acqua, oggetti in movimento e luci trasformano la galleria The Curve del Barbican in un’installazione sonora sempre diversa. A Capodanno apre a mezzogiorno.",
+      "start": "2027-01-01T12:00:00+00:00",
+      "end": "2027-01-01T20:00:00+00:00",
       "venue": {
-        "name": "Piccadilly Lights",
-        "address": "Piccadilly Circus, London",
-        "postcode": "W1J 9HS",
-        "borough": "Westminster"
+        "name": "The Curve, Barbican Centre",
+        "address": "Silk Street, London",
+        "postcode": "EC2Y 8DS",
+        "borough": "City of London"
       },
       "price": {
         "amount_gbp": 0,
@@ -36,10 +37,60 @@
       },
       "category": "art-design",
       "advanced": {
-        "score": 8,
-        "reason": "A 100-second digital commission turns a West End advertising landmark into a free public screen, marking a century since Monet’s death.",
+        "score": 9,
+        "reason": "A temporary commission uses the Curve’s architecture and objects from the Barbican to create a free, constantly changing sound installation.",
         "breakdown": {
           "non_obvious": 3,
+          "place_story": 2,
+          "unusual_access": 2,
+          "local_character": 0,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "ianVisits"
+      ],
+      "official_url": "https://www.barbican.org.uk/whats-on/2026/event/yuko-mohri-in-concert",
+      "verification": {
+        "verified_at": "2026-12-28T10:34:57+00:00",
+        "confidence": "high",
+        "source_url": "https://www.barbican.org.uk/whats-on/2026/event/yuko-mohri-in-concert"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-28T10:33:04+00:00",
+      "expire_at": "2027-01-01T20:15:00+00:00",
+      "duplicate_key": "yuko-mohri-in-concert-new-years-day-2027-01-01"
+    },
+    {
+      "id": "new-years-day-ceilidh-southbank-2027",
+      "title_en": "New Year’s Day Ceilidh at the Southbank Centre",
+      "title_it": "Ceilidh di Capodanno al Southbank Centre",
+      "summary_en": "Start the year with traditional social dancing in the Royal Festival Hall’s Clore Ballroom. All ages and beginners are welcome. The session lasts about three hours.",
+      "summary_it": "Si inaugura l’anno ballando nella Clore Ballroom della Royal Festival Hall. Il ceilidh è aperto a tutte le età, anche a chi non ha mai provato queste danze tradizionali. Dura circa tre ore.",
+      "start": "2027-01-01T13:00:00+00:00",
+      "end": "2027-01-01T16:00:00+00:00",
+      "venue": {
+        "name": "Clore Ballroom, Royal Festival Hall",
+        "address": "Belvedere Road, London",
+        "postcode": "SE1 8XX",
+        "borough": "Lambeth"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "local-culture",
+      "advanced": {
+        "score": 7,
+        "reason": "The Clore Ballroom becomes a free, all-ages dance floor for a special New Year’s Day session open to complete beginners.",
+        "breakdown": {
+          "non_obvious": 2,
           "place_story": 1,
           "unusual_access": 2,
           "local_character": 0,
@@ -47,51 +98,51 @@
         }
       },
       "newsletter_sources": [
-        "London x London"
+        "Londonist"
       ],
-      "official_url": "https://circa.art/exhibition/refik-anadol-monet-dreams-prologue/",
+      "official_url": "https://www.southbankcentre.co.uk/whats-on/new-years-day-ceilidh/",
       "verification": {
-        "verified_at": "2026-12-24T11:04:17+00:00",
+        "verified_at": "2026-12-28T10:34:57+00:00",
         "confidence": "high",
-        "source_url": "https://circa.art/exhibition/refik-anadol-monet-dreams-prologue/"
+        "source_url": "https://www.southbankcentre.co.uk/whats-on/new-years-day-ceilidh/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-24T11:01:08+00:00",
-      "expire_at": "2026-12-25T20:42:40+00:00",
-      "duplicate_key": "monet-dreams-piccadilly-2026-12-25-2026"
+      "publish_at": "2026-12-28T10:33:04+00:00",
+      "expire_at": "2027-01-01T16:15:00+00:00",
+      "duplicate_key": "new-years-day-ceilidh-southbank-2027-2027-01-01"
     },
     {
-      "id": "trains-dochouse-best-of-2026",
-      "title_en": "Trains: archive cinema at DocHouse",
-      "title_it": "Trains: cinema d'archivio al DocHouse",
-      "summary_en": "Maciej Drygas' wordless film assembles black-and-white railway footage into a portrait of 20th-century Europe, returning for DocHouse's Best of 2026 season.",
-      "summary_it": "Il film senza parole di Maciej Drygas compone immagini ferroviarie in bianco e nero in un ritratto dell'Europa del Novecento, per il Best of 2026 del DocHouse.",
-      "start": "2026-12-27T16:00:00+00:00",
-      "end": "2026-12-27T17:26:00+00:00",
+      "id": "balkan-roma-jam-jamboree-2027-01-02",
+      "title_en": "Balkan and Roma Jam at Jamboree",
+      "title_it": "Jam di musica balcanica e rom al Jamboree",
+      "summary_en": "Members of shunTA! lead an afternoon of Balkan and Roma tunes at an independent King’s Cross venue. Listen, sing along or bring an instrument and learn by ear.",
+      "summary_it": "Al Jamboree di King’s Cross, i musicisti degli shunTA! guidano un pomeriggio di musica balcanica e rom. Si può ascoltare, cantare o portare uno strumento e imparare i brani a orecchio.",
+      "start": "2027-01-02T14:00:00+00:00",
+      "end": "2027-01-02T17:00:00+00:00",
       "venue": {
-        "name": "Bertha DocHouse at Curzon Bloomsbury",
-        "address": "The Brunswick Centre, London",
-        "postcode": "WC1N 1AW",
+        "name": "Jamboree",
+        "address": "6 St Chad’s Place, London",
+        "postcode": "WC1X 9HH",
         "borough": "Camden"
       },
       "price": {
-        "amount_gbp": 10,
-        "display": "£10 adult; £7 senior or student",
-        "classification": "cheap"
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
       },
       "booking": {
-        "required": true,
-        "status": "required",
-        "url": "https://www.curzon.com/ticketing/seats/BLO1-115645/"
+        "required": false,
+        "status": "drop-in",
+        "url": null
       },
-      "category": "heritage-history",
+      "category": "local-culture",
       "advanced": {
-        "score": 7,
-        "reason": "A specialist independent cinema revives an award-winning, wordless archive film that turns railway history into a portrait of twentieth-century Europe.",
+        "score": 8,
+        "reason": "A specialist repertoire and an invitation to sing or play by ear make this free session at an independent King’s Cross venue unusually participatory.",
         "breakdown": {
           "non_obvious": 3,
           "place_story": 1,
-          "unusual_access": 0,
+          "unusual_access": 1,
           "local_character": 1,
           "value": 2
         }
@@ -99,16 +150,66 @@
       "newsletter_sources": [
         "Londonist"
       ],
-      "official_url": "https://dochouse.org/event/trains/",
+      "official_url": "https://www.jamboreevenue.co.uk/events/live-afternoon-balkan-and-roma-music-in-london-13/",
       "verification": {
-        "verified_at": "2026-12-24T11:04:17+00:00",
+        "verified_at": "2026-12-28T10:34:57+00:00",
         "confidence": "high",
-        "source_url": "https://dochouse.org/event/trains/"
+        "source_url": "https://www.jamboreevenue.co.uk/events/live-afternoon-balkan-and-roma-music-in-london-13/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-24T11:01:08+00:00",
-      "expire_at": "2026-12-27T17:41:00+00:00",
-      "duplicate_key": "trains-dochouse-2026-12-27-1600"
+      "publish_at": "2026-12-28T10:33:04+00:00",
+      "expire_at": "2027-01-02T17:15:00+00:00",
+      "duplicate_key": "balkan-roma-jam-jamboree-2027-01-02"
+    },
+    {
+      "id": "giant-london-flea-2027-01-03",
+      "title_en": "The Giant London Flea at Here East",
+      "title_it": "The Giant London Flea a Here East",
+      "summary_en": "Independent traders fill the Olympic Park’s multi-storey car park with vintage furniture, second-hand clothes and curiosities. Entry is £2 at the door and free for under-16s.",
+      "summary_it": "Il parcheggio multipiano dell’Olympic Park si riempie di bancarelle indipendenti con mobili vintage, abiti di seconda mano e curiosità. L’ingresso costa £2 sul posto ed è gratuito sotto i 16 anni.",
+      "start": "2027-01-03T10:00:00+00:00",
+      "end": "2027-01-03T17:00:00+00:00",
+      "venue": {
+        "name": "Queen Elizabeth Olympic Park Multi-Storey Car Park",
+        "address": "3 Lesney Avenue, London",
+        "postcode": "E15 2GZ",
+        "borough": "Hackney"
+      },
+      "price": {
+        "amount_gbp": 2,
+        "display": "£2",
+        "classification": "cheap"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "local-culture",
+      "advanced": {
+        "score": 7,
+        "reason": "East End house-clearers and independent vintage traders turn an Olympic Park car park into a low-cost second-hand market for a day.",
+        "breakdown": {
+          "non_obvious": 2,
+          "place_story": 1,
+          "unusual_access": 1,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "Londonist"
+      ],
+      "official_url": "https://hereeast.com/events/the-giant-london-flea-market-/",
+      "verification": {
+        "verified_at": "2026-12-28T10:34:57+00:00",
+        "confidence": "high",
+        "source_url": "https://hereeast.com/events/the-giant-london-flea-market-/"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-28T10:33:04+00:00",
+      "expire_at": "2027-01-03T17:15:00+00:00",
+      "duplicate_key": "giant-london-flea-2027-01-03"
     }
   ]
 }
