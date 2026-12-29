@@ -3,7 +3,7 @@
   "name": "Departure Desk",
   "short_name": "Departure Desk",
   "lang": "en-GB",
-  "description": "Live London Underground and National Rail information, displayed as classic amber passenger information boards.",
+  "description": "London Underground, London Trams and National Rail information on classic amber departure boards.",
   "start_url": "/departure-desk/",
   "scope": "/",
   "display": "standalone",

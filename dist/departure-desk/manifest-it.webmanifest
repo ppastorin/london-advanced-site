@@ -3,7 +3,7 @@
   "name": "Tabelloni delle partenze",
   "short_name": "Tabelloni",
   "lang": "it-IT",
-  "description": "Informazioni in tempo reale della metropolitana e delle ferrovie londinesi, nei classici tabelloni a LED color ambra.",
+  "description": "Metropolitana, tram e ferrovie di Londra sui classici tabelloni a LED color ambra.",
   "start_url": "/it/strumenti/tabelloni-partenze/",
   "scope": "/",
   "display": "standalone",
