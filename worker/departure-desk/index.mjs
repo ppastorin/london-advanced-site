@@ -1,15 +1,17 @@
+import { tramStops } from '../../departure-desk/tram-stops.mjs';
 import { terminalStations, platformStations, platformReference, fixedBoards, platformPattern } from '../../departure-desk/catalogue.mjs';
 import { createProviders, FeedError } from './providers.mjs';
 const prefix='/api/account/departure-desk/';
+const tramMap=new Map(tramStops.map(s=>[s.id,s.name]));
 const terminalMap=new Map(terminalStations.map(s=>[s.id,s.name]));
 const platformMap=new Map(platformStations.map(s=>[s.id,s.name]));
 // Unverified BPLAN planning IDs may include non-passenger locations. Never expose them in production.
 const publicPlatformStations=platformStations.map(({referencePlatforms,...station})=>station);
-const allowedKeys={tube:['mode','station','line','direction'],platform:['mode','station','platform'],concourse:['mode','station'],status:['mode']};
+const allowedKeys={tube:['mode','station','line','direction'],tram:['mode','station'],platform:['mode','station','platform'],concourse:['mode','station'],status:['mode']};
 function respond(body,status=200,cookie){const headers=new Headers({'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'});if(cookie)headers.set('Set-Cookie',cookie);return Response.json(body,{status,headers});}
 const bad=(code,status,cookie)=>respond({error:code},status,cookie);
-function unavailable(selection,error){return {mode:selection.mode,selection,rows:[],source:['tube','status'].includes(selection.mode)?'TfL':'National Rail / Darwin',unavailable:error instanceof FeedError?error.code:'source_unavailable'};}
-async function board(providers,selection){try{return selection.mode==='tube'?await providers.tube(selection):selection.mode==='status'?await providers.status():await providers.rail(selection);}catch(err){return unavailable(selection,err);}}
+function unavailable(selection,error){return {mode:selection.mode,selection,rows:[],source:['tube','tram','status'].includes(selection.mode)?'TfL':'National Rail / Darwin',unavailable:error instanceof FeedError?error.code:'source_unavailable'};}
+async function board(providers,selection){try{return selection.mode==='tube'?await providers.tube(selection):selection.mode==='tram'?await providers.tram(selection):selection.mode==='status'?await providers.status():await providers.rail(selection);}catch(err){return unavailable(selection,err);}}
 export async function handleDepartureDesk(request,env,{authenticate,requireShared=false,providers=createProviders(env,{requireShared}),includeReferencePlatforms=false}={}){
  const url=new URL(request.url);if(request.method!=='GET')return bad('method_not_allowed',405);
  const path=url.pathname.slice(prefix.length);
@@ -29,8 +31,8 @@ export async function handleDepartureDesk(request,env,{authenticate,requireShare
  if(session.member.profile?.state!=='active')return bad('account_unavailable',403,cookie);
  if(path==='catalogue'){
   if(url.search)return bad('invalid_request',400,cookie);
-  const railCatalogue={rail:terminalStations,railPlatforms:includeReferencePlatforms?platformStations:publicPlatformStations,...(includeReferencePlatforms?{platformReference}:{})};
-  try{return respond({tube:await providers.tubeStations(),...railCatalogue},200,cookie);}catch(err){return respond({tube:[],...railCatalogue,tubeUnavailable:true,tubeUnavailableReason:err instanceof FeedError?err.code:'catalogue_unavailable'},200,cookie);}
+  const stationCatalogue={tram:tramStops,rail:terminalStations,railPlatforms:includeReferencePlatforms?platformStations:publicPlatformStations,...(includeReferencePlatforms?{platformReference}:{})};
+  try{return respond({tube:await providers.tubeStations(),...stationCatalogue},200,cookie);}catch(err){return respond({tube:[],...stationCatalogue,tubeUnavailable:true,tubeUnavailableReason:err instanceof FeedError?err.code:'catalogue_unavailable'},200,cookie);}
  }
  if(path==='platforms'){
   const station=url.searchParams.get('station');
@@ -44,6 +46,9 @@ export async function handleDepartureDesk(request,env,{authenticate,requireShare
   const record=catalogue.find(x=>x.id===station),line=url.searchParams.get('line'),direction=url.searchParams.get('direction');
   if(!record||!record.lines.includes(line)||!['inbound','outbound','northbound'].includes(direction))return bad('invalid_selection',400,cookie);
   selection={mode,station,line,direction,name:record.name};
+ }else if(mode==='tram'){
+  if(!tramMap.has(station))return bad('invalid_selection',400,cookie);
+  selection={mode,station,name:tramMap.get(station)};
  }else if(mode==='concourse'||mode==='platform'){
   const map=mode==='platform'?platformMap:terminalMap;if(!map.has(station))return bad('invalid_selection',400,cookie);
   selection={mode,station,name:map.get(station)};

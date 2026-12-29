@@ -11,6 +11,8 @@ export const snapshotSpecs = Object.freeze({
   // Service IDs originate from the upstream board, not the browser; encode as one path segment.
   'rail-detail': { group: 'rail', ttl: 25, valid: id => id.length > 0 && id.length <= 300 && !/[\x00-\x1f\x7f]/.test(id) },
   'tube-arrivals': { group: 'tfl', ttl: 15, valid: id => /^940GZZLU[A-Z0-9]+$/.test(id) && id.length <= 30 },
+  'tram-arrivals': { group: 'tfl', ttl: 30, valid: id => id === 'all' },
+  'tram-timetable': { group: 'tfl', ttl: 3600, valid: id => /^940GZZCR[A-Z]{3}:(?:inbound|outbound)$/.test(id) },
   'tube-status': { group: 'tfl', ttl: 60, valid: id => id === 'all' }
 });
 export function snapshotSpec(kind, id) {

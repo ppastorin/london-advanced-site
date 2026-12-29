@@ -46,7 +46,7 @@ export class TransportCoordinator {
       if (reservation.alerts.length) this.waitUntil(this.flushAlerts(group));
       let value;
       try {
-        value = await fetchTransportJson(request.url, request.headers, this.fetchImpl);
+        value = await fetchTransportJson(request.url, request.headers, this.fetchImpl, request.allowMissing);
       } catch (error) {
         if (error instanceof FeedError && error.code === 'source_rate_limited') {
           this.store.update(group, state => noteCooldown(state, this.now(), error.retryAfter));
