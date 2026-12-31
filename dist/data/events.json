@@ -1,14 +1,14 @@
 {
   "schema_version": "1.1",
-  "generated_at": "2026-12-28T10:33:04+00:00",
-  "valid_from": "2026-12-28",
+  "generated_at": "2026-12-31T11:02:49+00:00",
+  "valid_from": "2026-12-31",
   "valid_until": "2027-01-03",
   "timezone": "Europe/London",
   "editorial_title": "THIS WEEK, BEYOND THE OBVIOUS",
   "homepage_event_ids": [
     "yuko-mohri-in-concert-new-years-day",
-    "balkan-roma-jam-jamboree-2027-01-02",
-    "giant-london-flea-2027-01-03"
+    "conversations-with-strangers-saatchi-2027-01-02",
+    "barts-great-hall-hogarth-stair-2027-01-03"
   ],
   "events": [
     {
@@ -52,12 +52,12 @@
       ],
       "official_url": "https://www.barbican.org.uk/whats-on/2026/event/yuko-mohri-in-concert",
       "verification": {
-        "verified_at": "2026-12-28T10:34:57+00:00",
+        "verified_at": "2026-12-31T11:04:39+00:00",
         "confidence": "high",
         "source_url": "https://www.barbican.org.uk/whats-on/2026/event/yuko-mohri-in-concert"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-28T10:33:04+00:00",
+      "publish_at": "2026-12-31T11:02:49+00:00",
       "expire_at": "2027-01-01T20:15:00+00:00",
       "duplicate_key": "yuko-mohri-in-concert-new-years-day-2027-01-01"
     },
@@ -102,14 +102,114 @@
       ],
       "official_url": "https://www.southbankcentre.co.uk/whats-on/new-years-day-ceilidh/",
       "verification": {
-        "verified_at": "2026-12-28T10:34:57+00:00",
+        "verified_at": "2026-12-31T11:04:39+00:00",
         "confidence": "high",
         "source_url": "https://www.southbankcentre.co.uk/whats-on/new-years-day-ceilidh/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-28T10:33:04+00:00",
+      "publish_at": "2026-12-31T11:02:49+00:00",
       "expire_at": "2027-01-01T16:15:00+00:00",
       "duplicate_key": "new-years-day-ceilidh-southbank-2027-2027-01-01"
+    },
+    {
+      "id": "conversations-with-strangers-saatchi-2027-01-02",
+      "title_en": "Conversations with Strangers at Saatchi Gallery",
+      "title_it": "Conversations with Strangers alla Saatchi Gallery",
+      "summary_en": "Pick up a bat and play table tennis with someone you’ve just met on Charlotte Colbert’s sculptural tables at the Saatchi Gallery. Last entry is at 17:20.",
+      "summary_it": "Alla Saatchi Gallery, i tavoli da ping-pong di Charlotte Colbert sono sculture su cui si può giocare con qualcuno appena conosciuto. Ultimo ingresso alle 17:20.",
+      "start": "2027-01-02T10:00:00+00:00",
+      "end": "2027-01-02T18:00:00+00:00",
+      "venue": {
+        "name": "Saatchi Gallery",
+        "address": "Duke of York’s HQ, King’s Road, London",
+        "postcode": "SW3 4RY",
+        "borough": "Kensington and Chelsea"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "art-design",
+      "advanced": {
+        "score": 8,
+        "reason": "The gallery turns sculptural tables into a free, playable installation where visitors meet over a game.",
+        "breakdown": {
+          "non_obvious": 3,
+          "place_story": 1,
+          "unusual_access": 2,
+          "local_character": 0,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "London x London"
+      ],
+      "official_url": "https://www.saatchigallery.com/exhibition/conversations-with-strangers",
+      "verification": {
+        "verified_at": "2026-12-31T11:04:39+00:00",
+        "confidence": "high",
+        "source_url": "https://www.saatchigallery.com/exhibition/conversations-with-strangers"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-31T11:02:49+00:00",
+      "expire_at": "2027-01-02T18:15:00+00:00",
+      "duplicate_key": "conversations-with-strangers-saatchi-2027-01-02"
+    },
+    {
+      "id": "winter-past-museum-of-the-home-2027-01-02",
+      "title_en": "Winter Past at the Museum of the Home",
+      "title_it": "Winter Past al Museum of the Home",
+      "summary_en": "Step into London homes dressed for winter, from a 1630 midwinter feast to a household warming up after the Thames Frost Fair of 1683 and an imagined winter in 2049.",
+      "summary_it": "Nelle stanze del Museum of the Home si passa da un banchetto del 1630 a una famiglia che si scalda dopo la fiera sul Tamigi ghiacciato nel 1683, fino a un inverno immaginato del 2049.",
+      "start": "2027-01-02T10:00:00+00:00",
+      "end": "2027-01-02T17:00:00+00:00",
+      "venue": {
+        "name": "Museum of the Home",
+        "address": "136 Kingsland Road, London",
+        "postcode": "E2 8EA",
+        "borough": "Hackney"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "heritage-history",
+      "advanced": {
+        "score": 8,
+        "reason": "A free seasonal display uses reconstructed London homes and work with local community authors to tell the story of winter customs.",
+        "breakdown": {
+          "non_obvious": 2,
+          "place_story": 2,
+          "unusual_access": 1,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "ianVisits"
+      ],
+      "official_url": "https://museumofthehome.org.uk/whats-on/winter-past/",
+      "verification": {
+        "verified_at": "2026-12-31T11:04:39+00:00",
+        "confidence": "high",
+        "source_url": "https://museumofthehome.org.uk/whats-on/winter-past/"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-31T11:02:49+00:00",
+      "expire_at": "2027-01-02T17:15:00+00:00",
+      "duplicate_key": "winter-past-museum-of-the-home-2027-01-02"
     },
     {
       "id": "balkan-roma-jam-jamboree-2027-01-02",
@@ -152,14 +252,64 @@
       ],
       "official_url": "https://www.jamboreevenue.co.uk/events/live-afternoon-balkan-and-roma-music-in-london-13/",
       "verification": {
-        "verified_at": "2026-12-28T10:34:57+00:00",
+        "verified_at": "2026-12-31T11:04:39+00:00",
         "confidence": "high",
         "source_url": "https://www.jamboreevenue.co.uk/events/live-afternoon-balkan-and-roma-music-in-london-13/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-28T10:33:04+00:00",
+      "publish_at": "2026-12-31T11:02:49+00:00",
       "expire_at": "2027-01-02T17:15:00+00:00",
       "duplicate_key": "balkan-roma-jam-jamboree-2027-01-02"
+    },
+    {
+      "id": "barts-great-hall-hogarth-stair-2027-01-03",
+      "title_en": "Barts Great Hall and Hogarth Stair Sunday Opening",
+      "title_it": "Apertura domenicale della Great Hall e della scala di Hogarth",
+      "summary_en": "See William Hogarth’s paintings on the staircase and the restored Great Hall of St Bartholomew’s Hospital on its monthly Sunday opening. Self-guided entry is free.",
+      "summary_it": "Per l’apertura della prima domenica del mese, si possono visitare la Great Hall restaurata e la scala con i dipinti di William Hogarth, nell’ospedale di St Bartholomew’s. La visita libera è gratuita.",
+      "start": "2027-01-03T10:00:00+00:00",
+      "end": "2027-01-03T16:00:00+00:00",
+      "venue": {
+        "name": "Barts North Wing, St Bartholomew’s Hospital",
+        "address": "West Smithfield, London",
+        "postcode": "EC1A 7BE",
+        "borough": "City of London"
+      },
+      "price": {
+        "amount_gbp": 0,
+        "display": "Free",
+        "classification": "free"
+      },
+      "booking": {
+        "required": false,
+        "status": "drop-in",
+        "url": null
+      },
+      "category": "architecture",
+      "advanced": {
+        "score": 10,
+        "reason": "Free monthly Sunday access lets visitors see restored eighteenth-century interiors and Hogarth paintings inside a working London hospital.",
+        "breakdown": {
+          "non_obvious": 3,
+          "place_story": 2,
+          "unusual_access": 2,
+          "local_character": 1,
+          "value": 2
+        }
+      },
+      "newsletter_sources": [
+        "ianVisits"
+      ],
+      "official_url": "https://bartsnorthwing.org.uk/visit/",
+      "verification": {
+        "verified_at": "2026-12-31T11:04:39+00:00",
+        "confidence": "high",
+        "source_url": "https://bartsnorthwing.org.uk/visit/"
+      },
+      "publication_status": "approved",
+      "publish_at": "2026-12-31T11:02:49+00:00",
+      "expire_at": "2027-01-03T16:15:00+00:00",
+      "duplicate_key": "barts-great-hall-hogarth-stair-2027-01-03"
     },
     {
       "id": "giant-london-flea-2027-01-03",
@@ -198,16 +348,18 @@
         }
       },
       "newsletter_sources": [
-        "Londonist"
+        "Londonist",
+        "ianVisits",
+        "London x London"
       ],
       "official_url": "https://hereeast.com/events/the-giant-london-flea-market-/",
       "verification": {
-        "verified_at": "2026-12-28T10:34:57+00:00",
+        "verified_at": "2026-12-31T11:04:39+00:00",
         "confidence": "high",
         "source_url": "https://hereeast.com/events/the-giant-london-flea-market-/"
       },
       "publication_status": "approved",
-      "publish_at": "2026-12-28T10:33:04+00:00",
+      "publish_at": "2026-12-31T11:02:49+00:00",
       "expire_at": "2027-01-03T17:15:00+00:00",
       "duplicate_key": "giant-london-flea-2027-01-03"
     }
