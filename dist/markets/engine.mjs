@@ -59,7 +59,10 @@ export function expandMarkets(feed) {
     }
     // Announced occurrences override recurring hours/venue on the same date.
     for(const event of market.dates||[]) byDate.set(event.date,{...market,...event,evidence:'announced'});
-    for(const o of byDate.values()) occurrences.push({...o,occurrenceId:`${market.id}:${o.date}`});
+    for(const o of byDate.values()) {
+      if(o.date<feed.coverageStart||o.date>feed.coverageEnd) continue;
+      occurrences.push({...o,occurrenceId:`${market.id}:${o.date}`});
+    }
   }
   return occurrences.sort((a,b)=>a.date.localeCompare(b.date)||(a.start||'99:99').localeCompare(b.start||'99:99')||a.name.localeCompare(b.name));
 }
