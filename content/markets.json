@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-18",
-  "coverageStart": "2026-11-20",
-  "coverageEnd": "2027-03-31",
+  "updated": "2027-01-01",
+  "coverageStart": "2027-01-01",
+  "coverageEnd": "2027-04-01",
   "timezone": "Europe/London",
   "holidayHold": {
-    "from": "2026-12-24",
+    "from": "2027-01-01",
     "until": "2027-01-03"
   },
   "markets": [
@@ -26,31 +26,6 @@
         "it": "Orari festivi confermati da Borough Market; la presenza dei singoli venditori può variare."
       },
       "dates": [
-        {
-          "date": "2026-12-24",
-          "start": "08:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-28",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-29",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-30",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-31",
-          "start": "10:00",
-          "end": "15:00"
-        },
         {
           "date": "2027-01-02",
           "start": "09:00",
@@ -81,31 +56,6 @@
       },
       "dates": [
         {
-          "date": "2026-12-26",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-27",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-28",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-29",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-30",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
           "date": "2027-01-02",
           "start": "11:00",
           "end": "22:00"
@@ -125,36 +75,6 @@
         "it": "Bancarelle sul fiume con artigianato, regali, prodotti di imprese sociali e specialità stagionali."
       },
       "dates": [
-        {
-          "date": "2026-12-26",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-27",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-28",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-29",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-30",
-          "start": "11:00",
-          "end": "22:00"
-        },
-        {
-          "date": "2026-12-31",
-          "start": "11:00",
-          "end": "21:00"
-        },
         {
           "date": "2027-01-01",
           "start": "11:00",
@@ -190,7 +110,7 @@
         ],
         "start": "09:00",
         "end": "13:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -219,7 +139,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -248,7 +168,7 @@
         ],
         "start": "09:00",
         "end": "13:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -277,7 +197,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -306,7 +226,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -335,7 +255,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -364,7 +284,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -393,7 +313,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -422,7 +342,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -451,7 +371,7 @@
         ],
         "start": "09:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -480,7 +400,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -509,7 +429,7 @@
         ],
         "start": "09:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -538,7 +458,7 @@
         ],
         "start": "10:00",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -560,7 +480,7 @@
         ],
         "start": "09:00",
         "end": "13:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -589,7 +509,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -618,7 +538,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -647,7 +567,7 @@
         ],
         "start": "09:00",
         "end": "13:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -676,7 +596,7 @@
         ],
         "start": "10:00",
         "end": "16:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28"
       }
     },
@@ -698,7 +618,7 @@
         ],
         "start": "10:00",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28"
       }
     },
@@ -720,7 +640,7 @@
         ],
         "start": "10:00",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28"
       }
     },
@@ -742,7 +662,7 @@
         ],
         "start": "10:00",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28"
       }
     },
@@ -764,7 +684,7 @@
         ],
         "start": "10:00",
         "end": "16:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "image": {
@@ -794,7 +714,7 @@
         ],
         "start": "10:00",
         "end": "16:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -816,7 +736,7 @@
         ],
         "start": "10:00",
         "end": "16:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -838,7 +758,7 @@
         ],
         "start": "10:00",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
@@ -867,7 +787,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28"
       }
     },
@@ -889,7 +809,7 @@
         ],
         "start": "10:00",
         "end": "14:30",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -911,7 +831,7 @@
         ],
         "start": "09:00",
         "end": "13:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           3
@@ -936,7 +856,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           1
@@ -945,13 +865,7 @@
           1
         ]
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "14:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "columbia-road-flower",
@@ -975,7 +889,7 @@
         ],
         "start": "08:00",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -997,7 +911,7 @@
         ],
         "start": "09:30",
         "end": "15:30",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28",
         "nth": [
           1
@@ -1006,13 +920,7 @@
           1
         ]
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "09:30",
-          "end": "15:30"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "chiswick-cheese",
@@ -1032,7 +940,7 @@
         ],
         "start": "09:30",
         "end": "15:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           3
@@ -1057,7 +965,7 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1079,19 +987,13 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           1
         ]
       },
       "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "14:00",
-          "venue": "East Lawn, Hall Place, Bexley"
-        },
         {
           "date": "2027-01-03",
           "start": "10:00",
@@ -1118,24 +1020,13 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           3
         ]
       },
-      "dates": [
-        {
-          "date": "2026-11-21",
-          "start": "10:00",
-          "end": "14:00"
-        },
-        {
-          "date": "2026-12-19",
-          "start": "10:00",
-          "end": "14:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "chislehurst",
@@ -1155,19 +1046,13 @@
         ],
         "start": "10:00",
         "end": "14:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           3
         ]
       },
-      "dates": [
-        {
-          "date": "2026-12-20",
-          "start": "10:00",
-          "end": "14:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "wanstead",
@@ -1187,7 +1072,7 @@
         ],
         "start": "10:00",
         "end": "16:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           1
@@ -1212,14 +1097,12 @@
         ],
         "start": "10:00",
         "end": "16:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31",
         "nth": [
           3
         ],
-        "excludeDates": [
-          "2026-12-20"
-        ]
+        "excludeDates": []
       }
     },
     {
@@ -1240,20 +1123,10 @@
         ],
         "start": null,
         "end": null,
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-27",
-          "start": "10:00",
-          "end": "15:00"
-        },
         {
           "date": "2027-01-03",
           "start": "10:00",
@@ -1313,7 +1186,7 @@
         ],
         "start": "08:00",
         "end": "17:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-02-28"
       }
     },
@@ -1335,7 +1208,7 @@
         ],
         "start": "05:00",
         "end": "17:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1358,7 +1231,7 @@
         ],
         "start": "10:00",
         "end": "18:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1386,40 +1259,10 @@
         ],
         "start": "10:00",
         "end": "17:30",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       },
       "dates": [
-        {
-          "date": "2026-12-26",
-          "start": "10:00",
-          "end": "17:30"
-        },
-        {
-          "date": "2026-12-27",
-          "start": "10:00",
-          "end": "17:30"
-        },
-        {
-          "date": "2026-12-28",
-          "start": "10:00",
-          "end": "17:30"
-        },
-        {
-          "date": "2026-12-29",
-          "start": "10:00",
-          "end": "17:30"
-        },
-        {
-          "date": "2026-12-30",
-          "start": "10:00",
-          "end": "17:30"
-        },
-        {
-          "date": "2026-12-31",
-          "start": "10:00",
-          "end": "17:30"
-        },
         {
           "date": "2027-01-01",
           "start": "10:00",
@@ -1456,7 +1299,7 @@
           ],
           "start": "10:00",
           "end": "14:30",
-          "from": "2026-11-20",
+          "from": "2027-01-01",
           "until": "2027-03-31"
         },
         {
@@ -1465,7 +1308,7 @@
           ],
           "start": "10:00",
           "end": "14:30",
-          "from": "2026-11-20",
+          "from": "2027-01-01",
           "until": "2027-03-31",
           "nth": [
             1,
@@ -1473,18 +1316,7 @@
           ]
         }
       ],
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "10:00",
-          "end": "14:30"
-        },
-        {
-          "date": "2026-12-12",
-          "start": "10:00",
-          "end": "14:30"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Early entry from 10:00; general entry from 11:30. Check the organiser for admission bands.",
         "it": "Ingresso anticipato dalle 10:00; ingresso generale dalle 11:30. Controlla le fasce di prezzo sul sito."
@@ -1503,11 +1335,6 @@
         "it": "Abbigliamento usato, oggetti per la casa e occasioni da scoprire."
       },
       "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "06:30",
-          "end": "12:30"
-        },
         {
           "date": "2027-02-07",
           "start": "06:30",
@@ -1539,25 +1366,11 @@
           ],
           "start": "11:00",
           "end": "14:00",
-          "from": "2026-11-20",
-          "until": "2026-12-13"
-        },
-        {
-          "days": [
-            0
-          ],
-          "start": "11:00",
-          "end": "14:00",
           "from": "2027-02-07",
           "until": "2027-03-31"
         }
       ],
       "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "11:00",
-          "end": "14:00"
-        },
         {
           "date": "2027-02-07",
           "start": "11:00",
@@ -1583,7 +1396,7 @@
         ],
         "start": "07:00",
         "end": "13:00",
-        "from": "2026-11-20",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1594,17 +1407,12 @@
       "area": "South",
       "venue": "Harris Academy, entrance off Bellenden Road, SE15 5DZ",
       "source": "https://www.peckhamcarboot.com/",
-      "checked": "2026-12-18",
+      "checked": "2027-01-01",
       "description": {
         "en": "Browse second-hand clothing, homewares and unexpected finds.",
         "it": "Abbigliamento usato, oggetti per la casa e occasioni da scoprire."
       },
       "dates": [
-        {
-          "date": "2026-11-22",
-          "start": "10:00",
-          "end": "14:00"
-        },
         {
           "date": "2027-02-14",
           "start": "10:00",
@@ -1624,13 +1432,7 @@
         "en": "Browse second-hand clothing, homewares and unexpected finds.",
         "it": "Abbigliamento usato, oggetti per la casa e occasioni da scoprire."
       },
-      "dates": [
-        {
-          "date": "2026-11-29",
-          "start": "10:00",
-          "end": "14:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "flea-london-hackney-bridge",
@@ -1651,7 +1453,7 @@
         ],
         "start": "11:00",
         "end": "17:00",
-        "from": "2026-11-21",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1667,13 +1469,7 @@
         "en": "A Christmas flea market with vintage fashion, vinyl, homeware and collectables.",
         "it": "Mercatino natalizio con moda vintage, vinili, oggetti per la casa e da collezione."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "adams-antiques",
@@ -1682,17 +1478,12 @@
       "area": "Central",
       "venue": "Lindley Hall, Royal Horticultural Halls, Elverton Street, SW1P 2PB",
       "source": "https://www.adamsantiquesfairs.com/fair-dates",
-      "checked": "2026-12-18",
+      "checked": "2027-01-01",
       "description": {
         "en": "A monthly central London fair with more than 100 antiques dealers selling jewellery, silver, decorative pieces and collectables.",
         "it": "Fiera mensile nel centro di Londra con oltre 100 antiquari, tra gioielli, argenti, oggetti decorativi e da collezione."
       },
       "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "10:00",
-          "end": "16:30"
-        },
         {
           "date": "2027-01-24",
           "start": "10:00",
@@ -1705,46 +1496,6 @@
         },
         {
           "date": "2027-03-21",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-04-18",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-05-16",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-06-13",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-07-04",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-09-12",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-10-03",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-11-07",
-          "start": "10:00",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-12-12",
           "start": "10:00",
           "end": "16:30"
         }
@@ -1772,7 +1523,7 @@
         ],
         "start": "07:00",
         "end": "14:00",
-        "from": "2026-11-21",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1796,7 +1547,7 @@
         ],
         "start": "09:00",
         "end": "17:00",
-        "from": "2026-11-21",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1820,7 +1571,7 @@
         ],
         "start": "09:00",
         "end": "17:30",
-        "from": "2026-11-21",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1842,7 +1593,7 @@
         ],
         "start": "10:00",
         "end": "15:00",
-        "from": "2026-11-21",
+        "from": "2027-01-01",
         "until": "2027-03-31"
       }
     },
@@ -1860,22 +1611,7 @@
       },
       "dates": [
         {
-          "date": "2026-12-19",
-          "start": "09:30",
-          "end": "16:30"
-        },
-        {
           "date": "2027-02-20",
-          "start": "09:30",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-06-05",
-          "start": "09:30",
-          "end": "16:30"
-        },
-        {
-          "date": "2027-10-30",
           "start": "09:30",
           "end": "16:30"
         }
@@ -1903,7 +1639,7 @@
         ],
         "start": "09:00",
         "end": "15:00",
-        "from": "2026-11-21",
+        "from": "2027-01-01",
         "until": "2027-02-28",
         "nth": [
           2
@@ -1931,7 +1667,7 @@
           ],
           "start": "08:30",
           "end": "17:30",
-          "from": "2026-11-21",
+          "from": "2027-01-01",
           "until": "2027-02-28"
         },
         {
@@ -1940,7 +1676,7 @@
           ],
           "start": "09:00",
           "end": "18:00",
-          "from": "2026-11-21",
+          "from": "2027-01-01",
           "until": "2027-02-28"
         },
         {
@@ -1949,7 +1685,7 @@
           ],
           "start": "08:30",
           "end": "17:00",
-          "from": "2026-11-21",
+          "from": "2027-01-01",
           "until": "2027-02-28"
         }
       ],
@@ -1982,18 +1718,7 @@
         "en": "A two-day winter market with vintage decor, furniture, ceramics, glass, records, prints, maps, fashion and French antiques.",
         "it": "Mercato invernale di due giorni con arredi vintage, mobili, ceramiche, vetri, dischi, stampe, mappe, moda e antiquariato francese."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "10:00",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "10:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "stardust-hampstead",
@@ -2007,13 +1732,7 @@
         "en": "A Christmas fair with more than 50 dealers in antique and vintage jewellery, fashion, furniture, homeware, art and collectables.",
         "it": "Fiera natalizia con oltre 50 espositori di gioielli antichi e vintage, moda, mobili, oggetti per la casa, arte e collezionismo."
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "16:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Admission charge applies. Check the organiser for current prices.",
         "it": "Ingresso a pagamento. Controlla i prezzi aggiornati sul sito dell'organizzatore."
@@ -2031,13 +1750,7 @@
         "en": "A separate festive flea at Hackney Bridge with 40 traders in vintage fashion, furniture, homeware and unusual objects.",
         "it": "Mercatino festivo separato a Hackney Bridge con 40 espositori di moda vintage, mobili, oggetti per la casa e curiosità."
       },
-      "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "10:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "hackney-flea",
@@ -2052,16 +1765,6 @@
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
       "dates": [
-        {
-          "date": "2026-11-28",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-29",
-          "start": "10:00",
-          "end": "17:00"
-        },
         {
           "date": "2027-01-09",
           "start": "10:00",
@@ -2091,86 +1794,6 @@
           "date": "2027-03-14",
           "start": "10:00",
           "end": "17:00"
-        },
-        {
-          "date": "2027-04-03",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-04-04",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-05-08",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-05-09",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-06-12",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-06-13",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-07-10",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-07-11",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-08-28",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-08-29",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-09-11",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-09-12",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-10-16",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-10-17",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-11-27",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-11-28",
-          "start": "10:00",
-          "end": "17:00"
         }
       ]
     },
@@ -2186,18 +1809,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-20",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "giant",
@@ -2231,18 +1843,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2027-06-06",
-          "start": "10:00",
-          "end": "16:00"
-        },
-        {
-          "date": "2027-09-26",
-          "start": "10:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "jewellers",
@@ -2256,13 +1857,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-11-29",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "go-doodle",
@@ -2276,18 +1871,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2026-11-21",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-22",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "go-rope",
@@ -2301,13 +1885,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2026-11-27",
-          "start": "17:30",
-          "end": "21:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "go-wapping",
@@ -2321,18 +1899,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "go-baths",
@@ -2366,58 +1933,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-11-21",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-11-22",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-11-28",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-11-29",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-05",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-12",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-19",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-20",
-          "start": "10:30",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "duck-chiswick",
@@ -2431,48 +1947,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-19",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-20",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-21",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-22",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-23",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-24",
-          "start": "10:00",
-          "end": "15:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "duck-ruislip",
@@ -2486,28 +1961,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-19",
-          "start": "10:00",
-          "end": "15:00"
-        },
-        {
-          "date": "2026-12-20",
-          "start": "10:00",
-          "end": "15:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "duck-night",
@@ -2521,18 +1975,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-04",
-          "start": "16:00",
-          "end": "21:00"
-        },
-        {
-          "date": "2026-12-18",
-          "start": "16:00",
-          "end": "21:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "duck-highgate",
@@ -2546,18 +1989,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "duck-gunnersbury",
@@ -2571,13 +2003,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "10:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "duck-harrow",
@@ -2591,13 +2017,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "10:00",
-          "end": "15:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "fox-rsa",
@@ -2611,13 +2031,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "fox-crossing",
@@ -2631,23 +2045,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "solo-martin",
@@ -2661,28 +2059,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-11-21",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-22",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-28",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-29",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "solo-southbank",
@@ -2696,33 +2073,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-11-22",
-          "start": "12:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-29",
-          "start": "12:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "12:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "12:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-20",
-          "start": "12:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "solo-leadenhall",
@@ -2736,13 +2087,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "12:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "solo-city",
@@ -2756,78 +2101,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-11-23",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-24",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-25",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-26",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-27",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-28",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-29",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-11-30",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-01",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-02",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-03",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-04",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-05",
-          "start": "11:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "11:00",
-          "end": "18:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "urban-ecology",
@@ -2841,28 +2115,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-11-28",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-11-29",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "slc-newcross",
@@ -2877,11 +2130,6 @@
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
       "dates": [
-        {
-          "date": "2026-11-29",
-          "start": "10:30",
-          "end": "16:00"
-        },
         {
           "date": "2027-03-07",
           "start": null,
@@ -2901,18 +2149,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "lazy",
@@ -2926,18 +2163,7 @@
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "10:30",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "10:30",
-          "end": "16:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Early entry 10:30 to 11:30; general entry from 11:30. Check admission prices.",
         "it": "Ingresso anticipato dalle 10:30 alle 11:30; ingresso generale dalle 11:30. Controlla i prezzi."
@@ -2949,15 +2175,20 @@
       "category": "flea",
       "area": "West",
       "venue": "Chelsea Old Town Hall, King’s Road, SW3 5EE",
-      "source": "https://www.frockmevintagefashion.com/2026-dates",
-      "checked": "2026-11-21",
+      "source": "https://frockmevintagefair.squarespace.com/fair-dates",
+      "checked": "2027-01-01",
       "description": {
         "en": "Vintage objects, collectables and second-hand finds.",
         "it": "Oggetti vintage, collezionismo e occasioni di seconda mano."
       },
       "dates": [
         {
-          "date": "2026-12-06",
+          "date": "2027-02-07",
+          "start": "11:00",
+          "end": "17:30"
+        },
+        {
+          "date": "2027-03-14",
           "start": "11:00",
           "end": "17:30"
         }
@@ -2975,13 +2206,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "feast-christmas",
@@ -2995,13 +2220,7 @@
         "en": "Handmade goods, independent makers and artisan food.",
         "it": "Creazioni artigianali, piccoli produttori e specialità gastronomiche."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "15:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "canada-water-craft-flea",
@@ -3015,18 +2234,7 @@
         "en": "A free two-day market of independent makers, collectors, designers and creative traders.",
         "it": "Mercato gratuito di due giorni con artigiani, collezionisti, designer e creativi indipendenti."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "16:00"
-        },
-        {
-          "date": "2026-12-13",
-          "start": "11:00",
-          "end": "16:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "diy-christmas-art",
@@ -3040,13 +2248,7 @@
         "en": "More than 150 artists, illustrators, designers and independent publishers selling prints, zines, ceramics, books and original work.",
         "it": "Oltre 150 artisti, illustratori, designer ed editori indipendenti con stampe, zine, ceramiche, libri e opere originali."
       },
-      "dates": [
-        {
-          "date": "2026-12-12",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Entry costs £2 and card payment is accepted.",
         "it": "L'ingresso costa £2 ed è possibile pagare con carta."
@@ -3064,13 +2266,7 @@
         "en": "More than 150 ceramic artists, from students and graduates to established makers, selling pieces directly to visitors.",
         "it": "Oltre 150 ceramisti, da studenti e neodiplomati ad autori affermati, vendono direttamente al pubblico."
       },
-      "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "11:00",
-          "end": "17:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Entry costs £2 and card payment is accepted.",
         "it": "L'ingresso costa £2 ed è possibile pagare con carta."
@@ -3088,13 +2284,7 @@
         "en": "A dark arts flea market for occult objects, vintage collectables, curiosities, underground fashion, records, art, comics and zines.",
         "it": "Mercatino dark con oggetti esoterici, collezionismo vintage, curiosità, moda underground, dischi, arte, fumetti e zine."
       },
-      "dates": [
-        {
-          "date": "2026-12-13",
-          "start": "12:00",
-          "end": "18:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "The organiser announced a venue change to UNLOCKED Shoreditch. Admission is £5 on the door.",
         "it": "L'organizzatore ha annunciato il cambio di sede a UNLOCKED Shoreditch. Ingresso £5 alla porta."
@@ -3112,13 +2302,7 @@
         "en": "Seventy curated vintage stalls from London and across the UK, focused on preloved fashion and slower shopping.",
         "it": "Settanta bancarelle vintage selezionate da Londra e dal Regno Unito, dedicate alla moda pre-loved e allo shopping più sostenibile."
       },
-      "dates": [
-        {
-          "date": "2026-12-05",
-          "start": "10:30",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "hampstead-antique-collectors",
@@ -3132,13 +2316,7 @@
         "en": "Thirty tables of small antiques, vintage pieces and collectables, with free admission.",
         "it": "Trenta tavoli di piccoli oggetti d'antiquariato, pezzi vintage e da collezione, con ingresso gratuito."
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "peckham-vintage-kilo",
@@ -3152,13 +2330,7 @@
         "en": "A World Vintage sale with rails of second-hand clothing sold individually or by weight.",
         "it": "Vendita World Vintage con abiti di seconda mano acquistabili singolarmente o a peso."
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "10:00",
-          "end": "15:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Timed entry prices vary during the day. Check the ticket listing before travelling.",
         "it": "Il prezzo d'ingresso varia in base alla fascia oraria. Controlla i biglietti prima di partire."
@@ -3176,13 +2348,7 @@
         "en": "A one-day indoor market of independent makers, designers and collectors at Big Penny Social.",
         "it": "Mercato al coperto di un giorno con artigiani, designer e collezionisti indipendenti al Big Penny Social."
       },
-      "dates": [
-        {
-          "date": "2026-12-06",
-          "start": "11:00",
-          "end": "16:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "Check the organiser for the current admission price.",
         "it": "Controlla il prezzo d'ingresso aggiornato sul sito dell'organizzatore."
@@ -3200,13 +2366,7 @@
         "en": "A one-day Christmas flea market from So Last Century at Found Works in Deptford.",
         "it": "Mercatino delle pulci natalizio di un giorno organizzato da So Last Century da Found Works a Deptford."
       },
-      "dates": [
-        {
-          "date": "2026-12-19",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ],
+      "dates": [],
       "note": {
         "en": "The date, venue and visitor hours are confirmed by the organiser.",
         "it": "Data, sede e orari per il pubblico sono confermati dall’organizzatore."
@@ -3229,16 +2389,6 @@
           "date": "2027-01-17",
           "start": "10:00",
           "end": "17:00"
-        },
-        {
-          "date": "2027-04-11",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-10-24",
-          "start": "10:00",
-          "end": "17:00"
         }
       ],
       "note": {
@@ -3259,31 +2409,6 @@
         "it": "Banchi indipendenti di moda, arte, accessori, regali e cibo nel mercato coperto."
       },
       "dates": [
-        {
-          "date": "2026-12-27",
-          "start": "10:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-28",
-          "start": "10:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-29",
-          "start": "10:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-30",
-          "start": "10:00",
-          "end": "18:00"
-        },
-        {
-          "date": "2026-12-31",
-          "start": "10:00",
-          "end": "17:00"
-        },
         {
           "date": "2027-01-02",
           "start": "10:00",
@@ -3336,28 +2461,7 @@
         "en": "A west London flea market for vintage objects, collectables and second-hand finds.",
         "it": "Mercatino dell’ovest di Londra con oggetti vintage, collezionismo e occasioni di seconda mano."
       },
-      "dates": [
-        {
-          "date": "2027-05-01",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-06-19",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-08-07",
-          "start": "10:00",
-          "end": "17:00"
-        },
-        {
-          "date": "2027-09-18",
-          "start": "10:00",
-          "end": "17:00"
-        }
-      ]
+      "dates": []
     },
     {
       "id": "walthamstow-flea",
@@ -3371,16 +2475,85 @@
         "en": "A large flea market for vintage objects, collectables and second-hand finds.",
         "it": "Grande mercatino con oggetti vintage, collezionismo e occasioni di seconda mano."
       },
+      "dates": []
+    },
+    {
+      "id": "duck-richmond-2027-01-16",
+      "name": "Richmond Duck Pond Market",
+      "category": "craft",
+      "area": "West",
+      "venue": "Heron Square, Richmond, TW9 1EP",
+      "source": "https://duckpondmarket.com/events",
+      "checked": "2027-01-01",
+      "description": {
+        "en": "An independent artisan and food market on Richmond’s riverside square.",
+        "it": "Un mercato indipendente di artigianato e cibo nella piazza sul fiume di Richmond."
+      },
       "dates": [
         {
-          "date": "2027-07-18",
-          "start": "11:00",
-          "end": "17:00"
-        },
+          "date": "2027-01-16",
+          "start": "10:30",
+          "end": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "duck-chiswick-2027-02-07",
+      "name": "Duck Pond Market at Chiswick House",
+      "category": "craft",
+      "area": "West",
+      "venue": "Chiswick House & Gardens, London W4 2RP",
+      "source": "https://duckpondmarket.com/events",
+      "checked": "2027-01-01",
+      "description": {
+        "en": "An artisan and food market at Chiswick House & Gardens.",
+        "it": "Un mercato di artigianato e cibo a Chiswick House & Gardens."
+      },
+      "dates": [
         {
-          "date": "2027-10-03",
-          "start": "11:00",
-          "end": "17:00"
+          "date": "2027-02-07",
+          "start": "10:00",
+          "end": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "duck-gunnersbury-2027-02-14",
+      "name": "Duck Pond Market at Gunnersbury Park",
+      "category": "craft",
+      "area": "West",
+      "venue": "Gunnersbury Park, London W3 8LQ",
+      "source": "https://duckpondmarket.com/events",
+      "checked": "2027-01-01",
+      "description": {
+        "en": "An artisan and food market in Gunnersbury Park.",
+        "it": "Un mercato di artigianato e cibo a Gunnersbury Park."
+      },
+      "dates": [
+        {
+          "date": "2027-02-14",
+          "start": "10:00",
+          "end": "16:00"
+        }
+      ]
+    },
+    {
+      "id": "duck-chiswick-2027-03-07",
+      "name": "Duck Pond Market at Chiswick House",
+      "category": "craft",
+      "area": "West",
+      "venue": "Chiswick House & Gardens, London W4 2RP",
+      "source": "https://duckpondmarket.com/events",
+      "checked": "2027-01-01",
+      "description": {
+        "en": "An artisan and food market at Chiswick House & Gardens.",
+        "it": "Un mercato di artigianato e cibo a Chiswick House & Gardens."
+      },
+      "dates": [
+        {
+          "date": "2027-03-07",
+          "start": "10:00",
+          "end": "16:00"
         }
       ]
     }
